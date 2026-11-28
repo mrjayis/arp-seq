@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=289';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=289';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=289';
-import { Midi } from './midi.js?v=289';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=289';
+} from './core.js?v=290';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=290';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=290';
+import { Midi } from './midi.js?v=290';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=290';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=289';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=289';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=289';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=289';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=289';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=289';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=289';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=289';
-import { Invention, parseSubject } from './invention.js?v=289';
-import { ColtraneSolo } from './coltrane.js?v=289';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=289';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=289';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=289';
+} from './percussion.js?v=290';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=290';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=290';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=290';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=290';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=290';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=290';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=290';
+import { Invention, parseSubject } from './invention.js?v=290';
+import { ColtraneSolo } from './coltrane.js?v=290';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=290';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=290';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=290';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=289';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=289';
+} from './breaks.js?v=290';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=290';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=289';
+} from './mono.js?v=290';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -478,12 +478,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=289', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=290', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=289', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=290', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1834,15 +1834,15 @@ async function applyAudioOut() {
 // ---- Separate outputs: each module and effect on its own stereo pair of a multichannel
 // output (a DAW then records each on its own track). One page plays to one device, so
 // this is the way to split it: channels 1–2 Arp, 3–4 Chords, 5–6 Mono, 7–8 Percussion,
-// 9–10 Break, 11–12 Delay, 13–14 Reverb, 15–16 Harmonizer. With fewer channels the last
+// 9–10 Break, 11–12 Delay, 13–14 Reverb, 15–16 Harmonizer (and the Image synth). With fewer channels the last
 // pair takes all the rest. The Volume sets every pair; the master compressor is skipped.
 const OUT_PAIRS = [
   ['arp', 'Arp'], ['chords', 'Chords'], ['bass', 'Mono'], ['perc', 'Percussion'], ['break', 'Break'],
-  ['delay', 'Delay'], ['reverb', 'Reverb'], ['harm', 'Harmonizer'],
+  ['delay', 'Delay'], ['reverb', 'Reverb'], ['harm', 'Harmonizer'], ['image', 'Image synth'],
 ];
 const outSource = (key) => ({
   arp: faders.arp, chords: faders.chords, bass: faders.bass, perc: faders.perc, break: faders.break,
-  delay: delayFx?.out, reverb: reverbFx?.out, harm: harmOut,
+  delay: delayFx?.out, reverb: reverbFx?.out, harm: harmOut, image: gates.image,
 }[key]);
 const mixTarget = (key) => (key === 'perc' || key === 'break' ? buses.drums : synth.master);
 
@@ -8663,6 +8663,7 @@ const MIX_STRIPS = [
   { key: 'bass', name: 'Mono', input: 'mono-level', on: 'mono-on', node: () => faders.bass, solo: 'bass' },
   { key: 'perc', name: 'Drums', input: 'drum-level', on: 'drum-on', node: () => faders.perc, solo: 'perc' },
   { key: 'break', name: 'Break', input: 'break-level', on: 'break-on', node: () => faders.break, solo: 'break' },
+  { key: 'image', name: 'Image', input: 'img-level', on: 'img-on', node: () => gates.image, solo: 'image' },
   { key: 'delay', name: 'Delay', setting: 'delayReturn', fx: 'delay', node: () => delayFx?.out, sep: true },
   { key: 'reverb', name: 'Reverb', setting: 'reverbReturn', fx: 'reverb', node: () => reverbFx?.out },
   { key: 'harm', name: 'Harm', input: 'harm-level', fx: 'harm', node: () => harmOut },
