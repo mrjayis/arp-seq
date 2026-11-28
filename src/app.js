@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=286';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=286';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=286';
-import { Midi } from './midi.js?v=286';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=286';
+} from './core.js?v=287';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=287';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=287';
+import { Midi } from './midi.js?v=287';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=287';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=286';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=286';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=286';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=286';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=286';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram } from './imagesynth.js?v=286';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=286';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=286';
-import { Invention, parseSubject } from './invention.js?v=286';
-import { ColtraneSolo } from './coltrane.js?v=286';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=286';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=286';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=286';
+} from './percussion.js?v=287';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=287';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=287';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=287';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=287';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=287';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=287';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=287';
+import { Invention, parseSubject } from './invention.js?v=287';
+import { ColtraneSolo } from './coltrane.js?v=287';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=287';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=287';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=287';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=286';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=286';
+} from './breaks.js?v=287';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=287';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=286';
+} from './mono.js?v=287';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -127,6 +127,8 @@ const settings = {
   scoreMode: null, // 'once' | 'loop' | 'list' (every piece in order) | 'shuffle'
   imgOn: false, // the Image synth: a picture played as music
   imgBars: 4, imgRows: 48, imgScale: 'chromatic', imgLow: 36, imgOctaves: 5, imgWave: 'sine', imgLevel: 60, imgGamma: 150, imgSmooth: 40, imgInvert: false,
+  imgNotesTo: 'off', imgPick: 'brightest', imgThreshold: 30, imgMidiCh: 0, imgOwnSound: true, // the picture's notes on another synth
+  imgMod1Src: 'brightness', imgMod1Dest: 'off', imgMod1Amt: 50, imgMod2Src: 'height', imgMod2Dest: 'off', imgMod2Amt: 50, // …and modulating
   imgBrush: '#ffffff', imgSize: 8, imgView: 'picture', // painting, and the view (this device)
   sungLines: [], // lines sung in (Sing a line): {name, voice, bars, notes: [{beat, len, note, vel}]}, played as the 'Sung lines' piece
   singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true }, // Sing a line's choices
@@ -476,12 +478,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=286', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=287', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=286', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=287', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -542,12 +544,21 @@ const audioTime = () => (ctx ? ctx.currentTime : performance.now() / 1000);
 const toPerfMs = (t) => performance.now() + (t - audioTime()) * 1000;
 
 /** Voice settings for arp oscillator 1 or 2 (each a monophonic west-coast voice). */
+// The Image synth modulating other modules (see imagePulse): dest -> -1..1 just now.
+let imgModNow = {};
+/** A cutoff moved by the Image synth's modulation (up to 4 octaves either way). */
+const modCutoff = (dest, hz) => (imgModNow[dest] ? Math.min(18000, Math.max(20, hz * 2 ** (imgModNow[dest] * 4))) : hz);
+/** An amount (0..max) moved by it. */
+const modAmount = (dest, v, max) => (imgModNow[dest] ? Math.min(max, Math.max(0, v + imgModNow[dest] * max)) : v);
+/** The settings the Prodigy plays from, with its cutoff modulated. */
+const prodSettings = () => (imgModNow.prodCutoff ? { ...settings, prodCutoff: modCutoff('prodCutoff', settings.prodCutoff) } : settings);
+
 function westVoice(n) {
   if (n === 2) {
     return {
       mono: 'osc2',
       wave: settings.osc2Wave,
-      cutoff: settings.osc2SyncCutoff ? settings.cutoff : settings.osc2Cutoff,
+      cutoff: modCutoff('osc2Cutoff', settings.osc2SyncCutoff ? settings.cutoff : settings.osc2Cutoff),
       shape: settings.osc2Shape / 100,
       timbre: settings.osc2Timbre / 100,
       lpg: settings.osc2Lpg,
@@ -563,7 +574,7 @@ function westVoice(n) {
     release: settings.arpRelease / 1000,
     mono: 'osc1',
     wave: settings.wave,
-    cutoff: settings.cutoff,
+    cutoff: modCutoff('cutoff', settings.cutoff),
     shape: settings.arpShape / 100,
     timbre: settings.arpTimbre / 100,
     lpg: settings.lpgMode,
@@ -713,7 +724,7 @@ function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   if (note2 === null) return;
   if (settings.synthOn && synth && settings.osc2Level > 0) {
     if (settings.osc2Sound === 'prodigy' && prodigy) {
-      prodigy.play(tuned(note2), velocity, time, gateLen, settings, settings.osc2Level / 100);
+      prodigy.play(tuned(note2), velocity, time, gateLen, prodSettings(), settings.osc2Level / 100);
     } else if (settings.osc2Sound === 'bass') {
       // Upright bass: each note rings on until the next one (a bassist's legato), gate or not.
       synth.playBass(tuned(note2), velocity, time, Math.max(gateLen, settings.bassDecay / 1000), {
@@ -922,7 +933,7 @@ function playBassNote(note, velocity, time, len) {
   if (note < 0 || note > 127) return;
   if (settings.synthOn && synth && settings.osc2Level > 0) {
     if (settings.osc2Sound === 'prodigy' && prodigy) {
-      prodigy.play(tuned(note), velocity, time, Math.max(len, 0.05), settings, settings.osc2Level / 100);
+      prodigy.play(tuned(note), velocity, time, Math.max(len, 0.05), prodSettings(), settings.osc2Level / 100);
     } else if (settings.osc2Sound === 'bass') {
       synth.playBass(tuned(note), velocity, time, Math.max(len, 0.05), {
         level: settings.osc2Level / 100, out: gates.osc2, mono: 'osc2',
@@ -1002,7 +1013,7 @@ function updatePad(time) {
     if (!want.has(key)) { v.release(time); padVoices.delete(key); }
   }
   const common = {
-    cutoff: settings.chordCutoff, resonance: settings.chordResonance,
+    cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
     attack: settings.padAttack / 1000, release: settings.padRelease / 1000,
   };
   const root = chordRoot();
@@ -1110,7 +1121,7 @@ function playChord(step) {
     { wave: settings.chordWave, gain: g1, detune: 0, pulse },
     { wave: settings.chordWave2, gain: g2, detune: pure() ? 0 : settings.chordDetune2, pulse },
   ];
-  const filterOpts = { cutoff: settings.chordCutoff, resonance: settings.chordResonance };
+  const filterOpts = { cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance };
   const sound = settings.synthOn && synth && audible('chords');
   const sendMidi = (note, velocity) => {
     if (settings.chordMidiCh < 0) return;
@@ -1325,7 +1336,7 @@ function playDrums(step) {
   const voices = kitVoices();
   const data = drumSlotData(songSlot(step.stepNumber) || settings.drumSlot);
   const variation = drumSlotVariation(songSlot(step.stepNumber) || settings.drumSlot);
-  const played = evolvedDrumRows(step.stepNumber, data.rows, data.conds, variation.evolve);
+  const played = evolvedDrumRows(step.stepNumber, data.rows, data.conds, modAmount('drumEvolve', variation.evolve, 100));
   // Once a bar (and on the first step): tell the grid how this bar differs from what's on screen.
   if (step.stepNumber % DRUM_STEPS === 0 || !drumOverlayShown) {
     drumOverlayShown = true;
@@ -1529,7 +1540,7 @@ const MIDI_IN_MODULES = [
       const voice = settings.chordSound !== 'analog'
         ? synth.fmVoice(tuned(note), vel, t, { ...fmOptions(), out: chorus.input })
         : synth.padVoice(tuned(note), vel, t, {
-          layers: chordLayers(), cutoff: settings.chordCutoff, resonance: settings.chordResonance,
+          layers: chordLayers(), cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
           level: 1, out: chorus.input, attack: 0.008, release: 0.35,
         });
       liveChord.set(note, voice);
@@ -3568,7 +3579,7 @@ function playBreakStep(step) {
   const off = b1.off;
   const variation = breakSlotVariation(songSlot(step.stepNumber) || settings.breakSlot);
   breakVolumesAt(variation, step.time);
-  const evolved = evolveBreakRow(pattern[idx], variation.evolve / 100,
+  const evolved = evolveBreakRow(pattern[idx], modAmount('breakEvolve', variation.evolve, 100) / 100,
     barRng(runSeed, Math.floor(step.stepNumber / settings.breakSteps), idx + 101),
     off.length ? usableSlices(b1.points.length, off) : b1.points.length,
     { rolls: variation.rolls, reverse: variation.reverse });
@@ -3652,7 +3663,7 @@ function playBreak2(pattern, idx, step, variation) {
     ? { amount: b2Setting('breakEvolve'), rolls: b2Setting('breakEvolveRolls'), reverse: b2Setting('breakEvolveReverse') }
     : { amount: variation.evolve2, rolls: variation.rolls2, reverse: variation.reverse2 };
   const slices = b.off.length ? usableSlices(b.points.length, b.off) : b.points.length;
-  const evolved = evolveBreakRow(base, ev.amount / 100, barRng(runSeed, Math.floor(step.stepNumber / settings.breakSteps), idx + 701),
+  const evolved = evolveBreakRow(base, modAmount('breakEvolve', ev.amount, 100) / 100, barRng(runSeed, Math.floor(step.stepNumber / settings.breakSteps), idx + 701),
     slices, { rolls: ev.rolls, reverse: ev.reverse });
   const cell = evolved && b.off.includes(evolved.slice) && evolved.fx !== 'cut' ? { ...evolved, slice: null } : evolved;
   const row = rowThisTime(cell);
@@ -6641,7 +6652,7 @@ function playScoreNote({ voice, part, note, at, dur, vel }) {
     synth.fmVoice(tuned(note), velocity, t, { ...fmOptions(), out: chorus.input }).release(t + dur);
   } else {
     synth.play(tuned(note), velocity, t, dur, {
-      cutoff: settings.chordCutoff, resonance: settings.chordResonance,
+      cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
       layers: chordLayers(), level: 1, out: chorus.input,
     });
   }
@@ -6718,6 +6729,7 @@ function imgNotes() {
 function imgAnalyse() {
   const { data, width, height } = imgG.getImageData(0, 0, imgCanvas.width, imgCanvas.height);
   imgMatrix = imageToMatrix(data, width, height, settings.imgRows, imgCols(), { gamma: settings.imgGamma / 100, invert: settings.imgInvert });
+  imgControlAnalyse();
   renderImgView();
 }
 /** Picture, or Spectrogram: what it plays, each row at its pitch, over the picture (which still takes the painting). */
@@ -6755,12 +6767,17 @@ function applyImage() {
   $('img-on').textContent = settings.imgOn ? 'On' : 'Off';
   $('image-panel').classList.toggle('off', !settings.imgOn);
   $('img-octaves-field').hidden = settings.imgScale !== 'free';
-  if (!settings.imgOn) {
+  $('img-midi-field').hidden = settings.imgNotesTo !== 'midi';
+  imgRowNotes = imgNotes().map((n) => Math.round(n));
+  if (!settings.imgOn || !settings.imgOwnSound) {
     if (imgSynth) { imgSynth.hush(); imgSynth.setRows([], settings.imgWave); }
+  }
+  if (!settings.imgOn) {
+    imgModReset();
     $('img-head').hidden = true;
     return;
   }
-  if (!ctx) return;
+  if (!ctx || !settings.imgOwnSound) return;
   imgSynth ??= new ImageSynth(ctx, gates.image, gates.imagePre);
   imgKey = settings.imgScale === 'key' ? JSON.stringify(inventionKey()) : '';
   imgSynth.setRows(imgNotes(), settings.imgWave);
@@ -6768,8 +6785,53 @@ function applyImage() {
   if (!imgMatrix || imgMatrix.rows !== settings.imgRows || imgMatrix.cols !== imgCols()) imgAnalyse();
 }
 onRecall(() => { if (imgMatrix) imgAnalyse(); applyImage(); });
-function imagePulse(time, pulse) {
-  if (!settings.imgOn || !imgSynth || !imgMatrix || pulse % IMG_COL_PULSES) return;
+const IMG_MOD_DESTS = {
+  off: 'Off', cutoff: 'Arp voice 1 cutoff', osc2Cutoff: 'Arp voice 2 cutoff (west-coast)', prodCutoff: 'Prodigy cutoff',
+  chordCutoff: 'Chord synth cutoff', monoCutoff: 'Mono synth cutoff', breakEvolve: 'Breakbeat Evolve', drumEvolve: 'Percussion Evolve',
+  delayFeedback: 'Delay feedback',
+};
+let imgEvents = null; // the picture as notes: {mono: Map col -> [note], poly: Map col -> [notes]}
+let imgLaneVals = null;
+let imgRowNotes = [];
+/** The picture's notes and curves (after it, or the Threshold or Line, change). */
+function imgControlAnalyse() {
+  if (!imgMatrix) return;
+  const { mono, poly } = imageNotes(imgMatrix, { threshold: settings.imgThreshold / 100, pick: settings.imgPick });
+  const byCol = (list, cap) => {
+    const map = new Map();
+    for (const n of list) { const at = map.get(n.col) || []; if (at.length < cap) at.push(n); map.set(n.col, at); }
+    return map;
+  };
+  imgEvents = { mono: byCol(mono, 1), poly: byCol(poly, 6) }; // (at most 6 notes starting at once)
+  imgLaneVals = imageLanes(imgMatrix);
+  imgRowNotes = imgNotes().map((n) => Math.round(n));
+}
+/** Let go of what the modulation moved (it's turned off, or the Image synth is). */
+function imgModReset() {
+  const had = imgModNow;
+  imgModNow = {};
+  if (had.monoCutoff) applyMono();
+  if (had.delayFeedback && delayFx) delayFx.setFeedback(settings.delayFeedback / 100);
+}
+function imgPlayNotes(col, time, colSec) {
+  const to = settings.imgNotesTo;
+  if (to === 'off' || !imgEvents) return;
+  const list = (to === 'chord' || to === 'midi' ? imgEvents.poly : imgEvents.mono).get(col);
+  if (!list) return;
+  for (const n of list) {
+    const note = imgRowNotes[n.row];
+    if (note === undefined || note < 0 || note > 127) continue;
+    const vel = Math.round(40 + 87 * n.vel);
+    const dur = Math.max(0.03, n.len * colSec * 0.98);
+    if (to === 'midi') { midi.noteOn(note, vel, toPerfMs(time), settings.imgMidiCh); midi.noteOff(note, toPerfMs(time + dur), settings.imgMidiCh); continue; }
+    if (!settings.synthOn || !synth) continue;
+    if (to === 'osc1') synth.playWest(tuned(note), vel, time, dur, { ...westVoice(1), mono: 'imgline', out: gates.osc1 });
+    else if (to === 'osc2') playBassNote(note, vel, time, dur);
+    else playScoreNote({ voice: to, part: 99, note, at: time, dur, vel }); // the mono synth, or the chord synth
+  }
+}
+function imagePulse(time, pulse, pulseDuration) {
+  if (!settings.imgOn || !imgMatrix || pulse % IMG_COL_PULSES) return;
   // Scale: Key follows the progression's key (retuned on the bar line when it changes).
   if (settings.imgScale === 'key' && pulse % (PPQN * 4) === 0) {
     const k = JSON.stringify(inventionKey());
@@ -6777,7 +6839,23 @@ function imagePulse(time, pulse) {
   }
   const cols = imgMatrix.cols;
   const col = (pulse / IMG_COL_PULSES) % cols;
-  imgSynth.column(imgMatrix, col, time, settings.imgSmooth / 1000 / 3);
+  if (imgSynth && settings.imgOwnSound) imgSynth.column(imgMatrix, col, time, settings.imgSmooth / 1000 / 3);
+  // Controlling the others: its notes, and its curves moving their settings.
+  imgPlayNotes(col, time, IMG_COL_PULSES * pulseDuration);
+  if (imgLaneVals) {
+    const next = {};
+    for (const k of [1, 2]) {
+      const dest = settings[`imgMod${k}Dest`];
+      if (!dest || dest === 'off') continue;
+      const lane = imgLaneVals[settings[`imgMod${k}Src`]] || imgLaneVals.brightness;
+      next[dest] = (next[dest] || 0) + (settings[`imgMod${k}Amt`] / 100) * lane[col];
+    }
+    const gone = Object.keys(imgModNow).some((d) => !(d in next));
+    if (gone) imgModReset();
+    imgModNow = next;
+    if (next.monoCutoff !== undefined) monoSynth?.set({ cutoff: modCutoff('monoCutoff', settings.monoCutoff) });
+    if (next.delayFeedback !== undefined && delayFx) delayFx.setFeedback(Math.min(0.9, modAmount('delayFeedback', settings.delayFeedback, 90) / 100));
+  }
   if (col % 2 === 0) uiEvents.push({ kind: 'image', time, col, cols });
 }
 // Controls.
@@ -6798,6 +6876,20 @@ bindRange('img-smooth', 'imgSmooth', (v) => `${v} ms`);
 $('img-invert').checked = settings.imgInvert;
 $('img-invert').addEventListener('change', () => { settings.imgInvert = $('img-invert').checked; imgChanged({ store: false }); save(); });
 onRecall(() => { $('img-invert').checked = settings.imgInvert; });
+// What it controls.
+bindSelect('img-notes-to', 'imgNotesTo', [['off', 'Off'], ['mono', 'Mono synth'], ['osc1', 'Arp voice 1'], ['osc2', 'Arp voice 2 (its Sound)'], ['chord', 'Chord synth'], ['midi', 'MIDI out']], () => { applyImage(); });
+bindSelect('img-pick', 'imgPick', null, imgControlAnalyse);
+bindRange('img-threshold', 'imgThreshold', (v) => `${v}%`, imgControlAnalyse);
+for (let c = 1; c <= 16; c++) $('img-midi-ch').add(new Option(String(c), String(c - 1)));
+bindSelect('img-midi-ch', 'imgMidiCh');
+$('img-own').checked = settings.imgOwnSound;
+$('img-own').addEventListener('change', () => { settings.imgOwnSound = $('img-own').checked; applyImage(); save(); });
+onRecall(() => { $('img-own').checked = settings.imgOwnSound; });
+for (const k of [1, 2]) {
+  bindSelect(`img-mod${k}-src`, `imgMod${k}Src`, Object.entries(IMAGE_MOD_SOURCES));
+  bindSelect(`img-mod${k}-dest`, `imgMod${k}Dest`, Object.entries(IMG_MOD_DESTS));
+  bindRange(`img-mod${k}-amt`, `imgMod${k}Amt`, (v) => `${v > 0 ? '+' : ''}${v}%`);
+}
 $('img-on').addEventListener('click', () => {
   settings.imgOn = !settings.imgOn;
   if (settings.imgOn) { ensureAudio(); if (!playing && settings.sync === 'internal') setPlaying(true); }

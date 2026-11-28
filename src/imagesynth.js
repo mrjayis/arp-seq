@@ -286,3 +286,81 @@ export function drawSpectrogram(g, w, h, m, notes, { colsPerBar = 32, axis = 46,
     g.fillText(text, 5 * scale, y);
   }
 }
+
+// ---- The picture controlling other modules: as notes, and as modulation.
+
+/**
+ * The picture as notes: a run of columns where a row is at least `threshold` loud is a note,
+ * held for the run. `poly`: every row's notes [{col, len, row, vel 0..1}]; `mono`: one row a
+ * moment, the loudest (`pick` 'brightest'), lowest or highest of those sounding, as runs.
+ */
+export function imageNotes(m, { threshold = 0.25, pick = 'brightest' } = {}) {
+  const level = (c, r) => Math.max(m.L[c * m.rows + r], m.R[c * m.rows + r]);
+  const poly = [];
+  for (let r = 0; r < m.rows; r++) {
+    let start = -1;
+    let peak = 0;
+    for (let c = 0; c <= m.cols; c++) {
+      const v = c < m.cols ? level(c, r) : 0;
+      if (v >= threshold) { if (start < 0) { start = c; peak = 0; } peak = Math.max(peak, v); }
+      else if (start >= 0) { poly.push({ col: start, len: c - start, row: r, vel: peak }); start = -1; }
+    }
+  }
+  poly.sort((a, b) => a.col - b.col || b.vel - a.vel);
+  // One row a moment.
+  const chosen = Array.from({ length: m.cols }, (_, c) => {
+    let best = -1;
+    for (let r = 0; r < m.rows; r++) {
+      const v = level(c, r);
+      if (v < threshold) continue;
+      if (best < 0 || (pick === 'lowest' ? false : pick === 'highest' ? true : v > level(c, best))) best = r;
+    }
+    return best;
+  });
+  const mono = [];
+  for (let c = 0; c < m.cols; c++) {
+    const r = chosen[c];
+    if (r < 0 || (c > 0 && chosen[c - 1] === r)) continue;
+    let len = 1;
+    while (c + len < m.cols && chosen[c + len] === r) len++;
+    let vel = 0;
+    for (let k = c; k < c + len; k++) vel = Math.max(vel, level(k, r));
+    mono.push({ col: c, len, row: r, vel });
+  }
+  return { poly, mono };
+}
+
+export const IMAGE_MOD_SOURCES = {
+  brightness: 'Brightness: how much is lit',
+  height: 'Height: where the brightness is (low to high)',
+  colour: 'Colour: red (0) to green (1)',
+};
+/**
+ * The picture as three curves, a value 0..1 a column: Brightness (how much of the column is
+ * lit, the brightest column 1), Height (where its brightness sits, bottom 0 to top 1; the
+ * middle when it's dark) and Colour (all red 0, all green 1, balanced ½).
+ */
+export function imageLanes(m) {
+  const brightness = new Float32Array(m.cols);
+  const height = new Float32Array(m.cols);
+  const colour = new Float32Array(m.cols);
+  let top = 1e-9;
+  for (let c = 0; c < m.cols; c++) {
+    let sum = 0, weighted = 0, left = 0, right = 0;
+    for (let r = 0; r < m.rows; r++) {
+      const l = m.L[c * m.rows + r];
+      const g = m.R[c * m.rows + r];
+      const v = Math.max(l, g);
+      sum += v;
+      weighted += v * r;
+      left += l;
+      right += g;
+    }
+    brightness[c] = sum;
+    top = Math.max(top, sum);
+    height[c] = sum > 1e-6 && m.rows > 1 ? weighted / sum / (m.rows - 1) : 0.5;
+    colour[c] = left + right > 1e-6 ? 0.5 + (right - left) / (2 * Math.max(left, right)) : 0.5;
+  }
+  for (let c = 0; c < m.cols; c++) brightness[c] /= top;
+  return { brightness, height, colour };
+}
