@@ -135,12 +135,17 @@ const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 /** The oscillator bank: one oscillator a row, each with a left and a right gain. */
 export class ImageSynth {
-  constructor(ctx, out) {
+  /** `out`: after its Level; `pre` (optional): the same before its Level (for pre-fader sends). */
+  constructor(ctx, out, pre = null) {
     this.ctx = ctx;
     this.out = ctx.createGain();
     this.out.gain.value = 0;
     this.merger = ctx.createChannelMerger(2);
     this.merger.connect(this.out).connect(out);
+    if (pre) {
+      this.pre = ctx.createGain(); // as loud as at full Level (the rows' scaling, not the Level)
+      this.merger.connect(this.pre).connect(pre);
+    }
     this.voices = [];
     this.last = null; // the column last scheduled (so unchanged gains aren't sent again)
   }
@@ -188,6 +193,7 @@ export class ImageSynth {
   setLevel(level, time = this.ctx.currentTime) {
     // (most pictures light a few rows at a time; a bright one is held by the master limiter)
     this.out.gain.setTargetAtTime((level / Math.sqrt(Math.max(1, this.voices.length))) * 3, time, 0.05);
+    this.pre?.gain.setTargetAtTime((1 / Math.sqrt(Math.max(1, this.voices.length))) * 3, time, 0.05);
   }
 
   /** Every row quiet (Stop). */

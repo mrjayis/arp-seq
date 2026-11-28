@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=285';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=285';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=285';
-import { Midi } from './midi.js?v=285';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=285';
+} from './core.js?v=286';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=286';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=286';
+import { Midi } from './midi.js?v=286';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=286';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=285';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=285';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=285';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=285';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=285';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram } from './imagesynth.js?v=285';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=285';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=285';
-import { Invention, parseSubject } from './invention.js?v=285';
-import { ColtraneSolo } from './coltrane.js?v=285';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=285';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=285';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=285';
+} from './percussion.js?v=286';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=286';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=286';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=286';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=286';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram } from './imagesynth.js?v=286';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=286';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=286';
+import { Invention, parseSubject } from './invention.js?v=286';
+import { ColtraneSolo } from './coltrane.js?v=286';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=286';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=286';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=286';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=285';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=285';
+} from './breaks.js?v=286';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=286';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=285';
+} from './mono.js?v=286';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -193,6 +193,8 @@ const settings = {
   delayPreArp: false, delayPreChords: false, delayPreDrums: false, delayPreBass: false,
   reverbPreArp: false, reverbPreChords: false, reverbPreDrums: false, reverbPreBass: false,
   harmPreArp: false, harmPreChords: false, harmPreDrums: false, harmPreBass: false,
+  delaySendImage: 0, reverbSendImage: 30, harmSendImage: 0, // the Image synth's own sends
+  delayPreImage: false, reverbPreImage: false, harmPreImage: false,
   // Harmonizer (H949-style pitch shifter with feedback), a send effect like the delay and reverb.
   harmFunc: 'pitch', // the Function button: 'pitch' (Pitch Change group) or 'delay' (Delay group)
   harmPitchMode: 0, // 0 Norm, 1 Extend, 2 μPC, 3 Reverse
@@ -429,10 +431,15 @@ function ensureAudio() {
       faders[k] = ctx.createGain();
     }
     buses.drums = ctx.createGain(); // percussion + break after their faders, to the mix
-    for (const [k, parent] of Object.entries({ osc1: 'arp', osc2: 'arp', image: 'chords', chordsOwn: 'chords' })) {
+    for (const [k, parent] of Object.entries({ osc1: 'arp', osc2: 'arp', chordsOwn: 'chords' })) {
       gates[k] = ctx.createGain();
       gates[k].connect(buses[parent]);
     }
+    // The Image synth: its own way to the mix (after its Level, gated by its Solo), with a
+    // tap before its Level for pre-fader sends (gated the same way).
+    gates.image = ctx.createGain();
+    gates.image.connect(synth.master);
+    gates.imagePre = ctx.createGain();
     buses.arp.connect(faders.arp).connect(synth.master);
     buses.chords.connect(faders.chords).connect(synth.master);
     buses.bass.connect(faders.bass).connect(synth.master);
@@ -446,8 +453,8 @@ function ensureAudio() {
     buses.drums.connect(drumsVolume).connect(synth.out);
     const taps = {
       // ("drums" is the percussion; the breakbeat has sends of its own)
-      post: { arp: faders.arp, chords: faders.chords, bass: faders.bass, drums: faders.perc, break: faders.break },
-      pre: { arp: buses.arp, chords: buses.chords, bass: buses.bass, drums: buses.perc, break: buses.break },
+      post: { arp: faders.arp, chords: faders.chords, bass: faders.bass, drums: faders.perc, break: faders.break, image: gates.image },
+      pre: { arp: buses.arp, chords: buses.chords, bass: buses.bass, drums: buses.perc, break: buses.break, image: gates.imagePre },
     };
     applyFaders();
     delayFx = new Delay(ctx, synth.master);
@@ -457,7 +464,7 @@ function ensureAudio() {
     harmOut = ctx.createGain();
     harmOut.connect(synth.master);
     for (const [fx, input] of [['delay', delayFx.input], ['reverb', reverbFx.input], ['harm', harmIn]]) {
-      for (const src of ['arp', 'chords', 'drums', 'break', 'bass']) {
+      for (const src of ['arp', 'chords', 'drums', 'break', 'bass', 'image']) {
         const pre = ctx.createGain();
         const post = ctx.createGain();
         pre.gain.value = 0;
@@ -469,12 +476,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=285', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=286', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=285', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=286', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -6754,7 +6761,7 @@ function applyImage() {
     return;
   }
   if (!ctx) return;
-  imgSynth ??= new ImageSynth(ctx, gates.image);
+  imgSynth ??= new ImageSynth(ctx, gates.image, gates.imagePre);
   imgKey = settings.imgScale === 'key' ? JSON.stringify(inventionKey()) : '';
   imgSynth.setRows(imgNotes(), settings.imgWave);
   imgSynth.setLevel(settings.imgLevel / 100);
@@ -7052,7 +7059,7 @@ function updateDelayTime() {
 }
 let reverbTimer;
 // ---- section faders and pre/post-fader sends
-const SEND_SOURCES = { arp: 'Arp', chords: 'Chords', drums: 'Drums', break: 'Break', bass: 'Bass' }; // Drums: the percussion
+const SEND_SOURCES = { arp: 'Arp', chords: 'Chords', drums: 'Drums', break: 'Break', bass: 'Bass', image: 'Image' }; // Drums: the percussion
 const FADER_LEVELS = { arp: 'arpLevel', chords: 'chordLevel', bass: 'monoLevel', perc: 'drumLevel', break: 'breakLevel' };
 /** Each section's Level is its fader. */
 function applyFaders() {
@@ -7115,7 +7122,7 @@ function applyFx() {
   delayFx.out.gain.setTargetAtTime(settings.delayMuted ? 0 : settings.delayReturn / 100, ctx.currentTime, 0.01);
   reverbFx.out.gain.setTargetAtTime(settings.reverbMuted ? 0 : settings.reverbReturn / 100, ctx.currentTime, 0.01);
   for (const fx of ['delay', 'reverb']) {
-    for (const src of ['arp', 'chords', 'drums', 'break', 'bass']) setSend(fx, src);
+    for (const src of ['arp', 'chords', 'drums', 'break', 'bass', 'image']) setSend(fx, src);
   }
 }
 bindSelect('delay-time', 'delayTime', DELAY_TIMES.map((d) => [d, d]), applyFx);
@@ -7136,7 +7143,7 @@ for (const fx of ['delay', 'reverb', 'harm']) {
     box.checked = !!settings[key];
     const label = document.createElement('label');
     label.className = 'check pre-send';
-    label.title = `Pre-fader: take this send before the ${src === 'Drums' ? 'percussion' : src === 'Break' ? 'breakbeat' : src.toLowerCase()} Level, so turning that down (even to 0) doesn't change what goes to the effect. Off: after it (post-fader).`;
+    label.title = `Pre-fader: take this send before the ${src === 'Drums' ? 'percussion' : src === 'Break' ? 'breakbeat' : src === 'Image' ? 'Image synth' : src.toLowerCase()} Level, so turning that down (even to 0) doesn't change what goes to the effect. Off: after it (post-fader).`;
     label.append(box, ' Pre');
     // Keep the send and its Pre switch together, so they wrap as one on narrow screens.
     const field = slider.closest('label');
@@ -7191,7 +7198,7 @@ function applyHarm() {
     set('delayOut', settings.harmDelayLevel / 100);
   }
   harmOut.gain.setTargetAtTime(settings.harmMuted ? 0 : settings.harmLevel / 100, now, 0.02);
-  for (const src of ['arp', 'chords', 'drums', 'break', 'bass']) setSend('harm', src);
+  for (const src of ['arp', 'chords', 'drums', 'break', 'bass', 'image']) setSend('harm', src);
 }
 
 // Older saves had one Mode menu (0 Pitch … 6 Repeat): carry it over once.
@@ -7254,7 +7261,7 @@ for (const [id, key, fmt] of [
   bindRange(id, key, fmt, applyHarm);
   harmControls.push([id, key, fmt]);
 }
-for (const src of ['Arp', 'Chords', 'Drums', 'Break', 'Bass']) {
+for (const src of ['Arp', 'Chords', 'Drums', 'Break', 'Bass', 'Image']) {
   bindRange(`harm-send-${src.toLowerCase()}`, `harmSend${src}`, (v) => `${v}%`, applyHarm);
 }
 
@@ -7313,7 +7320,7 @@ harmPreset.addEventListener('change', () => {
   save();
 });
 for (const fx of ['delay', 'reverb']) {
-  for (const src of ['Arp', 'Chords', 'Drums', 'Break', 'Bass']) {
+  for (const src of ['Arp', 'Chords', 'Drums', 'Break', 'Bass', 'Image']) {
     bindRange(`${fx}-send-${src.toLowerCase()}`, `${fx}Send${src}`, (v) => `${v}%`, applyFx);
   }
 }
@@ -7321,7 +7328,7 @@ for (const fx of ['delay', 'reverb']) {
 // Each section's own sends, in its window: the same sends as in the Effects window (moving
 // either moves both).
 {
-  const SEND_PANELS = { arp: '.panel.arp', chords: '#chord-panel', bass: '#mono-panel', drums: '#drum-panel', break: '#break-panel' };
+  const SEND_PANELS = { arp: '.panel.arp', chords: '#chord-panel', bass: '#mono-panel', drums: '#drum-panel', break: '#break-panel', image: '#image-panel' };
   const FX_LABELS = { delay: 'Delay', reverb: 'Reverb', harm: 'Harmonizer' };
   for (const [src, selector] of Object.entries(SEND_PANELS)) {
     const panel = document.querySelector(selector);
@@ -7371,7 +7378,7 @@ for (const fx of ['delay', 'reverb']) {
       row.append(label);
       show();
     }
-    const before = src === 'break' ? panel.querySelector('.track-samples') : null;
+    const before = src === 'break' ? panel.querySelector('.track-samples') : src === 'image' ? panel.querySelector('.img-box') : null;
     if (before) before.before(row); else panel.append(row);
   }
 }
@@ -8324,7 +8331,7 @@ const SOLO_PANELS = {
   'Mono synth': 'bass', Percussion: 'perc', 'Breakbeat slicer': 'break',
 };
 // Solos inside a section: soloing one opens its section and closes the section's other parts.
-const SOLO_PARENT = { osc1: 'arp', osc2: 'arp', image: 'chords' };
+const SOLO_PARENT = { osc1: 'arp', osc2: 'arp' };
 /** Is a section heard, with these solos (itself, or one of its parts, soloed; or nothing is)? */
 const sectionHeard = (key) => soloed.size === 0 || soloed.has(key) || Object.entries(SOLO_PARENT).some(([c, p]) => p === key && soloed.has(c));
 /** Is a part of a section heard (it, or its whole section, soloed; or nothing is)? */
@@ -8340,6 +8347,10 @@ function applySolo(instant = false, at = null) {
   // The parts inside sections: arp voices 1 and 2, the Image synth, the chord layer's own sound.
   for (const k of Object.keys(SOLO_PARENT)) set(gates[k], partHeard(k) ? 1 : 0);
   set(gates.chordsOwn, soloed.size === 0 || soloed.has('chords') ? 1 : 0);
+  // The Image synth has its own way to the mix: its gate is its Solo (and the mixer's mute).
+  const img = sectionHeard('image') && !settings.mixMute?.image ? 1 : 0;
+  set(gates.image, img);
+  set(gates.imagePre, img);
   for (const key of Object.values(SOLO_PANELS)) {
     const bus = buses[key];
     if (!bus) continue;
