@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=283';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=283';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=283';
-import { Midi } from './midi.js?v=283';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=283';
+} from './core.js?v=284';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=284';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=284';
+import { Midi } from './midi.js?v=284';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=284';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=283';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=283';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=283';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=283';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=283';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern } from './imagesynth.js?v=283';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=283';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=283';
-import { Invention, parseSubject } from './invention.js?v=283';
-import { ColtraneSolo } from './coltrane.js?v=283';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=283';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=283';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=283';
+} from './percussion.js?v=284';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=284';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=284';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=284';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=284';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram } from './imagesynth.js?v=284';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=284';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=284';
+import { Invention, parseSubject } from './invention.js?v=284';
+import { ColtraneSolo } from './coltrane.js?v=284';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=284';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=284';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=284';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=283';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=283';
+} from './breaks.js?v=284';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=284';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=283';
+} from './mono.js?v=284';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -127,7 +127,7 @@ const settings = {
   scoreMode: null, // 'once' | 'loop' | 'list' (every piece in order) | 'shuffle'
   imgOn: false, // the Image synth: a picture played as music
   imgBars: 4, imgRows: 48, imgScale: 'chromatic', imgLow: 36, imgOctaves: 5, imgWave: 'sine', imgLevel: 60, imgGamma: 150, imgSmooth: 40, imgInvert: false,
-  imgBrush: '#ffffff', imgSize: 8, // painting (this device)
+  imgBrush: '#ffffff', imgSize: 8, imgView: 'picture', // painting, and the view (this device)
   sungLines: [], // lines sung in (Sing a line): {name, voice, bars, notes: [{beat, len, note, vel}]}, played as the 'Sung lines' piece
   singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true }, // Sing a line's choices
   monoKbOctave: 2, // the mono panel's little keyboard starts at C of this octave
@@ -289,7 +289,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
   'midiInChord', 'midiInMono', 'midiInDrums', 'midiInBreak', 'aftertouch', 'aftertouchDepth', 'midiMap',
-  'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'imgBrush', 'imgSize', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode',
+  'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
 // in page order (repairs first, then controls, then drawing). See recallLive().
@@ -462,12 +462,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=283', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=284', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=283', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=284', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, buses.arp);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -6704,7 +6704,28 @@ function imgNotes() {
 function imgAnalyse() {
   const { data, width, height } = imgG.getImageData(0, 0, imgCanvas.width, imgCanvas.height);
   imgMatrix = imageToMatrix(data, width, height, settings.imgRows, imgCols(), { gamma: settings.imgGamma / 100, invert: settings.imgInvert });
+  renderImgView();
 }
+/** Picture, or Spectrogram: what it plays, each row at its pitch, over the picture (which still takes the painting). */
+function renderImgView() {
+  const spectro = settings.imgView === 'spectro';
+  $('img-view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'spectro') === spectro)));
+  const view = $('img-spectro');
+  view.hidden = !spectro;
+  if (!spectro || !imgMatrix) return;
+  const box = imgCanvas.getBoundingClientRect();
+  if (!box.width) return; // folded away: drawn when it opens
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(box.width * dpr);
+  const h = Math.round(box.height * dpr);
+  if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
+  const g = view.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // No axis strip: the labels go over the left edge, so the columns line up with the playhead.
+  drawSpectrogram(g, w, h, imgMatrix, imgNotes(), { colsPerBar: 32, axis: 0, label: noteName, scale: dpr });
+}
+$('img-view').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { settings.imgView = b.dataset.view; renderImgView(); save(); }));
+window.addEventListener('resize', () => renderImgView());
 let imgAnalyseTimer = 0;
 const imgChanged = ({ store = true } = {}) => {
   clearTimeout(imgAnalyseTimer);
@@ -6715,6 +6736,7 @@ const imgChanged = ({ store = true } = {}) => {
 };
 /** The oscillators: made while it's on (and gone while it's off, so they cost nothing). */
 function applyImage() {
+  renderImgView(); // the rows' pitches may have changed
   $('img-on').setAttribute('aria-pressed', String(settings.imgOn));
   $('img-on').textContent = settings.imgOn ? 'On' : 'Off';
   $('image-panel').classList.toggle('off', !settings.imgOn);
@@ -8270,6 +8292,7 @@ function setCollapsed(panel, collapsed) {
   if (collapsed) settings.collapsed[key] = true;
   else delete settings.collapsed[key];
   if (!collapsed && panel.id === 'break-panel') requestAnimationFrame(() => { drawBreak(); drawTrimOverview(); drawTrimZoom(); }); // canvases need their width again
+  if (!collapsed && panel.id === 'image-panel') requestAnimationFrame(renderImgView);
 }
 
 document.querySelectorAll('main > .panel').forEach((panel) => {

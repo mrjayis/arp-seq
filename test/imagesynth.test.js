@@ -55,3 +55,20 @@ test('orange leans left; blue is in the middle', () => {
   assert.ok(Math.abs(m.R[0] - 128 / 255) < 1e-6);
   assert.deepEqual([m.L[1], m.R[1]], [1, 1]);
 });
+
+import { heat, rowBands, pitchY } from '../src/imagesynth.js';
+
+test('the spectrogram view: rows placed by pitch, a heat-map colour for loudness', () => {
+  assert.deepEqual(heat(0), [0, 0, 4]);
+  assert.deepEqual(heat(1), [252, 255, 164]);
+  assert.ok(heat(0.5)[0] > heat(0.25)[0]); // warmer as it gets louder
+  // even steps: even bands, bottom row at the bottom
+  const b = rowBands([48, 49, 50, 51]);
+  assert.ok(Math.abs(b[0].bottom - 1) < 1e-9 && Math.abs(b[3].top) < 1e-9);
+  assert.ok(b.every((x) => Math.abs(x.bottom - x.top - 0.25) < 1e-9));
+  // a scale's uneven steps (C major: E–F is a semitone) give narrower bands there
+  const major = rowBands([48, 50, 52, 53, 55]);
+  assert.ok(major[2].bottom - major[2].top < major[1].bottom - major[1].top);
+  // pitch to height: the middle of the range in the middle
+  assert.ok(Math.abs(pitchY([48, 49, 50, 51, 52], 50) - 0.5) < 1e-9);
+});
