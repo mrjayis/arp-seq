@@ -199,3 +199,84 @@ export class ImageSynth {
     }
   }
 }
+
+// ---- The spectrogram view: what the picture plays.
+
+const HEAT = [[0, 0, 4], [50, 10, 94], [120, 28, 109], [187, 55, 84], [237, 105, 37], [251, 182, 26], [252, 255, 164]];
+/** A heat-map colour for 0..1 (black, purple, red, orange, yellow, pale yellow), as [r, g, b]. */
+export function heat(t) {
+  const x = Math.max(0, Math.min(1, t)) * (HEAT.length - 1);
+  const i = Math.min(HEAT.length - 2, Math.floor(x));
+  const f = x - i;
+  return HEAT[i].map((c, k) => Math.round(c + (HEAT[i + 1][k] - c) * f));
+}
+
+/**
+ * Where each row sits on a log-frequency (semitone) scale, as fractions of the height from the
+ * top: [{top, bottom}], bottom row first. Each row's band reaches halfway to its neighbours.
+ */
+/** The pitch range the rows' bands cover: half a step beyond the lowest and the highest. */
+function bandRange(notes) {
+  const n = notes.length;
+  return [notes[0] - (n > 1 ? (notes[1] - notes[0]) / 2 : 0.5), notes[n - 1] + (n > 1 ? (notes[n - 1] - notes[n - 2]) / 2 : 0.5)];
+}
+/** Where pitch `p` (MIDI) is, as a fraction of the height from the top, on the rows' scale. */
+export function pitchY(notes, p) {
+  const [lo, hi] = bandRange(notes);
+  return 1 - (p - lo) / (hi - lo || 1);
+}
+export function rowBands(notes) {
+  const n = notes.length;
+  if (!n) return [];
+  const [lo, hi] = bandRange(notes);
+  const y = (p) => pitchY(notes, p);
+  return notes.map((p, i) => ({
+    top: y(i + 1 < n ? (p + notes[i + 1]) / 2 : hi),
+    bottom: y(i > 0 ? (p + notes[i - 1]) / 2 : lo),
+  }));
+}
+
+/** Draw the matrix `m` (rows × cols, as imageToMatrix) as a spectrogram, with its pitch axis and bars. */
+export function drawSpectrogram(g, w, h, m, notes, { colsPerBar = 32, axis = 46, label = (n) => String(n), scale = 1 } = {}) {
+  g.fillStyle = 'rgb(0,0,4)';
+  g.fillRect(0, 0, w, h);
+  if (!m || !notes.length) return;
+  const bands = rowBands(notes.slice(0, m.rows));
+  const plotW = w - axis;
+  const cw = plotW / m.cols;
+  for (let c = 0; c < m.cols; c++) {
+    for (let r = 0; r < bands.length; r++) {
+      const v = Math.max(m.L[c * m.rows + r], m.R[c * m.rows + r]);
+      if (v <= 0.002) continue;
+      const [cr, cg, cb] = heat(Math.sqrt(v));
+      g.fillStyle = `rgb(${cr},${cg},${cb})`;
+      const y0 = bands[r].top * h;
+      g.fillRect(axis + c * cw, y0, Math.ceil(cw + 0.5), Math.max(1, bands[r].bottom * h - y0));
+    }
+  }
+  // Bars and beats.
+  g.fillStyle = 'rgba(255,255,255,0.08)';
+  for (let c = 0; c <= m.cols; c += colsPerBar / 4) g.fillRect(axis + c * cw, 0, 1, h);
+  g.fillStyle = 'rgba(255,255,255,0.28)';
+  for (let c = 0; c <= m.cols; c += colsPerBar) g.fillRect(axis + c * cw, 0, 1, h);
+  // The pitch axis: every C (over a small range, every G too; or every note), with its frequency.
+  const shown = notes.slice(0, m.rows);
+  const lo = shown[0];
+  const hi = shown[shown.length - 1];
+  const span = hi - lo;
+  if (axis) { g.fillStyle = '#111'; g.fillRect(0, 0, axis, h); }
+  g.font = `${Math.round(10 * scale)}px system-ui, sans-serif`;
+  g.textBaseline = 'middle';
+  for (let note = Math.ceil(lo); note <= Math.floor(hi); note++) {
+    const pc = ((note % 12) + 12) % 12;
+    if (span > 18 ? pc !== 0 : span > 8 ? pc !== 0 && pc !== 7 : false) continue;
+    const y = Math.min(h - 7 * scale, Math.max(7 * scale, pitchY(shown, note) * h));
+    g.fillStyle = 'rgba(255,255,255,0.14)';
+    g.fillRect(axis, Math.round(y), w - axis, Math.max(1, Math.round(scale)));
+    const text = `${label(note)} ${Math.round(440 * 2 ** ((note - 69) / 12))} Hz`;
+    // (over the plot, with no axis strip: on a dark tag, so it reads over anything)
+    if (!axis) { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(2 * scale, y - 6 * scale, g.measureText(text).width + 6 * scale, 12 * scale); }
+    g.fillStyle = '#ddd';
+    g.fillText(text, 5 * scale, y);
+  }
+}

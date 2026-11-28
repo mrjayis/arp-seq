@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=283" />
-  <link rel="stylesheet" href="mac.css?v=283" />
+  <link rel="stylesheet" href="styles.css?v=284" />
+  <link rel="stylesheet" href="mac.css?v=284" />
 </head>
 <body>
   <main class="device">
@@ -684,6 +684,10 @@
       </div>
       <p class="hint">A picture played as music, as in MetaSynth's Image Synth: left to right is time, bottom to top is pitch, brightness is loudness, and colour is stereo (red on the left, green on the right, white and yellow in the middle). Load a picture, make a pattern, or paint on it. It plays through the chord layer's mixer channel and sends.</p>
       <div class="row img-tools">
+        <div class="field inline" title="Picture: the image as it is (paint on it). Spectrogram: what it plays, as a spectrogram: each row at its pitch (a log frequency scale, notes and Hz on the left), loudness as colour, bars and beats across. You can paint on either.">View
+          <div class="seg slots" id="img-view" role="group" aria-label="Image synth view">
+            <button data-view="picture">Picture</button><button data-view="spectro">Spectrogram</button>
+          </div></div>
         <button id="img-load" title="Any picture (a photo, a drawing, a spectrogram…): it's stretched to fit">Load image…</button>
         <input id="img-file" type="file" accept="image/*" hidden />
         <label class="field inline">Pattern <select id="img-pattern"><option value="">Make…</option></select></label>
@@ -698,7 +702,7 @@
         <label class="check" title="Play the dark parts instead of the bright ones"><input id="img-invert" type="checkbox" /> Invert</label>
         <span class="status" id="img-status"></span>
       </div>
-      <div class="img-box"><canvas id="img-canvas" width="512" height="256" aria-label="The picture: paint on it"></canvas><div id="img-head" class="img-head" hidden></div></div>
+      <div class="img-box"><canvas id="img-canvas" width="512" height="256" aria-label="The picture: paint on it"></canvas><canvas id="img-spectro" class="img-spectro" hidden aria-hidden="true"></canvas><div id="img-head" class="img-head" hidden></div></div>
     </section>
 
     <section class="panel drums" id="drum-panel" aria-label="Percussion">
@@ -1122,6 +1126,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=283"></script>
+  <script type="module" src="src/app.js?v=284"></script>
 </body>
 </html>
