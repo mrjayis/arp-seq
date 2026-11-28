@@ -5,6 +5,7 @@
 
 export const IMAGE_SCALES = {
   chromatic: 'Chromatic',
+  chord: 'The chord (follows the progression)',
   key: 'The key (major / minor)',
   pentatonic: 'Pentatonic',
   wholetone: 'Whole tone',
@@ -17,8 +18,16 @@ const STEPS = { chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], pentatonic: [
  * `rows` steps of the scale up from `low` (on `tonic`'s scale for the key ones), or for Free,
  * spread evenly over `octaves`.
  */
-export function rowNotes(rows, { low = 36, scale = 'chromatic', octaves = 4, tonic = 0, minor = false } = {}) {
+export function rowNotes(rows, { low = 36, scale = 'chromatic', octaves = 4, tonic = 0, minor = false, chord = null } = {}) {
   if (scale === 'free') return Array.from({ length: rows }, (_, i) => low + (rows > 1 ? (i * octaves * 12) / (rows - 1) : 0));
+  // The chord: its notes (pitch classes), stacked up through the octaves from the low note.
+  if (scale === 'chord' && chord?.length) {
+    const pcs = new Set(chord.map((p) => ((p % 12) + 12) % 12));
+    const out = [];
+    for (let n = Math.ceil(low); out.length < rows && n < 140; n++) if (pcs.has(n % 12)) out.push(n);
+    return out;
+  }
+  if (scale === 'chord') scale = 'key'; // no chord just now: the key
   const steps = scale === 'key' ? (minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]) : STEPS[scale] || STEPS.chromatic;
   const root = scale === 'key' || scale === 'pentatonic' ? tonic : 0;
   const pcs = new Set(steps.map((s) => (s + root) % 12));
@@ -151,11 +160,12 @@ export class ImageSynth {
   }
 
   /** (Re)build the oscillators for these row notes and wave. */
-  setRows(notes, wave = 'sine') {
+  /** `at`: when a retune (same rows, new pitches) glides in: a chord change's time. */
+  setRows(notes, wave = 'sine', at = null) {
     const ctx = this.ctx;
     const t = ctx.currentTime;
     if (this.voices.length === notes.length && this.wave === wave) {
-      notes.forEach((n, i) => this.voices[i].osc.frequency.setTargetAtTime(mtof(n), t, 0.02));
+      notes.forEach((n, i) => this.voices[i].osc.frequency.setTargetAtTime(mtof(n), Math.max(t, at ?? t), 0.02));
       return;
     }
     for (const v of this.voices) { try { v.osc.stop(t + 0.05); } catch { /* stopped */ } }

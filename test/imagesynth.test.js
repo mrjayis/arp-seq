@@ -120,3 +120,9 @@ test('notes: a threshold relative to the brightest part, and one-cell blips left
   assert.deepEqual(imageNotes(dim, { threshold: 0.5, relative: true, minLen: 2 }).poly.map((n) => n.row), [0]);
   assert.deepEqual(imageNotes(matrix(1, 2, []), { relative: true }), { poly: [], mono: [] });
 });
+
+test('rows on the chord: its notes stacked up from the low note', () => {
+  assert.deepEqual(rowNotes(7, { low: 48, scale: 'chord', chord: [0, 4, 7] }), [48, 52, 55, 60, 64, 67, 72]); // C major
+  assert.deepEqual(rowNotes(5, { low: 48, scale: 'chord', chord: [2, 5, 9, 0] }), [48, 50, 53, 57, 60]); // Dm7 from C
+  assert.deepEqual(rowNotes(3, { low: 48, scale: 'chord', chord: null, tonic: 0 }), [48, 50, 52]); // none: the key
+});
