@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=284';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=284';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=284';
-import { Midi } from './midi.js?v=284';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=284';
+} from './core.js?v=285';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=285';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=285';
+import { Midi } from './midi.js?v=285';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=285';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=284';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=284';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=284';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=284';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=284';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram } from './imagesynth.js?v=284';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=284';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=284';
-import { Invention, parseSubject } from './invention.js?v=284';
-import { ColtraneSolo } from './coltrane.js?v=284';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=284';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=284';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=284';
+} from './percussion.js?v=285';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=285';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=285';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=285';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=285';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram } from './imagesynth.js?v=285';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=285';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=285';
+import { Invention, parseSubject } from './invention.js?v=285';
+import { ColtraneSolo } from './coltrane.js?v=285';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=285';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=285';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=285';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=284';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=284';
+} from './breaks.js?v=285';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=285';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=284';
+} from './mono.js?v=285';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -394,6 +394,9 @@ let chorus = null; // chord layer effect
 const buses = {};
 const sends = { delay: {}, reverb: {}, harm: {} }; // each send: {pre, post} gains (one is used)
 const faders = {}; // each section's Level, after its solo gate
+// Solo gates inside a section: arp voices 1 and 2 (in the arp's), and the Image synth and the
+// chord layer's own sound (in the chords'), so each can be soloed on its own.
+const gates = {};
 let breakVolumesNow = null; // the break volumes last scheduled (see breakVolumesAt)
 let drumsVolume = null; // the Volume for the percussion and breakbeat (they skip the synth's master gain)
 let harmIn = null; // sends mix here, into the Harmonizer worklet once it has loaded
@@ -426,6 +429,10 @@ function ensureAudio() {
       faders[k] = ctx.createGain();
     }
     buses.drums = ctx.createGain(); // percussion + break after their faders, to the mix
+    for (const [k, parent] of Object.entries({ osc1: 'arp', osc2: 'arp', image: 'chords', chordsOwn: 'chords' })) {
+      gates[k] = ctx.createGain();
+      gates[k].connect(buses[parent]);
+    }
     buses.arp.connect(faders.arp).connect(synth.master);
     buses.chords.connect(faders.chords).connect(synth.master);
     buses.bass.connect(faders.bass).connect(synth.master);
@@ -462,13 +469,13 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=284', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=285', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=284', import.meta.url)).then(() => {
-      prodigy = new ProdigyVoice(ctx, buses.arp);
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=285', import.meta.url)).then(() => {
+      prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
     applySolo(true);
@@ -484,7 +491,7 @@ function ensureAudio() {
     parked.player.setLevel((editBreak === 1 ? b2Setting : b1Setting)('breakTrack1Level') / 100);
     if (parked.buffer) parked.player.setBuffer(parked.buffer);
     decodeAllSamples();
-    chorus = new Chorus(ctx, buses.chords);
+    chorus = new Chorus(ctx, gates.chordsOwn);
     applyChorusMix();
     chorus.setRate(settings.chordChorusRate);
     chorus.setDepth(settings.chordChorusDepth / 100);
@@ -692,7 +699,7 @@ function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   // Aftertouch on the key this note comes from: brighter (the low-pass gate opens further).
   const bright = (v) => ({ ...v, cutoff: Math.min(16000, v.cutoff * Math.pow(2, 2 * press)) });
   if (settings.synthOn && synth) {
-    synth.playWest(tuned(note), velocity, time, gateLen, { ...bright(westVoice(1)), mod: modSpec(modNote), out: buses.arp });
+    synth.playWest(tuned(note), velocity, time, gateLen, { ...bright(westVoice(1)), mod: modSpec(modNote), out: gates.osc1 });
   }
   midi.noteOn(note, velocity, on);
   midi.noteOff(note, off);
@@ -703,10 +710,10 @@ function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
     } else if (settings.osc2Sound === 'bass') {
       // Upright bass: each note rings on until the next one (a bassist's legato), gate or not.
       synth.playBass(tuned(note2), velocity, time, Math.max(gateLen, settings.bassDecay / 1000), {
-        level: settings.osc2Level / 100, out: buses.arp, mono: 'osc2',
+        level: settings.osc2Level / 100, out: gates.osc2, mono: 'osc2',
         tone: Math.min(1, settings.bassTone / 100 + press * 0.5), decay: settings.bassDecay / 1000,
       });
-    } else synth.playWest(tuned(note2), velocity, time, gateLen, { ...bright(westVoice(2)), out: buses.arp });
+    } else synth.playWest(tuned(note2), velocity, time, gateLen, { ...bright(westVoice(2)), out: gates.osc2 });
   }
   if (settings.osc2MidiCh >= 0) {
     midi.noteOn(note2, velocity, on, settings.osc2MidiCh);
@@ -911,10 +918,10 @@ function playBassNote(note, velocity, time, len) {
       prodigy.play(tuned(note), velocity, time, Math.max(len, 0.05), settings, settings.osc2Level / 100);
     } else if (settings.osc2Sound === 'bass') {
       synth.playBass(tuned(note), velocity, time, Math.max(len, 0.05), {
-        level: settings.osc2Level / 100, out: buses.arp, mono: 'osc2',
+        level: settings.osc2Level / 100, out: gates.osc2, mono: 'osc2',
         tone: settings.bassTone / 100, decay: settings.bassDecay / 1000,
       });
-    } else synth.playWest(tuned(note), velocity, time, len, { ...westVoice(2), out: buses.arp });
+    } else synth.playWest(tuned(note), velocity, time, len, { ...westVoice(2), out: gates.osc2 });
   }
   if (settings.osc2MidiCh >= 0) {
     midi.noteOn(note, velocity, toPerfMs(time), settings.osc2MidiCh);
@@ -998,7 +1005,7 @@ function updatePad(time) {
     if (padVoices.has(key)) continue;
     const voice = n.sub
       ? synth.padVoice(n.note, n.velocity, time, {
-        ...common, wave: settings.chordSub, out: buses.chords,
+        ...common, wave: settings.chordSub, out: gates.chordsOwn,
         level: (settings.chordSubLevel / 100) * 1.4,
       })
       : settings.chordSound !== 'analog'
@@ -1135,7 +1142,7 @@ function playChord(step) {
       synth.play(tuned(sub.note - 12, root), sub.velocity, step.time, gateLen, {
         ...filterOpts,
         wave: settings.chordSub,
-        out: buses.chords,
+        out: gates.chordsOwn,
         level: (settings.chordSubLevel / 100) * 1.4,
       });
     }
@@ -6616,7 +6623,7 @@ function playScoreNote({ voice, part, note, at, dur, vel }) {
   const velocity = humanLevel(vel);
   const t = settings.humanize > 0 ? at + humanizeOffset(settings.humanize / 100, dur) : at;
   if (voice === 'arp') {
-    synth.playWest(tuned(note), velocity, t, dur, { ...westVoice(1), mono: `score${part}`, out: buses.arp });
+    synth.playWest(tuned(note), velocity, t, dur, { ...westVoice(1), mono: `score${part}`, out: gates.osc1 });
   } else if (voice === 'osc2') {
     playBassNote(note, velocity, t, dur); // arp voice 2, in its own Sound (Prodigy, upright bass…)
   } else if (voice === 'mono') {
@@ -6747,7 +6754,7 @@ function applyImage() {
     return;
   }
   if (!ctx) return;
-  imgSynth ??= new ImageSynth(ctx, buses.chords);
+  imgSynth ??= new ImageSynth(ctx, gates.image);
   imgKey = settings.imgScale === 'key' ? JSON.stringify(inventionKey()) : '';
   imgSynth.setRows(imgNotes(), settings.imgWave);
   imgSynth.setLevel(settings.imgLevel / 100);
@@ -8313,18 +8320,31 @@ document.querySelectorAll('main > .panel').forEach((panel) => {
 // rest (their effects sends too, but tails already in the delay/reverb ring out).
 // Not saved: a fresh load always starts with everything audible.
 const SOLO_PANELS = {
-  Arpeggiator: 'arp', 'Chord rhythm': 'chords', 'Mono synth': 'bass', Percussion: 'perc', 'Breakbeat slicer': 'break',
+  Arpeggiator: 'arp', 'Arp voice, oscillator 1': 'osc1', 'Oscillator 2': 'osc2', 'Chord rhythm': 'chords', 'Image synth': 'image',
+  'Mono synth': 'bass', Percussion: 'perc', 'Breakbeat slicer': 'break',
 };
+// Solos inside a section: soloing one opens its section and closes the section's other parts.
+const SOLO_PARENT = { osc1: 'arp', osc2: 'arp', image: 'chords' };
+/** Is a section heard, with these solos (itself, or one of its parts, soloed; or nothing is)? */
+const sectionHeard = (key) => soloed.size === 0 || soloed.has(key) || Object.entries(SOLO_PARENT).some(([c, p]) => p === key && soloed.has(c));
+/** Is a part of a section heard (it, or its whole section, soloed; or nothing is)? */
+const partHeard = (key) => soloed.size === 0 || soloed.has(key) || soloed.has(SOLO_PARENT[key]);
+/** Heard at all, by its solo button's key. */
+const soloHeard = (key) => (SOLO_PARENT[key] ? partHeard(key) && sectionHeard(SOLO_PARENT[key]) : sectionHeard(key));
 const soloed = new Set();
 const soloButtons = {};
 function applySolo(instant = false, at = null) {
   if (!ctx) return;
   const t = at ?? ctx.currentTime;
+  const set = (node, v) => { if (!node) return; if (instant) node.gain.value = v; else node.gain.setTargetAtTime(v, t, 0.008); };
+  // The parts inside sections: arp voices 1 and 2, the Image synth, the chord layer's own sound.
+  for (const k of Object.keys(SOLO_PARENT)) set(gates[k], partHeard(k) ? 1 : 0);
+  set(gates.chordsOwn, soloed.size === 0 || soloed.has('chords') ? 1 : 0);
   for (const key of Object.values(SOLO_PANELS)) {
     const bus = buses[key];
     if (!bus) continue;
-    // A section sounds when it's soloed (or nothing is) and Arr hasn't muted it.
-    const v = (soloed.size === 0 || soloed.has(key)) && !arrMuted.has(key) && !settings.mixMute?.[key] ? 1 : 0;
+    // A section sounds when it (or a part of it) is soloed, or nothing is, and Arr hasn't muted it.
+    const v = sectionHeard(key) && !arrMuted.has(key) && !settings.mixMute?.[key] ? 1 : 0;
     if (instant) bus.gain.value = v;
     else bus.gain.setTargetAtTime(v, t, 0.008);
     // The tracker's effect throws go with the breakbeat.
@@ -8393,7 +8413,7 @@ function renderSolo() {
   for (const [key, btn] of Object.entries(soloButtons)) {
     const on = soloed.has(key);
     btn.setAttribute('aria-pressed', String(on));
-    btn.closest('.panel').classList.toggle('silenced', soloed.size > 0 && !on);
+    btn.closest('.panel').classList.toggle('silenced', !soloHeard(key));
   }
 }
 document.querySelectorAll('main > .panel').forEach((panel) => {
@@ -8600,7 +8620,7 @@ function renderMixer() {
     }
     const solo = strip.querySelector('.solo');
     if (solo) solo.setAttribute('aria-pressed', String(soloed.has(s.solo)));
-    strip.classList.toggle('silenced', !!s.solo && ((soloed.size > 0 && !soloed.has(s.solo)) || arrMuted.has(s.solo)));
+    strip.classList.toggle('silenced', !!s.solo && (!sectionHeard(s.solo) || arrMuted.has(s.solo)));
   }
 }
 
