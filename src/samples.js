@@ -139,3 +139,20 @@ export async function loadBreakFolder() {
     return null;
   }
 }
+
+// ---- The Image synth's picture (a PNG data URL), in its own database.
+const IMAGE_DB = 'arp-seq-image';
+export const saveImage = (url) => run('readwrite', (store) => store.put(url, 'image'), IMAGE_DB);
+export async function loadImage() {
+  try {
+    const db = await openDb(IMAGE_DB);
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get('image');
+      tx.oncomplete = () => { db.close(); resolve(req.result || null); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch {
+    return null;
+  }
+}

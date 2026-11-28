@@ -878,6 +878,10 @@ h2.collapsible { cursor: pointer; user-select: none; }
 .sing-lines { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 8px; }
 .sing-line { display: inline-flex; gap: 6px; align-items: center; }
 .sing-line .part-info { color: var(--ink-3); font-size: 12px; }
+.img-box { position: relative; margin-top: 6px; }
+#img-canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 2 / 1; max-height: 300px; border: 1.5px solid var(--line); background: #000; touch-action: none; cursor: crosshair; image-rendering: auto; }
+.img-head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--mod); pointer-events: none; }
+.image.off #img-canvas { opacity: 0.75; }
 .tracker-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 6px; }
 .tracker-head .fold-toggle { margin-bottom: 0; }
 .fold-toggle {

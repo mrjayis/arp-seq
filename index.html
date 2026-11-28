@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=279" />
-  <link rel="stylesheet" href="mac.css?v=279" />
+  <link rel="stylesheet" href="styles.css?v=283" />
+  <link rel="stylesheet" href="mac.css?v=283" />
 </head>
 <body>
   <main class="device">
@@ -670,6 +670,37 @@
       <span class="status" id="score-status"></span>
     </section>
 
+    <section class="panel image" id="image-panel" aria-label="Image synth">
+      <div class="seq-head">
+        <h2>Image Synth</h2>
+        <button id="img-on" aria-pressed="false" title="Play the picture, in time with everything else">Off</button>
+        <label class="field inline" title="How long the picture takes to play, left to right (then it loops)">Length <select id="img-bars"></select></label>
+        <label class="field inline" title="How many pitches: the picture is cut into this many rows, an oscillator each">Rows <select id="img-rows"></select></label>
+        <label class="field inline" title="The rows' pitches: a semitone each, the notes of the key (the tuning Key or the progression's), pentatonic, whole tone, or Free: spread smoothly over the octaves, between the notes">Scale <select id="img-scale"></select></label>
+        <label class="field inline" title="The bottom row's note">Low <select id="img-low"></select></label>
+        <label class="field inline" id="img-octaves-field" title="Free: how many octaves the rows cover">Octaves <select id="img-octaves"></select></label>
+        <label class="field inline">Wave <select id="img-wave"></select></label>
+        <label class="field inline slider">Level <output id="img-level-val"></output><input id="img-level" type="range" min="0" max="100" /></label>
+      </div>
+      <p class="hint">A picture played as music, as in MetaSynth's Image Synth: left to right is time, bottom to top is pitch, brightness is loudness, and colour is stereo (red on the left, green on the right, white and yellow in the middle). Load a picture, make a pattern, or paint on it. It plays through the chord layer's mixer channel and sends.</p>
+      <div class="row img-tools">
+        <button id="img-load" title="Any picture (a photo, a drawing, a spectrogram…): it's stretched to fit">Load image…</button>
+        <input id="img-file" type="file" accept="image/*" hidden />
+        <label class="field inline">Pattern <select id="img-pattern"><option value="">Make…</option></select></label>
+        <div class="field inline" title="Paint with the pointer: white plays in the middle, red on the left, green on the right, yellow both; Erase paints black (silence)">Brush
+          <div class="seg slots" id="img-brush" role="group" aria-label="Brush">
+            <button data-brush="#ffffff">White</button><button data-brush="#ff3030">Red</button><button data-brush="#30ff30">Green</button><button data-brush="#ffd040">Yellow</button><button data-brush="#000000">Erase</button>
+          </div></div>
+        <label class="field inline">Size <select id="img-size"><option value="3">Fine</option><option value="8">Medium</option><option value="18">Broad</option></select></label>
+        <button id="img-clear" title="A black picture: silence, ready to paint">Clear</button>
+        <label class="field inline slider" title="Higher: the dim parts quieter, so only the bright marks sound">Contrast <output id="img-gamma-val"></output><input id="img-gamma" type="range" min="50" max="400" step="10" /></label>
+        <label class="field inline slider" title="How smoothly each pitch fades in and out from one moment to the next">Smooth <output id="img-smooth-val"></output><input id="img-smooth" type="range" min="5" max="400" step="5" /></label>
+        <label class="check" title="Play the dark parts instead of the bright ones"><input id="img-invert" type="checkbox" /> Invert</label>
+        <span class="status" id="img-status"></span>
+      </div>
+      <div class="img-box"><canvas id="img-canvas" width="512" height="256" aria-label="The picture: paint on it"></canvas><div id="img-head" class="img-head" hidden></div></div>
+    </section>
+
     <section class="panel drums" id="drum-panel" aria-label="Percussion">
       <div class="seq-head">
         <h2>Percussion</h2>
@@ -1091,6 +1122,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=279"></script>
+  <script type="module" src="src/app.js?v=283"></script>
 </body>
 </html>
