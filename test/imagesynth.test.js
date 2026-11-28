@@ -109,3 +109,14 @@ test('the picture as curves: brightness, height and colour', () => {
   assert.equal(colour[1], 1); // green
   assert.equal(colour[2], 0.5);
 });
+
+test('notes: a threshold relative to the brightest part, and one-cell blips left out', () => {
+  // a dim picture: nothing over 0.3 at all
+  const dim = matrix(2, 6, [[0, 0, 0.2], [1, 0, 0.2], [2, 0, 0.2], [4, 1, 0.12]]);
+  assert.equal(imageNotes(dim, { threshold: 0.3 }).poly.length, 0);
+  const rel = imageNotes(dim, { threshold: 0.5, relative: true }); // half of 0.2
+  assert.deepEqual(rel.poly.map((n) => [n.col, n.len, n.row]), [[0, 3, 0], [4, 1, 1]]);
+  // and the single-column blip dropped
+  assert.deepEqual(imageNotes(dim, { threshold: 0.5, relative: true, minLen: 2 }).poly.map((n) => n.row), [0]);
+  assert.deepEqual(imageNotes(matrix(1, 2, []), { relative: true }), { poly: [], mono: [] });
+});

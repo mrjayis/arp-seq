@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=287" />
-  <link rel="stylesheet" href="mac.css?v=287" />
+  <link rel="stylesheet" href="styles.css?v=288" />
+  <link rel="stylesheet" href="mac.css?v=288" />
 </head>
 <body>
   <main class="device">
@@ -702,13 +702,15 @@
         <label class="check" title="Play the dark parts instead of the bright ones"><input id="img-invert" type="checkbox" /> Invert</label>
         <span class="status" id="img-status"></span>
       </div>
+      <div class="img-box"><canvas id="img-canvas" width="512" height="256" aria-label="The picture: paint on it"></canvas><canvas id="img-spectro" class="img-spectro" hidden aria-hidden="true"></canvas><div id="img-head" class="img-head" hidden></div></div>
       <div class="row img-control">
         <span class="row-label" title="The picture playing other modules: its bright marks as notes on another synth (or MIDI out), and its shape over time moving other modules' settings">Controls</span>
         <label class="field inline" title="Play the picture's notes on another synth too (a run of bright pixels along a row is a note, held as long as it stays bright), or send them out over MIDI">Notes to <select id="img-notes-to"></select></label>
         <label class="field inline" title="One-note synths (Mono, Arp voices) play one row at a time: the brightest of those sounding, the lowest (a bass line) or the highest (a top line). Chord synth and MIDI play them all.">Line <select id="img-pick"><option value="brightest">Brightest</option><option value="lowest">Lowest</option><option value="highest">Highest</option></select></label>
-        <label class="field inline slider" title="How bright a mark has to be to count as a note">Threshold <output id="img-threshold-val"></output><input id="img-threshold" type="range" min="5" max="90" step="5" /></label>
+        <label class="field inline slider" title="How bright a mark has to be to count as a note, compared with the brightest part of the picture">Threshold <output id="img-threshold-val"></output><input id="img-threshold" type="range" min="5" max="90" step="5" /></label>
         <label class="field inline" id="img-midi-field" title="The MIDI channel the notes go out on">MIDI ch <select id="img-midi-ch"></select></label>
         <label class="check" title="The Image synth's own oscillators: untick to hear only what it controls"><input id="img-own" type="checkbox" checked /> Own sound</label>
+        <span class="status" id="img-control-status" aria-live="polite"></span>
       </div>
       <div class="row img-control">
         <span class="row-label" title="The picture's shape over time moving other modules: Brightness (how much is lit), Height (where the brightness is) or Colour (red to green), each column as it plays">Modulation</span>
@@ -719,7 +721,6 @@
         <label class="field inline">→ <select id="img-mod2-dest" aria-label="Modulation 2 destination"></select></label>
         <label class="field inline slider">Amount <output id="img-mod2-amt-val"></output><input id="img-mod2-amt" type="range" min="-100" max="100" step="5" /></label>
       </div>
-      <div class="img-box"><canvas id="img-canvas" width="512" height="256" aria-label="The picture: paint on it"></canvas><canvas id="img-spectro" class="img-spectro" hidden aria-hidden="true"></canvas><div id="img-head" class="img-head" hidden></div></div>
     </section>
 
     <section class="panel drums" id="drum-panel" aria-label="Percussion">
@@ -1151,6 +1152,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=287"></script>
+  <script type="module" src="src/app.js?v=288"></script>
 </body>
 </html>

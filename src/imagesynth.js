@@ -294,8 +294,15 @@ export function drawSpectrogram(g, w, h, m, notes, { colsPerBar = 32, axis = 46,
  * held for the run. `poly`: every row's notes [{col, len, row, vel 0..1}]; `mono`: one row a
  * moment, the loudest (`pick` 'brightest'), lowest or highest of those sounding, as runs.
  */
-export function imageNotes(m, { threshold = 0.25, pick = 'brightest' } = {}) {
+export function imageNotes(m, { threshold = 0.25, pick = 'brightest', relative = false, minLen = 1 } = {}) {
   const level = (c, r) => Math.max(m.L[c * m.rows + r], m.R[c * m.rows + r]);
+  // Relative: the threshold as a share of the picture's brightest cell (a dim photo still plays).
+  if (relative) {
+    let top = 0;
+    for (let i = 0; i < m.L.length; i++) top = Math.max(top, m.L[i], m.R[i]);
+    threshold *= top || 1;
+    if (!top) return { poly: [], mono: [] };
+  }
   const poly = [];
   for (let r = 0; r < m.rows; r++) {
     let start = -1;
@@ -303,7 +310,7 @@ export function imageNotes(m, { threshold = 0.25, pick = 'brightest' } = {}) {
     for (let c = 0; c <= m.cols; c++) {
       const v = c < m.cols ? level(c, r) : 0;
       if (v >= threshold) { if (start < 0) { start = c; peak = 0; } peak = Math.max(peak, v); }
-      else if (start >= 0) { poly.push({ col: start, len: c - start, row: r, vel: peak }); start = -1; }
+      else if (start >= 0) { if (c - start >= minLen) poly.push({ col: start, len: c - start, row: r, vel: peak }); start = -1; }
     }
   }
   poly.sort((a, b) => a.col - b.col || b.vel - a.vel);
@@ -325,7 +332,7 @@ export function imageNotes(m, { threshold = 0.25, pick = 'brightest' } = {}) {
     while (c + len < m.cols && chosen[c + len] === r) len++;
     let vel = 0;
     for (let k = c; k < c + len; k++) vel = Math.max(vel, level(k, r));
-    mono.push({ col: c, len, row: r, vel });
+    if (len >= minLen) mono.push({ col: c, len, row: r, vel });
   }
   return { poly, mono };
 }

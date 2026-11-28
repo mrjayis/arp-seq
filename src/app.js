@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=287';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=287';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=287';
-import { Midi } from './midi.js?v=287';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=287';
+} from './core.js?v=288';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=288';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=288';
+import { Midi } from './midi.js?v=288';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=288';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=287';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=287';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=287';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=287';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=287';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=287';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=287';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=287';
-import { Invention, parseSubject } from './invention.js?v=287';
-import { ColtraneSolo } from './coltrane.js?v=287';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=287';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=287';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=287';
+} from './percussion.js?v=288';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=288';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=288';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=288';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=288';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=288';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=288';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=288';
+import { Invention, parseSubject } from './invention.js?v=288';
+import { ColtraneSolo } from './coltrane.js?v=288';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=288';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=288';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=288';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=287';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=287';
+} from './breaks.js?v=288';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=288';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=287';
+} from './mono.js?v=288';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -478,12 +478,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=287', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=288', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=287', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=288', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1386,6 +1386,7 @@ const timerWorker = new Worker(URL.createObjectURL(new Blob(
 timerWorker.onmessage = () => internalClock.pump();
 
 function setPlaying(on, { fromClock = false } = {}) {
+  queueMicrotask(() => renderImgControl?.()); // (its status says whether it's playing)
   if (on === playing) return;
   playing = on;
   if (settings.sync === 'internal') {
@@ -6763,6 +6764,7 @@ const imgChanged = ({ store = true } = {}) => {
 /** The oscillators: made while it's on (and gone while it's off, so they cost nothing). */
 function applyImage() {
   renderImgView(); // the rows' pitches may have changed
+  renderImgControl();
   $('img-on').setAttribute('aria-pressed', String(settings.imgOn));
   $('img-on').textContent = settings.imgOn ? 'On' : 'Off';
   $('image-panel').classList.toggle('off', !settings.imgOn);
@@ -6796,7 +6798,7 @@ let imgRowNotes = [];
 /** The picture's notes and curves (after it, or the Threshold or Line, change). */
 function imgControlAnalyse() {
   if (!imgMatrix) return;
-  const { mono, poly } = imageNotes(imgMatrix, { threshold: settings.imgThreshold / 100, pick: settings.imgPick });
+  const { mono, poly } = imageNotes(imgMatrix, { threshold: settings.imgThreshold / 100, pick: settings.imgPick, relative: true, minLen: 2 });
   const byCol = (list, cap) => {
     const map = new Map();
     for (const n of list) { const at = map.get(n.col) || []; if (at.length < cap) at.push(n); map.set(n.col, at); }
@@ -6805,6 +6807,26 @@ function imgControlAnalyse() {
   imgEvents = { mono: byCol(mono, 1), poly: byCol(poly, 6) }; // (at most 6 notes starting at once)
   imgLaneVals = imageLanes(imgMatrix);
   imgRowNotes = imgNotes().map((n) => Math.round(n));
+  imgControlNotes = { mono: mono.length, poly: poly.length };
+  renderImgControl();
+}
+let imgControlNotes = { mono: 0, poly: 0 };
+const IMG_TARGETS = { mono: 'the Mono synth', osc1: 'Arp voice 1', osc2: 'Arp voice 2', chord: 'the Chord synth', midi: 'MIDI out' };
+/** What the picture's controlling, said in its Controls row. */
+function renderImgControl() {
+  const el = $('img-control-status');
+  if (!el) return;
+  const parts = [];
+  const to = settings.imgNotesTo;
+  if (to && to !== 'off') {
+    const n = to === 'chord' || to === 'midi' ? imgControlNotes.poly : imgControlNotes.mono;
+    parts.push(n ? `${n} notes a loop → ${IMG_TARGETS[to]}${to === 'midi' ? ` (ch ${settings.imgMidiCh + 1})` : ''}` : 'No notes bright enough: lower the Threshold (or Contrast)');
+  }
+  const mods = [1, 2].filter((k) => settings[`imgMod${k}Dest`] && settings[`imgMod${k}Dest`] !== 'off').map((k) => `${settings[`imgMod${k}Src`]} → ${IMG_MOD_DESTS[settings[`imgMod${k}Dest`]]}`);
+  if (mods.length) parts.push(`modulating: ${mods.join(', ')}`);
+  if (parts.length && !settings.imgOn) parts.push('(turn the Image synth On, and press Play)');
+  else if (parts.length && !playing) parts.push('(press Play)');
+  el.textContent = parts.join(' · ');
 }
 /** Let go of what the modulation moved (it's turned off, or the Image synth is). */
 function imgModReset() {
@@ -6877,17 +6899,17 @@ $('img-invert').checked = settings.imgInvert;
 $('img-invert').addEventListener('change', () => { settings.imgInvert = $('img-invert').checked; imgChanged({ store: false }); save(); });
 onRecall(() => { $('img-invert').checked = settings.imgInvert; });
 // What it controls.
-bindSelect('img-notes-to', 'imgNotesTo', [['off', 'Off'], ['mono', 'Mono synth'], ['osc1', 'Arp voice 1'], ['osc2', 'Arp voice 2 (its Sound)'], ['chord', 'Chord synth'], ['midi', 'MIDI out']], () => { applyImage(); });
+bindSelect('img-notes-to', 'imgNotesTo', [['off', 'Off'], ['mono', 'Mono synth'], ['osc1', 'Arp voice 1'], ['osc2', 'Arp voice 2 (its Sound)'], ['chord', 'Chord synth'], ['midi', 'MIDI out']], () => { applyImage(); renderImgControl(); });
 bindSelect('img-pick', 'imgPick', null, imgControlAnalyse);
 bindRange('img-threshold', 'imgThreshold', (v) => `${v}%`, imgControlAnalyse);
 for (let c = 1; c <= 16; c++) $('img-midi-ch').add(new Option(String(c), String(c - 1)));
-bindSelect('img-midi-ch', 'imgMidiCh');
+bindSelect('img-midi-ch', 'imgMidiCh', null, renderImgControl);
 $('img-own').checked = settings.imgOwnSound;
 $('img-own').addEventListener('change', () => { settings.imgOwnSound = $('img-own').checked; applyImage(); save(); });
 onRecall(() => { $('img-own').checked = settings.imgOwnSound; });
 for (const k of [1, 2]) {
-  bindSelect(`img-mod${k}-src`, `imgMod${k}Src`, Object.entries(IMAGE_MOD_SOURCES));
-  bindSelect(`img-mod${k}-dest`, `imgMod${k}Dest`, Object.entries(IMG_MOD_DESTS));
+  bindSelect(`img-mod${k}-src`, `imgMod${k}Src`, Object.entries(IMAGE_MOD_SOURCES), renderImgControl);
+  bindSelect(`img-mod${k}-dest`, `imgMod${k}Dest`, Object.entries(IMG_MOD_DESTS), renderImgControl);
   bindRange(`img-mod${k}-amt`, `imgMod${k}Amt`, (v) => `${v > 0 ? '+' : ''}${v}%`);
 }
 $('img-on').addEventListener('click', () => {
@@ -7470,7 +7492,7 @@ for (const fx of ['delay', 'reverb']) {
       row.append(label);
       show();
     }
-    const before = src === 'break' ? panel.querySelector('.track-samples') : src === 'image' ? panel.querySelector('.img-box') : null;
+    const before = src === 'break' ? panel.querySelector('.track-samples') : null;
     if (before) before.before(row); else panel.append(row);
   }
 }
