@@ -403,7 +403,7 @@ A shared delay and reverb, with a **send** from each source into each one: **Arp
 
 ## Solo
 
-The Arpeggiator (both voices), Chord Rhythm (with its pad and sub), Mono Synth, Percussion and Breakbeat windows each have an **S** button. In System 7 it sits at the right of the title bar. Solo one or more to hear only those. Their delay and reverb sends go quiet too, but echoes already ringing still finish. Alt-click solos a section on its own. The button still shows when a window is folded, and solo isn't saved: a fresh load starts with everything audible.
+The Arpeggiator (both voices), **Arp voice 1** (Oscillator 1), **Arp voice 2** (Oscillator 2), Chord Rhythm (with its pad and sub, and the Image synth), the **Image synth**, Mono Synth, Percussion and Breakbeat windows each have an **S** button. Arp voices 1 and 2 can be soloed apart (soloing one leaves the other out; soloing the Arpeggiator plays both), and so can the Image synth and the chord layer (soloing the Image synth leaves the pads out; soloing Chord Rhythm plays both, as they share its mixer channel). In System 7 it sits at the right of the title bar. Solo one or more to hear only those. Their delay and reverb sends go quiet too, but echoes already ringing still finish. Alt-click solos a section on its own. The button still shows when a window is folded, and solo isn't saved: a fresh load starts with everything audible.
 
 ## Mixer
 
