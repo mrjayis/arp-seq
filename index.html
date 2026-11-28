@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=285" />
-  <link rel="stylesheet" href="mac.css?v=285" />
+  <link rel="stylesheet" href="styles.css?v=286" />
+  <link rel="stylesheet" href="mac.css?v=286" />
 </head>
 <body>
   <main class="device">
@@ -682,7 +682,7 @@
         <label class="field inline">Wave <select id="img-wave"></select></label>
         <label class="field inline slider">Level <output id="img-level-val"></output><input id="img-level" type="range" min="0" max="100" /></label>
       </div>
-      <p class="hint">A picture played as music, as in MetaSynth's Image Synth: left to right is time, bottom to top is pitch, brightness is loudness, and colour is stereo (red on the left, green on the right, white and yellow in the middle). Load a picture, make a pattern, or paint on it. It plays through the chord layer's mixer channel and sends.</p>
+      <p class="hint">A picture played as music, as in MetaSynth's Image Synth: left to right is time, bottom to top is pitch, brightness is loudness, and colour is stereo (red on the left, green on the right, white and yellow in the middle). Load a picture, make a pattern, or paint on it. It has its own effect sends (Delay, Reverb, Harmonizer), Level and Solo, and its own way to the mix.</p>
       <div class="row img-tools">
         <div class="field inline" title="Picture: the image as it is (paint on it). Spectrogram: what it plays, as a spectrogram: each row at its pitch (a log frequency scale, notes and Hz on the left), loudness as colour, bars and beats across. You can paint on either.">View
           <div class="seg slots" id="img-view" role="group" aria-label="Image synth view">
@@ -1007,6 +1007,9 @@
         <label class="field slider">Bass send <output id="delay-send-bass-val"></output>
           <input id="delay-send-bass" type="range" min="0" max="100" />
         </label>
+        <label class="field slider" title="The Image synth">Image send <output id="delay-send-image-val"></output>
+          <input id="delay-send-image" type="range" min="0" max="100" />
+        </label>
       </div>
       <div class="row">
         <span class="row-label">Reverb</span>
@@ -1034,6 +1037,9 @@
         </label>
         <label class="field slider">Bass send <output id="reverb-send-bass-val"></output>
           <input id="reverb-send-bass" type="range" min="0" max="100" />
+        </label>
+        <label class="field slider" title="The Image synth">Image send <output id="reverb-send-image-val"></output>
+          <input id="reverb-send-image" type="range" min="0" max="100" />
         </label>
       </div>
       <div class="row">
@@ -1077,6 +1083,8 @@
           <input id="harm-send-break" type="range" min="0" max="100" /></label>
         <label class="field slider">Bass send <output id="harm-send-bass-val"></output>
           <input id="harm-send-bass" type="range" min="0" max="100" /></label>
+        <label class="field slider" title="The Image synth">Image send <output id="harm-send-image-val"></output>
+          <input id="harm-send-image" type="range" min="0" max="100" /></label>
       </div>
     </section>
 
@@ -1126,6 +1134,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=285"></script>
+  <script type="module" src="src/app.js?v=286"></script>
 </body>
 </html>
