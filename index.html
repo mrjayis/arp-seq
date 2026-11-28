@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=276" />
-  <link rel="stylesheet" href="mac.css?v=276" />
+  <link rel="stylesheet" href="styles.css?v=278" />
+  <link rel="stylesheet" href="mac.css?v=278" />
 </head>
 <body>
   <main class="device">
@@ -889,6 +889,18 @@
         <div class="rec-meter" aria-hidden="true"><div id="rec-meter-fill"></div></div>
         <span id="rec-status" class="status" aria-live="polite"></span>
       </div>
+      <div class="row sing-row">
+        <span class="row-label" title="Sing a line (a bass line, a melody) into the microphone along with a click: it's turned into notes (MIDI) and played by one of the synths, looping with the track">Sing a line</span>
+        <button id="sing-go" class="rec-go" aria-pressed="false" title="A bar of click to count you in, then sing for the bars set; the click keeps going. Headphones are best (the click is filtered out of the microphone either way).">● Sing</button>
+        <label class="field">Bars <select id="sing-bars"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></label>
+        <label class="field" title="Where the notes are put: on the nearest 16th, 8th or 8th-note triplet, or just as sung">Grid <select id="sing-grid"><option value="0.25">1/16</option><option value="0.5">1/8</option><option value="0.3333333333">1/8T</option><option value="0">As sung</option></select></label>
+        <label class="field" title="Key: each note moved to the nearest note of the key (the tuning Key, or the progression's). Chromatic: the nearest semitone.">Snap <select id="sing-snap"><option value="key">Key</option><option value="chromatic">Chromatic</option></select></label>
+        <label class="field" title="Move the line up or down: sing a bass line in your own range, then drop it">Octave <select id="sing-octave"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></label>
+        <label class="field" title="Which synth plays it (you can change it in the Score player later). Arp voice 2 plays it in its own Sound: Prodigy, Upright bass or West-coast.">Plays on <select id="sing-voice"><option value="osc2">Arp voice 2 (bass)</option><option value="mono">Mono synth</option><option value="arp">Arp voice</option><option value="chord">Chord synth</option></select></label>
+        <label class="check" title="A click on every beat while you sing (and a bar before, to count you in)"><input id="sing-click" type="checkbox" checked /> Click</label>
+        <span id="sing-status" class="status" aria-live="polite"></span>
+      </div>
+      <div id="sing-lines" class="sing-lines"></div>
       <div id="rec-take" class="rec-take" hidden>
         <canvas id="rec-wave" class="break-trim-view rec-wave" title="Drag near either edge to trim the take: the faint parts are cut off"></canvas>
         <div class="row">
@@ -1079,6 +1091,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=276"></script>
+  <script type="module" src="src/app.js?v=278"></script>
 </body>
 </html>
