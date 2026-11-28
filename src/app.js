@@ -8,34 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=279';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=279';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=279';
-import { Midi } from './midi.js?v=279';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=279';
+} from './core.js?v=283';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=283';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=283';
+import { Midi } from './midi.js?v=283';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=283';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=279';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=279';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=279';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=279';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=279';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=279';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=279';
-import { Invention, parseSubject } from './invention.js?v=279';
-import { ColtraneSolo } from './coltrane.js?v=279';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=279';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=279';
-import { saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=279';
+} from './percussion.js?v=283';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=283';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=283';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=283';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=283';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern } from './imagesynth.js?v=283';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=283';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=283';
+import { Invention, parseSubject } from './invention.js?v=283';
+import { ColtraneSolo } from './coltrane.js?v=283';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=283';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=283';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=283';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=279';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=279';
+} from './breaks.js?v=283';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=283';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=279';
+} from './mono.js?v=283';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -124,6 +125,9 @@ const settings = {
   scoreSpeed: 1,
   scoreLoop: true, // (older saves) — now scoreMode
   scoreMode: null, // 'once' | 'loop' | 'list' (every piece in order) | 'shuffle'
+  imgOn: false, // the Image synth: a picture played as music
+  imgBars: 4, imgRows: 48, imgScale: 'chromatic', imgLow: 36, imgOctaves: 5, imgWave: 'sine', imgLevel: 60, imgGamma: 150, imgSmooth: 40, imgInvert: false,
+  imgBrush: '#ffffff', imgSize: 8, // painting (this device)
   sungLines: [], // lines sung in (Sing a line): {name, voice, bars, notes: [{beat, len, note, vel}]}, played as the 'Sung lines' piece
   singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true }, // Sing a line's choices
   monoKbOctave: 2, // the mono panel's little keyboard starts at C of this octave
@@ -285,7 +289,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
   'midiInChord', 'midiInMono', 'midiInDrums', 'midiInBreak', 'aftertouch', 'aftertouchDepth', 'midiMap',
-  'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode',
+  'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'imgBrush', 'imgSize', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
 // in page order (repairs first, then controls, then drawing). See recallLive().
@@ -458,12 +462,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=279', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=283', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=279', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=283', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, buses.arp);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -486,6 +490,7 @@ function ensureAudio() {
     chorus.setDepth(settings.chordChorusDepth / 100);
     synth.setPwmRate(settings.chordPwmRate);
     drums.setLevel(1); // its Level is the percussion fader
+    if (settings.imgOn) queueMicrotask(applyImage); // the Image synth, if it was left on
   }
   applyAudioOut();
   if (settings.outputMode === 'split' && !outRouter) applyOutputRouting();
@@ -1235,6 +1240,7 @@ function onPulse(time, pulse, pulseDuration) {
   bassPulse(time, pulse, pulseDuration);
   inventionPulse(time, pulse, pulseDuration);
   recPulse(time, pulse, pulseDuration);
+  imagePulse(time, pulse, pulseDuration);
   const swing = settings.swing / 100;
   // Arp first, so a chord that follows the sequencer uses the same step as the
   // arp note sounding with it.
@@ -1385,6 +1391,8 @@ function setPlaying(on, { fromClock = false } = {}) {
     synth?.panic();
     padVoices.clear(); // panic already silenced them
     breakPlayer?.stop(ctx ? ctx.currentTime : 0);
+    imgSynth?.hush();
+    $('img-head').hidden = true;
     monoSynth?.panic();
     monoGateOpen = false;
     monoMidiNote = null; // allNotesOff below releases it
@@ -6679,6 +6687,154 @@ $('score-tempo').addEventListener('click', () => { if (score) setBpm(tempoBpm(sc
 for (let t = -24; t <= 24; t++) $('score-transpose').add(new Option(`${t > 0 ? '+' : ''}${t}`, String(t)));
 bindSelect('score-transpose', 'scoreTranspose');
 bindSelect('score-speed', 'scoreSpeed', [['0.5', '½×'], ['0.75', '¾×'], ['1', '1×'], ['1.5', '1½×'], ['2', '2×']]);
+// ---- Image synth (imagesynth.js): the picture on the canvas, played left to right over
+// imgBars, a 32nd note a column; each row a tuned oscillator, loud as it's bright.
+let imgSynth = null;
+let imgMatrix = null;
+let imgKey = ''; // the key the rows were last tuned to (Scale: Key follows it)
+const IMG_COL_PULSES = PPQN / 8; // a column per 32nd note
+const imgCanvas = $('img-canvas');
+const imgG = imgCanvas.getContext('2d', { willReadFrequently: true });
+const imgCols = () => settings.imgBars * 32;
+function imgNotes() {
+  const key = inventionKey() || { tonic: 0, minor: false };
+  return rowNotes(settings.imgRows, { low: settings.imgLow, scale: settings.imgScale, octaves: settings.imgOctaves, tonic: key.tonic, minor: key.minor });
+}
+/** Read the picture into the grid of loudnesses (after any change to it, or to Rows, Length, Contrast, Invert). */
+function imgAnalyse() {
+  const { data, width, height } = imgG.getImageData(0, 0, imgCanvas.width, imgCanvas.height);
+  imgMatrix = imageToMatrix(data, width, height, settings.imgRows, imgCols(), { gamma: settings.imgGamma / 100, invert: settings.imgInvert });
+}
+let imgAnalyseTimer = 0;
+const imgChanged = ({ store = true } = {}) => {
+  clearTimeout(imgAnalyseTimer);
+  imgAnalyseTimer = setTimeout(() => {
+    imgAnalyse();
+    if (store) { try { saveImage(imgCanvas.toDataURL('image/png')); } catch { /* storage unavailable */ } }
+  }, 60);
+};
+/** The oscillators: made while it's on (and gone while it's off, so they cost nothing). */
+function applyImage() {
+  $('img-on').setAttribute('aria-pressed', String(settings.imgOn));
+  $('img-on').textContent = settings.imgOn ? 'On' : 'Off';
+  $('image-panel').classList.toggle('off', !settings.imgOn);
+  $('img-octaves-field').hidden = settings.imgScale !== 'free';
+  if (!settings.imgOn) {
+    if (imgSynth) { imgSynth.hush(); imgSynth.setRows([], settings.imgWave); }
+    $('img-head').hidden = true;
+    return;
+  }
+  if (!ctx) return;
+  imgSynth ??= new ImageSynth(ctx, buses.chords);
+  imgKey = settings.imgScale === 'key' ? JSON.stringify(inventionKey()) : '';
+  imgSynth.setRows(imgNotes(), settings.imgWave);
+  imgSynth.setLevel(settings.imgLevel / 100);
+  if (!imgMatrix || imgMatrix.rows !== settings.imgRows || imgMatrix.cols !== imgCols()) imgAnalyse();
+}
+onRecall(() => { if (imgMatrix) imgAnalyse(); applyImage(); });
+function imagePulse(time, pulse) {
+  if (!settings.imgOn || !imgSynth || !imgMatrix || pulse % IMG_COL_PULSES) return;
+  // Scale: Key follows the progression's key (retuned on the bar line when it changes).
+  if (settings.imgScale === 'key' && pulse % (PPQN * 4) === 0) {
+    const k = JSON.stringify(inventionKey());
+    if (k !== imgKey) { imgKey = k; imgSynth.setRows(imgNotes(), settings.imgWave); }
+  }
+  const cols = imgMatrix.cols;
+  const col = (pulse / IMG_COL_PULSES) % cols;
+  imgSynth.column(imgMatrix, col, time, settings.imgSmooth / 1000 / 3);
+  if (col % 2 === 0) uiEvents.push({ kind: 'image', time, col, cols });
+}
+// Controls.
+for (const n of [1, 2, 4, 8, 16]) $('img-bars').add(new Option(`${n} bar${n > 1 ? 's' : ''}`, String(n)));
+for (const n of [12, 24, 36, 48, 64, 96]) $('img-rows').add(new Option(String(n), String(n)));
+for (const n of [24, 28, 33, 36, 40, 45, 48, 52, 55, 60]) $('img-low').add(new Option(noteName(n), String(n)));
+for (const n of [2, 3, 4, 5, 6, 7, 8]) $('img-octaves').add(new Option(String(n), String(n)));
+const imgRetune = () => { imgAnalyse(); applyImage(); };
+bindSelect('img-bars', 'imgBars', null, imgRetune);
+bindSelect('img-rows', 'imgRows', null, imgRetune);
+bindSelect('img-scale', 'imgScale', Object.entries(IMAGE_SCALES), applyImage);
+bindSelect('img-low', 'imgLow', null, applyImage);
+bindSelect('img-octaves', 'imgOctaves', null, applyImage);
+bindSelect('img-wave', 'imgWave', [['sine', 'Sine'], ['soft', 'Soft (a few harmonics)'], ['triangle', 'Triangle'], ['sawtooth', 'Saw'], ['square', 'Square']], applyImage);
+bindRange('img-level', 'imgLevel', (v) => `${v}%`, () => imgSynth?.setLevel(settings.imgLevel / 100));
+bindRange('img-gamma', 'imgGamma', (v) => `${(v / 100).toFixed(1)}`, () => imgChanged({ store: false }));
+bindRange('img-smooth', 'imgSmooth', (v) => `${v} ms`);
+$('img-invert').checked = settings.imgInvert;
+$('img-invert').addEventListener('change', () => { settings.imgInvert = $('img-invert').checked; imgChanged({ store: false }); save(); });
+onRecall(() => { $('img-invert').checked = settings.imgInvert; });
+$('img-on').addEventListener('click', () => {
+  settings.imgOn = !settings.imgOn;
+  if (settings.imgOn) { ensureAudio(); if (!playing && settings.sync === 'internal') setPlaying(true); }
+  applyImage();
+  save();
+});
+// Pictures.
+for (const [k, label] of Object.entries(IMAGE_PATTERNS)) $('img-pattern').add(new Option(label, k));
+$('img-pattern').addEventListener('change', () => {
+  const kind = $('img-pattern').value;
+  $('img-pattern').value = '';
+  if (!kind) return;
+  drawPattern(imgG, imgCanvas.width, imgCanvas.height, kind, (Math.random() * 2 ** 31) | 0);
+  $('img-status').textContent = '';
+  imgChanged();
+});
+$('img-clear').addEventListener('click', () => { imgG.fillStyle = '#000'; imgG.fillRect(0, 0, imgCanvas.width, imgCanvas.height); imgChanged(); });
+$('img-load').addEventListener('click', () => $('img-file').click());
+async function loadImageFile(file) {
+  if (!file) return;
+  try {
+    const bmp = await createImageBitmap(file);
+    imgG.fillStyle = '#000';
+    imgG.fillRect(0, 0, imgCanvas.width, imgCanvas.height);
+    imgG.drawImage(bmp, 0, 0, imgCanvas.width, imgCanvas.height); // stretched to fit
+    $('img-status').textContent = file.name;
+    imgChanged();
+  } catch { $('img-status').textContent = `Couldn't open ${file.name} as a picture.`; }
+}
+$('img-file').addEventListener('change', () => { loadImageFile($('img-file').files[0]); $('img-file').value = ''; });
+imgCanvas.addEventListener('dragover', (e) => e.preventDefault());
+imgCanvas.addEventListener('drop', (e) => { e.preventDefault(); loadImageFile(e.dataTransfer.files[0]); });
+// Painting.
+{
+  const renderBrush = () => $('img-brush').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.brush === settings.imgBrush)));
+  $('img-brush').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { settings.imgBrush = b.dataset.brush; renderBrush(); save(); }));
+  renderBrush();
+  $('img-size').value = String(settings.imgSize);
+  $('img-size').addEventListener('change', () => { settings.imgSize = Number($('img-size').value); save(); });
+  let last = null;
+  const at = (e) => {
+    const r = imgCanvas.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * imgCanvas.width, ((e.clientY - r.top) / r.height) * imgCanvas.height];
+  };
+  const stroke = (from, to) => {
+    imgG.strokeStyle = settings.imgBrush;
+    imgG.fillStyle = settings.imgBrush;
+    imgG.lineWidth = settings.imgSize;
+    imgG.lineCap = 'round';
+    imgG.beginPath();
+    imgG.moveTo(...from);
+    imgG.lineTo(...to);
+    imgG.stroke();
+  };
+  imgCanvas.addEventListener('pointerdown', (e) => { last = at(e); stroke(last, last); imgCanvas.setPointerCapture(e.pointerId); imgChanged(); });
+  imgCanvas.addEventListener('pointermove', (e) => { if (!last) return; const p = at(e); stroke(last, p); last = p; imgChanged(); });
+  const up = () => { last = null; };
+  imgCanvas.addEventListener('pointerup', up);
+  imgCanvas.addEventListener('pointercancel', up);
+}
+// The picture kept from last time, else stars to start with.
+loadImage().then((url) => {
+  if (url) {
+    const im = new Image();
+    im.onload = () => { imgG.drawImage(im, 0, 0, imgCanvas.width, imgCanvas.height); imgAnalyse(); applyImage(); };
+    im.src = url;
+  } else {
+    drawPattern(imgG, imgCanvas.width, imgCanvas.height, 'stars', 11);
+    imgAnalyse();
+    applyImage();
+  }
+});
+
 // ---- Sing a line: a sung take → notes → a part of the "Sung lines" piece, played by a synth.
 const SUNG_ID = 'sung-lines';
 const singStatus = (text, bad = false) => { $('sing-status').textContent = text; $('sing-status').classList.toggle('bad', bad); };
@@ -7675,6 +7831,12 @@ function frame() {
       showDrumStep(ev.step, ev.hits);
       continue;
     }
+    if (ev.kind === 'image') {
+      const head = $('img-head');
+      head.hidden = false;
+      head.style.left = `calc(${(ev.col / ev.cols) * 100}% - 1px)`;
+      continue;
+    }
     if (ev.kind === 'prog') {
       showProgSlot(ev.index, ev.fill);
       showProgKey(ev.shift);
@@ -8237,7 +8399,7 @@ document.querySelectorAll('main > .panel').forEach((panel) => {
 // shows which modules are switched on; clicking opens the window and scrolls to it.
 const DOCK_NAMES = {
   Transport: 'Clock', Scenes: 'Scenes', Keyboard: 'Keys', Arpeggiator: 'Arp', Sequencer: 'Seq', 'Arp voice, oscillator 1': 'Osc 1',
-  'Oscillator 2': 'Osc 2', 'Chord progression': 'Prog', 'Chord rhythm': 'Chords', 'Mono synth': 'Mono', 'Score player': 'Score',
+  'Oscillator 2': 'Osc 2', 'Chord progression': 'Prog', 'Chord rhythm': 'Chords', 'Mono synth': 'Mono', 'Score player': 'Score', 'Image synth': 'Image',
   Percussion: 'Drums', 'Breakbeat slicer': 'Break', Recorder: 'Rec', Song: 'Song', Effects: 'FX', 'Sound and MIDI': 'MIDI',
 };
 const DOCK_GROUP_STARTS = new Set(['Arpeggiator', 'Chord progression', 'Mono synth', 'Percussion', 'Effects']);
