@@ -72,3 +72,40 @@ test('the spectrogram view: rows placed by pitch, a heat-map colour for loudness
   // pitch to height: the middle of the range in the middle
   assert.ok(Math.abs(pitchY([48, 49, 50, 51, 52], 50) - 0.5) < 1e-9);
 });
+
+import { imageNotes, imageLanes } from '../src/imagesynth.js';
+
+/** A matrix (rows × cols) from a list of [col, row, level] (both sides). */
+function matrix(rows, cols, cells, colourOf = () => [1, 1]) {
+  const L = new Float32Array(rows * cols);
+  const R = new Float32Array(rows * cols);
+  for (const [c, r, v] of cells) { const [l, g] = colourOf(c, r); L[c * rows + r] = v * l; R[c * rows + r] = v * g; }
+  return { L, R, rows, cols };
+}
+
+test('the picture as notes: runs of bright cells, held for the run', () => {
+  // row 1 lit in columns 0–2, row 3 in columns 2–5 (fainter), row 0 a dim speck
+  const cells = [[0, 1, 1], [1, 1, 1], [2, 1, 0.9], [2, 3, 0.6], [3, 3, 0.6], [4, 3, 0.6], [5, 3, 0.7], [4, 0, 0.1]];
+  const m = matrix(4, 8, cells);
+  const { poly, mono } = imageNotes(m, { threshold: 0.25 });
+  assert.deepEqual(poly.map((n) => [n.col, n.len, n.row]), [[0, 3, 1], [2, 4, 3]]);
+  assert.ok(Math.abs(poly[1].vel - 0.7) < 1e-6);
+  // one at a time: the brightest (row 1, then row 3 once row 1 has gone)
+  assert.deepEqual(mono.map((n) => [n.col, n.len, n.row]), [[0, 3, 1], [3, 3, 3]]);
+  // the highest instead: row 3 takes over as soon as it starts
+  assert.deepEqual(imageNotes(m, { pick: 'highest' }).mono.map((n) => [n.col, n.len, n.row]), [[0, 2, 1], [2, 4, 3]]);
+  // the lowest: row 1 keeps it while it lasts
+  assert.deepEqual(imageNotes(m, { pick: 'lowest' }).mono.map((n) => [n.col, n.row]), [[0, 1], [3, 3]]);
+});
+
+test('the picture as curves: brightness, height and colour', () => {
+  const m = matrix(5, 3, [[0, 0, 1], [1, 4, 1], [1, 3, 1]], (c) => (c === 0 ? [1, 0] : [0, 1]));
+  const { brightness, height, colour } = imageLanes(m);
+  assert.deepEqual([...brightness], [0.5, 1, 0]); // column 1 has two lit rows
+  assert.equal(height[0], 0); // at the bottom
+  assert.ok(Math.abs(height[1] - 0.875) < 1e-6); // between rows 3 and 4 of 0–4
+  assert.equal(height[2], 0.5); // dark: the middle
+  assert.equal(colour[0], 0); // red
+  assert.equal(colour[1], 1); // green
+  assert.equal(colour[2], 0.5);
+});
