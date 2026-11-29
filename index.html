@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=290" />
-  <link rel="stylesheet" href="mac.css?v=290" />
+  <link rel="stylesheet" href="styles.css?v=291" />
+  <link rel="stylesheet" href="mac.css?v=291" />
 </head>
 <body>
   <main class="device">
@@ -697,6 +697,8 @@
           </div></div>
         <label class="field inline">Size <select id="img-size"><option value="3">Fine</option><option value="8">Medium</option><option value="18">Broad</option></select></label>
         <button id="img-clear" title="A black picture: silence, ready to paint">Clear</button>
+        <button id="img-undo" title="Undo the last change to the picture: a stroke, Clear, a pattern or a loaded image (Ctrl+Z / ⌘Z)" disabled>Undo</button>
+        <button id="img-redo" title="Redo what was undone (Ctrl+Shift+Z / ⌘⇧Z)" disabled>Redo</button>
         <label class="field inline slider" title="Higher: the dim parts quieter, so only the bright marks sound">Contrast <output id="img-gamma-val"></output><input id="img-gamma" type="range" min="50" max="400" step="10" /></label>
         <label class="field inline slider" title="How smoothly each pitch fades in and out from one moment to the next">Smooth <output id="img-smooth-val"></output><input id="img-smooth" type="range" min="5" max="400" step="5" /></label>
         <label class="check" title="Play the dark parts instead of the bright ones"><input id="img-invert" type="checkbox" /> Invert</label>
@@ -1152,6 +1154,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=290"></script>
+  <script type="module" src="src/app.js?v=291"></script>
 </body>
 </html>
