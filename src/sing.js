@@ -346,3 +346,47 @@ export function encodeMidi(lines, bpm, ppq = 480) {
   });
   return new Uint8Array(bytes);
 }
+
+// ---- Clap calibration: how late what's sung arrives (Bluetooth headphones, a slow interface…).
+
+/** Sharp onsets (claps) in a take: [{t (s), strength}], from jumps in short-time energy. */
+export function onsets(samples, sampleRate, { hopSec = 0.005, minGap = 0.12 } = {}) {
+  const hop = Math.max(1, Math.round(sampleRate * hopSec));
+  const n = Math.floor(samples.length / hop);
+  const env = new Float64Array(n);
+  let prev = 0;
+  for (let k = 0; k < n; k++) {
+    let e = 0;
+    for (let i = k * hop; i < (k + 1) * hop; i++) { const d = samples[i] - 0.97 * prev; prev = samples[i]; e += d * d; } // emphasise the attack
+    env[k] = Math.log10(e / hop + 1e-10);
+  }
+  const rise = new Float64Array(n);
+  let top = 0;
+  for (let k = 2; k < n; k++) { rise[k] = Math.max(0, env[k] - Math.max(env[k - 1], env[k - 2])); top = Math.max(top, rise[k]); }
+  const out = [];
+  const gap = Math.round(minGap / hopSec);
+  for (let k = 2; k < n - 1; k++) {
+    if (rise[k] < top * 0.35 || rise[k] < rise[k - 1] || rise[k] < rise[k + 1]) continue;
+    const last = out[out.length - 1];
+    if (last && k - last.k < gap) { if (rise[k] > last.strength) out[out.length - 1] = { k, t: (k * hop) / sampleRate, strength: rise[k] }; continue; }
+    out.push({ k, t: (k * hop) / sampleRate, strength: rise[k] });
+  }
+  return out.map(({ t, strength }) => ({ t, strength }));
+}
+
+/**
+ * How late claps land against a click every `secPerBeat` from the start of the take: the
+ * median of each clap's distance after its beat (allowing from a tenth of a beat early to
+ * most of a beat late), with the spread (median absolute deviation) and how many claps there
+ * were. {offset (s), spread (s), claps} or null when there aren't enough to go on.
+ */
+export function clapLatency(samples, sampleRate, { secPerBeat, beats }) {
+  const found = onsets(samples, sampleRate);
+  if (found.length < 4) return null;
+  const strongest = [...found].sort((a, b) => b.strength - a.strength).slice(0, beats + 2);
+  const early = 0.1 * secPerBeat;
+  const offs = strongest.map((o) => (((o.t + early) % secPerBeat) + secPerBeat) % secPerBeat - early).sort((a, b) => a - b);
+  const mid = offs[Math.floor(offs.length / 2)];
+  const dev = offs.map((o) => Math.abs(o - mid)).sort((a, b) => a - b);
+  return { offset: mid, spread: dev[Math.floor(dev.length / 2)], claps: offs.length };
+}

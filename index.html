@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=292" />
-  <link rel="stylesheet" href="mac.css?v=292" />
+  <link rel="stylesheet" href="styles.css?v=293" />
+  <link rel="stylesheet" href="mac.css?v=293" />
 </head>
 <body>
   <main class="device">
@@ -953,6 +953,8 @@
         <label class="field" title="Move the line up or down: sing a bass line in your own range, then drop it">Octave <select id="sing-octave"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></label>
         <label class="field" title="Which synth plays it (you can change it in the Score player later). Arp voice 2 plays it in its own Sound: Prodigy, Upright bass or West-coast.">Plays on <select id="sing-voice"><option value="osc2">Arp voice 2 (bass)</option><option value="mono">Mono synth</option><option value="arp">Arp voice</option><option value="chord">Chord synth</option></select></label>
         <label class="check" title="A click on every beat while you sing (and a bar before, to count you in)"><input id="sing-click" type="checkbox" checked /> Click</label>
+        <button id="sing-cal" title="Measure how late your singing arrives (Bluetooth headphones are 150–300 ms behind): a bar to count in, then clap on every click for two bars. It sets Timing for this device.">Calibrate</button>
+        <label class="field slider" title="How late what you sing arrives (after the click you hear), so the notes are moved back onto the beat. Set by Calibrate (clap along), or by hand. Kept on this device.">Timing <output id="sing-lat-val"></output><input id="sing-lat" type="range" min="-100" max="500" step="5" /></label>
         <span id="sing-status" class="status" aria-live="polite"></span>
       </div>
       <div id="sing-lines" class="sing-lines"></div>
@@ -1154,6 +1156,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=292"></script>
+  <script type="module" src="src/app.js?v=293"></script>
 </body>
 </html>
