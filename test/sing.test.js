@@ -92,3 +92,31 @@ test('a note sung a 16th after the click isn\'t pulled back onto it', () => {
   const q = quantizeLine(notesFromTrack(pitchTrack(x, SR, { skip })), { secPerBeat: spb, grid: 0.25, bars: 1 });
   assert.deepEqual(q.map((n) => [n.beat, n.note]), [[0, 45], [1.25, 48]]);
 });
+
+import { viterbiPitch, pyinCandidates } from '../src/sing.js';
+
+test('pYIN\'s path: a one-frame octave slip is outvoted, a click is bridged, silence is unvoiced', () => {
+  const steady = (n, hz, p = 0.9) => Array.from({ length: n }, () => [{ hz, p }]);
+  // 40 frames of 220 Hz; frame 20 thinks it's 110 Hz (an octave error)
+  const frames = steady(40, 220);
+  frames[20] = [{ hz: 110, p: 0.8 }, { hz: 220, p: 0.1 }];
+  const path = viterbiPitch(frames);
+  assert.ok(Math.abs(path[20] - 220) < 3, `kept 220: ${path[20]}`);
+  // frames 10–16 a click (no evidence): carried through at the same pitch
+  const clicked = steady(30, 330);
+  for (let k = 10; k <= 16; k++) clicked[k] = null;
+  assert.ok(viterbiPitch(clicked).every((h) => Math.abs(h - 330) < 5));
+  // quiet frames (no candidates): unvoiced; then a note
+  const gap = [...Array.from({ length: 10 }, () => []), ...steady(10, 440)];
+  const g = viterbiPitch(gap);
+  assert.ok(g.slice(0, 8).every((h) => h === 0) && g.slice(12).every((h) => Math.abs(h - 440) < 5));
+});
+
+test('pYIN candidates: the fundamental carries most of the weight', () => {
+  const rate = 16000;
+  const x = new Float32Array(4000);
+  for (let i = 0; i < x.length; i++) x[i] = Math.sin((2 * Math.PI * 150 * i) / rate) + 0.8 * Math.sin((2 * Math.PI * 300 * i) / rate);
+  const c = pyinCandidates(x, 500, rate, { win: 400 }).sort((a, b) => b.p - a.p);
+  assert.ok(Math.abs(c[0].hz - 150) < 1.5, `top: ${c[0].hz}`);
+  assert.ok(c.reduce((s, k) => s + k.p, 0) > 0.9); // voiced: nearly all the threshold mass
+});
