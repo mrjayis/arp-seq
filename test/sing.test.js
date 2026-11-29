@@ -120,3 +120,42 @@ test('pYIN candidates: the fundamental carries most of the weight', () => {
   assert.ok(Math.abs(c[0].hz - 150) < 1.5, `top: ${c[0].hz}`);
   assert.ok(c.reduce((s, k) => s + k.p, 0) > 0.9); // voiced: nearly all the threshold mass
 });
+
+import { onsets, clapLatency } from '../src/sing.js';
+
+/** Claps (short noise bursts) at these times, a little uneven, over some room noise. */
+function claps(times, total, { noise = 0.005, seed = 5 } = {}) {
+  const x = new Float32Array(Math.round(total * SR));
+  let r = seed;
+  const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  for (const t of times) for (let i = 0; i < SR * 0.04; i++) { const k = Math.round(t * SR) + i; if (k < x.length) x[k] += 0.6 * rnd() * Math.exp(-i / 300); }
+  for (let i = 0; i < x.length; i++) x[i] += noise * rnd();
+  return x;
+}
+
+test('clap onsets are found where they are', () => {
+  const at = [0.2, 0.7, 1.21, 1.69];
+  const o = onsets(claps(at, 2), SR);
+  assert.equal(o.length, 4);
+  o.forEach((x, i) => assert.ok(Math.abs(x.t - at[i]) < 0.008, `${x.t} vs ${at[i]}`));
+});
+
+test('clap calibration: how late the claps land, steady or not', () => {
+  // 8 beats at 120 BPM (0.5 s), heard 190 ms late (Bluetooth), clapped within ±15 ms
+  const jitter = [0.01, -0.012, 0.005, 0.015, -0.008, 0, -0.015, 0.007];
+  const lat = clapLatency(claps(jitter.map((j, k) => k * 0.5 + 0.19 + j), 4.2), SR, { secPerBeat: 0.5, beats: 8 });
+  assert.ok(Math.abs(lat.offset - 0.19) < 0.012, `offset ${lat.offset}`);
+  assert.ok(lat.spread < 0.015);
+  assert.equal(lat.claps, 8);
+  // even later than half a beat (a slow Bluetooth set at a fast tempo: 340 ms at 0.4 s a beat)
+  const slow = clapLatency(claps(Array.from({ length: 8 }, (_, k) => k * 0.4 + 0.34), 3.6), SR, { secPerBeat: 0.4, beats: 8 });
+  assert.ok(Math.abs(slow.offset - 0.34) < 0.01, `slow ${slow.offset}`);
+  // a little early (wired, eager clapper)
+  const eager = clapLatency(claps(Array.from({ length: 8 }, (_, k) => k * 0.5 + 0.5 - 0.02), 4.2), SR, { secPerBeat: 0.5, beats: 8 });
+  assert.ok(Math.abs(eager.offset + 0.02) < 0.01, `eager ${eager.offset}`);
+  // too few claps
+  assert.equal(clapLatency(claps([0.3, 0.8], 2), SR, { secPerBeat: 0.5, beats: 8 }), null);
+  // all over the place: a wide spread
+  const messy = clapLatency(claps([0.1, 0.75, 1.02, 1.9, 2.15, 2.8, 3.05, 3.6], 4.2), SR, { secPerBeat: 0.5, beats: 8 });
+  assert.ok(messy.spread > 0.05);
+});
