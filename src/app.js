@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=290';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=290';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=290';
-import { Midi } from './midi.js?v=290';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=290';
+} from './core.js?v=291';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=291';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=291';
+import { Midi } from './midi.js?v=291';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=291';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=290';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=290';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=290';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=290';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=290';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=290';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=290';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=290';
-import { Invention, parseSubject } from './invention.js?v=290';
-import { ColtraneSolo } from './coltrane.js?v=290';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=290';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=290';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=290';
+} from './percussion.js?v=291';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=291';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=291';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=291';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi } from './sing.js?v=291';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=291';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=291';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=291';
+import { Invention, parseSubject } from './invention.js?v=291';
+import { ColtraneSolo } from './coltrane.js?v=291';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=291';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=291';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=291';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=290';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=290';
+} from './breaks.js?v=291';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=291';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=290';
+} from './mono.js?v=291';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -478,12 +478,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=290', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=291', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=290', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=291', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -6941,20 +6941,56 @@ $('img-on').addEventListener('click', () => {
 });
 // Pictures.
 for (const [k, label] of Object.entries(IMAGE_PATTERNS)) $('img-pattern').add(new Option(label, k));
+// Undo / Redo: the picture as it was before each change (a whole stroke is one), up to 30.
+const IMG_UNDO_MAX = 30;
+const imgUndo = [];
+const imgRedo = [];
+const imgSnap = () => imgG.getImageData(0, 0, imgCanvas.width, imgCanvas.height);
+function renderImgUndo() {
+  $('img-undo').disabled = !imgUndo.length;
+  $('img-redo').disabled = !imgRedo.length;
+}
+/** Remember the picture before a change. */
+function imgBefore() {
+  imgUndo.push(imgSnap());
+  if (imgUndo.length > IMG_UNDO_MAX) imgUndo.shift();
+  imgRedo.length = 0;
+  renderImgUndo();
+}
+function imgStep(from, to) {
+  if (!from.length) return;
+  to.push(imgSnap());
+  imgG.putImageData(from.pop(), 0, 0);
+  renderImgUndo();
+  imgChanged();
+}
+$('img-undo').addEventListener('click', () => imgStep(imgUndo, imgRedo));
+$('img-redo').addEventListener('click', () => imgStep(imgRedo, imgUndo));
+// Ctrl/⌘+Z (with Shift: redo) after touching the Image window, outside text fields.
+let imgFocus = false;
+document.addEventListener('pointerdown', (e) => { imgFocus = !!e.target.closest?.('#image-panel'); }, true);
+document.addEventListener('keydown', (e) => {
+  if (!imgFocus || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z') return;
+  if (e.target.closest?.('input[type="text"], input[type="number"], input[type="search"], textarea, select')) return;
+  e.preventDefault();
+  if (e.shiftKey) imgStep(imgRedo, imgUndo); else imgStep(imgUndo, imgRedo);
+});
 $('img-pattern').addEventListener('change', () => {
   const kind = $('img-pattern').value;
   $('img-pattern').value = '';
   if (!kind) return;
+  imgBefore();
   drawPattern(imgG, imgCanvas.width, imgCanvas.height, kind, (Math.random() * 2 ** 31) | 0);
   $('img-status').textContent = '';
   imgChanged();
 });
-$('img-clear').addEventListener('click', () => { imgG.fillStyle = '#000'; imgG.fillRect(0, 0, imgCanvas.width, imgCanvas.height); imgChanged(); });
+$('img-clear').addEventListener('click', () => { imgBefore(); imgG.fillStyle = '#000'; imgG.fillRect(0, 0, imgCanvas.width, imgCanvas.height); imgChanged(); });
 $('img-load').addEventListener('click', () => $('img-file').click());
 async function loadImageFile(file) {
   if (!file) return;
   try {
     const bmp = await createImageBitmap(file);
+    imgBefore();
     imgG.fillStyle = '#000';
     imgG.fillRect(0, 0, imgCanvas.width, imgCanvas.height);
     imgG.drawImage(bmp, 0, 0, imgCanvas.width, imgCanvas.height); // stretched to fit
@@ -6987,7 +7023,7 @@ imgCanvas.addEventListener('drop', (e) => { e.preventDefault(); loadImageFile(e.
     imgG.lineTo(...to);
     imgG.stroke();
   };
-  imgCanvas.addEventListener('pointerdown', (e) => { last = at(e); stroke(last, last); imgCanvas.setPointerCapture(e.pointerId); imgChanged(); });
+  imgCanvas.addEventListener('pointerdown', (e) => { imgBefore(); last = at(e); stroke(last, last); imgCanvas.setPointerCapture(e.pointerId); imgChanged(); });
   imgCanvas.addEventListener('pointermove', (e) => { if (!last) return; const p = at(e); stroke(last, p); last = p; imgChanged(); });
   const up = () => { last = null; };
   imgCanvas.addEventListener('pointerup', up);
