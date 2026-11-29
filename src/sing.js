@@ -1,5 +1,6 @@
 // Sing a line: a monophonic vocal take (sung along to a click) turned into notes, then into
-// MIDI. Pitch by YIN (de Cheveigné & Kawahara), every 10 ms, on the voice taken down to 16 kHz;
+// MIDI. Pitch by pYIN (YIN, de Cheveigné & Kawahara, made probabilistic with a pitch HMM by
+// Mauch & Dixon), every 10 ms, on the voice taken down to 16 kHz;
 // the moments the click sounds are skipped, so its bleed into the microphone isn't heard as
 // notes. Frames are joined into notes (short dips in voicing bridged, a pitch jump starting a
 // new note), then placed on the beat grid and, if asked, on the key's scale. Pure (unit-tested).
@@ -59,9 +60,145 @@ export function yin(x, at, rate, { minHz = 55, maxHz = 1100, win = 400, threshol
 
 const toMidi = (hz) => 69 + 12 * Math.log2(hz / 440);
 
+// ---- pYIN (Mauch & Dixon, 2014): for each frame, every dip of YIN's difference function is
+// a candidate, weighted by how likely it is under a spread of thresholds (a Beta(2, 18) prior)
+// rather than one fixed cut-off; then a hidden Markov model over pitch (20-cent steps, voiced
+// or not) finds the most likely path through them all with Viterbi. Octave slips and one-frame
+// glitches lose to the path around them, and a note held through vibrato or a breath stays one
+// line. The frames skipped for the click are given no evidence either way, so the path carries
+// on through them.
+
+const BETA = (() => {
+  // Beta(2, 18) over thresholds 0.01 … 1.00, normalised.
+  const w = Array.from({ length: 100 }, (_, k) => { const t = (k + 1) / 100; return t * (1 - t) ** 17; });
+  const sum = w.reduce((a, b) => a + b, 0);
+  return w.map((v) => v / sum);
+})();
+
+/** YIN's cumulative mean normalised difference for the frame at `at`. */
+function cmnd(x, at, rate, minHz, maxHz, win) {
+  const maxTau = Math.min(Math.floor(rate / minHz), x.length - at - win - 1);
+  const minTau = Math.max(2, Math.floor(rate / maxHz));
+  if (maxTau <= minTau + 2) return null;
+  const cm = new Float64Array(maxTau + 2);
+  let run = 0;
+  cm[0] = 1;
+  for (let tau = 1; tau <= maxTau + 1 && at + win + tau < x.length; tau++) {
+    let d = 0;
+    for (let i = at; i < at + win; i++) { const v = x[i] - x[i + tau]; d += v * v; }
+    run += d;
+    cm[tau] = run ? (d * tau) / run : 1;
+  }
+  return { cm, minTau, maxTau };
+}
+
+/** A frame's pitch candidates [{hz, p}]: each dip, with the share of thresholds that pick it. */
+export function pyinCandidates(x, at, rate, { minHz = 55, maxHz = 1100, win = 400 } = {}) {
+  const f = cmnd(x, at, rate, minHz, maxHz, win);
+  if (!f) return [];
+  const { cm, minTau, maxTau } = f;
+  const troughs = [];
+  for (let t = minTau; t <= maxTau; t++) if (cm[t] < cm[t - 1] && cm[t] <= cm[t + 1]) troughs.push(t);
+  if (!troughs.length) return [];
+  let globalMin = troughs[0];
+  for (const t of troughs) if (cm[t] < cm[globalMin]) globalMin = t;
+  const mass = new Map();
+  BETA.forEach((w, k) => {
+    const thr = (k + 1) / 100;
+    const first = troughs.find((t) => cm[t] < thr);
+    // None under it: a little for the deepest dip (pYIN's "absolute minimum" prior).
+    const pick = first ?? globalMin;
+    mass.set(pick, (mass.get(pick) || 0) + w * (first === undefined ? 0.01 : 1));
+  });
+  return [...mass].map(([tau, p]) => {
+    const a = cm[tau - 1];
+    const b = cm[tau];
+    const c = cm[tau + 1];
+    const den = a - 2 * b + c;
+    const shift = den ? Math.max(-1, Math.min(1, (a - c) / (2 * den))) : 0;
+    return { hz: rate / (tau + shift), p };
+  });
+}
+
 /**
- * The pitch every `hopSec` (10 ms): [{t (s), midi or null when unvoiced, rms}]. `skip`: time
- * spans [from, to] (s) to leave out (the click).
+ * The most likely pitch path through per-frame candidates (or `null`: no evidence, a click):
+ * Viterbi over pitch bins of `cents`, each voiced or unvoiced. Returns a pitch in Hz, or 0
+ * for unvoiced, per frame.
+ */
+export function viterbiPitch(frames, { minHz = 55, maxHz = 1100, cents = 20, maxJump = 4.3, switchProb = 0.01 } = {}) {
+  const nb = Math.ceil((1200 * Math.log2(maxHz / minHz)) / cents) + 1;
+  const binOf = (hz) => Math.round((1200 * Math.log2(hz / minHz)) / cents);
+  const hzOf = (b) => minHz * 2 ** ((b * cents) / 1200);
+  // Pitch moves per frame: a triangle up to `maxJump` semitones either way.
+  const W = Math.max(1, Math.round((maxJump * 100) / cents));
+  const tri = Array.from({ length: 2 * W + 1 }, (_, k) => W + 1 - Math.abs(k - W));
+  const triSum = tri.reduce((a, b) => a + b, 0);
+  const logTri = tri.map((v) => Math.log(v / triSum));
+  const stay = Math.log(1 - switchProb);
+  const swap = Math.log(switchProb);
+  const S = 2 * nb; // states: voiced bins 0..nb-1, unvoiced nb..2nb-1
+  const F = frames.length;
+  if (!F) return [];
+  const back = new Int32Array(F * S);
+  let prev = new Float64Array(S);
+  let cur = new Float64Array(S);
+  const obs = new Float64Array(S);
+  const observe = (cands) => {
+    if (cands === null) { obs.fill(Math.log(1 / S)); return; } // no evidence (a click)
+    obs.fill(0);
+    let voiced = 0;
+    for (const c of cands) {
+      const b = binOf(c.hz);
+      if (b < 0 || b >= nb) continue;
+      obs[b] += c.p;
+      voiced += c.p;
+    }
+    const un = Math.max(1e-9, (1 - Math.min(1, voiced)) / nb);
+    for (let b = 0; b < nb; b++) { obs[b] = Math.log(Math.max(1e-12, obs[b])); obs[nb + b] = Math.log(un); }
+  };
+  observe(frames[0]);
+  for (let s = 0; s < S; s++) prev[s] = obs[s] - Math.log(S);
+  for (let t = 1; t < F; t++) {
+    observe(frames[t]);
+    for (let j = 0; j < S; j++) {
+      const jv = j < nb;
+      const jb = jv ? j : j - nb;
+      let best = -Infinity;
+      let arg = 0;
+      for (let k = -W; k <= W; k++) {
+        const ib = jb + k;
+        if (ib < 0 || ib >= nb) continue;
+        const tr = logTri[k + W];
+        const sameState = (jv ? ib : nb + ib);
+        const otherState = (jv ? nb + ib : ib);
+        const a = prev[sameState] + tr + stay;
+        if (a > best) { best = a; arg = sameState; }
+        const b = prev[otherState] + tr + swap;
+        if (b > best) { best = b; arg = otherState; }
+      }
+      cur[j] = best + obs[j];
+      back[t * S + j] = arg;
+    }
+    [prev, cur] = [cur, prev];
+  }
+  let s = 0;
+  for (let k = 1; k < S; k++) if (prev[k] > prev[s]) s = k;
+  const path = new Array(F);
+  for (let t = F - 1; t >= 0; t--) {
+    path[t] = s;
+    if (t > 0) s = back[t * S + s];
+  }
+  // Voiced: the candidate nearest the decoded bin (for the exact pitch), else the bin's centre.
+  return path.map((st, t) => {
+    if (st >= nb) return 0;
+    const near = (frames[t] || []).filter((c) => Math.abs(binOf(c.hz) - st) <= 1).sort((p, q) => q.p - p.p)[0];
+    return near ? near.hz : hzOf(st);
+  });
+}
+
+/**
+ * The pitch every `hopSec` (10 ms), by pYIN: [{t (s), midi or null when unvoiced, rms}].
+ * `skip`: time spans [from, to] (s) to leave out (the click).
  */
 export function pitchTrack(samples, sampleRate, { hopSec = 0.01, minHz = 55, maxHz = 1100, skip = [] } = {}) {
   const { samples: x, rate } = downsample(samples, sampleRate);
@@ -77,20 +214,15 @@ export function pitchTrack(samples, sampleRate, { hopSec = 0.01, minHz = 55, max
     frames.push({ t: (at + win / 2) / rate, at, rms });
   }
   const gate = Math.max(0.004, loudest * 0.1);
-  for (const f of frames) {
-    f.midi = null;
-    if (skip.some(([a, b]) => f.t >= a && f.t <= b)) { f.skipped = true; continue; }
-    if (f.rms < gate) continue;
-    const { hz, clarity } = yin(x, f.at, rate, { minHz, maxHz, win });
-    if (hz > 0 && clarity > 0.7) f.midi = toMidi(hz);
-  }
-  // Smooth out single-frame octave slips: a median of five.
-  const raw = frames.map((f) => f.midi);
+  const evidence = frames.map((f) => {
+    if (skip.some(([a, b]) => f.t >= a && f.t <= b)) { f.skipped = true; return null; } // the click: no evidence
+    if (f.rms < gate) return []; // quiet: unvoiced
+    return pyinCandidates(x, f.at, rate, { minHz, maxHz, win });
+  });
+  const hz = viterbiPitch(evidence, { minHz, maxHz });
   frames.forEach((f, i) => {
     delete f.at;
-    if (f.midi === null) return;
-    const near = raw.slice(Math.max(0, i - 2), i + 3).filter((m) => m !== null).sort((p, q) => p - q);
-    f.midi = near[Math.floor(near.length / 2)];
+    f.midi = !f.skipped && hz[i] > 0 && f.rms >= gate ? toMidi(hz[i]) : null;
   });
   return frames;
 }
