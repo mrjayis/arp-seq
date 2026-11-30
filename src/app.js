@@ -8,38 +8,38 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=318';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=318';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=318';
-import { Midi } from './midi.js?v=318';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=318';
+} from './core.js?v=319';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=319';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=319';
+import { Midi } from './midi.js?v=319';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=319';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=318';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=318';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=318';
-import { obVoice, obDefaults } from './obsynth.js?v=318';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=318';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=318';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=318';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=318';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=318';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=318';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=318';
-import { Invention, parseSubject } from './invention.js?v=318';
-import { ColtraneSolo } from './coltrane.js?v=318';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=318';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=318';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=318';
+} from './percussion.js?v=319';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=319';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=319';
+import { obVoice, obDefaults } from './obsynth.js?v=319';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=319';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=319';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=319';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=319';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=319';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=319';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=319';
+import { Invention, parseSubject } from './invention.js?v=319';
+import { ColtraneSolo } from './coltrane.js?v=319';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=319';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=319';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=319';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=318';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=318';
+} from './breaks.js?v=319';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=319';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=318';
+} from './mono.js?v=319';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -80,8 +80,9 @@ const settings = {
   midiIn: '',
   midiInCh: -1,
   // MIDI In channel per module (-1 = off): a claimed channel plays only that module.
-  midiInChord: -1,
+  midiInChord: -1, // (older: the chord synth's channel; now each synth module has its own)
   midiInMono: -1,
+  ...Object.fromEntries(SYNTHS.map((m) => [`midiInSyn${m}`, -1])), // MIDI In: each synth module's own channel
   midiInDrums: -1,
   midiInBreak: -1,
   midiMap: {}, // MIDI Learn: {'ch:cc': control key ('#id' or '@aria-label')}
@@ -304,7 +305,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
-  'midiInChord', 'midiInMono', 'midiInDrums', 'midiInBreak', 'aftertouch', 'aftertouchDepth', 'midiMap',
+  'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'aftertouch', 'aftertouchDepth', 'midiMap',
   'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'singLatency', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
@@ -505,12 +506,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=318', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=319', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=318', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=319', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -725,7 +726,7 @@ function tonicPc() {
  */
 function chordRoot() {
   let notes = engine.notes.map((n) => n.note);
-  if (!notes.length && liveChord.size) notes = [...liveChord.keys()]; // chords played on the chord synth's channel
+  if (!notes.length) notes = liveSynNotes(); // notes played live on the synths' own channels
   if (!notes.length && scoreSounding.length) notes = scoreSounding.map((s) => s.n); // the score's own harmony
   if (settings.progOn && progIndex >= 0) {
     const slot = slotOn(progIndex);
@@ -1557,8 +1558,9 @@ function noteOff(note) {
 
 // ---------------------------------------------------------------- MIDI
 // ---- MIDI In per module: each synth can be played live from its own channel.
-const liveChord = new Map(); // note -> voice (chord synth, held until note off)
-const liveMono = []; // notes held on the mono synth's channel, last one sounding
+const liveSyn = Object.fromEntries(SYNTHS.map((m) => [m, new Map()])); // per synth: note -> voice, held until note off
+/** Every note held live on the synths' channels (the tuning hears them as the chord). */
+const liveSynNotes = () => [...new Set(SYNTHS.flatMap((m) => [...liveSyn[m].keys()]))];
 
 const liveNow = () => { ensureAudio(); return ctx.currentTime + 0.005; };
 
@@ -1588,7 +1590,7 @@ function applySynFilter(m) {
     v.setBright?.(bright, t);
   };
   for (const v of padVoices.values()) each(v); // pad (aftertouch stays on top, through the filter's detune)
-  for (const v of liveChord.values()) for (const part of v?.parts || []) each(part); // chords played on the chords' channel
+  for (const v of liveSyn[m].values()) each(v); // notes played live on this synth's channel
   while (chordHits.length && chordHits[0].voice.end <= t) chordHits.shift();
   for (const h of chordHits) if (h.m === m) { h.voice.m = m; each(h.voice, h.press); } // notes still ringing
 }
@@ -1610,59 +1612,24 @@ function arpPressureFor(sourceNote) {
 }
 
 const MIDI_IN_MODULES = [
-  ['midiInChord', {
+  // Each synth module on its own channel: played live, polyphonically on a chord engine (a
+  // one-line engine plays the last note held), holding until you let go, at the synth's Level.
+  ...SYNTHS.map((m) => [`midiInSyn${m}`, {
     on(note, vel) {
       const t = liveNow();
       if (!synth || !settings.synthOn) return;
-      liveChord.get(note)?.release(t);
-      liveChord.set(note, null); // in the chord before it's tuned, so it tunes with the rest
-      // On the chords' synth, at the chords' Level.
-      // One voice on each of the chords' synths, held and let go together.
-      const parts = chordSyns().map((m) => Object.assign(synHold(m, tuned(note), vel, t, { level: settings.chordLevel / 100 }), { m }));
-      if (!parts.length) { liveChord.delete(note); return; }
-      liveChord.set(note, {
-        parts,
-        release: (at) => { for (const v of parts) v.release(at); },
-        pressure: (pr, at) => { for (const v of parts) v.pressure?.(pr, at); },
-        follow: (...a) => { for (const v of parts) v.follow?.(...a); },
-      });
+      const held = liveSyn[m];
+      held.get(note)?.release(t);
+      held.set(note, null); // in the chord before it's tuned, so it tunes with the rest
+      const voice = synHold(m, tuned(note), vel, t);
+      voice.m = m;
+      held.set(note, voice);
     },
-    off(note) {
-      liveChord.get(note)?.release(liveNow());
-      liveChord.delete(note);
-    },
-    pressure(note, p) { liveChord.get(note)?.pressure?.(p, liveNow()); },
-    channel(p) { const t = liveNow(); for (const v of liveChord.values()) v?.pressure?.(p, t); },
-    all() { const t = liveNow(); for (const v of liveChord.values()) v?.release(t); liveChord.clear(); },
-  }],
-  ['midiInMono', {
-    // Last-note priority, like a mono synth: overlapping notes slide (legato) without retriggering.
-    on(note, vel) {
-      const t = liveNow();
-      const legato = liveMono.length > 0;
-      const i = liveMono.indexOf(note);
-      if (i >= 0) liveMono.splice(i, 1);
-      liveMono.push(note);
-      if (monoSynth && settings.synthOn) {
-        if (!legato) monoSynth.pressure(0, t); // a fresh note starts without pressure
-        monoSynth.noteOn(tuned(note), t, { legato, velocity: vel / 127 });
-      }
-    },
-    // Only the note that's sounding responds (it's a mono synth).
-    pressure(note, p) { if (monoSynth && liveMono[liveMono.length - 1] === note) monoSynth.pressure(p, liveNow()); },
-    channel(p) { if (monoSynth) monoSynth.pressure(p, liveNow()); },
-    off(note) {
-      const i = liveMono.indexOf(note);
-      if (i < 0) return;
-      const wasTop = i === liveMono.length - 1;
-      liveMono.splice(i, 1);
-      if (!monoSynth || !settings.synthOn) return;
-      const t = liveNow();
-      if (!liveMono.length) monoSynth.noteOff(t);
-      else if (wasTop) monoSynth.noteOn(tuned(liveMono[liveMono.length - 1]), t, { legato: true }); // back to the held note
-    },
-    all() { liveMono.length = 0; if (monoSynth) monoSynth.noteOff(liveNow()); },
-  }],
+    off(note) { liveSyn[m].get(note)?.release(liveNow()); liveSyn[m].delete(note); },
+    pressure(note, p) { liveSyn[m].get(note)?.pressure?.(p, liveNow()); },
+    channel(p) { const t = liveNow(); for (const v of liveSyn[m].values()) v?.pressure?.(p, t); },
+    all() { const t = liveNow(); for (const v of liveSyn[m].values()) v?.release(t); liveSyn[m].clear(); },
+  }]),
   ['midiInDrums', {
     // General MIDI drum notes play the kit's matching sounds (as set in its mixer).
     on(note, vel) {
@@ -2069,7 +2036,14 @@ for (let c = 1; c <= 16; c++) {
   $('midi-out-ch').add(new Option(String(c), String(c - 1)));
 }
 bindSelect('midi-in-ch', 'midiInCh');
-for (const [id, key] of [['midi-in-chord', 'midiInChord'], ['midi-in-mono', 'midiInMono'], ['midi-in-drums', 'midiInDrums'], ['midi-in-break', 'midiInBreak']]) {
+// The chord synth's channel became the synth the chords played on first (the mono synth's is gone).
+if (settings.midiInChord >= 0) {
+  const m = chordSyn() || 3;
+  if (settings[`midiInSyn${m}`] < 0) settings[`midiInSyn${m}`] = settings.midiInChord;
+  settings.midiInChord = -1;
+}
+settings.midiInMono = -1;
+for (const [id, key] of [...SYNTHS.map((m) => [`midi-in-syn${m}`, `midiInSyn${m}`]), ['midi-in-drums', 'midiInDrums'], ['midi-in-break', 'midiInBreak']]) {
   for (let c = 1; c <= 16; c++) $(id).add(new Option(String(c), String(c - 1)));
   bindSelect(id, key, null, () => {
     // Letting go of a channel: silence anything it was holding.
@@ -2100,7 +2074,7 @@ $('midi-out').addEventListener('change', () => {
 midi.init().then((ok) => {
   $('midi-status').textContent = ok ? '' : 'Web MIDI unavailable — use Chrome/Edge/Firefox over http(s).';
   for (const id of ['midi-in', 'midi-out', 'midi-in-ch', 'midi-out-ch', 'osc2-midi-ch', 'chord-midi-ch', 'drum-midi-ch', 'clock-out',
-    'midi-in-chord', 'midi-in-mono', 'midi-in-drums', 'midi-in-break']) $(id).disabled = !ok;
+    ...SYNTHS.map((m) => `midi-in-syn${m}`), 'midi-in-drums', 'midi-in-break']) $(id).disabled = !ok;
   if (!ok) $('sync').querySelector('[value="external"]').disabled = true;
 });
 
