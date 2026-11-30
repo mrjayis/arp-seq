@@ -8,38 +8,38 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=319';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=319';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=319';
-import { Midi } from './midi.js?v=319';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=319';
+} from './core.js?v=320';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=320';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=320';
+import { Midi } from './midi.js?v=320';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=320';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=319';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=319';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=319';
-import { obVoice, obDefaults } from './obsynth.js?v=319';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=319';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=319';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=319';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=319';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=319';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=319';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=319';
-import { Invention, parseSubject } from './invention.js?v=319';
-import { ColtraneSolo } from './coltrane.js?v=319';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=319';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=319';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=319';
+} from './percussion.js?v=320';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=320';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=320';
+import { obVoice, obDefaults } from './obsynth.js?v=320';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=320';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=320';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=320';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=320';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=320';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=320';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=320';
+import { Invention, parseSubject } from './invention.js?v=320';
+import { ColtraneSolo } from './coltrane.js?v=320';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=320';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=320';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=320';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=319';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=319';
+} from './breaks.js?v=320';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=320';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=319';
+} from './mono.js?v=320';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -506,12 +506,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=319', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=320', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=319', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=320', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1087,7 +1087,7 @@ const padVoices = new Map(); // key ('n:60', 'sub:36') -> voice handle
 const chordSyns = () => (Array.isArray(settings.chordSynths) ? settings.chordSynths : []).filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
 /** The first of them: where the sub goes. */
 const chordSyn = () => chordSyns()[0] || 0;
-const subFilter = () => ({ cutoff: synEngine(chordSyn()) === 'analog' ? analogFilter(chordSyn()).cutoff : 1800, resonance: 1 });
+const subFilter = () => ({ cutoff: synEngine(chordSyn()) === 'analog' ? analogFilter(chordSyn()).cutoff : 1800, resonance: -3 });
 /** The chords' synths that can be heard (their Level, or a pre-fader send). */
 const chordSynsHeard = () => chordSyns().filter((m) => audible(`s${m}`));
 /** Chords heard at all: their Level, and their synth's (or a pre-fader send taking it). */
@@ -6535,7 +6535,7 @@ bindRange('mono-noise', 'monoNoise', pct, applyMono);
 bindRange('mono-width', 'monoWidth', pct, applyMono);
 bindRange('mono-pwm', 'monoPwm', pct, applyMono);
 bindCutoff('mono-cutoff', 'monoCutoff', applyMono);
-bindRange('mono-res', 'monoRes', (v) => v.toFixed(1), applyMono);
+bindRange('mono-res', 'monoRes', (v) => `${v.toFixed(1)} dB`, applyMono);
 bindRange('mono-env', 'monoEnv', pct, applyMono);
 bindRange('mono-keyfollow', 'monoKeyFollow', pct, applyMono);
 bindLog('mono-attack', 'monoAttack', 1, 2000, ms, applyMono);

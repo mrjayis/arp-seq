@@ -36,7 +36,7 @@ export class ProdigyVoice {
     this.f1 = ctx.createBiquadFilter();
     this.f2 = ctx.createBiquadFilter();
     for (const f of [this.f1, this.f2]) { f.type = 'lowpass'; f.frequency.value = 400; }
-    this.f1.Q.value = 0;
+    this.f1.Q.value = -4; // (Q is the peak in dB: no peak, so the resonance is all Emphasis)
     this.amp = ctx.createGain();
     this.amp.gain.value = 0;
     this.level = ctx.createGain();
@@ -79,7 +79,7 @@ export class ProdigyVoice {
       rp.setTargetAtTime(r0, off, ms(s.prodRelease) / 3);
     }
     // The filter: Emphasis on the second stage (up to 24 dB of resonance).
-    this.f2.Q.setValueAtTime((s.prodEmphasis / 100) * 24, t);
+    this.f2.Q.setValueAtTime(-4 + (s.prodEmphasis / 100) * 28, t); // Emphasis 0: no peak at all
     const c = prodigyCutoffs(freq, { cutoff: s.prodCutoff, contour: s.prodContour * (0.6 + 0.4 * vel), fsustain: s.prodFSustain });
     for (const f of [this.f1, this.f2]) {
       const fq = f.frequency;

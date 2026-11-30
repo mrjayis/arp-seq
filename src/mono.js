@@ -2,7 +2,7 @@
 // into a 24 dB resonant low-pass, with ADSR, LFO and portamento, played by its
 // own step sequencer. Sequencer logic is pure and unit-tested.
 
-import { pulseCurve, SAW_RAMP } from './synth.js?v=319';
+import { pulseCurve, SAW_RAMP } from './synth.js?v=320';
 
 export const MAX_MONO_STEPS = 64;
 export const SUB_MODES = { sq1: '−1 oct square', sq2: '−2 oct square', pl2: '−2 oct pulse' };
@@ -178,7 +178,7 @@ export class MonoSynth {
     this.f1 = ctx.createBiquadFilter();
     this.f2 = ctx.createBiquadFilter();
     for (const f of [this.f1, this.f2]) { f.type = 'lowpass'; f.frequency.value = 800; }
-    this.f1.Q.value = 0.5;
+    this.f1.Q.value = -4; // (Q is the peak in dB: the first stage adds none, so Resonance is the whole of it)
     for (const m of Object.values(this.mix)) m.connect(this.f1);
     this.vca = g(0);
     this.out = g(0.5);
