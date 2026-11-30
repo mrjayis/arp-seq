@@ -61,7 +61,7 @@ function drive() {
  */
 export function obVoice(ctx, voices, note, velocity, time, {
   out, level = 1, brass = 0.55, warmth = 0.4, cutoff = null, res = 0.15, poles = 2, track = 0.5, fdecay = null, fsustain = 0.38,
-  detune = 7, swell = 0.14, attack = null, release = 0.35, spread = 1,
+  detune = 7, swell = 0.14, attack = null, ampAttack = null, release = 0.35, spread = 1,
 } = {}) {
   const t0 = Math.max(time, ctx.currentTime);
   const vel = Math.max(0, Math.min(1, velocity / 127));
@@ -69,8 +69,11 @@ export function obVoice(ctx, voices, note, velocity, time, {
   const { base, peak, sustain } = obCutoffs(note, {
     cutoff: cutoff ?? cutoffFromWarmth(warmth), track, brass, fsustain, vel, nyquist: ctx.sampleRate / 2,
   });
-  const { ampAttack, filterAttack, filterDecay } = obTimes(swell, fdecay);
-  const aAtk = attack == null ? ampAttack : Math.max(ampAttack, attack);
+  const times = obTimes(swell, fdecay);
+  const { filterAttack, filterDecay } = times;
+  // The amp's attack: its own (ampAttack), else a little sooner than the swell; a pad's slower one wins.
+  const amp0 = ampAttack == null ? times.ampAttack : Math.max(0.002, ampAttack);
+  const aAtk = attack == null ? amp0 : Math.max(amp0, attack);
   const fAtk = attack == null ? filterAttack : Math.max(filterAttack, attack * 1.1);
 
   // The filter: one 12 dB stage (2-pole) or two (4-pole), moved together.

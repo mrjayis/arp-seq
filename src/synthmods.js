@@ -5,8 +5,8 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=320';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=320';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=321';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=321';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -89,7 +89,8 @@ export const SYN_ROWS = [
   },
   {
     id: 'ob', group: 'ob', label: 'OB', controls: [
-      { k: 'ObSwell', label: 'Swell', kind: 'log', min: 5, max: 1500, fmt: 'ms', title: 'The attack: the filter opens over this time, the amp a little sooner. Short for a stab, long for slow brass.' },
+      { k: 'ObAttack', label: 'Attack', kind: 'log', min: 2, max: 3000, fmt: 'ms', title: 'How quickly each note\'s loudness rises: short for a stab, long for a slow swell in (the filter opens over Swell)' },
+      { k: 'ObSwell', label: 'Swell', kind: 'log', min: 5, max: 1500, fmt: 'ms', title: 'The filter\'s attack: how long the filter takes to open to the top of its envelope (the brass "blat")' },
       { k: 'ObDetune', label: 'Detune', kind: 'range', min: 0, max: 25, fmt: 'ct', title: 'The two sawtooths\' detuning, the thickness (Just tuning turns it off)' },
       { k: 'ObRelease', label: 'Release', kind: 'log', min: 10, max: 3000, fmt: 'ms', title: 'How long each note fades (and the filter closes) after its gate' },
     ],
@@ -167,7 +168,7 @@ export const ANALOG_ENV = { AAttack: 4, ADecay: 240, ASustain: 70, ARelease: 120
 const OB_FROM = (m) => {
   const p = m === 1 ? 'osc1Ob' : m === 2 ? 'osc2Ob' : 'ob';
   return {
-    ObBrass: `${p}Brass`, ObSwell: `${p}Swell`, ObDetune: `${p}Detune`, ObRelease: m <= 2 ? `${p}Release` : () => 350,
+    ObBrass: `${p}Brass`, ObSwell: `${p}Swell`, ObAttack: (o) => obAttackFrom(o[`${p}Swell`] ?? FALLBACK[`${p}Swell`] ?? 140), ObDetune: `${p}Detune`, ObRelease: m <= 2 ? `${p}Release` : () => 350,
     // The filter: the older Warmth as a Cutoff; the rest as the sound was (2-pole, half tracking).
     ObCutoff: (o) => cutoffFromWarmth((o[`${p}Warmth`] ?? FALLBACK[`${p}Warmth`] ?? 40) / 100),
     ObRes: () => 15, ObPoles: () => 2, ObTrack: () => 50,
@@ -339,3 +340,15 @@ export function synthListFrom(o, one, many) {
 export const chordSynthsFrom = (o) => synthListFrom(o, 'chordSynth', 'chordSynths');
 /** …and the arp (arpSynth → arpSynths). */
 export const arpSynthsFrom = (o) => synthListFrom(o, 'arpSynth', 'arpSynths');
+
+/** OB Brass's amp attack (ms) before it had its own: a little sooner than the Swell. */
+export const obAttackFrom = (swellMs) => Math.max(4, Math.round(swellMs * 0.45));
+/** Settings saved before OB Brass had its own Attack: each synth's from its Swell. Returns whether any were added. */
+export function obAttacksFrom(o) {
+  let added = false;
+  for (const m of SYNTHS) {
+    const k = synKey(m, 'ObAttack');
+    if (o[k] === undefined && o[synKey(m, 'ObSwell')] !== undefined) { o[k] = obAttackFrom(o[synKey(m, 'ObSwell')]); added = true; }
+  }
+  return added;
+}
