@@ -1,14 +1,14 @@
-// Synth modules: four general synths (Synth 1–4), each with the same engines. Whatever plays
+// Synth modules: five general synths (Synth 1–5), each with the same engines. Whatever plays
 // notes (the arpeggiator's two lines, the chord rhythm, the Score player, the Harmony mouse, the
 // Image synth's notes, sung lines, MIDI in) picks the synth it plays on, and each synth has its own
 // mixer channel and effect sends. This file holds the controls each engine has (the panels are
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=312';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=312';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=313';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=313';
 
-export const SYNTHS = [1, 2, 3, 4];
+export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
   west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)',
 };
@@ -161,6 +161,7 @@ const ENGINE_FROM = {
   2: (o) => (['bass', 'prodigy', 'ob'].includes(o.osc2Sound) ? o.osc2Sound : 'west'),
   3: (o) => (['ep', 'fmpad', 'ob'].includes(o.chordSound) ? o.chordSound : 'analog'),
   4: () => 'ob',
+  5: () => 'west', // a second West-coast voice, ready for a second line
 };
 const FALLBACK = {
   ...prodigyDefaults, ...obDefaults, obRelease: 350, osc1ObBrass: 55, osc1ObSwell: 40, osc1ObWarmth: 45, osc1ObDetune: 6, osc1ObRelease: 200,
@@ -206,7 +207,7 @@ function baseline(m) {
 /** The old names of the things notes could be sent to, as synths. */
 const TARGET_FROM = { arp: 's1', osc1: 's1', osc2: 's2', chord: 's3' };
 export const targetFromOld = (v) => TARGET_FROM[v] || v;
-const SEND_SRC = { 1: 'Arp', 2: 'Arp', 3: 'Chords', 4: null };
+const SEND_SRC = { 1: 'Arp', 2: 'Arp', 3: 'Chords', 4: null, 5: null };
 const MOD_DEST_FROM = { cutoff: 'syn1', osc2Cutoff: 'syn2', prodCutoff: 'syn2', chordCutoff: 'syn3' };
 
 /**

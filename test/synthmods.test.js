@@ -27,6 +27,8 @@ test('older voices become Synth 1–4: arp voice 1, arp voice 2, the chord synth
   assert.equal(old.s3ChorusMix, 40);
   assert.equal(old.s1ChorusMix, 0);
   assert.equal(old.s4Engine, 'ob');
+  assert.equal(old.s5Engine, 'west');
+  assert.equal(old.delaySendSyn5, 0);
   assert.equal(old.delaySendSyn1, 30);
   assert.equal(old.delaySendSyn2, 30);
   assert.equal(old.delaySendSyn3, 12);
@@ -67,7 +69,7 @@ test('targets, formats and the Prodigy settings', () => {
 test('every synth setting has a value, even from sparse older settings', () => {
   const o = { osc2Sound: 'west' };
   migrateSynths(o);
-  for (const m of [1, 2, 3, 4]) for (const k of synthKeys(m)) assert.notEqual(o[k], undefined, k);
+  for (const m of [1, 2, 3, 4, 5]) for (const k of synthKeys(m)) assert.notEqual(o[k], undefined, k);
   assert.ok(Number.isFinite(o.s2Attack) && Number.isFinite(o.s2Release));
 });
 
