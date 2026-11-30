@@ -102,3 +102,15 @@ test('the arp\'s one synth becomes a list of synths too', async () => {
   migrateSynths(fresh);
   assert.deepEqual(fresh.arpSynths, [1]);
 });
+
+test('OB Brass\'s Attack starts from its Swell, as it sounded', async () => {
+  const { obAttacksFrom, obAttackFrom } = await import('../src/synthmods.js');
+  const o = { s4ObSwell: 200, s1ObSwell: 40, s1ObAttack: 9 };
+  assert.equal(obAttacksFrom(o), true);
+  assert.equal(o.s4ObAttack, 90);
+  assert.equal(o.s1ObAttack, 9); // its own already
+  assert.equal(obAttackFrom(5), 4);
+  const fresh = {};
+  migrateSynths(fresh);
+  assert.equal(fresh.s4ObAttack, obAttackFrom(fresh.s4ObSwell));
+});
