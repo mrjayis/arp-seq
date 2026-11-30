@@ -544,6 +544,8 @@ input[type="range"]::-moz-range-thumb {
 .seq-head > .solo-btn { margin-left: -4px; }
 .solo-btn[aria-pressed="true"] { background: var(--mod); border-color: var(--mod); color: var(--mod-ink); }
 .panel.silenced > h2, .panel.silenced > .seq-head > h2 { opacity: 0.45; }
+.mute-btn { margin-left: 4px; }
+.panel.muted > h2 { opacity: 0.45; text-decoration: line-through; }
 .drum-name.empty { font-style: italic; opacity: 0.6; }
 .drum-name.drop { outline: 2px dashed var(--mod); outline-offset: 1px; }
 .drum-name.muted { color: var(--ink-3); text-decoration: line-through; }
