@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=295" />
-  <link rel="stylesheet" href="mac.css?v=295" />
+  <link rel="stylesheet" href="styles.css?v=296" />
+  <link rel="stylesheet" href="mac.css?v=296" />
 </head>
 <body>
   <main class="device">
@@ -726,6 +726,25 @@
       </div>
     </section>
 
+    <section class="panel mouse" id="mouse-panel" aria-label="Harmony mouse">
+      <div class="seq-head">
+        <h2>Harmony Mouse</h2>
+        <button id="mm-on" aria-pressed="false" title="Play the pad (drag on it)">Off</button>
+        <label class="field inline" title="Every voice is kept to this: a mode on the key's tonic, or the chord playing (it follows the progression)">Harmony <select id="mm-mode"></select></label>
+        <label class="field inline" title="Each pair's second voice: this far above its first, moved onto the harmony">Spread <select id="mm-spread"></select></label>
+        <label class="field inline" title="Free: left–right moves the lower pair, up–down the upper pair. Contrary: left–right moves both, the upper pair the other way.">Motion <select id="mm-motion"><option value="free">Free</option><option value="contrary">Contrary</option></select></label>
+        <label class="field inline" title="Chord on move: the four voices sound each time the point moves to a new note. Pulse: the chord again in time. Up, Down, Up and down, Random: the voices one at a time, in time.">Pattern <select id="mm-pattern"></select></label>
+        <label class="field inline" title="How fast the pattern goes (in time with the clock)">Rate <select id="mm-rate"></select></label>
+        <label class="field inline" title="How long each note lasts">Length <select id="mm-len"></select></label>
+        <label class="field inline" title="The synth it plays (its mixer channel, sends and solo apply). One-note synths play one voice of a chord: Arp voice 2 the lowest, the Mono synth the highest.">Plays on <select id="mm-target"></select></label>
+        <label class="field inline" id="mm-midi-field">MIDI ch <select id="mm-midi-ch"></select></label>
+        <label class="field inline" title="The lowest note (the lower pair covers two octaves from here, the upper pair the two above)">Low <select id="mm-low"></select></label>
+        <label class="check" title="Keep the pattern going after you let go of the pad"><input id="mm-hold" type="checkbox" /> Hold</label>
+      </div>
+      <p class="hint">In the spirit of Laurie Spiegel's Music Mouse (1986): a point on the pad sets four voices, left to right the lower pair, bottom to top the upper pair, all kept to the harmony, so any gesture is in tune. Drag on it (arrow keys move it a note at a time). It plays the synth you choose.</p>
+      <div class="mm-box"><canvas id="mm-pad" width="720" height="440" aria-label="The pad: drag on it"></canvas><span class="status mm-notes" id="mm-notes"></span></div>
+    </section>
+
     <section class="panel drums" id="drum-panel" aria-label="Percussion">
       <div class="seq-head">
         <h2>Percussion</h2>
@@ -1157,6 +1176,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=295"></script>
+  <script type="module" src="src/app.js?v=296"></script>
 </body>
 </html>
