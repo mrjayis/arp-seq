@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=302" />
-  <link rel="stylesheet" href="mac.css?v=302" />
+  <link rel="stylesheet" href="styles.css?v=303" />
+  <link rel="stylesheet" href="mac.css?v=303" />
 </head>
 <body>
   <main class="device">
@@ -456,7 +456,7 @@
       <div class="row">
         <span class="row-label">Voice</span>
         <label class="field">Sound
-          <select id="chord-sound" title="Analog: the two-wave voice below. FM E.Piano and FM Pad: DX7-style FM sounds (the Wave, PWM and Filter controls don't apply to them)."></select>
+          <select id="chord-sound" title="Analog: the two-wave voice below. FM E.Piano and FM Pad: DX7-style FM sounds. OB Brass: a mellow analog poly brass with its own controls (the Wave, PWM and Filter controls don't apply to these)."></select>
         </label>
         <label class="field analog-only">Wave 1
           <select id="chord-wave">
@@ -503,6 +503,22 @@
           <input id="fm-decay" type="range" min="0" max="1000" step="1" />
         </label>
         <span class="status hint" id="fm-note"></span>
+      </div>
+      <div class="row" id="ob-row" hidden>
+        <span class="row-label">OB</span>
+        <label class="field slider" title="How far the filter envelope opens each note: mellow at the low end, a brighter brass blat at the top. Harder notes open further.">Brass <output id="ob-brass-val"></output>
+          <input id="ob-brass" type="range" min="0" max="100" />
+        </label>
+        <label class="field slider" title="How slowly each note swells: the filter opens over this time (the amp a little sooner), the classic slow brass attack. In Pad mode, the pad Attack can slow it further.">Swell <output id="ob-swell-val"></output>
+          <input id="ob-swell" type="range" min="0" max="1000" step="1" />
+        </label>
+        <label class="field slider" title="The filter's resting cutoff: dark and round, or more open">Warmth <output id="ob-warmth-val"></output>
+          <input id="ob-warmth" type="range" min="0" max="100" />
+        </label>
+        <label class="field slider" title="The two sawtooths' detuning, in cents: the thickness (Just tuning turns it off, for pure chords)">Detune <output id="ob-detune-val"></output>
+          <input id="ob-detune" type="range" min="0" max="25" />
+        </label>
+        <span class="status hint">Two detuned saws and a sub through a 12 dB filter that swells open behind the note, in the manner of an early-80s 8-voice poly's brass. Aftertouch opens it further.</span>
       </div>
       <div class="row analog-row">
         <span class="row-label">PWM</span>
@@ -1177,6 +1193,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=302"></script>
+  <script type="module" src="src/app.js?v=303"></script>
 </body>
 </html>
