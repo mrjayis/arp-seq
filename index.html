@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=318" />
-  <link rel="stylesheet" href="mac.css?v=318" />
+  <link rel="stylesheet" href="styles.css?v=319" />
+  <link rel="stylesheet" href="mac.css?v=319" />
 </head>
 <body>
   <main class="device">
@@ -1068,15 +1068,21 @@
         <span class="row-label" title="Play each module live from its own MIDI channel (a channel set here goes only to that module)">In channels</span>
         <label class="field" title="The channel that plays the Keyboard and arpeggiator (held notes, latch, sustain pedal). Omni: every channel not claimed by another module. Off: the arp ignores MIDI.">Arp
           <select id="midi-in-ch"><option value="-1">Omni</option><option value="-2">Off</option></select></label>
-        <label class="field" title="Play the chord synth (its analog or FM sound) live and polyphonically: notes hold until you let go">Chord synth
-          <select id="midi-in-chord"><option value="-1">Off</option></select></label>
-        <label class="field" title="Play the mono synth live: the last note held sounds; overlapping notes slide (legato)">Mono synth
-          <select id="midi-in-mono"><option value="-1">Off</option></select></label>
+        <label class="field" title="Play Synth 1 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 1
+          <select id="midi-in-syn1"><option value="-1">Off</option></select></label>
+        <label class="field" title="Play Synth 2 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 2
+          <select id="midi-in-syn2"><option value="-1">Off</option></select></label>
+        <label class="field" title="Play Synth 3 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 3
+          <select id="midi-in-syn3"><option value="-1">Off</option></select></label>
+        <label class="field" title="Play Synth 4 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 4
+          <select id="midi-in-syn4"><option value="-1">Off</option></select></label>
+        <label class="field" title="Play Synth 5 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 5
+          <select id="midi-in-syn5"><option value="-1">Off</option></select></label>
         <label class="field" title="General MIDI drum notes (36 kick, 38 snare, 42 hat…) play the kit's matching sounds">Percussion
           <select id="midi-in-drums"><option value="-1">Off</option></select></label>
         <label class="field" title="C1 (note 36) plays slice 1, C♯1 slice 2, and so on">Breakbeat
           <select id="midi-in-break"><option value="-1">Off</option></select></label>
-        <label class="check" title="Polyphonic aftertouch (and channel pressure, for keyboards without it): pressing harder into a held key opens that note's filter and lifts it a little (the chord synth, per note), brightens FM sounds, opens the mono synth's filter, and makes the arp's notes from that key louder and brighter">
+        <label class="check" title="Polyphonic aftertouch (and channel pressure, for keyboards without it): pressing harder into a held key opens that note's filter and lifts it a little (a synth played on its channel, per note), brightens FM sounds, and makes the arp's notes from that key louder and brighter">
           <input id="aftertouch" type="checkbox" /> Aftertouch</label>
         <label class="field slider">Depth <output id="aftertouch-depth-val"></output>
           <input id="aftertouch-depth" type="range" min="0" max="100" /></label>
@@ -1084,6 +1090,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=318"></script>
+  <script type="module" src="src/app.js?v=319"></script>
 </body>
 </html>
