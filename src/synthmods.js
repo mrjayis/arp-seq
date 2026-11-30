@@ -5,8 +5,8 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=316';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=316';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=317';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=317';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -248,6 +248,7 @@ export function migrateSynths(o) {
   o.arpSynth ??= 1;
   o.line2Synth ??= 2;
   o.chordSynth ??= 3;
+  o.chordSynths ??= [o.chordSynth];
   if (o.mmTarget) o.mmTarget = targetFromOld(o.mmTarget);
   if (o.imgNotesTo) o.imgNotesTo = targetFromOld(o.imgNotesTo);
   for (const k of [1, 2]) if (MOD_DEST_FROM[o[`imgMod${k}Dest`]]) o[`imgMod${k}Dest`] = MOD_DEST_FROM[o[`imgMod${k}Dest`]];
@@ -325,4 +326,11 @@ export function remapMidiMap(map) {
     out[cc] = id && MIDI_ID_FROM[id] ? `#${MIDI_ID_FROM[id]}` : key;
   }
   return out;
+}
+
+/** The chords played on one synth (chordSynth) before they could play on several (chordSynths). */
+export function chordSynthsFrom(o) {
+  if (Array.isArray(o.chordSynths)) return false;
+  o.chordSynths = Number(o.chordSynth) > 0 ? [Number(o.chordSynth)] : [];
+  return true;
 }

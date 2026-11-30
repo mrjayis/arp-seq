@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=316" />
-  <link rel="stylesheet" href="mac.css?v=316" />
+  <link rel="stylesheet" href="styles.css?v=317" />
+  <link rel="stylesheet" href="mac.css?v=317" />
 </head>
 <body>
   <main class="device">
@@ -332,7 +332,9 @@
         <span class="status hint">The chord holds while there are notes to play (keys, latch or the progression).</span>
       </div>
       <div class="row">
-        <label class="field" title="The synth the chords play on: pick one with a chord engine (Analog poly, OB Brass, FM E.Piano or FM Pad) for chords">Plays on <select id="chord-synth"></select></label>
+        <div class="field" title="The synths the chords play on: any number at once, each playing the whole chord (layer an Analog poly with an OB Brass, say). Pick ones with a chord engine (Analog poly, OB Brass, FM E.Piano or FM Pad).">Plays on
+          <div class="route-chips" id="chord-synths" role="group" aria-label="Synths the chords play on"></div></div>
+        <span class="status" id="chord-synths-none" hidden>The chords are on no synth: choose one or more.</span>
         <label class="field">Sub
           <select id="chord-sub" title="One octave below the chord's lowest note">
             <option value="off">Off</option>
@@ -1080,6 +1082,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=316"></script>
+  <script type="module" src="src/app.js?v=317"></script>
 </body>
 </html>

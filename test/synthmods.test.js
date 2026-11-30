@@ -78,3 +78,17 @@ test('MIDI Learn mappings follow the controls to the synths', async () => {
   assert.deepEqual(remapMidiMap({ '0:74': '#cutoff', '0:71': '#prod-emphasis', '0:1': '#gate', '0:2': '@Level' }),
     { '0:74': '#syn1-cutoff', '0:71': '#syn2-prodemphasis', '0:1': '#gate', '0:2': '@Level' });
 });
+
+test('the chords\' one synth becomes a list of synths', async () => {
+  const { chordSynthsFrom } = await import('../src/synthmods.js');
+  const o = { chordSynth: 4 };
+  assert.equal(chordSynthsFrom(o), true);
+  assert.deepEqual(o.chordSynths, [4]);
+  assert.equal(chordSynthsFrom(o), false);
+  const off = { chordSynth: 0 };
+  chordSynthsFrom(off);
+  assert.deepEqual(off.chordSynths, []);
+  const fresh = {};
+  migrateSynths(fresh);
+  assert.deepEqual(fresh.chordSynths, [3]);
+});
