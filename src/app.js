@@ -8,37 +8,37 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=303';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=303';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=303';
-import { Midi } from './midi.js?v=303';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=303';
+} from './core.js?v=304';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=304';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=304';
+import { Midi } from './midi.js?v=304';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=304';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=303';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=303';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=303';
-import { obVoice, obDefaults } from './obsynth.js?v=303';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=303';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=303';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=303';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=303';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=303';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=303';
-import { Invention, parseSubject } from './invention.js?v=303';
-import { ColtraneSolo } from './coltrane.js?v=303';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=303';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=303';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=303';
+} from './percussion.js?v=304';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=304';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=304';
+import { obVoice, obDefaults } from './obsynth.js?v=304';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=304';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=304';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=304';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=304';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=304';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=304';
+import { Invention, parseSubject } from './invention.js?v=304';
+import { ColtraneSolo } from './coltrane.js?v=304';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=304';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=304';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=304';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=303';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=303';
+} from './breaks.js?v=304';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=304';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=303';
+} from './mono.js?v=304';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -150,7 +150,10 @@ const settings = {
   trackSlicing: {}, // the Breakbeat samples' slicing, per slot (1–8): {mode: whole|equal|transient, slices, sensitivity}
   breakTrim: { start: 0, end: 1 }, // the part of the loaded break that's used (fractions of the file)
   arpLevel: 100, // %: overall level of the arp (both voices)
-  osc2Sound: 'west', // 'west' (the west-coast voice) | 'bass' (upright bass) | 'prodigy' (Moog Prodigy-style mono synth)
+  osc2Sound: 'west', // 'west' (the west-coast voice) | 'bass' (upright bass) | 'prodigy' (Moog Prodigy-style mono synth) | 'ob' (OB Brass)
+  osc1Sound: 'west', // 'west' | 'ob' (OB Brass)
+  osc1ObBrass: 55, osc1ObSwell: 40, osc1ObWarmth: 45, osc1ObDetune: 6, osc1ObRelease: 200, // OB Brass on arp voice 1
+  osc2ObBrass: 50, osc2ObSwell: 60, osc2ObWarmth: 35, osc2ObDetune: 6, osc2ObRelease: 200, // OB Brass on arp voice 2
   ...prodigyDefaults, // the Prodigy's oscillators (with sync), filter, contours and glide
   bassTone: 45, // %
   bassDecay: 2200, // ms: how long a low E rings
@@ -483,12 +486,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=303', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=304', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=303', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=304', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -722,7 +725,8 @@ function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   // Aftertouch on the key this note comes from: brighter (the low-pass gate opens further).
   const bright = (v) => ({ ...v, cutoff: Math.min(16000, v.cutoff * Math.pow(2, 2 * press)) });
   if (settings.synthOn && synth) {
-    synth.playWest(tuned(note), velocity, time, gateLen, { ...bright(westVoice(1)), mod: modSpec(modNote), out: gates.osc1 });
+    if (settings.osc1Sound === 'ob') arpOb(1, tuned(note), velocity, time, gateLen, press);
+    else synth.playWest(tuned(note), velocity, time, gateLen, { ...bright(westVoice(1)), mod: modSpec(modNote), out: gates.osc1 });
   }
   midi.noteOn(note, velocity, on);
   midi.noteOff(note, off);
@@ -730,6 +734,8 @@ function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   if (settings.synthOn && synth && settings.osc2Level > 0) {
     if (settings.osc2Sound === 'prodigy' && prodigy) {
       prodigy.play(tuned(note2), velocity, time, gateLen, prodSettings(), settings.osc2Level / 100);
+    } else if (settings.osc2Sound === 'ob') {
+      arpOb(2, tuned(note2), velocity, time, gateLen, press);
     } else if (settings.osc2Sound === 'bass') {
       // Upright bass: each note rings on until the next one (a bassist's legato), gate or not.
       synth.playBass(tuned(note2), velocity, time, Math.max(gateLen, settings.bassDecay / 1000), {
@@ -934,11 +940,24 @@ function bassPulse(time, pulse, pulseDuration) {
   }
 }
 
+/** An arp voice (1 or 2) as OB Brass: a polyphonic brass voice per note, released at the end of its gate. */
+function arpOb(n, note, velocity, time, len, press = 0) {
+  const k = (name) => settings[`osc${n}Ob${name}`];
+  const v = obVoice(ctx, synth.voices, note, velocity, time, {
+    out: n === 1 ? gates.osc1 : gates.osc2, level: (settings[`osc${n}Level`] / 100) * 1.4, brass: k('Brass') / 100, warmth: k('Warmth') / 100,
+    detune: k('Detune'), swell: k('Swell') / 1000, release: k('Release') / 1000, spread: pure() ? 0 : 1,
+  });
+  if (press) v.pressure(press, time);
+  v.release(time + len);
+}
+
 function playBassNote(note, velocity, time, len) {
   if (note < 0 || note > 127) return;
   if (settings.synthOn && synth && settings.osc2Level > 0) {
     if (settings.osc2Sound === 'prodigy' && prodigy) {
       prodigy.play(tuned(note), velocity, time, Math.max(len, 0.05), prodSettings(), settings.osc2Level / 100);
+    } else if (settings.osc2Sound === 'ob') {
+      arpOb(2, tuned(note), velocity, time, Math.max(len, 0.05));
     } else if (settings.osc2Sound === 'bass') {
       synth.playBass(tuned(note), velocity, time, Math.max(len, 0.05), {
         level: settings.osc2Level / 100, out: gates.osc2, mono: 'osc2',
@@ -2139,7 +2158,21 @@ function showPwm() {
 }
 bindRange('arp-level', 'arpLevel', (v) => `${v}%`, applyFaders);
 bindRange('osc1-level', 'osc1Level', (v) => `${v}%`);
-bindSelect('osc2-sound', 'osc2Sound', [['west', 'West-coast'], ['bass', 'Upright bass'], ['prodigy', 'Prodigy (Moog-style)']], renderOsc2Sound);
+bindSelect('osc2-sound', 'osc2Sound', [['west', 'West-coast'], ['bass', 'Upright bass'], ['prodigy', 'Prodigy (Moog-style)'], ['ob', 'OB Brass']], renderOsc2Sound);
+for (const n of [1, 2]) {
+  bindRange(`osc${n}-ob-brass`, `osc${n}ObBrass`, (v) => `${v}%`);
+  bindLog(`osc${n}-ob-swell`, `osc${n}ObSwell`, 5, 1500, (v) => `${v} ms`);
+  bindRange(`osc${n}-ob-warmth`, `osc${n}ObWarmth`, (v) => `${v}%`);
+  bindRange(`osc${n}-ob-detune`, `osc${n}ObDetune`, (v) => `${v} ct`);
+  bindLog(`osc${n}-ob-release`, `osc${n}ObRelease`, 10, 3000, (v) => (v < 1000 ? `${v} ms` : `${(v / 1000).toFixed(1)} s`));
+}
+bindSelect('osc1-sound', 'osc1Sound', [['west', 'West-coast'], ['ob', 'OB Brass']], renderOsc1Sound);
+function renderOsc1Sound() {
+  const ob = settings.osc1Sound === 'ob';
+  $('osc1-panel').classList.toggle('ob', ob);
+  $('osc1-ob-row').hidden = !ob;
+}
+onRecall(renderOsc1Sound)();
 // The Prodigy's controls.
 bindSelect('prod-wave1', 'prodWave1', PRODIGY_WAVES);
 bindSelect('prod-wave2', 'prodWave2', PRODIGY_WAVES);
@@ -2171,8 +2204,10 @@ bindLog('bass-decay', 'bassDecay', 300, 6000, (v) => (v < 1000 ? `${v} ms` : `${
 function renderOsc2Sound() {
   const bass = settings.osc2Sound === 'bass';
   const prod = settings.osc2Sound === 'prodigy';
-  $('osc2-panel').classList.toggle('bass', bass || prod); // the west-coast controls don't apply
+  const ob = settings.osc2Sound === 'ob';
+  $('osc2-panel').classList.toggle('bass', bass || prod || ob); // the west-coast controls don't apply
   $('bass-row').hidden = !bass;
+  $('osc2-ob-row').hidden = !ob;
   $('prodigy-box').hidden = !prod;
 }
 onRecall(renderOsc2Sound)();
@@ -6690,7 +6725,8 @@ function playScoreNote({ voice, part, note, at, dur, vel }) {
   const velocity = humanLevel(vel);
   const t = settings.humanize > 0 ? at + humanizeOffset(settings.humanize / 100, dur) : at;
   if (voice === 'arp') {
-    synth.playWest(tuned(note), velocity, t, dur, { ...westVoice(1), mono: `score${part}`, out: gates.osc1 });
+    if (settings.osc1Sound === 'ob') arpOb(1, tuned(note), velocity, t, Math.max(0.05, dur));
+    else synth.playWest(tuned(note), velocity, t, dur, { ...westVoice(1), mono: `score${part}`, out: gates.osc1 });
   } else if (voice === 'osc2') {
     playBassNote(note, velocity, t, dur); // arp voice 2, in its own Sound (Prodigy, upright bass…)
   } else if (voice === 'mono') {
@@ -6911,7 +6947,8 @@ function imgPlayNotes(col, time, colSec) {
     const dur = Math.max(0.03, n.len * colSec * 0.98);
     if (to === 'midi') { midi.noteOn(note, vel, toPerfMs(time), settings.imgMidiCh); midi.noteOff(note, toPerfMs(time + dur), settings.imgMidiCh); continue; }
     if (!settings.synthOn || !synth) continue;
-    if (to === 'osc1') synth.playWest(tuned(note), vel, time, dur, { ...westVoice(1), mono: 'imgline', out: gates.osc1 });
+    if (to === 'osc1' && settings.osc1Sound === 'ob') arpOb(1, tuned(note), vel, time, Math.max(0.05, dur));
+    else if (to === 'osc1') synth.playWest(tuned(note), vel, time, dur, { ...westVoice(1), mono: 'imgline', out: gates.osc1 });
     else if (to === 'osc2') playBassNote(note, vel, time, dur);
     else playScoreNote({ voice: to, part: 99, note, at: time, dur, vel }); // the mono synth, or the chord synth
   }
@@ -8349,11 +8386,12 @@ const SECTION_KEYS = {
   // solo's and invention's settings.
   arp: ['arpOn', 'mode', 'rate', 'octaves', 'gate', 'swing', 'soloSpace', 'soloBebop', 'soloBuild', 'bachSubject'],
   // The arp's two voices: their sounds (and oscillator 2's sequence mode and bass line).
-  osc1: ['wave', 'cutoff', 'arpShape', 'arpTimbre', 'lpgMode', 'arpResonance', 'arpAttack', 'arpRelease', 'osc1Level'],
+  osc1: ['osc1Sound', 'wave', 'cutoff', 'arpShape', 'arpTimbre', 'lpgMode', 'arpResonance', 'arpAttack', 'arpRelease', 'osc1Level', 'osc1ObBrass', 'osc1ObSwell', 'osc1ObWarmth', 'osc1ObDetune', 'osc1ObRelease'],
   osc2: [
     'osc2On', 'osc2Mode', 'osc2Sound', 'osc2Wave', 'osc2Transpose', 'osc2Detune', 'osc2Level', 'osc2Shape', 'osc2Timbre',
     'osc2Lpg', 'osc2Cutoff', 'osc2SyncCutoff', 'osc2Resonance', 'osc2Mod', 'osc2ModDepth', 'osc2Attack', 'osc2Release',
     'bassTone', 'bassDecay', 'osc2BassStyle', 'osc2BassRate', ...Object.keys(prodigyDefaults),
+    'osc2ObBrass', 'osc2ObSwell', 'osc2ObWarmth', 'osc2ObDetune', 'osc2ObRelease',
   ],
   // The Image synth's playing (the picture itself is shared by every section).
   image: [
