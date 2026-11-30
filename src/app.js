@@ -8,36 +8,37 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=302';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=302';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=302';
-import { Midi } from './midi.js?v=302';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=302';
+} from './core.js?v=303';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=303';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=303';
+import { Midi } from './midi.js?v=303';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=303';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=302';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=302';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=302';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=302';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=302';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=302';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=302';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=302';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=302';
-import { Invention, parseSubject } from './invention.js?v=302';
-import { ColtraneSolo } from './coltrane.js?v=302';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=302';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=302';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=302';
+} from './percussion.js?v=303';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=303';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=303';
+import { obVoice, obDefaults } from './obsynth.js?v=303';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=303';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=303';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=303';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=303';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=303';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=303';
+import { Invention, parseSubject } from './invention.js?v=303';
+import { ColtraneSolo } from './coltrane.js?v=303';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=303';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=303';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=303';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=302';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=302';
+} from './breaks.js?v=303';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=303';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=302';
+} from './mono.js?v=303';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -173,10 +174,11 @@ const settings = {
   padAttack: 600, // ms
   padRelease: 1500, // ms
   padGlide: 40, // ms: how a following pad slides between sequencer steps
-  chordSound: 'analog', // 'analog' | 'ep' (DX7-style FM electric piano) | 'fmpad' (DX7-style FM pad)
+  chordSound: 'analog', // 'analog' | 'ep' (DX7-style FM electric piano) | 'fmpad' (DX7-style FM pad) | 'ob' (OB-style brass)
   fmBright: 50, // %: FM modulation index
   fmBell: 50, // %: EP tine operator
   fmDecay: 2500, // ms: EP ring at middle C
+  ...obDefaults, // OB Brass: Brass (filter envelope), Swell (ms), Warmth, Detune (cents)
   delayTime: '1/8D',
   delayFeedback: 35,
   delayTone: 4500,
@@ -481,12 +483,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=302', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=303', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=302', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=303', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -996,6 +998,22 @@ function fmOptions() {
   };
 }
 
+/**
+ * A chord-synth voice in the chosen non-analog Sound: FM (E.Piano, Pad) or OB Brass.
+ * opts: out, and optionally attack / release (s) for a pad's swell and fade.
+ */
+function altVoice(note, velocity, time, { attack, release, out = chorus.input } = {}) {
+  if (settings.chordSound === 'ob') {
+    return obVoice(ctx, synth.voices, note, velocity, time, {
+      out, level: 1, brass: settings.obBrass / 100, warmth: settings.obWarmth / 100, detune: settings.obDetune,
+      swell: settings.obSwell / 1000, attack: attack ?? null, release: release ?? 0.35, spread: pure() ? 0 : 1,
+    });
+  }
+  return synth.fmVoice(note, velocity, time, {
+    ...fmOptions(), out, ...(attack != null ? { attack } : {}), ...(release != null ? { release } : {}),
+  });
+}
+
 function releasePads(time) {
   for (const v of padVoices.values()) v.release(time);
   padVoices.clear();
@@ -1030,9 +1048,7 @@ function updatePad(time) {
         level: (settings.chordSubLevel / 100) * 1.4,
       })
       : settings.chordSound !== 'analog'
-        ? synth.fmVoice(n.note, n.velocity, time, {
-          ...fmOptions(), attack: common.attack, release: common.release, out: chorus.input,
-        })
+        ? altVoice(n.note, n.velocity, time, { attack: common.attack, release: common.release })
         : synth.padVoice(n.note, n.velocity, time, {
           ...common, layers: chordLayers(), level: 1, out: chorus.input,
         });
@@ -1142,10 +1158,7 @@ function playChord(step) {
     const hitVel = press ? Math.min(127, Math.round(velocity * (1 + 0.35 * press))) : velocity;
     if (sound && settings.chordSound !== 'analog') {
       // FM: struck at the hit, damped at the end of the gate (the pad swells in faster here).
-      const fm = fmOptions();
-      const v = synth.fmVoice(note, hitVel, step.time, {
-        ...fm, out: chorus.input, ...(fm.kind === 'pad' ? { attack: Math.min(0.15, gateLen / 2), release: 0.5 } : {}),
-      });
+      const v = altVoice(note, hitVel, step.time, settings.chordSound === 'fmpad' ? { attack: Math.min(0.15, gateLen / 2), release: 0.5 } : {});
       if (press) v.pressure(press, step.time);
       v.release(step.time + gateLen);
     } else if (sound) {
@@ -1543,7 +1556,7 @@ const MIDI_IN_MODULES = [
       liveChord.get(note)?.release(t);
       liveChord.set(note, null); // in the chord before it's tuned, so it tunes with the rest
       const voice = settings.chordSound !== 'analog'
-        ? synth.fmVoice(tuned(note), vel, t, { ...fmOptions(), out: chorus.input })
+        ? altVoice(tuned(note), vel, t)
         : synth.padVoice(tuned(note), vel, t, {
           layers: chordLayers(), cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
           level: 1, out: chorus.input, attack: 0.008, release: 0.35,
@@ -2189,19 +2202,25 @@ bindSelect('tuning-key', 'tuningKey',
 renderPure(); // the audio side is applied when audio starts (ensureAudio)
 onRecall(applyPure);
 bindRange('humanize', 'humanize', (v) => (v ? `${v}%` : 'off'));
-bindSelect('chord-sound', 'chordSound', [['analog', 'Analog'], ['ep', 'FM E.Piano'], ['fmpad', 'FM Pad']], () => {
+bindSelect('chord-sound', 'chordSound', [['analog', 'Analog'], ['ep', 'FM E.Piano'], ['fmpad', 'FM Pad'], ['ob', 'OB Brass']], () => {
   renderChordSound();
   if (ctx && padVoices.size) updatePad(ctx.currentTime); // swap a held pad over to the new sound
 });
 bindRange('fm-bright', 'fmBright', (v) => `${v}%`, applyChordFilter);
 bindRange('fm-bell', 'fmBell', (v) => `${v}%`);
+bindRange('ob-brass', 'obBrass', (v) => `${v}%`);
+bindLog('ob-swell', 'obSwell', 5, 1500, (v) => `${v} ms`);
+bindRange('ob-warmth', 'obWarmth', (v) => `${v}%`);
+bindRange('ob-detune', 'obDetune', (v) => `${v} ct`);
 bindLog('fm-decay', 'fmDecay', 200, 10000, (v) => (v < 1000 ? `${v} ms` : `${(v / 1000).toFixed(2)} s`));
 /** FM sounds show their own row and grey out the analog voice, PWM and filter. */
 function renderChordSound() {
-  const fm = settings.chordSound !== 'analog';
-  $('chord-panel').classList.toggle('fm', fm);
+  const ob = settings.chordSound === 'ob';
+  const fm = settings.chordSound !== 'analog' && !ob;
+  $('chord-panel').classList.toggle('fm', fm || ob);
   $('chord-panel').classList.toggle('fm-pad', settings.chordSound === 'fmpad');
   $('fm-row').hidden = !fm;
+  $('ob-row').hidden = !ob;
   const pad = settings.chordMode === 'pad';
   $('fm-note').textContent = settings.chordSound === 'ep'
     ? (pad ? 'Each new chord note is struck and rings out; Release sets the damping.' : 'Tip: a Gate near 100% lets the piano ring.')
@@ -6679,7 +6698,7 @@ function playScoreNote({ voice, part, note, at, dur, vel }) {
     monoSynth.noteOn(tuned(note), t, { velocity: velocity / 127 });
     monoSynth.noteOff(t + Math.max(0.02, dur));
   } else if (settings.chordSound !== 'analog') {
-    synth.fmVoice(tuned(note), velocity, t, { ...fmOptions(), out: chorus.input }).release(t + dur);
+    altVoice(tuned(note), velocity, t).release(t + dur);
   } else {
     synth.play(tuned(note), velocity, t, dur, {
       cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
