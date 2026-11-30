@@ -8,35 +8,35 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=293';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=293';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=293';
-import { Midi } from './midi.js?v=293';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=293';
+} from './core.js?v=294';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=294';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=294';
+import { Midi } from './midi.js?v=294';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=294';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=293';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=293';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=293';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=293';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=293';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=293';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=293';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=293';
-import { Invention, parseSubject } from './invention.js?v=293';
-import { ColtraneSolo } from './coltrane.js?v=293';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=293';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=293';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=293';
+} from './percussion.js?v=294';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=294';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=294';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=294';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=294';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=294';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=294';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=294';
+import { Invention, parseSubject } from './invention.js?v=294';
+import { ColtraneSolo } from './coltrane.js?v=294';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=294';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=294';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=294';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=293';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=293';
+} from './breaks.js?v=294';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=294';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=293';
+} from './mono.js?v=294';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -479,12 +479,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=293', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=294', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=293', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=294', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -2712,19 +2712,20 @@ $('prog-negative').addEventListener('click', () => {
     $('tonnetz-start').value = o.start;
     $('tonnetz-colour').value = o.colour;
     $('tonnetz-close').checked = o.close;
+    $('tonnetz-bright').checked = !!o.bright;
     $('tonnetz-close').disabled = !['smooth', 'wide'].includes(o.walk);
     renderSteps();
   };
   const store = () => {
     settings.tonnetzGen = {
       walk: $('tonnetz-walk').value, length: Number($('tonnetz-length').value), beats: Number($('tonnetz-beats').value),
-      start: $('tonnetz-start').value, colour: $('tonnetz-colour').value, close: $('tonnetz-close').checked,
+      start: $('tonnetz-start').value, colour: $('tonnetz-colour').value, close: $('tonnetz-close').checked, bright: $('tonnetz-bright').checked,
       steps: g().steps,
     };
     show();
     save();
   };
-  for (const id of ['tonnetz-walk', 'tonnetz-length', 'tonnetz-beats', 'tonnetz-start', 'tonnetz-colour', 'tonnetz-close']) $(id).addEventListener('change', store);
+  for (const id of ['tonnetz-walk', 'tonnetz-length', 'tonnetz-beats', 'tonnetz-start', 'tonnetz-colour', 'tonnetz-close', 'tonnetz-bright']) $(id).addEventListener('change', store);
   show();
   $('tonnetz-btn').addEventListener('click', () => {
     const box = $('tonnetz-box');
@@ -2738,8 +2739,8 @@ $('prog-negative').addEventListener('click', () => {
       ? triadOf(first)
       : { root: Math.floor(Math.random() * 12), minor: Math.random() < 0.5 };
     const chords = o.walk === 'steps'
-      ? tonnetzSteps({ start, steps: stepsOf(o), colour: o.colour }).chords
-      : tonnetzProgression({ start, length: o.length, walk: o.walk, close: o.close, colour: o.colour });
+      ? tonnetzSteps({ start, steps: stepsOf(o), colour: o.colour, bright: !!o.bright }).chords
+      : tonnetzProgression({ start, length: o.length, walk: o.walk, close: o.close, colour: o.colour, bright: !!o.bright });
     chords.forEach(({ root, type }, i) => {
       settings.progression[i] = { root, type, beats: o.beats, inv: 0, oct: 0, ...([1, 3, 8, 10].includes(root) ? { flat: true } : {}) };
     });

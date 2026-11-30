@@ -9,7 +9,7 @@
 //    iv–♭VII7, V/V–V, ♭III–♭II; or one chord: V7, ♭II7, ♭VII7, vii°7, iv.
 // Pure (seeded by an rng), unit-tested.
 
-import { CHORDS } from './core.js?v=293';
+import { CHORDS } from './core.js?v=294';
 
 export const PROG_FILL_STYLES = { off: 'Off', tonnetz: 'Tonnetz', turnaround: 'Turnaround', negative: 'Negative harmony', mix: 'Mix' };
 export const PROG_FILL_EVERY = [1, 2, 4, 8];
@@ -219,9 +219,51 @@ export function colourType(minor, colour = 'triads', rng = Math.random) {
   return c.types[minor ? 1 : 0];
 }
 
-export function tonnetzProgression({ start = { root: 0, minor: false }, length = 4, walk = 'smooth', close = true, sevenths = false, colour = sevenths ? 'sevenths' : 'triads', rng = Math.random } = {}) {
+/**
+ * Bright: major chords only. Every single P, L or R move turns major into minor, so a bright
+ * walk moves two at a time (the 2-move neighbours of a major chord are all major: from C, G F
+ * A E A♭ E♭), Wide also four (F♯ B B♭ D♭ D); the cycles take their pair of moves at once
+ * (hexatonic C A♭ E, octatonic C E♭ F♯ A, fifths C G D A); a minor start is its relative major.
+ */
+const brightStart = (t) => (t.minor ? PLR.R(t) : t);
+function brightWalk({ start, n, walk, close, rng }) {
+  const s0 = brightStart(start);
+  const cycles = { hexatonic: ['P', 'L'], octatonic: ['P', 'R'], fifths: ['L', 'R'] };
+  if (cycles[walk]) {
+    const [a, b] = rng() < 0.5 ? cycles[walk] : [...cycles[walk]].reverse();
+    const path = [s0];
+    for (let i = 1; i < n; i++) path.push(PLR[b](PLR[a](path[i - 1])));
+    return path;
+  }
+  const ds = walk === 'wide' ? [2, 4] : [2];
+  const reach = (t) => [...tonnetzDistances(t).values()].filter((x) => ds.includes(x.d) && !x.t.minor).map((x) => x.t);
+  let best = null;
+  for (let tries = 0; tries < 300; tries++) {
+    const path = [s0];
+    for (let i = 1; i < n; i++) {
+      const recent = new Set(path.slice(-3).map(key));
+      let pool = reach(path[i - 1]).filter((t) => !recent.has(key(t)));
+      // Looping back: the last chord two moves from the first (as close as major chords get).
+      if (close && i === n - 1 && n > 2) {
+        const ends = pool.filter((t) => tonnetzDistance(t, s0) === 2);
+        if (ends.length) pool = ends;
+      }
+      if (!pool.length) pool = reach(path[i - 1]);
+      path.push(pool[Math.floor(rng() * pool.length)]);
+    }
+    const back = n > 1 ? tonnetzDistance(path[n - 1], s0) : 2;
+    const distinct = new Set(path.map(key)).size;
+    const score = (close ? (back === 2 ? 20 : 0) : 20) + distinct;
+    if (score >= 20 + n) return path;
+    if (!best || score > best.score) best = { path, score };
+  }
+  return best.path;
+}
+
+export function tonnetzProgression({ start = { root: 0, minor: false }, length = 4, walk = 'smooth', close = true, sevenths = false, colour = sevenths ? 'sevenths' : 'triads', bright = false, rng = Math.random } = {}) {
   const n = Math.max(1, Math.round(length));
   const out = (path) => path.map((t) => ({ root: t.root, type: colourType(t.minor, colour, rng) }));
+  if (bright) return out(brightWalk({ start, n, walk, close, rng }));
   const cycles = { hexatonic: ['P', 'L'], octatonic: ['P', 'R'], fifths: ['L', 'R'] };
   if (cycles[walk]) {
     const pair = rng() < 0.5 ? cycles[walk] : [...cycles[walk]].reverse();
@@ -371,11 +413,15 @@ export const tonnetzDistance = (a, b) => tonnetzDistances(a).get(key(b)).d;
  * Jump (or Far or Near) left from; Home to the first chord. Returns [{root, type}] (triads, or
  * maj7 / min7 with `sevenths`), and the moves each step took.
  */
-export function tonnetzSteps({ start = { root: 0, minor: false }, steps = [], sevenths = false, colour = sevenths ? 'sevenths' : 'triads', rng = Math.random } = {}) {
+export function tonnetzSteps({ start = { root: 0, minor: false }, steps = [], sevenths = false, colour = sevenths ? 'sevenths' : 'triads', bright = false, rng = Math.random } = {}) {
+  // Bright: major only (a minor start: its relative major). L and R go on to the major chord
+  // that shares their root (C → E, C → A); P, Close and Near are a 2-move major step; Jump and
+  // Far the 4-move majors, across the grid.
+  if (bright) start = brightStart(start);
   const path = [start];
   const anchors = []; // where each jump left from, for Back
   const pickAt = (from, ds) => {
-    const cands = [...tonnetzDistances(from).values()].filter((x) => ds.includes(x.d)).map((x) => x.t);
+    const cands = [...tonnetzDistances(from).values()].filter((x) => ds.includes(x.d) && !(bright && x.t.minor)).map((x) => x.t);
     const recent = new Set(path.slice(-3).map(key));
     const fresh = cands.filter((t) => !recent.has(key(t)));
     const pool = fresh.length ? fresh : cands;
@@ -384,12 +430,14 @@ export function tonnetzSteps({ start = { root: 0, minor: false }, steps = [], se
   for (const step of steps) {
     const from = path[path.length - 1];
     let next;
-    if (PLR[step]) next = PLR[step](from);
+    if (bright && (step === 'L' || step === 'R')) next = PLR.P(PLR[step](from));
+    else if (bright && (step === 'P' || step === 'close')) next = pickAt(from, [2]);
+    else if (PLR[step]) next = PLR[step](from);
     else if (step === 'same') next = from;
     else if (step === 'home') next = start;
     else if (step === 'back') next = anchors.pop() || path[path.length - 2] || start;
     else {
-      const ds = { close: [1], near: [2], jump: [3], far: [4, 5] }[step] || [1];
+      const ds = (bright ? { near: [2], jump: [4], far: [4] } : { close: [1], near: [2], jump: [3], far: [4, 5] })[step] || [bright ? 2 : 1];
       if (step !== 'close') anchors.push(from);
       next = pickAt(from, ds);
     }

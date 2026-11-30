@@ -216,3 +216,33 @@ test('richer chords: 11ths and stacked 4ths and 5ths keep their major or minor q
   assert.equal(flavour('q4min', false), 'q4maj');
   assert.equal(flavour('dom11', true), 'min11');
 });
+
+test('Bright: every walk major only, moving two (or four) at a time', () => {
+  const rng = seeded(31);
+  const Am = { root: 9, minor: true };
+  for (const walk of ['smooth', 'wide', 'hexatonic', 'octatonic', 'fifths']) {
+    for (let r = 0; r < 20; r++) {
+      const p = tonnetzProgression({ start: Am, length: 6, walk, bright: true, rng });
+      const tri = p.map((c) => triadOf(c));
+      assert.ok(tri.every((t) => !t.minor), `${walk}: ${p.map((c) => c.root + c.type).join(' ')}`);
+      assert.equal(tri[0].root, 0, 'a minor start: its relative major (Am → C)');
+      for (let k = 1; k < 6; k++) assert.ok([2, 4].includes(moves(tri[k - 1], tri[k])), `${walk} step ${k}`);
+    }
+  }
+  const names = (p) => p.map((c) => c.root).join(' ');
+  assert.equal(names(tonnetzProgression({ length: 4, walk: 'hexatonic', bright: true, rng: () => 0 })), '0 8 4 0'); // C A♭ E C
+  assert.equal(names(tonnetzProgression({ length: 4, walk: 'fifths', bright: true, rng: () => 0 })), '0 7 2 9'); // C G D A
+  // loops back two moves from the start
+  for (let r = 0; r < 20; r++) {
+    const p = tonnetzProgression({ length: 5, walk: 'smooth', bright: true, close: true, rng }).map((c) => triadOf(c));
+    assert.equal(moves(p[4], p[0]), 2);
+  }
+  // Step by step, bright: L → E, R → A, Jump/Far: 4 moves, all major; the colour stays major too
+  const st = tonnetzSteps({ start: { root: 0, minor: false }, steps: ['L', 'R', 'jump', 'back', 'P', 'close', 'far'], bright: true, colour: 'mixed', rng });
+  const t = st.chords.map((c) => triadOf(c));
+  assert.ok(t.every((x) => !x.minor));
+  assert.deepEqual([t[1].root, t[2].root], [4, 1]); // C → E → C♯ (E's R, then P)
+  assert.equal(st.moves[2], 4);
+  assert.deepEqual(t[4], t[2]); // back to where the jump left from
+  assert.equal(st.moves[6], 4);
+});
