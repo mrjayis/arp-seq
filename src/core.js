@@ -293,6 +293,19 @@ export const CHORDS = {
   q4: { label: '4ths (quartal)', suffix: ' 4ths', intervals: [0, 5, 10, 15, 20] }, // C F B♭ E♭ A♭: pure stacked 4ths
   q5maj: { label: '6/9 in 5ths', suffix: '6/9 (5ths)', intervals: [0, 7, 14, 21, 28] }, // C G D A E
   q5min: { label: 'm11 in 5ths', suffix: 'm11 (5ths)', intervals: [3, 10, 17, 24, 31], minor: true }, // over C: E♭ B♭ F C G
+  // Jazz tensions: extended and altered dominants (the 5th left out where it would only thicken them), and relatives.
+  dom13b9s11: { label: '13(♭9♯11)', suffix: '13(♭9♯11)', intervals: [0, 4, 7, 10, 13, 18, 21] }, // C E G B♭ D♭ F♯ A
+  dom7b9s11: { label: '7(♭9♯11)', suffix: '7(♭9♯11)', intervals: [0, 4, 10, 13, 18] },
+  dom13b9: { label: '13♭9', suffix: '13♭9', intervals: [0, 4, 10, 13, 21] },
+  dom13s11: { label: '13♯11', suffix: '13♯11', intervals: [0, 4, 10, 14, 18, 21] }, // Lydian dominant
+  dom9s11: { label: '9♯11', suffix: '9♯11', intervals: [0, 4, 10, 14, 18] },
+  dom7b9b13: { label: '7(♭9♭13)', suffix: '7(♭9♭13)', intervals: [0, 4, 10, 13, 20] },
+  dom7s9b13: { label: '7(♯9♭13)', suffix: '7(♯9♭13)', intervals: [0, 4, 10, 15, 20] },
+  dom13sus4: { label: '13sus4', suffix: '13sus4', intervals: [0, 5, 10, 14, 21] },
+  dom7b9sus4: { label: '7♭9sus4', suffix: '7♭9sus4', intervals: [0, 5, 10, 13] },
+  maj13s11: { label: 'maj13♯11', suffix: 'maj13♯11', intervals: [0, 4, 11, 14, 18, 21] },
+  min13: { label: 'min13', suffix: 'm13', intervals: [0, 3, 10, 14, 17, 21], minor: true },
+  min11b5: { label: 'm11♭5', suffix: 'm11♭5', intervals: [0, 3, 6, 10, 14, 17], minor: true },
 };
 /** Diminished-family types (tuned with a diminished fifth). */
 export const DIM_TYPES = ['dim', 'dim7', 'hdim7'];

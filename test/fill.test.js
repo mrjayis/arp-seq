@@ -246,3 +246,25 @@ test('Bright: every walk major only, moving two (or four) at a time', () => {
   assert.deepEqual(t[4], t[2]); // back to where the jump left from
   assert.equal(st.moves[6], 4);
 });
+
+test('jazz tensions: the chords and the colour', () => {
+  const pcs = (type, root = 0) => CHORDS[type].intervals.map((i) => (root + i) % 12).sort((a, b) => a - b).join(' ');
+  assert.equal(pcs('dom13b9s11'), '0 1 4 6 7 9 10'); // C D♭ E F♯ G A B♭
+  assert.equal(pcs('dom13s11'), '0 2 4 6 9 10');
+  assert.equal(pcs('dom7b9b13'), '0 1 4 8 10');
+  assert.equal(pcs('dom7s9b13'), '0 3 4 8 10');
+  assert.equal(pcs('maj13s11'), '0 2 4 6 9 11');
+  // all of them major-quality on the Tonnetz (the minor ones minor)
+  for (const t of ['dom13b9s11', 'dom7b9s11', 'dom13b9', 'dom13s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'maj13s11']) assert.equal(triadOf({ root: 0, type: t }).minor, false, t);
+  assert.equal(triadOf({ root: 0, type: 'min13' }).minor, true);
+  // the colour: majors become tension chords, minors m11 / m13
+  const rng = seeded(8);
+  const majors = new Set(Array.from({ length: 80 }, () => colourType(false, 'tensions', rng)));
+  assert.ok(majors.has('dom13b9s11') && majors.has('dom13s11') && majors.size >= 6);
+  assert.ok(['min11', 'min13'].includes(colourType(true, 'tensions', rng)));
+  // a bright walk in tensions: all dominant-type (major-quality) tension chords
+  const p = tonnetzProgression({ length: 6, walk: 'smooth', bright: true, colour: 'tensions', rng });
+  assert.ok(p.every((c) => TONNETZ_COLOURS.tensions.major.includes(c.type)));
+  // a fill keeps the flavour
+  assert.equal(flavour('dom13b9', true), 'min13');
+});

@@ -9,7 +9,7 @@
 //    iv–♭VII7, V/V–V, ♭III–♭II; or one chord: V7, ♭II7, ♭VII7, vii°7, iv.
 // Pure (seeded by an rng), unit-tested.
 
-import { CHORDS } from './core.js?v=294';
+import { CHORDS } from './core.js?v=295';
 
 export const PROG_FILL_STYLES = { off: 'Off', tonnetz: 'Tonnetz', turnaround: 'Turnaround', negative: 'Negative harmony', mix: 'Mix' };
 export const PROG_FILL_EVERY = [1, 2, 4, 8];
@@ -72,6 +72,9 @@ export function flavour(type, minor) {
   const families = [
     [['dom7', 'dom7sus4', 'dom7b5', 'dom7s11', 'aug7'], 'dom7', 'min7'],
     [['dom9', 'dom13', 'dom7s9', 'dom7b9', 'alt'], 'dom9', 'min9'],
+    [['dom13b9s11', 'dom7b9s11', 'dom13b9', 'dom13s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'dom7b9sus4'], 'dom13s11', 'min13'],
+    [['maj13s11'], 'maj13s11', 'min13'],
+    [['min13', 'min11b5'], 'maj13s11', 'min13'],
     [['maj7', 'maj7s11', 'maj7s5', 'min7', 'hdim7', 'dim7', 'minmaj7'], 'maj7', 'min7'],
     [['maj6', 'six9', 'min6'], 'maj6', 'min6'],
     [['maj9', 'min9', 'add9'], 'maj9', 'min9'],
@@ -207,15 +210,18 @@ export const TONNETZ_COLOURS = {
   elevenths: { label: '11ths (maj9♯11 / m11)', types: ['maj9s11', 'min11'] },
   fourths: { label: 'Stacked 4ths', types: ['q4maj', 'q4min'] },
   fifths: { label: 'Stacked 5ths', types: ['q5maj', 'q5min'] },
+  // Jazz tensions: a major chord as an extended or altered dominant (or maj13♯11), a minor one as m11 / m13.
+  tensions: { label: 'Jazz tensions (13♭9♯11, 13♯11, 7♭9♭13…)', types: null, major: ['dom13b9s11', 'dom13s11', 'dom13b9', 'dom7b9s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'maj13s11'], minor: ['min11', 'min13'] },
   mixed: { label: 'Mixed (any of these)', types: null },
 };
 /** A triad's chord type in a colour (`rng` picks one for Mixed). */
 export function colourType(minor, colour = 'triads', rng = Math.random) {
   let c = TONNETZ_COLOURS[colour] || TONNETZ_COLOURS.triads;
-  if (!c.types) {
-    const rich = ['sevenths', 'ninths', 'elevenths', 'fourths', 'fifths'];
+  if (!c.types && !c.major) {
+    const rich = ['sevenths', 'ninths', 'elevenths', 'fourths', 'fifths', 'tensions'];
     c = TONNETZ_COLOURS[rich[Math.floor(rng() * rich.length)]];
   }
+  if (c.major) { const list = minor ? c.minor : c.major; return list[Math.floor(rng() * list.length)]; }
   return c.types[minor ? 1 : 0];
 }
 
@@ -322,7 +328,8 @@ export const negativePc = (n, tonic) => pc(2 * tonic + 7 - n);
 
 // Which chord to call a set of notes, most usual first.
 const NAME_ORDER = ['maj', 'min', 'dom7', 'min7', 'maj7', 'min6', 'maj6', 'hdim7', 'dim', 'dim7', 'aug', 'sus2', 'sus4',
-  'minmaj7', 'add9', 'dom9', 'min9', 'maj9', 'six9', 'dom7sus4', 'min11', 'dom13', 'dom7b9', 'dom7s9', 'dom7s11', 'dom7b5', 'aug7', 'maj7s11', 'maj7s5', 'alt'];
+  'minmaj7', 'add9', 'dom9', 'min9', 'maj9', 'six9', 'dom7sus4', 'min11', 'dom13', 'dom7b9', 'dom7s9', 'dom7s11', 'dom7b5', 'aug7', 'maj7s11', 'maj7s5', 'alt',
+  'dom9s11', 'dom13s11', 'dom13b9', 'dom7b9s11', 'dom13b9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'dom7b9sus4', 'maj13s11', 'min13', 'min11b5'];
 const pcsOf = (root, type) => new Set((CHORDS[type]?.intervals || [0, 4, 7]).map((i) => pc(root + i)));
 const sameSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
 
