@@ -8,36 +8,36 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=301';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=301';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=301';
-import { Midi } from './midi.js?v=301';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=301';
+} from './core.js?v=302';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=302';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=302';
+import { Midi } from './midi.js?v=302';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=302';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=301';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=301';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=301';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=301';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=301';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=301';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=301';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=301';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=301';
-import { Invention, parseSubject } from './invention.js?v=301';
-import { ColtraneSolo } from './coltrane.js?v=301';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=301';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=301';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=301';
+} from './percussion.js?v=302';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=302';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=302';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=302';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=302';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=302';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=302';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=302';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=302';
+import { Invention, parseSubject } from './invention.js?v=302';
+import { ColtraneSolo } from './coltrane.js?v=302';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=302';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=302';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=302';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=301';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=301';
+} from './breaks.js?v=302';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=302';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=301';
+} from './mono.js?v=302';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -481,12 +481,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=301', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=302', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=301', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=302', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -4369,7 +4369,8 @@ async function startRecording({ sing = null } = {}) {
   // An input arrives late by its latency: a bar-synced take from one is shifted to match.
   const track = source.stream?.getAudioTracks()[0];
   const late = kind === 'app' ? 0 : (track?.getSettings?.().latency || 0) + (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
-  rec = { kind, bars, source, node, mute, blocks: [], late, peak: 0, began: ctx.currentTime, start: null, end: null, sing, countIn: sing ? 1 : 0, click: !!sing?.click };
+  rec = { kind, bars, source, node, mute, blocks: [], late, peak: 0, began: ctx.currentTime, start: null, end: null, sing, countIn: sing ? Math.max(0, Math.min(4, Math.round(sing.countIn ?? 1))) : 0, click: !!sing?.click };
+  rec.countBars = rec.countIn;
   node.port.onmessage = (e) => {
     if (!rec) return;
     rec.blocks.push(e.data);
@@ -4383,7 +4384,7 @@ async function startRecording({ sing = null } = {}) {
   if (bars) {
     rec.armed = true;
     if (!playing && settings.sync === 'internal') setPlaying(true);
-    if (sing) singStatus(sing.calibrate ? 'Count-in… then clap on every click for two bars.' : `Count-in… then sing ${bars} bar${bars > 1 ? 's' : ''}.`);
+    if (sing) singStatus(sing.calibrate ? 'Count-in… then clap on every click for two bars.' : rec.countIn ? `Count-in from the next bar line, then sing ${bars} bar${bars > 1 ? 's' : ''}.` : `Sing ${bars} bar${bars > 1 ? 's' : ''} from the next bar line.`);
     else recStatus(`Recording ${bars} bar${bars > 1 ? 's' : ''} from the next bar line…`);
   } else {
     rec.start = ctx.currentTime;
@@ -4395,10 +4396,17 @@ async function startRecording({ sing = null } = {}) {
 /** The clock: a bar-synced take starts on a bar line and ends exactly `bars` later. */
 function recPulse(time, pulse, pulseDuration) {
   if (!rec) return;
-  // Singing: a click on every beat, through the count-in and the take.
-  if (rec.click && pulse % PPQN === 0 && (rec.armed || (rec.clickEnd && time < rec.clickEnd - 1e-3))) playClick(time, pulse % (PPQN * 4) === 0);
+  // Singing: a click on every beat of the count-in (even with Click off), and through the take with it on.
+  const counting = rec.sing && rec.armed;
+  if (pulse % PPQN === 0 && (counting || (rec.click && rec.clickEnd && time < rec.clickEnd - 1e-3))) playClick(time, pulse % (PPQN * 4) === 0);
   if (!rec.armed || pulse % (PPQN * 4)) return;
-  if (rec.countIn > 0) { rec.countIn -= 1; if (rec.sing) singStatus(rec.sing.calibrate ? 'Count-in: clap on the clicks from the next bar…' : 'Count-in: sing from the next bar…'); return; }
+  if (rec.countIn > 0) {
+    // The count-in's bars: counted out on screen, beat by beat (recTick).
+    if (rec.countFrom == null) { rec.countFrom = time; rec.countBeat = PPQN * pulseDuration; }
+    rec.countIn -= 1;
+    return;
+  }
+  rec.countFrom = null;
   rec.armed = false;
   rec.start = time + rec.late;
   rec.end = rec.start + rec.bars * PPQN * 4 * pulseDuration;
@@ -4426,6 +4434,18 @@ function recTick() {
   const fill = Math.min(1, Math.max(0, (20 * Math.log10(Math.max(rec.peak, 1e-5)) + 60) / 60));
   $('rec-meter-fill').style.width = `${fill * 100}%`;
   const now = ctx.currentTime;
+  if (rec.sing && rec.armed && rec.countFrom != null && now >= rec.countFrom) {
+    // The count-in, beat by beat: "1 2 3 4" (the bar, if more than one), then "Sing!" on the downbeat.
+    const beat = Math.floor((now - rec.countFrom) / rec.countBeat + 1e-3);
+    const bar = Math.floor(beat / 4) + 1;
+    const total = rec.countBars * 4;
+    if (beat < total && beat !== rec.shownBeat) {
+      rec.shownBeat = beat;
+      const word = rec.sing.calibrate ? 'Clap' : 'Sing';
+      singStatus(`${rec.countBars > 1 ? `Bar ${bar} of ${rec.countBars}: ` : ''}${'1 2 3 4'.split(' ').slice(0, beat % 4 + 1).join(' · ')}${total - beat <= 4 ? `  (${word} in ${total - beat})` : ''}`);
+      $('sing-status').classList.add('counting');
+    }
+  } else $('sing-status').classList.remove('counting');
   if (rec.start !== null && now >= rec.start) {
     const secs = now - rec.start;
     (rec.sing ? singStatus : recStatus)(rec.end ? `Recording… bar ${Math.min(rec.bars, Math.floor(secs / ((rec.end - rec.start) / rec.bars)) + 1)} of ${rec.bars}` : `Recording… ${secs.toFixed(1)} s`);
@@ -4439,6 +4459,7 @@ function finishRecording(cancel = false) {
   if (!rec) return;
   const r = rec;
   rec = null;
+  $('sing-status').classList.remove('counting');
   try { r.node.port.onmessage = null; r.node.disconnect(); r.mute.disconnect(); } catch { /* gone */ }
   r.source.stop();
   if (r.kind === 'mic') setAudioSession('playback'); // back to a playback session (survives the screen locking)
@@ -7352,15 +7373,16 @@ renderSingLatency();
 $('sing-lat').addEventListener('input', () => { settings.singLatency = Number($('sing-lat').value); renderSingLatency(); save(); });
 $('sing-cal').addEventListener('click', () => {
   if (rec) { finishRecording(); return; }
-  startRecording({ sing: { bars: 2, click: true, calibrate: true } });
+  startRecording({ sing: { bars: 2, countIn: 1, click: true, calibrate: true } });
 });
 
 // The choices, and the button.
 {
-  const o = () => ({ bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true, ...(settings.singOpts || {}) });
+  const o = () => ({ bars: 2, countIn: 1, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true, ...(settings.singOpts || {}) });
   const show = () => {
     const v = o();
     $('sing-bars').value = String(v.bars);
+    $('sing-count').value = String(v.countIn);
     $('sing-grid').value = [...$('sing-grid').options].find((x) => Math.abs(Number(x.value) - v.grid) < 1e-6)?.value ?? '0.25';
     $('sing-snap').value = v.snap;
     $('sing-octave').value = String(v.octave);
@@ -7369,12 +7391,12 @@ $('sing-cal').addEventListener('click', () => {
   };
   const store = () => {
     settings.singOpts = {
-      bars: Number($('sing-bars').value), grid: Number($('sing-grid').value), snap: $('sing-snap').value,
+      bars: Number($('sing-bars').value), countIn: Number($('sing-count').value), grid: Number($('sing-grid').value), snap: $('sing-snap').value,
       octave: Number($('sing-octave').value), voice: $('sing-voice').value, click: $('sing-click').checked,
     };
     save();
   };
-  for (const id of ['sing-bars', 'sing-grid', 'sing-snap', 'sing-octave', 'sing-voice', 'sing-click']) $(id).addEventListener('change', store);
+  for (const id of ['sing-bars', 'sing-count', 'sing-grid', 'sing-snap', 'sing-octave', 'sing-voice', 'sing-click']) $(id).addEventListener('change', store);
   show();
   $('sing-go').addEventListener('click', () => {
     if (rec) { finishRecording(); return; }
