@@ -1,7 +1,7 @@
 // Shared send effects: a tempo-synced (optionally ping-pong) delay and a
 // convolution reverb with a generated stereo impulse response.
 
-import { PPQN, RATES } from './core.js?v=321';
+import { PPQN, RATES } from './core.js?v=323';
 
 export const DELAY_TIMES = ['1/16', '1/16D', '1/8T', '1/8', '1/8D', '1/4T', '1/4', '1/4D', '1/2', '1/2D'];
 const EXTRA_PULSES = { '1/4T': 16, '1/4D': 36, '1/2': 48, '1/2D': 72 };
@@ -18,7 +18,18 @@ export function delaySeconds(division, bpm) {
  * decay reaching −60 dB at `seconds`, with the high end dying faster ("damping")
  * by blending toward a running average as time goes on.
  */
-export function fillImpulse(channels, sampleRate, seconds, damping = 0.5, rng = Math.random) {
+/**
+ * The reverb's characters: how its tail darkens (damping: how fast the highs die away as it
+ * decays; base: how dark it starts) and its tone filter's slope (poles: 1 or 2 stages).
+ */
+export const REVERB_CHARACTERS = {
+  bright: { label: 'Bright', damping: 0.2, base: 0, poles: 1 },
+  normal: { label: 'Normal', damping: 0.5, base: 0, poles: 1 },
+  dark: { label: 'Dark', damping: 0.9, base: 0.55, poles: 2 },
+  darker: { label: 'Darker', damping: 1.2, base: 0.8, poles: 2 },
+};
+
+export function fillImpulse(channels, sampleRate, seconds, damping = 0.5, rng = Math.random, base = 0) {
   const n = channels[0].length;
   const k = Math.log(1000) / Math.max(0.05, seconds); // amplitude e^(−k t): −60 dB at `seconds`
   for (const data of channels) {
@@ -27,7 +38,8 @@ export function fillImpulse(channels, sampleRate, seconds, damping = 0.5, rng = 
       const t = i / sampleRate;
       const white = rng() * 2 - 1;
       // More smoothing later in the tail = darker as it decays.
-      const a = Math.min(0.97, damping * (t / Math.max(0.05, seconds)) * 1.6);
+      // (`base`: darker from the start, as a heavily damped room.)
+      const a = Math.min(base > 0 ? 0.985 : 0.97, base + damping * (t / Math.max(0.05, seconds)) * 1.6);
       smooth = a * smooth + (1 - a) * white;
       data[i] = smooth * Math.exp(-k * t);
     }
@@ -102,23 +114,30 @@ export class Reverb {
     this.convolver = ctx.createConvolver();
     this.tone = ctx.createBiquadFilter();
     this.tone.type = 'lowpass';
+    this.tone2 = ctx.createBiquadFilter(); // the dark characters' second stage (open otherwise)
+    this.tone2.type = 'lowpass';
+    this.tone2.frequency.value = 20000;
     this.out = ctx.createGain();
-    this.input.connect(this.pre).connect(this.convolver).connect(this.tone).connect(this.out).connect(destination);
+    this.input.connect(this.pre).connect(this.convolver).connect(this.tone).connect(this.tone2).connect(this.out).connect(destination);
     this.size = 0;
     this.damping = 0;
+    this.base = 0;
+    this.toneHz = 7000;
+    this.poles = 1;
     this.setTone(7000);
     this.setPreDelay(0.02);
   }
 
   /** Rebuild the impulse response (seconds of tail, damping 0..1). */
-  setSize(seconds, damping = this.damping || 0.5) {
-    if (Math.abs(seconds - this.size) < 0.01 && Math.abs(damping - this.damping) < 0.01) return;
+  setSize(seconds, damping = this.damping || 0.5, base = this.base) {
+    if (Math.abs(seconds - this.size) < 0.01 && Math.abs(damping - this.damping) < 0.01 && Math.abs(base - this.base) < 0.01) return;
     this.size = seconds;
     this.damping = damping;
+    this.base = base;
     const rate = this.ctx.sampleRate;
     const length = Math.max(1, Math.floor(rate * Math.min(10, seconds * 1.1)));
     const ir = this.ctx.createBuffer(2, length, rate);
-    fillImpulse([ir.getChannelData(0), ir.getChannelData(1)], rate, seconds, damping);
+    fillImpulse([ir.getChannelData(0), ir.getChannelData(1)], rate, seconds, damping, Math.random, base);
     this.convolver.buffer = ir;
   }
 
@@ -127,6 +146,17 @@ export class Reverb {
   }
 
   setTone(hz) {
-    this.tone.frequency.setTargetAtTime(hz, this.ctx.currentTime, 0.03);
+    this.toneHz = hz;
+    const now = this.ctx.currentTime;
+    this.tone.frequency.setTargetAtTime(hz, now, 0.03);
+    this.tone2.frequency.setTargetAtTime(this.poles === 2 ? hz : 20000, now, 0.03);
+  }
+
+  /** A character (REVERB_CHARACTERS): the tail's darkening and the tone's slope. */
+  setCharacter(name, seconds = this.size) {
+    const c = REVERB_CHARACTERS[name] || REVERB_CHARACTERS.normal;
+    this.poles = c.poles;
+    this.setTone(this.toneHz);
+    this.setSize(seconds, c.damping, c.base);
   }
 }
