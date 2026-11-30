@@ -39,3 +39,9 @@ test('reverb impulse decays to about −60 dB at its size and gets darker', () =
   };
   assert.ok(bright(1.0, 1.4) < bright(0, 0.3));
 });
+
+test('dotted delay times: a dotted 16th and a dotted half', () => {
+  assert.ok(DELAY_TIMES.includes('1/16D') && DELAY_TIMES.includes('1/2D'));
+  assert.ok(Math.abs(delaySeconds('1/16D', 120) - 0.1875) < 1e-9); // ¾ of an 8th at 120
+  assert.ok(Math.abs(delaySeconds('1/2D', 120) - 1.5) < 1e-9);
+});
