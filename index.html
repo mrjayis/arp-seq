@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=319" />
-  <link rel="stylesheet" href="mac.css?v=319" />
+  <link rel="stylesheet" href="styles.css?v=320" />
+  <link rel="stylesheet" href="mac.css?v=320" />
 </head>
 <body>
   <main class="device">
@@ -419,7 +419,7 @@
           <input id="mono-cutoff" type="range" min="0" max="1000" step="1" />
         </label>
         <label class="field slider">Resonance <output id="mono-res-val"></output>
-          <input id="mono-res" type="range" min="0.5" max="20" step="0.1" />
+          <input id="mono-res" type="range" min="-10" max="20" step="0.1" title="The filter's peak at the cutoff, in dB: about −3 dB is flat (no resonance), lower is softer still" />
         </label>
         <label class="field slider">Env <output id="mono-env-val"></output>
           <input id="mono-env" type="range" min="0" max="100" />
@@ -1090,6 +1090,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=319"></script>
+  <script type="module" src="src/app.js?v=320"></script>
 </body>
 </html>

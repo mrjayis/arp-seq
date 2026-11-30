@@ -5,8 +5,8 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=319';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=319';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=320';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=320';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -36,7 +36,7 @@ export const SYN_ROWS = [
       { k: 'Timbre', label: 'Timbre', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Wavefolding of the sine core' },
       { k: 'Lpg', label: 'Gate', kind: 'select', options: LPG, title: 'Combo: filter + loudness, struck · LP: filter only, notes last their gate · VCA: loudness only, struck' },
       { k: 'Cutoff', label: 'Cutoff', kind: 'log', fmt: 'hz' },
-      { k: 'Res', label: 'Resonance', kind: 'range', min: 0.5, max: 12, step: 0.1, fmt: 'res' },
+      { k: 'Res', label: 'Resonance', kind: 'range', min: -10, max: 12, step: 0.1, fmt: 'res', title: 'The filter\'s peak at the cutoff, in dB: about −3 dB is flat (no resonance), lower is softer still' },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const SYN_ROWS = [
       { k: 'ABlend', label: 'Blend', kind: 'range', min: 0, max: 100, fmt: 'blend', title: 'Wave 1 (left) to Wave 2 (right)' },
       { k: 'ADetune', label: 'Detune 2', kind: 'range', min: -50, max: 50, fmt: 'ct' },
       { k: 'ACutoff', label: 'Cutoff', kind: 'log', fmt: 'hz' },
-      { k: 'ARes', label: 'Resonance', kind: 'range', min: 0.5, max: 15, step: 0.1, fmt: 'res' },
+      { k: 'ARes', label: 'Resonance', kind: 'range', min: -10, max: 15, step: 0.1, fmt: 'res', title: 'The filter\'s peak at the cutoff, in dB: about −3 dB is flat (no resonance), lower is softer still' },
     ],
   },
   {
@@ -284,7 +284,7 @@ export function formatSyn(fmt, v) {
     case 'hz': return v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)} kHz` : `${Math.round(v)} Hz`;
     case 'hz2': return `${Number(v).toFixed(2)} Hz`;
     case 'ms': return v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(2)} s`;
-    case 'res': return Number(v).toFixed(1);
+    case 'res': return `${Number(v).toFixed(1)} dB`;
     case 'shape': return v === 0 ? 'sine' : v === 100 ? 'wave' : `${v}%`;
     case 'blend': return v === 0 ? 'Wave 1' : v === 100 ? 'Wave 2' : `${100 - v} / ${v}`;
     case 'mix': return v === 0 ? 'Osc 1' : v === 100 ? 'Osc 2' : `${100 - v}/${v}`;

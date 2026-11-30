@@ -38,7 +38,8 @@ export function obTimes(swell = 0.14, fdecay = null) {
 /** The filter stages: 2-pole one gentle state-variable-like stage; 4-pole two, the second carrying the resonance. */
 export function obStages(poles = 2, res = 0.15) {
   const r = Math.max(0, Math.min(1, res));
-  return poles === 4 ? [0.54, 0.6 + r * 11] : [0.7 + r * 8];
+  // (Web Audio's low-pass Q is the peak in dB: below about −3 dB there's none, so 0 is truly unresonant.)
+  return poles === 4 ? [-4, -4 + r * 18] : [-4 + r * 16];
 }
 
 let driveCurve = null;
