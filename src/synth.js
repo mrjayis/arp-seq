@@ -119,6 +119,43 @@ export function softClipCurve(n = 4096, { range = 4, knee = 0.92, ceiling = 0.99
   return curve;
 }
 
+/**
+ * An amp ADSR and a filter envelope for a note, worked out: `adsr` {a, d, s, r: amp attack,
+ * decay (s), sustain 0..1, release (s); env 0..1: how far the filter envelope opens it (up to 6
+ * octaves above the cutoff, harder notes further); fa, fd, fs, fr: its attack, decay, sustain
+ * 0..1 (of the way up) and release}. Returns the cutoffs (base, top, held) and the times.
+ */
+export function envelopeShape(adsr, vel, cutoff) {
+  const clamp = (hz) => Math.min(18000, Math.max(30, hz));
+  const octaves = Math.max(0, adsr.env ?? 0) * 6 * (0.5 + 0.5 * vel);
+  const base = clamp(cutoff);
+  return {
+    a: Math.max(0.002, adsr.a ?? 0.004), d: Math.max(0.005, adsr.d ?? 0.24), s: Math.min(1, Math.max(0, adsr.s ?? 0.7)), r: Math.max(0.01, adsr.r ?? 0.12),
+    fa: Math.max(0.001, adsr.fa ?? 0.001), fd: Math.max(0.005, adsr.fd ?? 0.15), fr: Math.max(0.005, adsr.fr ?? 0.12),
+    base, top: clamp(base * Math.pow(2, octaves)), held: clamp(base * Math.pow(2, octaves * Math.min(1, Math.max(0, adsr.fs ?? 0)))),
+    get tail() { return Math.max(this.r, this.fr) * 1.6 + 0.05; },
+  };
+}
+/** The amp's ADSR on `g` from t0, let go at tOff (null: held until released). */
+function applyAmpEnv(g, e, peak, t0, tOff) {
+  g.setValueAtTime(0, t0);
+  g.linearRampToValueAtTime(peak, t0 + e.a);
+  g.setTargetAtTime(peak * e.s, t0 + e.a, e.d / 3);
+  if (tOff === null) return;
+  if (tOff > t0 + e.a) g.cancelAndHoldAtTime?.(tOff);
+  else { g.cancelScheduledValues(tOff); g.setValueAtTime(peak * Math.max(0.05, (tOff - t0) / e.a), tOff); }
+  g.setTargetAtTime(0, tOff, e.r / 4);
+}
+/** The filter envelope on `f` (a frequency) from t0, let go at tOff (null: held until released). */
+function applyFilterEnv(f, e, t0, tOff) {
+  f.setValueAtTime(e.base, t0);
+  f.exponentialRampToValueAtTime(e.top, t0 + e.fa);
+  f.setTargetAtTime(e.held, t0 + e.fa, e.fd / 3);
+  if (tOff === null) return;
+  if (tOff > t0 + e.fa) f.cancelAndHoldAtTime?.(tOff);
+  f.setTargetAtTime(e.base, Math.max(tOff, t0 + e.fa), e.fr / 3);
+}
+
 export class Synth {
   constructor(ctx) {
     this.ctx = ctx;
@@ -165,11 +202,13 @@ export class Synth {
     wave = this.wave, detune = 0, level = 1,
     cutoff = this.cutoff, resonance = this.resonance, out = this.master,
     layers = null, // [{wave, gain, detune, pulse?}]: several oscillators through one filter and envelope
+    adsr = null, // an amp ADSR and a filter envelope (see envelopeShape); without one, the plucky default
   } = {}) {
     const ctx = this.ctx;
     const t0 = Math.max(time, ctx.currentTime);
     const tOff = t0 + Math.max(0.01, duration);
     const peak = Math.pow(velocity / 127, 1.5) * 0.35 * level;
+    if (adsr) return this._playEnv(note, velocity, t0, tOff, peak, { wave, detune, cutoff, resonance, out, layers, adsr });
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
@@ -198,6 +237,32 @@ export class Synth {
         if (at >= end) return;
         filter.frequency.cancelScheduledValues(at);
         filter.frequency.setTargetAtTime(Math.max(30, hz), at, 0.015);
+        filter.Q.setTargetAtTime(q, at, 0.015);
+      },
+    };
+  }
+
+  /** A struck note with its own amp ADSR and filter envelope (play with `adsr`). */
+  _playEnv(note, velocity, t0, tOff, peak, { wave, detune, cutoff, resonance, out, layers, adsr }) {
+    const ctx = this.ctx;
+    const e = envelopeShape(adsr, velocity / 127, cutoff);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.Q.value = resonance;
+    applyFilterEnv(filter.frequency, e, t0, tOff);
+    const amp = ctx.createGain();
+    applyAmpEnv(amp.gain, e, peak, t0, tOff);
+    filter.connect(amp).connect(out);
+    const end = tOff + e.tail;
+    const sources = this._stack(note, t0, layers || [{ wave, gain: 1, detune }], filter, amp);
+    for (const src of sources) src.stop(end);
+    return {
+      end,
+      /** Turned while the note sounds: the whole envelope moves with the cutoff (and the resonance follows). */
+      setFilter: (hz, q, t) => {
+        const at = Math.max(t, ctx.currentTime);
+        if (at >= end) return;
+        filter.detune.setTargetAtTime(1200 * Math.log2(Math.max(30, hz) / Math.max(30, cutoff)), at, 0.015);
         filter.Q.setTargetAtTime(q, at, 0.015);
       },
     };
@@ -276,6 +341,7 @@ export class Synth {
   padVoice(note, velocity, time, {
     wave = this.wave, detune = 0, level = 1, cutoff = this.cutoff, resonance = this.resonance,
     out = this.master, layers = null, attack = 0.6, release = 1.5,
+    adsr = null, // a decay and sustain for the amp, and a filter envelope (the swell is `attack`, the fade `release`)
   } = {}) {
     const ctx = this.ctx;
     const t0 = Math.max(time, ctx.currentTime);
@@ -283,10 +349,17 @@ export class Synth {
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.Q.value = resonance;
-    filter.frequency.value = Math.max(30, cutoff);
+    // With an envelope, the pad's swell is its attack and its fade its release; the filter's
+    // envelope swells no faster than the pad does.
+    const e = adsr ? envelopeShape({ ...adsr, a: attack, r: release, fa: Math.max(adsr.fa ?? 0, attack) }, velocity / 127, cutoff) : null;
+    if (e) applyFilterEnv(filter.frequency, e, t0, null);
+    else filter.frequency.value = Math.max(30, cutoff);
     const amp = ctx.createGain();
-    amp.gain.setValueAtTime(0, t0);
-    amp.gain.linearRampToValueAtTime(peak, t0 + Math.max(0.005, attack));
+    if (e) applyAmpEnv(amp.gain, e, peak, t0, null);
+    else {
+      amp.gain.setValueAtTime(0, t0);
+      amp.gain.linearRampToValueAtTime(peak, t0 + Math.max(0.005, attack));
+    }
     // Following the sequencer: a level trim after the swell, and one pitch offset
     // (in cents) added to every oscillator's detune.
     const trim = ctx.createGain();
@@ -299,17 +372,21 @@ export class Synth {
     bend.start(t0);
     sources.push(bend);
     let released = false;
+    let liveCents = 0; // the cutoff turned while held (with an envelope)
+    let pressCents = 0; // aftertouch
     return {
       /** Aftertouch 0..1: opens the filter (up to `octaves`) and lifts the level a little. */
       /** Turned while held: the filter glides to the new cutoff and resonance. */
       setFilter: (hz, q, t) => {
         const at = Math.max(t, ctx.currentTime);
-        filter.frequency.setTargetAtTime(Math.max(30, hz), at, 0.015);
+        if (e) { liveCents = 1200 * Math.log2(Math.max(30, hz) / Math.max(30, cutoff)); filter.detune.setTargetAtTime(liveCents + pressCents, at, 0.015); }
+        else filter.frequency.setTargetAtTime(Math.max(30, hz), at, 0.015);
         filter.Q.setTargetAtTime(q, at, 0.015);
       },
       pressure: (p, t, octaves = 2) => {
         const at = Math.max(t, ctx.currentTime);
-        filter.detune.setTargetAtTime(p * octaves * 1200, at, 0.02);
+        pressCents = p * octaves * 1200;
+        filter.detune.setTargetAtTime(liveCents + pressCents, at, 0.02);
         press.gain.setTargetAtTime(1 + p * 0.35, at, 0.02);
       },
       follow: (semitones, scale, t, glide = 0.03) => {
@@ -332,7 +409,8 @@ export class Synth {
           amp.gain.linearRampToValueAtTime(reached, at);
         }
         amp.gain.setTargetAtTime(0, at, Math.max(0.01, release / 4));
-        for (const src of sources) { try { src.stop(at + Math.max(0.05, release) * 1.6); } catch { /* stopped */ } }
+        if (e) { filter.frequency.cancelAndHoldAtTime?.(at); filter.frequency.setTargetAtTime(e.base, at, Math.max(0.005, e.fr / 3)); }
+        for (const src of sources) { try { src.stop(at + Math.max(0.05, release, e ? e.fr : 0) * 1.6); } catch { /* stopped */ } }
       },
     };
   }
