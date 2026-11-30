@@ -5,8 +5,8 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=314';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=314';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=315';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=315';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
