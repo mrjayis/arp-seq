@@ -5,8 +5,8 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=315';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=315';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=316';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=316';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -54,6 +54,23 @@ export const SYN_ROWS = [
       { k: 'ADetune', label: 'Detune 2', kind: 'range', min: -50, max: 50, fmt: 'ct' },
       { k: 'ACutoff', label: 'Cutoff', kind: 'log', fmt: 'hz' },
       { k: 'ARes', label: 'Resonance', kind: 'range', min: 0.5, max: 15, step: 0.1, fmt: 'res' },
+    ],
+  },
+  {
+    id: 'analog-amp', group: 'analog', label: 'Amp', title: 'The loudness envelope of each note (in the chords\' Pad mode the pad\'s own Attack and Release take over)', controls: [
+      { k: 'AAttack', label: 'Attack', kind: 'log', min: 1, max: 5000, fmt: 'ms' },
+      { k: 'ADecay', label: 'Decay', kind: 'log', min: 10, max: 8000, fmt: 'ms' },
+      { k: 'ASustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'ARelease', label: 'Release', kind: 'log', min: 10, max: 8000, fmt: 'ms' },
+    ],
+  },
+  {
+    id: 'analog-fenv', group: 'analog', label: 'Filter env', title: 'The filter\'s own envelope: from the Cutoff up by Env, then down to its Sustain', controls: [
+      { k: 'AEnv', label: 'Env', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the envelope opens the filter above the Cutoff (up to 6 octaves; harder notes further). 0: the filter stays at the Cutoff.' },
+      { k: 'AFAttack', label: 'Attack', kind: 'log', min: 1, max: 5000, fmt: 'ms' },
+      { k: 'AFDecay', label: 'Decay', kind: 'log', min: 10, max: 8000, fmt: 'ms' },
+      { k: 'AFSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Where the filter settles while a note is held: 0 back at the Cutoff, 100% at the top of the envelope' },
+      { k: 'AFRelease', label: 'Release', kind: 'log', min: 10, max: 8000, fmt: 'ms' },
     ],
   },
   {
@@ -146,6 +163,7 @@ const WEST_FROM = {
   },
 };
 const ANALOG_FROM = { AWave1: 'chordWave', AWave2: 'chordWave2', ABlend: 'chordBlend', ADetune: 'chordDetune2', AWidth: 'chordPulseWidth', APwm: 'chordPwmDepth', APwmRate: 'chordPwmRate', ACutoff: 'chordCutoff', ARes: 'chordResonance' };
+export const ANALOG_ENV = { AAttack: 4, ADecay: 240, ASustain: 70, ARelease: 120, AEnv: 34, AFAttack: 1, AFDecay: 150, AFSustain: 0, AFRelease: 120 };
 const OB_FROM = (m) => {
   const p = m === 1 ? 'osc1Ob' : m === 2 ? 'osc2Ob' : 'ob';
   return {
@@ -182,6 +200,8 @@ export function synthFromOld(o, m) {
   const west = WEST_FROM[m === 2 ? 2 : 1];
   for (const [k, from] of Object.entries(west)) out[synKey(m, k)] = get(from);
   for (const [k, from] of Object.entries(ANALOG_FROM)) out[synKey(m, k)] = get(from);
+  // The Analog poly's envelopes, as it always sounded: a quick pluck that settles (a fresh synth's too).
+  Object.assign(out, Object.fromEntries(Object.entries(ANALOG_ENV).map(([k, v]) => [synKey(m, k), v])));
   out[synKey(m, 'FmBright')] = get('fmBright');
   out[synKey(m, 'FmBell')] = get('fmBell');
   out[synKey(m, 'FmDecay')] = get('fmDecay');

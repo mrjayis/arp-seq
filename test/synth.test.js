@@ -117,3 +117,20 @@ test('the soft clipper: straight below its knee, never past its ceiling', () => 
   assert.ok(Math.max(...c.map(Math.abs)) <= 0.99 + 1e-6); // (float32)
   for (let i = 1; i < n; i++) assert.ok(c[i] >= c[i - 1]); // never folds back
 });
+
+test('envelopeShape: Env opens the filter above the Cutoff, Sustain settles between', async () => {
+  const { envelopeShape } = await import('../src/synth.js');
+  const closed = envelopeShape({ env: 0 }, 1, 800);
+  assert.equal(closed.top, 800);
+  assert.equal(closed.held, 800);
+  const open = envelopeShape({ env: 0.5, fs: 0 }, 1, 800);
+  assert.ok(Math.abs(open.top - 800 * 2 ** 3) < 1e-6); // half of 6 octaves, at full velocity
+  assert.equal(open.held, 800); // Sustain 0: back to the Cutoff
+  const half = envelopeShape({ env: 0.5, fs: 0.5 }, 1, 800);
+  assert.ok(half.held > 800 && half.held < half.top);
+  assert.ok(envelopeShape({ env: 0.5 }, 0, 800).top < open.top); // softer notes open less
+  assert.ok(envelopeShape({ env: 1 }, 1, 8000).top <= 18000);
+  const e = envelopeShape({ a: 0.5, d: 1, s: 0.3, r: 2, fr: 0.1 }, 1, 800);
+  assert.deepEqual([e.a, e.d, e.s, e.r], [0.5, 1, 0.3, 2]);
+  assert.ok(e.tail >= 2 * 1.6);
+});
