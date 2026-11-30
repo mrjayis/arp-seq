@@ -226,10 +226,11 @@ export class Synth {
         const threshold = ctx.createConstantSource();
         threshold.offset.value = p.center * SAW_RAMP;
         let depth = null;
+        const lfo = p.lfo || this.pwmLfo; // a synth module's own PWM LFO, or the shared one
         if (p.swing > 0) {
           depth = ctx.createGain();
           depth.gain.value = p.swing * SAW_RAMP;
-          this.pwmLfo.connect(depth).connect(threshold.offset);
+          lfo.connect(depth).connect(threshold.offset);
         }
         const sum = ctx.createGain();
         const comparator = ctx.createWaveShaper();
@@ -248,7 +249,7 @@ export class Synth {
         threshold.onended = () => {
           this.voices.delete(tVoice);
           // Unhook this note from the shared PWM LFO, or the nodes are kept forever.
-          if (depth) { try { this.pwmLfo.disconnect(depth); } catch { /* gone */ } depth.disconnect(); }
+          if (depth) { try { lfo.disconnect(depth); } catch { /* gone */ } depth.disconnect(); }
         };
       } else {
         osc.type = layer.wave;
