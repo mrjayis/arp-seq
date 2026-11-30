@@ -1,0 +1,307 @@
+// Synth modules: four general synths (Synth 1–4), each with the same engines. Whatever plays
+// notes (the arpeggiator's two lines, the chord rhythm, the Score player, the Harmony mouse, the
+// Image synth's notes, sung lines, MIDI in) picks the synth it plays on, and each synth has its own
+// mixer channel and effect sends. This file holds the controls each engine has (the panels are
+// built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
+// Pure (unit-tested); the sound and the panels are in app.js.
+
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=312';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=312';
+
+export const SYNTHS = [1, 2, 3, 4];
+export const ENGINES = {
+  west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)',
+};
+/** Engines that hold a chord: a pad and live MIDI hold their notes on them. */
+export const POLY_ENGINES = new Set(['analog', 'ob', 'ep', 'fmpad']);
+/** Which control group each engine shows. */
+export const ENGINE_GROUP = { west: 'west', analog: 'analog', ob: 'ob', ep: 'fm', fmpad: 'fm', bass: 'bass', prodigy: 'prodigy' };
+
+export const synKey = (m, k) => `s${m}${k}`;
+
+const WAVES = [['sawtooth', 'Saw'], ['square', 'Square'], ['triangle', 'Triangle'], ['spike', 'Spike'], ['sine', 'Sine']];
+const LPG = [['combo', 'Combo'], ['lp', 'LP'], ['vca', 'VCA']];
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+/**
+ * The controls, by row. Each: k (the setting after "s<n>"), label, kind (select / range / log /
+ * check), and its range and format (fmt: pct, ct, hz, ms, res, shape, blend, mix, st, plain).
+ * `only`: shown just for these engines (within the group).
+ */
+export const SYN_ROWS = [
+  {
+    id: 'west', group: 'west', label: '', controls: [
+      { k: 'Wave', label: 'Wave', kind: 'select', options: WAVES },
+      { k: 'Shape', label: 'Shape', kind: 'range', min: 0, max: 100, fmt: 'shape', title: 'Sine (left) to the selected wave (right)' },
+      { k: 'Timbre', label: 'Timbre', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Wavefolding of the sine core' },
+      { k: 'Lpg', label: 'Gate', kind: 'select', options: LPG, title: 'Combo: filter + loudness, struck · LP: filter only, notes last their gate · VCA: loudness only, struck' },
+      { k: 'Cutoff', label: 'Cutoff', kind: 'log', fmt: 'hz' },
+      { k: 'Res', label: 'Resonance', kind: 'range', min: 0.5, max: 12, step: 0.1, fmt: 'res' },
+    ],
+  },
+  {
+    id: 'west-env', group: 'west', label: 'Envelope', controls: [
+      { k: 'Attack', label: 'Attack', kind: 'log', min: 2, max: 2000, fmt: 'ms', title: 'How quickly each note fades in' },
+      { k: 'Release', label: 'Release', kind: 'log', min: 10, max: 4000, fmt: 'ms', title: 'Extra tail on each note' },
+      { k: 'Detune', label: 'Detune', kind: 'range', min: -50, max: 50, fmt: 'ct' },
+    ],
+  },
+  {
+    id: 'analog', group: 'analog', label: '', controls: [
+      { k: 'AWave1', label: 'Wave 1', kind: 'select', options: WAVES.filter(([w]) => w !== 'spike') },
+      { k: 'AWave2', label: 'Wave 2', kind: 'select', options: WAVES.filter(([w]) => w !== 'spike') },
+      { k: 'ABlend', label: 'Blend', kind: 'range', min: 0, max: 100, fmt: 'blend', title: 'Wave 1 (left) to Wave 2 (right)' },
+      { k: 'ADetune', label: 'Detune 2', kind: 'range', min: -50, max: 50, fmt: 'ct' },
+      { k: 'ACutoff', label: 'Cutoff', kind: 'log', fmt: 'hz' },
+      { k: 'ARes', label: 'Resonance', kind: 'range', min: 0.5, max: 15, step: 0.1, fmt: 'res' },
+    ],
+  },
+  {
+    id: 'analog-pwm', group: 'analog', label: 'PWM', title: 'Pulse-width modulation: shapes Square waves only', controls: [
+      { k: 'AWidth', label: 'Width', kind: 'range', min: 5, max: 95, fmt: 'pct', title: 'Pulse width of the Square wave(s)' },
+      { k: 'APwm', label: 'Depth', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'APwmRate', label: 'Rate', kind: 'range', min: 0.05, max: 8, step: 0.05, fmt: 'hz2' },
+    ],
+  },
+  {
+    id: 'fm', group: 'fm', label: 'FM', controls: [
+      { k: 'FmBright', label: 'Brightness', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Modulation index: how much the modulators colour the sound (DX7 operator levels)' },
+      { k: 'FmBell', label: 'Tine', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['ep'], title: 'The 14:1 tine operator: the metallic "ding" at the start of each note' },
+      { k: 'FmDecay', label: 'Decay', kind: 'log', min: 200, max: 10000, fmt: 'ms', only: ['ep'], title: 'How long a middle-C note rings (lower notes ring longer, higher shorter)' },
+    ],
+  },
+  {
+    id: 'ob', group: 'ob', label: 'OB', controls: [
+      { k: 'ObSwell', label: 'Swell', kind: 'log', min: 5, max: 1500, fmt: 'ms', title: 'The attack: the filter opens over this time, the amp a little sooner. Short for a stab, long for slow brass.' },
+      { k: 'ObDetune', label: 'Detune', kind: 'range', min: 0, max: 25, fmt: 'ct', title: 'The two sawtooths\' detuning, the thickness (Just tuning turns it off)' },
+      { k: 'ObRelease', label: 'Release', kind: 'log', min: 10, max: 3000, fmt: 'ms', title: 'How long each note fades (and the filter closes) after its gate' },
+    ],
+  },
+  {
+    id: 'ob-filter', group: 'ob', label: 'Filter', title: 'The OB-8\'s filter: 2-pole or 4-pole, with its own envelope', controls: [
+      { k: 'ObPoles', label: 'Slope', kind: 'select', options: [['2', '12 dB (2-pole)'], ['4', '24 dB (4-pole)']], title: '2-pole: the open, brassy OB sound, a gentle resonance. 4-pole: rounder and darker, with a sharper resonant peak (the OB-8\'s switch).' },
+      { k: 'ObCutoff', label: 'Cutoff', kind: 'log', min: 40, max: 8000, fmt: 'hz', title: 'Where the filter rests, at middle C (Key track moves it with the note)' },
+      { k: 'ObRes', label: 'Resonance', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'ObBrass', label: 'Env', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the envelope opens the filter on each note: mellow to a bright brass blat (up to 5 octaves). Harder notes open further.' },
+      { k: 'ObTrack', label: 'Key track', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the cutoff follows the keyboard: 0 the same for every note, 100% an octave per octave' },
+      { k: 'ObFDecay', label: 'Decay', kind: 'log', min: 30, max: 4000, fmt: 'ms', title: 'How long the filter takes to fall from the swell to its Sustain' },
+      { k: 'ObFSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Where the filter settles while a note is held, between the Cutoff and the swell\'s top' },
+    ],
+  },
+  {
+    id: 'bass', group: 'bass', label: 'Bass', controls: [
+      { k: 'BassTone', label: 'Tone', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Dark and thumpy (left) to bright and twangy (right). Aftertouch brightens it too.' },
+      { k: 'BassDecay', label: 'Decay', kind: 'log', min: 300, max: 6000, fmt: 'ms', title: 'How long a low E rings when left alone (higher notes ring a little shorter)' },
+    ],
+  },
+  {
+    id: 'prod-osc', group: 'prodigy', label: 'Oscillators', title: 'Two oscillators, as on a Moog Prodigy', controls: [
+      { k: 'ProdWave1', label: 'Osc 1', kind: 'select', options: PRODIGY_WAVES },
+      { k: 'ProdWave2', label: 'Osc 2', kind: 'select', options: PRODIGY_WAVES },
+      { k: 'ProdInterval', label: 'Interval', kind: 'select', options: Array.from({ length: 37 }, (_, i) => i - 12).map((n) => [String(n), `${n > 0 ? '+' : ''}${n}${n === 7 ? ' (5th)' : n === 12 ? ' (octave)' : n === 0 ? ' (unison)' : ''}`]), title: 'Osc 2\'s interval from Osc 1, in semitones (with Sync: its harmonic colour, not a second pitch)' },
+      { k: 'ProdFine', label: 'Fine', kind: 'range', min: -50, max: 50, fmt: 'ct' },
+      { k: 'ProdMix', label: 'Mix', kind: 'range', min: 0, max: 100, fmt: 'mix', title: 'Osc 1 (left) to Osc 2 (right)' },
+      { k: 'ProdSync', label: 'Sync', kind: 'check', title: 'Hard sync: Osc 2 restarts with every cycle of Osc 1, a bright, tearing tone colour' },
+      { k: 'ProdSweep', label: 'Sync sweep', kind: 'range', min: 0, max: 100, fmt: 'st', title: 'With Sync: the filter contour sweeps Osc 2 up by this much as each note starts' },
+      { k: 'ProdGlide', label: 'Glide', kind: 'range', min: 0, max: 500, fmt: 'glide', title: 'Slide from note to note (when they overlap)' },
+    ],
+  },
+  {
+    id: 'prod-filter', group: 'prodigy', label: 'Filter', title: 'A 24 dB low-pass, as the Moog ladder, with its own contour', controls: [
+      { k: 'ProdCutoff', label: 'Cutoff', kind: 'log', min: 40, max: 8000, fmt: 'hz' },
+      { k: 'ProdEmphasis', label: 'Emphasis', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Resonance' },
+      { k: 'ProdContour', label: 'Contour', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the contour opens the filter (velocity adds to it)' },
+      { k: 'ProdAttack', label: 'Attack', kind: 'log', min: 1, max: 2000, fmt: 'ms' },
+      { k: 'ProdFDecay', label: 'Decay', kind: 'log', min: 10, max: 4000, fmt: 'ms' },
+      { k: 'ProdFSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+    ],
+  },
+  {
+    id: 'prod-amp', group: 'prodigy', label: 'Loudness', controls: [
+      { k: 'ProdDecay', label: 'Decay', kind: 'log', min: 10, max: 4000, fmt: 'ms' },
+      { k: 'ProdSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'ProdRelease', label: 'Release', kind: 'log', min: 5, max: 3000, fmt: 'ms' },
+    ],
+  },
+  {
+    id: 'chorus', group: 'all', label: 'Chorus', controls: [
+      { k: 'ChorusMix', label: 'Mix', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'ChorusRate', label: 'Rate', kind: 'range', min: 0.05, max: 5, step: 0.05, fmt: 'hz2' },
+      { k: 'ChorusDepth', label: 'Depth', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+    ],
+  },
+];
+/** Every control's setting suffix. */
+export const SYN_PARAM_KEYS = ['Engine', 'Level', ...SYN_ROWS.flatMap((r) => r.controls.map((c) => c.k))];
+/** Every setting of synth `m`. */
+export const synthKeys = (m) => SYN_PARAM_KEYS.map((k) => synKey(m, k));
+
+// ---- From the older settings (arp voices 1 and 2, the chord synth).
+const PROD_KEYS = Object.keys(prodigyDefaults); // prodWave1 … → ProdWave1 …
+const WEST_FROM = {
+  1: { Wave: 'wave', Shape: 'arpShape', Timbre: 'arpTimbre', Lpg: 'lpgMode', Cutoff: 'cutoff', Res: 'arpResonance', Attack: 'arpAttack', Release: 'arpRelease', Detune: () => 0 },
+  2: {
+    Wave: 'osc2Wave', Shape: 'osc2Shape', Timbre: 'osc2Timbre', Lpg: 'osc2Lpg', Cutoff: (o) => (o.osc2SyncCutoff ? o.cutoff : o.osc2Cutoff),
+    Res: 'osc2Resonance', Attack: (o) => o.osc2Attack ?? o.arpAttack, Release: (o) => o.osc2Release ?? o.arpRelease, Detune: 'osc2Detune',
+  },
+};
+const ANALOG_FROM = { AWave1: 'chordWave', AWave2: 'chordWave2', ABlend: 'chordBlend', ADetune: 'chordDetune2', AWidth: 'chordPulseWidth', APwm: 'chordPwmDepth', APwmRate: 'chordPwmRate', ACutoff: 'chordCutoff', ARes: 'chordResonance' };
+const OB_FROM = (m) => {
+  const p = m === 1 ? 'osc1Ob' : m === 2 ? 'osc2Ob' : 'ob';
+  return {
+    ObBrass: `${p}Brass`, ObSwell: `${p}Swell`, ObDetune: `${p}Detune`, ObRelease: m <= 2 ? `${p}Release` : () => 350,
+    // The filter: the older Warmth as a Cutoff; the rest as the sound was (2-pole, half tracking).
+    ObCutoff: (o) => cutoffFromWarmth((o[`${p}Warmth`] ?? FALLBACK[`${p}Warmth`] ?? 40) / 100),
+    ObRes: () => 15, ObPoles: () => 2, ObTrack: () => 50,
+    ObFDecay: (o) => Math.round(350 + (o[`${p}Swell`] ?? FALLBACK[`${p}Swell`] ?? 140) * 2.5), ObFSustain: () => 38,
+  };
+};
+const ENGINE_FROM = {
+  1: (o) => (o.osc1Sound === 'ob' ? 'ob' : 'west'),
+  2: (o) => (['bass', 'prodigy', 'ob'].includes(o.osc2Sound) ? o.osc2Sound : 'west'),
+  3: (o) => (['ep', 'fmpad', 'ob'].includes(o.chordSound) ? o.chordSound : 'analog'),
+  4: () => 'ob',
+};
+const FALLBACK = {
+  ...prodigyDefaults, ...obDefaults, obRelease: 350, osc1ObBrass: 55, osc1ObSwell: 40, osc1ObWarmth: 45, osc1ObDetune: 6, osc1ObRelease: 200,
+  osc2ObBrass: 50, osc2ObSwell: 60, osc2ObWarmth: 35, osc2ObDetune: 6, osc2ObRelease: 200,
+  arpOb: 0, wave: 'sawtooth', arpShape: 50, arpTimbre: 0, lpgMode: 'combo', cutoff: 2400, arpResonance: 1, arpAttack: 4, arpRelease: 15,
+  chordWave: 'sawtooth', chordWave2: 'square', chordBlend: 50, chordDetune2: 7, chordPulseWidth: 50, chordPwmDepth: 0, chordPwmRate: 0.8,
+  chordCutoff: 2400, chordResonance: 1, fmBright: 50, fmBell: 50, fmDecay: 2500, bassTone: 50, bassDecay: 2200,
+  chordChorusMix: 50, chordChorusRate: 0.6, chordChorusDepth: 50,
+};
+
+/** Synth `m`'s settings worked out from the older ones in `o`. */
+export function synthFromOld(o, m) {
+  const get = (from) => {
+    const v = typeof from === 'function' ? from(o) : o[from];
+    return v === undefined ? (typeof from === 'string' ? FALLBACK[from] : undefined) : v;
+  };
+  const out = { [synKey(m, 'Engine')]: ENGINE_FROM[m](o), [synKey(m, 'Level')]: 100 };
+  const west = WEST_FROM[m === 2 ? 2 : 1];
+  for (const [k, from] of Object.entries(west)) out[synKey(m, k)] = get(from);
+  for (const [k, from] of Object.entries(ANALOG_FROM)) out[synKey(m, k)] = get(from);
+  out[synKey(m, 'FmBright')] = get('fmBright');
+  out[synKey(m, 'FmBell')] = get('fmBell');
+  out[synKey(m, 'FmDecay')] = get('fmDecay');
+  for (const [k, from] of Object.entries(OB_FROM(m))) out[synKey(m, k)] = get(from);
+  out[synKey(m, 'BassTone')] = get('bassTone');
+  out[synKey(m, 'BassDecay')] = get('bassDecay');
+  for (const k of PROD_KEYS) out[synKey(m, cap(k))] = get(k);
+  out[synKey(m, 'ChorusMix')] = m === 3 ? get('chordChorusMix') : 0;
+  out[synKey(m, 'ChorusRate')] = get('chordChorusRate');
+  out[synKey(m, 'ChorusDepth')] = get('chordChorusDepth');
+  // Anything the older settings didn't have: as a fresh synth's.
+  for (const [k, v] of Object.entries(out)) if (v === undefined || v === null) out[k] = baseline(m)[k];
+  return out;
+}
+let baselines = null;
+/** Synth m as it starts with nothing older to go by. */
+function baseline(m) {
+  baselines ??= {};
+  baselines[m] ??= synthFromOld({ ...FALLBACK, osc2Detune: 0, osc2Wave: 'sawtooth', osc2Shape: 50, osc2Timbre: 0, osc2Lpg: 'combo', osc2Cutoff: 2400, osc2Resonance: 1 }, m);
+  return baselines[m];
+}
+
+/** The old names of the things notes could be sent to, as synths. */
+const TARGET_FROM = { arp: 's1', osc1: 's1', osc2: 's2', chord: 's3' };
+export const targetFromOld = (v) => TARGET_FROM[v] || v;
+const SEND_SRC = { 1: 'Arp', 2: 'Arp', 3: 'Chords', 4: null };
+const MOD_DEST_FROM = { cutoff: 'syn1', osc2Cutoff: 'syn2', prodCutoff: 'syn2', chordCutoff: 'syn3' };
+
+/**
+ * Bring settings saved before the synth modules up to date, in place: the four synths from the
+ * old voices, their sends from the Arp's and Chords', and the old targets renamed. Returns
+ * whether anything changed (false when they're already synth-module settings).
+ */
+export function migrateSynths(o) {
+  if (o.s1Engine !== undefined) return false;
+  for (const m of SYNTHS) Object.assign(o, synthFromOld(o, m));
+  for (const fx of ['delay', 'reverb', 'harm']) {
+    for (const m of SYNTHS) {
+      const src = SEND_SRC[m];
+      o[`${fx}SendSyn${m}`] = src ? o[`${fx}Send${src}`] ?? 0 : 0;
+      o[`${fx}PreSyn${m}`] = src ? !!o[`${fx}Pre${src}`] : false;
+    }
+  }
+  o.arpSynth ??= 1;
+  o.line2Synth ??= 2;
+  o.chordSynth ??= 3;
+  if (o.mmTarget) o.mmTarget = targetFromOld(o.mmTarget);
+  if (o.imgNotesTo) o.imgNotesTo = targetFromOld(o.imgNotesTo);
+  for (const k of [1, 2]) if (MOD_DEST_FROM[o[`imgMod${k}Dest`]]) o[`imgMod${k}Dest`] = MOD_DEST_FROM[o[`imgMod${k}Dest`]];
+  if (o.scoreVoices && typeof o.scoreVoices === 'object') {
+    for (const id of Object.keys(o.scoreVoices)) if (Array.isArray(o.scoreVoices[id])) o.scoreVoices[id] = o.scoreVoices[id].map(targetFromOld);
+  }
+  if (Array.isArray(o.sungLines)) for (const l of o.sungLines) if (l && l.voice) l.voice = targetFromOld(l.voice);
+  // Sections A–D kept the old voices' sounds: each becomes that synth's section.
+  if (o.sectionStore && typeof o.sectionStore === 'object') {
+    for (const [old, m] of [['osc1', 1], ['osc2', 2]]) {
+      const store = o.sectionStore[old];
+      if (!store || typeof store !== 'object') continue;
+      const next = o.sectionStore[`syn${m}`] && typeof o.sectionStore[`syn${m}`] === 'object' ? o.sectionStore[`syn${m}`] : {};
+      for (const [slot, data] of Object.entries(store)) {
+        if (data && typeof data === 'object' && !next[slot]) next[slot] = synthFromOld({ ...o, ...data }, m);
+      }
+      o.sectionStore[`syn${m}`] = next;
+    }
+    if (o.sectionSlot && typeof o.sectionSlot === 'object') {
+      if (o.sectionSlot.osc1 && !o.sectionSlot.syn1) o.sectionSlot.syn1 = o.sectionSlot.osc1;
+      if (o.sectionSlot.osc2 && !o.sectionSlot.syn2) o.sectionSlot.syn2 = o.sectionSlot.osc2;
+    }
+  }
+  return true;
+}
+
+/** A control's value shown (fmt from SYN_ROWS). */
+export function formatSyn(fmt, v) {
+  switch (fmt) {
+    case 'pct': return `${v}%`;
+    case 'ct': return `${v > 0 ? '+' : ''}${v} ct`;
+    case 'hz': return v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)} kHz` : `${Math.round(v)} Hz`;
+    case 'hz2': return `${Number(v).toFixed(2)} Hz`;
+    case 'ms': return v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(2)} s`;
+    case 'res': return Number(v).toFixed(1);
+    case 'shape': return v === 0 ? 'sine' : v === 100 ? 'wave' : `${v}%`;
+    case 'blend': return v === 0 ? 'Wave 1' : v === 100 ? 'Wave 2' : `${100 - v} / ${v}`;
+    case 'mix': return v === 0 ? 'Osc 1' : v === 100 ? 'Osc 2' : `${100 - v}/${v}`;
+    case 'st': return `${Math.round((v / 100) * 36)} st`;
+    case 'glide': return v ? `${v} ms` : 'off';
+    default: return String(v);
+  }
+}
+
+/** The Prodigy's settings (prodWave1 …) for synth `m`, as ProdigyVoice reads them. */
+export function prodigyOf(settings, m) {
+  const out = {};
+  for (const k of PROD_KEYS) out[k] = settings[synKey(m, cap(k))];
+  out.prodWave1 = Number(out.prodWave1);
+  out.prodWave2 = Number(out.prodWave2);
+  out.prodInterval = Number(out.prodInterval);
+  return out;
+}
+
+/** MIDI Learn mappings to the older voices' controls, moved to the synths' (by element id). */
+const MIDI_ID_FROM = {
+  wave: 'syn1-wave', cutoff: 'syn1-cutoff', 'arp-shape': 'syn1-shape', 'arp-timbre': 'syn1-timbre', 'arp-res': 'syn1-res', 'lpg-mode': 'syn1-lpg',
+  'arp-attack': 'syn1-attack', 'arp-release': 'syn1-release',
+  'osc2-wave': 'syn2-wave', 'osc2-shape': 'syn2-shape', 'osc2-timbre': 'syn2-timbre', 'osc2-lpg': 'syn2-lpg', 'osc2-cutoff': 'syn2-cutoff',
+  'osc2-res': 'syn2-res', 'osc2-attack': 'syn2-attack', 'osc2-release': 'syn2-release', 'osc2-detune': 'syn2-detune',
+  'bass-tone': 'syn2-basstone', 'bass-decay': 'syn2-bassdecay',
+  'chord-cutoff': 'syn3-acutoff', 'chord-res': 'syn3-ares', 'chord-blend': 'syn3-ablend', 'chord-detune2': 'syn3-adetune', 'chord-wave': 'syn3-awave1',
+  'chord-wave2': 'syn3-awave2', 'chord-width': 'syn3-awidth', 'chord-pwm-depth': 'syn3-apwm', 'chord-pwm-rate': 'syn3-apwmrate',
+  'chorus-mix': 'syn3-chorusmix', 'chorus-rate': 'syn3-chorusrate', 'chorus-depth': 'syn3-chorusdepth',
+  'fm-bright': 'syn3-fmbright', 'fm-bell': 'syn3-fmbell', 'fm-decay': 'syn3-fmdecay',
+  'ob-brass': 'syn3-obbrass', 'ob-swell': 'syn3-obswell', 'ob-detune': 'syn3-obdetune',
+  ...Object.fromEntries(PROD_KEYS.map((k) => [`prod-${k.slice(4).toLowerCase()}`, `syn2-${k.toLowerCase()}`])),
+  ...Object.fromEntries(['delay', 'reverb', 'harm'].flatMap((fx) => [[`${fx}-send-arp`, `${fx}-send-syn1`], [`${fx}-send-chords`, `${fx}-send-syn3`]])),
+};
+/** A MIDI Learn map ({'ch:cc': '#id' …}) with the older voices' controls renamed. */
+export function remapMidiMap(map) {
+  const out = {};
+  for (const [cc, key] of Object.entries(map || {})) {
+    const id = typeof key === 'string' && key.startsWith('#') ? key.slice(1) : null;
+    out[cc] = id && MIDI_ID_FROM[id] ? `#${MIDI_ID_FROM[id]}` : key;
+  }
+  return out;
+}

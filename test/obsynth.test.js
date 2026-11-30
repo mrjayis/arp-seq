@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { obCutoffs, obTimes, obDefaults } from '../src/obsynth.js';
+import { obCutoffs, obTimes, obDefaults, obStages, cutoffFromWarmth } from '../src/obsynth.js';
 
 test('the filter swells open from its base and settles between', () => {
   const c = obCutoffs(60, { brass: 0.55, warmth: 0.4, vel: 0.8 });
@@ -8,12 +8,32 @@ test('the filter swells open from its base and settles between', () => {
   assert.ok(c.base > 262, 'the base is above the fundamental, so the note is never choked');
 });
 
-test('Brass and velocity open it further; Warmth raises the base', () => {
+test('Env (Brass) and velocity open it further; Cutoff sets the base', () => {
   const mellow = obCutoffs(60, { brass: 0.1 });
   const bright = obCutoffs(60, { brass: 0.9 });
   assert.ok(bright.peak > mellow.peak * 2);
   assert.ok(obCutoffs(60, { vel: 1 }).peak > obCutoffs(60, { vel: 0.2 }).peak);
-  assert.ok(obCutoffs(60, { warmth: 1 }).base > obCutoffs(60, { warmth: 0 }).base);
+  assert.equal(Math.round(obCutoffs(60, { cutoff: 800 }).base), 800);
+  // Sustain: 0 settles back to the Cutoff, 1 stays at the top.
+  assert.equal(obCutoffs(60, { fsustain: 0 }).sustain, obCutoffs(60).base);
+  assert.equal(obCutoffs(60, { fsustain: 1 }).sustain, obCutoffs(60).peak);
+});
+
+test('Key track: none keeps the cutoff, full follows an octave per octave', () => {
+  assert.equal(obCutoffs(72, { track: 0 }).base, obCutoffs(60, { track: 0 }).base);
+  assert.ok(Math.abs(obCutoffs(72, { track: 1, cutoff: 500 }).base - 1000) < 1e-6);
+});
+
+test('2-pole is one gentle stage, 4-pole two with the resonance on the second', () => {
+  assert.equal(obStages(2, 0.15).length, 1);
+  assert.equal(obStages(4, 0.15).length, 2);
+  assert.ok(obStages(4, 1)[1] > obStages(4, 0)[1]);
+  assert.ok(obStages(2, 1)[0] > obStages(2, 0)[0]);
+});
+
+test('older Warmth becomes a Cutoff', () => {
+  assert.equal(cutoffFromWarmth(0.4), 559);
+  assert.ok(cutoffFromWarmth(1) > cutoffFromWarmth(0));
 });
 
 test('cutoffs track the keyboard and stay under Nyquist', () => {

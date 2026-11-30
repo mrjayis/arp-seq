@@ -103,6 +103,14 @@ export class ProdigyVoice {
     this.level.gain.setTargetAtTime(level, t, 0.01);
   }
 
+  /** Let a held note go at `time`: its contours close over the Release (`s`: the prod* settings). */
+  release(time, s) {
+    const t = Math.max(time, this.ctx.currentTime);
+    this.amp.gain.cancelScheduledValues(t);
+    this.amp.gain.setTargetAtTime(0, t, Math.max(0.001, s.prodRelease / 1000) / 3);
+    this.heldUntil = Math.min(this.heldUntil, t);
+  }
+
   /** Stop at once (Stop, or the sound changed). */
   silence(time = this.ctx.currentTime) {
     this.amp.gain.cancelScheduledValues(time);

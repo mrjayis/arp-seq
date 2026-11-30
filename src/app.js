@@ -8,37 +8,38 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=304';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=304';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=304';
-import { Midi } from './midi.js?v=304';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=304';
+} from './core.js?v=312';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=312';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=312';
+import { Midi } from './midi.js?v=312';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=312';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=304';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=304';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=304';
-import { obVoice, obDefaults } from './obsynth.js?v=304';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=304';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=304';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=304';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=304';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=304';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=304';
-import { Invention, parseSubject } from './invention.js?v=304';
-import { ColtraneSolo } from './coltrane.js?v=304';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=304';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=304';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=304';
+} from './percussion.js?v=312';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=312';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=312';
+import { obVoice, obDefaults } from './obsynth.js?v=312';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=312';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=312';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=312';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=312';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=312';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=312';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=312';
+import { Invention, parseSubject } from './invention.js?v=312';
+import { ColtraneSolo } from './coltrane.js?v=312';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=312';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=312';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=312';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=304';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=304';
+} from './breaks.js?v=312';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=312';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=304';
+} from './mono.js?v=312';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -135,7 +136,7 @@ const settings = {
   mmOn: false, mmMode: 'key', mmSpread: 4, mmMotion: 'free', mmPattern: 'chord', mmRate: '1/16', mmLen: '1/4', mmTarget: 'chord', mmMidiCh: 0, mmLow: 36, mmHold: false, // Harmony mouse
   sungLines: [], // lines sung in (Sing a line): {name, voice, bars, notes: [{beat, len, note, vel}]}, played as the 'Sung lines' piece
   singLatency: 0, // ms: how late singing arrives here (Calibrate: clap along); this device
-  singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true }, // Sing a line's choices
+  singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 's2', click: true }, // Sing a line's choices
   monoKbOctave: 2, // the mono panel's little keyboard starts at C of this octave
   breakOff: [], // slices switched off (shift-click): not played, not picked by Evolve/Randomize
   breakRollHold: true, // a roll keeps going until the next filled row (Polyend style); off = one step
@@ -292,6 +293,9 @@ const settings = {
   breakSensitivity: 50,
   chordMidiCh: -1,
 };
+// The four synth modules (Synth 1–4), set up from the voices' defaults above: Synth 1 the arp's
+// west-coast voice, Synth 2 line 2's, Synth 3 the chord synth's analog voice, Synth 4 OB Brass.
+migrateSynths(settings);
 
 // What every setting starts as, for scenes saved before a setting existed.
 const DEFAULTS = structuredClone(settings);
@@ -311,7 +315,11 @@ let pendingScene = null; // a recalled scene waiting for the next bar: {data, cu
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-  if (saved && typeof saved === 'object') Object.assign(settings, saved);
+  if (saved && typeof saved === 'object') {
+    Object.assign(settings, saved);
+    // Saved before the synth modules: the voices become Synth 1–4 (the defaults' synths go first).
+    if (saved.s1Engine === undefined) { for (const k of SYNTHS.flatMap(synthKeys)) delete settings[k]; migrateSynths(settings); }
+  }
 } catch { /* storage unavailable */ }
 // Oscillator 2's attack and release used to be oscillator 1's: start from those, so a saved
 // sound (or scene) keeps sounding the same.
@@ -363,7 +371,7 @@ function save(now = false) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(canonicalSettings())); } catch { /* ignore */ }
   };
   if (now) write();
-  else saveTimer = setTimeout(write, 200);
+  else saveTimer = setTimeout(() => { write(); renderSynthUsers(); }, 200); // (what plays on each synth may have changed)
 }
 // Don't lose a change made in the last moments before leaving or reloading.
 window.addEventListener('pagehide', () => save(true));
@@ -401,7 +409,11 @@ function repairProgression() {
 let ctx = null;
 let synth = null;
 let drums = null;
-let chorus = null; // chord layer effect
+const choruses = {}; // each synth module's chorus (its input is where the synth's voices play)
+const pwmLfos = {}; // each synth module's PWM LFO
+const prodigies = {}; // each synth module's Prodigy voice (once its worklet has loaded)
+/** Where synth `m`'s voices play: into its chorus (dry when its Mix is 0). */
+const synOut = (m) => choruses[m].input;
 // Each source plays into its own bus; the buses feed the mix and the effect sends.
 const buses = {};
 const sends = { delay: {}, reverb: {}, harm: {} }; // each send: {pre, post} gains (one is used)
@@ -416,7 +428,6 @@ const throwIn = {}; // the tracker's FX throws, per effect: gated with the break
 const trackPlayers = []; // Tracks 2–4 of the breakbeat tracker: one channel each
 let harmOut = null;
 let harmNode = null;
-let prodigy = null; // oscillator 2's Prodigy voice (once its worklet has loaded)
 let delayFx = null;
 let ctxStable = false; // whether the audio was started with the bigger (steadier) buffer
 let outRouter = null; // separate outputs: {merger, gains: Map key -> gain} while split (see applyOutputRouting)
@@ -436,22 +447,27 @@ function ensureAudio() {
     // Each section: its solo gate (buses[x]) → its fader (the section's Level) → the mix.
     // Effect sends tap either after the fader (post) or, with Pre-fader on, before it
     // (after the solo gate, so soloing still works).
-    for (const k of ['arp', 'chords', 'bass', 'perc', 'break']) {
+    for (const k of [...SYNTHS.map((m) => `s${m}`), 'bass', 'perc', 'break']) {
       buses[k] = ctx.createGain();
       faders[k] = ctx.createGain();
     }
     buses.drums = ctx.createGain(); // percussion + break after their faders, to the mix
-    for (const [k, parent] of Object.entries({ osc1: 'arp', osc2: 'arp', chordsOwn: 'chords' })) {
-      gates[k] = ctx.createGain();
-      gates[k].connect(buses[parent]);
+    // Each synth module: its voices → its chorus → its solo gate (buses.sN) → its fader → the mix.
+    // Each has its own PWM LFO (for its Analog engine's Square waves).
+    for (const m of SYNTHS) {
+      choruses[m] = new Chorus(ctx, buses[`s${m}`]);
+      const lfo = ctx.createOscillator();
+      lfo.type = 'triangle';
+      lfo.start();
+      pwmLfos[m] = lfo;
+      buses[`s${m}`].connect(faders[`s${m}`]).connect(synth.master);
     }
+    SYNTHS.forEach(applySynthFx);
     // The Image synth: its own way to the mix (after its Level, gated by its Solo), with a
     // tap before its Level for pre-fader sends (gated the same way).
     gates.image = ctx.createGain();
     gates.image.connect(synth.master);
     gates.imagePre = ctx.createGain();
-    buses.arp.connect(faders.arp).connect(synth.master);
-    buses.chords.connect(faders.chords).connect(synth.master);
     buses.bass.connect(faders.bass).connect(synth.master);
     buses.perc.connect(faders.perc).connect(buses.drums);
     buses.break.connect(faders.break).connect(buses.drums);
@@ -463,8 +479,8 @@ function ensureAudio() {
     buses.drums.connect(drumsVolume).connect(synth.out);
     const taps = {
       // ("drums" is the percussion; the breakbeat has sends of its own)
-      post: { arp: faders.arp, chords: faders.chords, bass: faders.bass, drums: faders.perc, break: faders.break, image: gates.image },
-      pre: { arp: buses.arp, chords: buses.chords, bass: buses.bass, drums: buses.perc, break: buses.break, image: gates.imagePre },
+      post: { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, faders[`s${m}`]])), bass: faders.bass, drums: faders.perc, break: faders.break, image: gates.image },
+      pre: { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, buses[`s${m}`]])), bass: buses.bass, drums: buses.perc, break: buses.break, image: gates.imagePre },
     };
     applyFaders();
     delayFx = new Delay(ctx, synth.master);
@@ -474,7 +490,7 @@ function ensureAudio() {
     harmOut = ctx.createGain();
     harmOut.connect(synth.master);
     for (const [fx, input] of [['delay', delayFx.input], ['reverb', reverbFx.input], ['harm', harmIn]]) {
-      for (const src of ['arp', 'chords', 'drums', 'break', 'bass', 'image']) {
+      for (const src of Object.keys(SEND_SOURCES)) {
         const pre = ctx.createGain();
         const post = ctx.createGain();
         pre.gain.value = 0;
@@ -486,13 +502,13 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=304', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=312', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=304', import.meta.url)).then(() => {
-      prodigy = new ProdigyVoice(ctx, gates.osc2);
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=312', import.meta.url)).then(() => {
+      for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
     applySolo(true);
@@ -508,11 +524,6 @@ function ensureAudio() {
     parked.player.setLevel((editBreak === 1 ? b2Setting : b1Setting)('breakTrack1Level') / 100);
     if (parked.buffer) parked.player.setBuffer(parked.buffer);
     decodeAllSamples();
-    chorus = new Chorus(ctx, gates.chordsOwn);
-    applyChorusMix();
-    chorus.setRate(settings.chordChorusRate);
-    chorus.setDepth(settings.chordChorusDepth / 100);
-    synth.setPwmRate(settings.chordPwmRate);
     drums.setLevel(1); // its Level is the percussion fader
     if (settings.imgOn) queueMicrotask(applyImage); // the Image synth, if it was left on
   }
@@ -558,48 +569,126 @@ let imgModNow = {};
 const modCutoff = (dest, hz) => (imgModNow[dest] ? Math.min(18000, Math.max(20, hz * 2 ** (imgModNow[dest] * 4))) : hz);
 /** An amount (0..max) moved by it. */
 const modAmount = (dest, v, max) => (imgModNow[dest] ? Math.min(max, Math.max(0, v + imgModNow[dest] * max)) : v);
-/** The settings the Prodigy plays from, with its cutoff modulated. */
-const prodSettings = () => (imgModNow.prodCutoff ? { ...settings, prodCutoff: modCutoff('prodCutoff', settings.prodCutoff) } : settings);
-
-function westVoice(n) {
-  if (n === 2) {
-    return {
-      mono: 'osc2',
-      wave: settings.osc2Wave,
-      cutoff: modCutoff('osc2Cutoff', settings.osc2SyncCutoff ? settings.cutoff : settings.osc2Cutoff),
-      shape: settings.osc2Shape / 100,
-      timbre: settings.osc2Timbre / 100,
-      lpg: settings.osc2Lpg,
-      resonance: settings.osc2Resonance,
-      detune: pure() ? 0 : settings.osc2Detune,
-      level: settings.osc2Level / 100, // (the Arpeggiator Level is the arp fader)
-      attack: settings.osc2Attack / 1000,
-      release: settings.osc2Release / 1000,
-    };
-  }
+// ---- The synth modules (Synth 1–4): every source plays its notes through these.
+const sv = (m, k) => settings[synKey(m, k)];
+const synEngine = (m) => sv(m, 'Engine');
+/** Synth m's west-coast voice settings (its Cutoff moved by the Image synth's modulation). */
+function westParams(m) {
   return {
-    attack: settings.arpAttack / 1000,
-    release: settings.arpRelease / 1000,
-    mono: 'osc1',
-    wave: settings.wave,
-    cutoff: modCutoff('cutoff', settings.cutoff),
-    shape: settings.arpShape / 100,
-    timbre: settings.arpTimbre / 100,
-    lpg: settings.lpgMode,
-    resonance: settings.arpResonance,
-    level: settings.osc1Level / 100, // (the Arpeggiator Level is the arp fader)
+    wave: sv(m, 'Wave'), cutoff: modCutoff(`syn${m}`, sv(m, 'Cutoff')), shape: sv(m, 'Shape') / 100, timbre: sv(m, 'Timbre') / 100,
+    lpg: sv(m, 'Lpg'), resonance: sv(m, 'Res'), detune: pure() ? 0 : sv(m, 'Detune'), attack: sv(m, 'Attack') / 1000, release: sv(m, 'Release') / 1000,
+  };
+}
+/** Synth m's Analog poly oscillators (two waves blended, PWM from its own LFO). */
+function analogLayers(m) {
+  const [g1, g2] = blendGains(sv(m, 'ABlend') / 100);
+  const pulse = { ...pulseOffsets(sv(m, 'AWidth'), sv(m, 'APwm')), lfo: pwmLfos[m] };
+  return [
+    { wave: sv(m, 'AWave1'), gain: g1, detune: 0, pulse },
+    { wave: sv(m, 'AWave2'), gain: g2, detune: pure() ? 0 : sv(m, 'ADetune'), pulse },
+  ];
+}
+const analogFilter = (m) => ({ cutoff: modCutoff(`syn${m}`, sv(m, 'ACutoff')), resonance: sv(m, 'ARes') });
+/** Synth m's FM sound (E.Piano or Pad). */
+const fmOpts = (m) => ({
+  kind: synEngine(m) === 'ep' ? 'ep' : 'pad', level: 1, bright: sv(m, 'FmBright') / 100, bell: sv(m, 'FmBell') / 100,
+  decay: sv(m, 'FmDecay') / 1000, spread: pure() ? 0 : 1,
+});
+/** Synth m's OB Brass. */
+const obOpts = (m) => ({
+  brass: sv(m, 'ObBrass') / 100, detune: sv(m, 'ObDetune'), swell: sv(m, 'ObSwell') / 1000, release: sv(m, 'ObRelease') / 1000,
+  cutoff: modCutoff(`syn${m}`, sv(m, 'ObCutoff')), res: sv(m, 'ObRes') / 100, poles: Number(sv(m, 'ObPoles')), track: sv(m, 'ObTrack') / 100,
+  fdecay: sv(m, 'ObFDecay') / 1000, fsustain: sv(m, 'ObFSustain') / 100, spread: pure() ? 0 : 1,
+});
+/** Synth m's Prodigy settings, as the voice reads them (its cutoff modulated). */
+function prodOf(m) {
+  const p = prodigyOf(settings, m);
+  if (imgModNow[`syn${m}`]) p.prodCutoff = modCutoff(`syn${m}`, p.prodCutoff);
+  return p;
+}
+/** What plays on synth m (for its window), by the source settings. */
+const synthOf = (v) => (typeof v === 'string' && /^s[1-4]$/.test(v) ? Number(v[1]) : Number(v) || 0);
+
+/**
+ * Play a struck note on synth `m`, `len` seconds long, in its engine. opts: level 0..1 (the
+ * source's own), mono (a line's name: on a one-line engine its next note cuts this one), press
+ * (aftertouch 0..1: brighter), mod (line 2 modulating a west-coast line 1), ring (an upright bass
+ * rings on to its Decay, as a bassist's legato).
+ */
+function synPlay(m, note, velocity, time, len, { level = 1, mono = null, press = 0, mod = null, ring = false } = {}) {
+  if (!synth || !settings.synthOn || !choruses[m]) return;
+  const out = synOut(m);
+  const e = synEngine(m);
+  const hitVel = press ? Math.min(127, Math.round(velocity * (1 + 0.35 * press))) : velocity;
+  const open = (hz) => Math.min(16000, hz * Math.pow(2, 2 * press));
+  if (e === 'analog') {
+    const f = analogFilter(m);
+    trackHit(synth.play(note, hitVel, time, len, { ...f, cutoff: open(f.cutoff), layers: analogLayers(m), level, out }), press, m);
+  } else if (e === 'ep' || e === 'fmpad') {
+    // Struck at the hit, damped at the end of the gate (the pad swells in faster here).
+    const v = synth.fmVoice(note, hitVel, time, { ...fmOpts(m), level, out, ...(e === 'fmpad' ? { attack: Math.min(0.15, len / 2), release: 0.5 } : {}) });
+    if (press) v.pressure(press, time);
+    v.release(time + len);
+  } else if (e === 'ob') {
+    const v = obVoice(ctx, synth.voices, note, velocity, time, { ...obOpts(m), out, level });
+    if (press) v.pressure(press, time);
+    v.release(time + len);
+  } else if (e === 'bass') {
+    synth.playBass(note, velocity, time, ring ? Math.max(len, sv(m, 'BassDecay') / 1000) : Math.max(len, 0.05), {
+      level, out, mono, tone: Math.min(1, sv(m, 'BassTone') / 100 + press * 0.5), decay: sv(m, 'BassDecay') / 1000,
+    });
+  } else if (e === 'prodigy' && prodigies[m]) {
+    prodigies[m].play(note, velocity, time, Math.max(len, 0.05), prodOf(m), level);
+  } else {
+    // West-coast (and a Prodigy before its worklet has loaded).
+    const w = westParams(m);
+    synth.playWest(note, velocity, time, len, { ...w, cutoff: open(w.cutoff), level, mono, mod: e === 'west' ? mod : null, out });
+  }
+}
+
+/**
+ * Hold a note on synth `m` until it's let go (a pad, MIDI in): {release(t), follow(semitones,
+ * scale, t, glide), pressure?(p, t)}. On a one-line engine (west-coast, upright bass, Prodigy) a
+ * new held note takes over from the last, and a note lasts at most 8 s.
+ */
+function synHold(m, note, velocity, time, { attack = null, release = null, level = 1 } = {}) {
+  const out = synOut(m);
+  const e = synEngine(m);
+  if (e === 'analog') {
+    return synth.padVoice(note, velocity, time, { ...analogFilter(m), layers: analogLayers(m), level, out, attack: attack ?? 0.008, release: release ?? 0.35 });
+  }
+  if (e === 'ep' || e === 'fmpad') {
+    return synth.fmVoice(note, velocity, time, { ...fmOpts(m), level, out, ...(attack != null ? { attack } : {}), ...(release != null ? { release } : {}) });
+  }
+  if (e === 'ob') return obVoice(ctx, synth.voices, note, velocity, time, { ...obOpts(m), out, level, attack, release: release ?? sv(m, 'ObRelease') / 1000 });
+  const line = `held${m}`;
+  const LONG = 8;
+  if (e === 'prodigy' && prodigies[m]) {
+    const p = prodigies[m];
+    const s = prodOf(m);
+    p.play(note, velocity, time, LONG, s, level);
+    const mine = p.heldUntil;
+    return { release: (t) => { if (p.heldUntil === mine) p.release(Math.max(t, ctx.currentTime), s); }, follow() {}, pressure() {} };
+  }
+  synPlay(m, note, velocity, time, LONG, { level, mono: line });
+  const voice = synth.monoLines.get(line);
+  return {
+    release: (t) => { if (synth.monoLines.get(line) === voice) voice?.cut(Math.max(t, ctx.currentTime) + 0.02); },
+    follow() {}, pressure() {},
   };
 }
 
-/** Oscillator 2 modulating oscillator 1 at `modNote` (oscillator 2's pitch), or null. */
+/** Line 2 modulating line 1 (a west-coast synth) at `modNote` (line 2's pitch), or null. */
 function modSpec(modNote) {
   if (settings.osc2Mod === 'off' || settings.osc2ModDepth <= 0) return null;
+  const m2 = settings.line2Synth;
+  const west = synEngine(m2) === 'west';
   return {
     type: settings.osc2Mod,
     depth: settings.osc2ModDepth / 100,
     note: tuned(modNote), // in tune with the carrier, so AM/FM ratios stay pure
-    detune: pure() ? 0 : settings.osc2Detune,
-    wave: settings.osc2Wave,
+    detune: west && !pure() ? sv(m2, 'Detune') : 0,
+    wave: west ? sv(m2, 'Wave') : 'sawtooth',
   };
 }
 
@@ -710,7 +799,7 @@ const pure = () => settings.tuning !== 'equal' && settings.tuningPure;
 /** Apply Pure to what's set up once rather than per note (the chorus and the mono vibrato). */
 function applyPure() {
   renderPure();
-  applyChorusMix();
+  SYNTHS.forEach(applySynthFx);
   applyMono();
 }
 function renderPure() {
@@ -722,27 +811,21 @@ function renderPure() {
 function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   const on = toPerfMs(time);
   const off = toPerfMs(time + gateLen);
-  // Aftertouch on the key this note comes from: brighter (the low-pass gate opens further).
-  const bright = (v) => ({ ...v, cutoff: Math.min(16000, v.cutoff * Math.pow(2, 2 * press)) });
-  if (settings.synthOn && synth) {
-    if (settings.osc1Sound === 'ob') arpOb(1, tuned(note), velocity, time, gateLen, press);
-    else synth.playWest(tuned(note), velocity, time, gateLen, { ...bright(westVoice(1)), mod: modSpec(modNote), out: gates.osc1 });
+  // Arr has the arpeggiator out for now: it keeps its place, silently (MIDI too).
+  const out = arrMuted.has('arp');
+  // Line 1 on its synth (aftertouch on the key this note comes from: brighter); line 2 on its own.
+  if (!out) {
+    synPlay(settings.arpSynth, tuned(note), velocity, time, gateLen, {
+      level: (settings.arpLevel / 100) * (settings.osc1Level / 100), mono: 'osc1', press, mod: modSpec(modNote),
+    });
+    midi.noteOn(note, velocity, on);
+    midi.noteOff(note, off);
   }
-  midi.noteOn(note, velocity, on);
-  midi.noteOff(note, off);
-  if (note2 === null) return;
-  if (settings.synthOn && synth && settings.osc2Level > 0) {
-    if (settings.osc2Sound === 'prodigy' && prodigy) {
-      prodigy.play(tuned(note2), velocity, time, gateLen, prodSettings(), settings.osc2Level / 100);
-    } else if (settings.osc2Sound === 'ob') {
-      arpOb(2, tuned(note2), velocity, time, gateLen, press);
-    } else if (settings.osc2Sound === 'bass') {
-      // Upright bass: each note rings on until the next one (a bassist's legato), gate or not.
-      synth.playBass(tuned(note2), velocity, time, Math.max(gateLen, settings.bassDecay / 1000), {
-        level: settings.osc2Level / 100, out: gates.osc2, mono: 'osc2',
-        tone: Math.min(1, settings.bassTone / 100 + press * 0.5), decay: settings.bassDecay / 1000,
-      });
-    } else synth.playWest(tuned(note2), velocity, time, gateLen, { ...bright(westVoice(2)), out: gates.osc2 });
+  if (note2 === null || out) return;
+  if (settings.osc2Level > 0) {
+    synPlay(settings.line2Synth, tuned(note2), velocity, time, gateLen, {
+      level: (settings.arpLevel / 100) * (settings.osc2Level / 100), mono: 'osc2', press, ring: true,
+    });
   }
   if (settings.osc2MidiCh >= 0) {
     midi.noteOn(note2, velocity, on, settings.osc2MidiCh);
@@ -940,30 +1023,13 @@ function bassPulse(time, pulse, pulseDuration) {
   }
 }
 
-/** An arp voice (1 or 2) as OB Brass: a polyphonic brass voice per note, released at the end of its gate. */
-function arpOb(n, note, velocity, time, len, press = 0) {
-  const k = (name) => settings[`osc${n}Ob${name}`];
-  const v = obVoice(ctx, synth.voices, note, velocity, time, {
-    out: n === 1 ? gates.osc1 : gates.osc2, level: (settings[`osc${n}Level`] / 100) * 1.4, brass: k('Brass') / 100, warmth: k('Warmth') / 100,
-    detune: k('Detune'), swell: k('Swell') / 1000, release: k('Release') / 1000, spread: pure() ? 0 : 1,
-  });
-  if (press) v.pressure(press, time);
-  v.release(time + len);
-}
-
+/** Line 2's bass line (and anything else asking for line 2's synth): a note on line 2's synth. */
 function playBassNote(note, velocity, time, len) {
-  if (note < 0 || note > 127) return;
-  if (settings.synthOn && synth && settings.osc2Level > 0) {
-    if (settings.osc2Sound === 'prodigy' && prodigy) {
-      prodigy.play(tuned(note), velocity, time, Math.max(len, 0.05), prodSettings(), settings.osc2Level / 100);
-    } else if (settings.osc2Sound === 'ob') {
-      arpOb(2, tuned(note), velocity, time, Math.max(len, 0.05));
-    } else if (settings.osc2Sound === 'bass') {
-      synth.playBass(tuned(note), velocity, time, Math.max(len, 0.05), {
-        level: settings.osc2Level / 100, out: gates.osc2, mono: 'osc2',
-        tone: settings.bassTone / 100, decay: settings.bassDecay / 1000,
-      });
-    } else synth.playWest(tuned(note), velocity, time, len, { ...westVoice(2), out: gates.osc2 });
+  if (note < 0 || note > 127 || arrMuted.has('arp')) return;
+  if (settings.osc2Level > 0) {
+    synPlay(settings.line2Synth, tuned(note), velocity, time, Math.max(len, 0.05), {
+      level: (settings.arpLevel / 100) * (settings.osc2Level / 100), mono: 'osc2',
+    });
   }
   if (settings.osc2MidiCh >= 0) {
     midi.noteOn(note, velocity, toPerfMs(time), settings.osc2MidiCh);
@@ -996,42 +1062,11 @@ function retuneArp(time) {
 // compares what should sound with what does: new notes swell in, old ones fade.
 const padVoices = new Map(); // key ('n:60', 'sub:36') -> voice handle
 
-function chordLayers() {
-  const [g1, g2] = blendGains(settings.chordBlend / 100);
-  const pulse = pulseOffsets(settings.chordPulseWidth, settings.chordPwmDepth);
-  return [
-    { wave: settings.chordWave, gain: g1, detune: 0, pulse },
-    { wave: settings.chordWave2, gain: g2, detune: pure() ? 0 : settings.chordDetune2, pulse },
-  ];
-}
-
-/** The FM chord sound's options (E.Piano or Pad), from the FM row. */
-function fmOptions() {
-  return {
-    kind: settings.chordSound === 'ep' ? 'ep' : 'pad',
-    level: 1, // (the chord Level is the chord fader)
-    bright: settings.fmBright / 100,
-    bell: settings.fmBell / 100,
-    decay: settings.fmDecay / 1000,
-    spread: pure() ? 0 : 1,
-  };
-}
-
-/**
- * A chord-synth voice in the chosen non-analog Sound: FM (E.Piano, Pad) or OB Brass.
- * opts: out, and optionally attack / release (s) for a pad's swell and fade.
- */
-function altVoice(note, velocity, time, { attack, release, out = chorus.input } = {}) {
-  if (settings.chordSound === 'ob') {
-    return obVoice(ctx, synth.voices, note, velocity, time, {
-      out, level: 1, brass: settings.obBrass / 100, warmth: settings.obWarmth / 100, detune: settings.obDetune,
-      swell: settings.obSwell / 1000, attack: attack ?? null, release: release ?? 0.35, spread: pure() ? 0 : 1,
-    });
-  }
-  return synth.fmVoice(note, velocity, time, {
-    ...fmOptions(), out, ...(attack != null ? { attack } : {}), ...(release != null ? { release } : {}),
-  });
-}
+/** The chords' synth, and its sub (dark, under it, kept out of its chorus so the bass stays tight). */
+const chordSyn = () => settings.chordSynth;
+const subFilter = () => ({ cutoff: synEngine(chordSyn()) === 'analog' ? analogFilter(chordSyn()).cutoff : 1800, resonance: 1 });
+/** Chords heard at all: their Level, and their synth's (or a pre-fader send taking it). */
+const chordsAudible = () => settings.chordLevel > 0 && audible(`s${chordSyn()}`) && !arrMuted.has('chords');
 
 function releasePads(time) {
   for (const v of padVoices.values()) v.release(time);
@@ -1039,23 +1074,21 @@ function releasePads(time) {
 }
 
 function updatePad(time) {
-  if (!synth || !settings.synthOn || !settings.chordOn || settings.chordMode !== 'pad' || !audible('chords')) {
+  if (!synth || !settings.synthOn || !settings.chordOn || settings.chordMode !== 'pad' || !chordsAudible()) {
     if (padVoices.size) releasePads(time);
     return;
   }
   // Notes are keyed by the chord as held; following the sequencer slides them (padFollow).
   const notes = chordVoicing(engine.notes, { octave: settings.chordOctave });
-  const want = new Map(notes.map((n) => [`n:${settings.chordSound}:${n.note}`, n]));
+  const m = chordSyn();
+  const want = new Map(notes.map((n) => [`n:${m}:${synEngine(m)}:${n.note}`, n]));
   if (settings.chordSub !== 'off' && notes.length && notes[0].note >= 12) {
     want.set(`sub:${notes[0].note - 12}`, { note: notes[0].note - 12, velocity: notes[0].velocity, sub: true });
   }
   for (const [key, v] of padVoices) {
     if (!want.has(key)) { v.release(time); padVoices.delete(key); }
   }
-  const common = {
-    cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
-    attack: settings.padAttack / 1000, release: settings.padRelease / 1000,
-  };
+  const common = { attack: settings.padAttack / 1000, release: settings.padRelease / 1000 };
   const root = chordRoot();
   if (root !== padRoot && padVoices.size) { padRoot = root; padFollow(time, 0.04); } // the harmony moved: retune what's held
   padRoot = root;
@@ -1063,14 +1096,11 @@ function updatePad(time) {
     if (padVoices.has(key)) continue;
     const voice = n.sub
       ? synth.padVoice(n.note, n.velocity, time, {
-        ...common, wave: settings.chordSub, out: gates.chordsOwn,
-        level: (settings.chordSubLevel / 100) * 1.4,
+        ...common, ...subFilter(), wave: settings.chordSub, out: buses[`s${m}`],
+        level: (settings.chordLevel / 100) * (settings.chordSubLevel / 100) * 1.4,
       })
-      : settings.chordSound !== 'analog'
-        ? altVoice(n.note, n.velocity, time, { attack: common.attack, release: common.release })
-        : synth.padVoice(n.note, n.velocity, time, {
-          ...common, layers: chordLayers(), level: 1, out: chorus.input,
-        });
+      : synHold(m, n.note, n.velocity, time, { ...common, level: settings.chordLevel / 100 });
+    voice.m = m;
     // A note joining mid-sequence starts where the others are (and in tune with the chord).
     voice.note = n.note;
     voice.sub = !!n.sub;
@@ -1153,14 +1183,9 @@ function playChord(step) {
     : [];
   const on = toPerfMs(step.time);
   const off = toPerfMs(step.time + gateLen);
-  const [g1, g2] = blendGains(settings.chordBlend / 100);
-  const pulse = pulseOffsets(settings.chordPulseWidth, settings.chordPwmDepth);
-  const layers = [
-    { wave: settings.chordWave, gain: g1, detune: 0, pulse },
-    { wave: settings.chordWave2, gain: g2, detune: pure() ? 0 : settings.chordDetune2, pulse },
-  ];
-  const filterOpts = { cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance };
-  const sound = settings.synthOn && synth && audible('chords');
+  const m = chordSyn();
+  const level = settings.chordLevel / 100;
+  const sound = settings.synthOn && synth && chordsAudible();
   const sendMidi = (note, velocity) => {
     if (settings.chordMidiCh < 0) return;
     midi.noteOn(note, velocity, on, settings.chordMidiCh);
@@ -1174,32 +1199,21 @@ function playChord(step) {
     const midiNote = n0;
     // Poly aftertouch on the key this chord note comes from: brighter and a little louder.
     const press = chordPressure(n0);
-    const hitVel = press ? Math.min(127, Math.round(velocity * (1 + 0.35 * press))) : velocity;
-    if (sound && settings.chordSound !== 'analog') {
-      // FM: struck at the hit, damped at the end of the gate (the pad swells in faster here).
-      const v = altVoice(note, hitVel, step.time, settings.chordSound === 'fmpad' ? { attack: Math.min(0.15, gateLen / 2), release: 0.5 } : {});
-      if (press) v.pressure(press, step.time);
-      v.release(step.time + gateLen);
-    } else if (sound) {
-      trackHit(synth.play(note, hitVel, step.time, gateLen, {
-        ...filterOpts, cutoff: Math.min(16000, filterOpts.cutoff * Math.pow(2, 2 * press)),
-        layers, level: 1, out: chorus.input,
-      }), press);
-    }
-    sendMidi(midiNote, velocity);
+    if (sound) synPlay(m, note, velocity, step.time, gateLen, { level, press });
+    if (!arrMuted.has('chords')) sendMidi(midiNote, velocity);
   }
   // Sub: one octave under the lowest chord note, kept out of the chorus so the bass stays tight.
   const sub = settings.chordSub !== 'off' && notes.length && notes[0].note >= 12 ? notes[0] : null;
   if (sub) {
     if (sound && settings.chordSubLevel > 0) {
       synth.play(tuned(sub.note - 12, root), sub.velocity, step.time, gateLen, {
-        ...filterOpts,
+        ...subFilter(),
         wave: settings.chordSub,
-        out: gates.chordsOwn,
-        level: (settings.chordSubLevel / 100) * 1.4,
+        out: buses[`s${m}`],
+        level: level * (settings.chordSubLevel / 100) * 1.4,
       });
     }
-    sendMidi(sub.note - 12, sub.velocity);
+    if (!arrMuted.has('chords')) sendMidi(sub.note - 12, sub.velocity);
   }
   uiEvents.push({ kind: 'chord', time: step.time, off: step.time + gateLen, rhythmPos, notes });
 }
@@ -1527,28 +1541,29 @@ const arpPressure = new Map(); // held key -> aftertouch amount (Arp channel)
 let arpChannelPressure = 0;
 /** Aftertouch for an arp note: its own key's pressure (any octave of it), else channel pressure. */
 // ---- chord synth filter turned while notes are held
-const chordHits = []; // analog rhythm hits still sounding: {voice, press}
-function trackHit(voice, press = 0) {
+const chordHits = []; // analog notes still sounding: {voice, press, m}
+function trackHit(voice, press = 0, m = 0) {
   if (!voice) return;
   const now = ctx.currentTime;
   while (chordHits.length && chordHits[0].voice.end <= now) chordHits.shift();
-  chordHits.push({ voice, press });
+  chordHits.push({ voice, press, m });
 }
 
-/** Cutoff, Resonance or Brightness moved: everything the chord synth is holding follows. */
-function applyChordFilter() {
+/** Synth m's Cutoff, Resonance or Brightness moved: the notes it's holding (or still ringing) follow. */
+function applySynFilter(m) {
   if (!ctx) return;
   const t = ctx.currentTime;
-  const q = settings.chordResonance;
-  const bright = settings.fmBright / 100;
+  const { cutoff, resonance } = analogFilter(m);
+  const bright = sv(m, 'FmBright') / 100;
   const each = (v, press = 0) => {
-    v?.setFilter?.(Math.min(16000, settings.chordCutoff * Math.pow(2, 2 * press)), q, t);
-    v?.setBright?.(bright, t);
+    if (!v || v.m !== m || v.sub) return;
+    v.setFilter?.(Math.min(16000, cutoff * Math.pow(2, 2 * press)), resonance, t);
+    v.setBright?.(bright, t);
   };
   for (const v of padVoices.values()) each(v); // pad (aftertouch stays on top, through the filter's detune)
   for (const v of liveChord.values()) each(v); // chords played on the chord synth's channel
   while (chordHits.length && chordHits[0].voice.end <= t) chordHits.shift();
-  for (const h of chordHits) each(h.voice, h.press); // rhythm hits still ringing
+  for (const h of chordHits) if (h.m === m) { h.voice.m = m; each(h.voice, h.press); } // notes still ringing
 }
 
 /** Aftertouch for a chord-layer note: the pressure on the key it comes from (the chord's Octave undone). */
@@ -1574,12 +1589,9 @@ const MIDI_IN_MODULES = [
       if (!synth || !settings.synthOn) return;
       liveChord.get(note)?.release(t);
       liveChord.set(note, null); // in the chord before it's tuned, so it tunes with the rest
-      const voice = settings.chordSound !== 'analog'
-        ? altVoice(tuned(note), vel, t)
-        : synth.padVoice(tuned(note), vel, t, {
-          layers: chordLayers(), cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
-          level: 1, out: chorus.input, attack: 0.008, release: 0.35,
-        });
+      // On the chords' synth, at the chords' Level.
+      const voice = synHold(chordSyn(), tuned(note), vel, t, { level: settings.chordLevel / 100 });
+      voice.m = chordSyn();
       liveChord.set(note, voice);
     },
     off(note) {
@@ -1873,18 +1885,18 @@ async function applyAudioOut() {
 // 9–10 Break, 11–12 Delay, 13–14 Reverb, 15–16 Harmonizer (and the Image synth). With fewer channels the last
 // pair takes all the rest. The Volume sets every pair; the master compressor is skipped.
 const OUT_PAIRS = [
-  ['arp', 'Arp'], ['chords', 'Chords'], ['bass', 'Mono'], ['perc', 'Percussion'], ['break', 'Break'],
+  ...SYNTHS.map((m) => [`s${m}`, `Synth ${m}`]), ['bass', 'Mono'], ['perc', 'Percussion'], ['break', 'Break'],
   ['delay', 'Delay'], ['reverb', 'Reverb'], ['harm', 'Harmonizer'], ['image', 'Image synth'],
 ];
 const outSource = (key) => ({
-  arp: faders.arp, chords: faders.chords, bass: faders.bass, perc: faders.perc, break: faders.break,
+  ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, faders[`s${m}`]])), bass: faders.bass, perc: faders.perc, break: faders.break,
   delay: delayFx?.out, reverb: reverbFx?.out, harm: harmOut, image: gates.image,
 }[key]);
 const mixTarget = (key) => (key === 'perc' || key === 'break' ? buses.drums : synth.master);
 
 function applyOutputRouting() {
   const map = $('audio-split-map');
-  if (!ctx || !faders.arp || !delayFx) { map.hidden = settings.outputMode !== 'split'; map.textContent = settings.outputMode === 'split' ? 'Separate outputs start with the sound.' : ''; return; }
+  if (!ctx || !faders.s1 || !delayFx) { map.hidden = settings.outputMode !== 'split'; map.textContent = settings.outputMode === 'split' ? 'Separate outputs start with the sound.' : ''; return; }
   const dest = ctx.destination;
   // Undo a split first (back to the mix).
   if (outRouter) {
@@ -2013,20 +2025,6 @@ $('synth-on').addEventListener('change', () => {
   if (!settings.synthOn) synth?.panic();
   save();
 });
-bindSelect('wave', 'wave', null, (w) => { if (synth) synth.wave = w; });
-bindCutoff('cutoff', 'cutoff', (v) => {
-  if (synth) synth.cutoff = v;
-  if (settings.osc2SyncCutoff) showOsc2Cutoff();
-});
-bindRange('arp-shape', 'arpShape', (v) => (v === 0 ? 'sine' : v === 100 ? 'wave' : `${v}%`));
-bindRange('arp-timbre', 'arpTimbre', (v) => `${v}%`);
-bindSelect('lpg-mode', 'lpgMode', Object.entries(LPG_MODES));
-bindRange('arp-res', 'arpResonance', (v) => v.toFixed(1));
-const arMs = (v) => (v < 1000 ? `${v} ms` : `${(v / 1000).toFixed(2)} s`);
-bindLog('arp-attack', 'arpAttack', 2, 2000, arMs);
-bindLog('arp-release', 'arpRelease', 10, 4000, arMs);
-bindLog('osc2-attack', 'osc2Attack', 2, 2000, arMs);
-bindLog('osc2-release', 'osc2Release', 10, 4000, arMs);
 bindRange('volume', 'volume', (v) => `${v}%`, (v) => {
   synth?.setVolume(v / 100);
   if (drumsVolume) drumsVolume.gain.setTargetAtTime(v / 50, ctx.currentTime, 0.02);
@@ -2141,83 +2139,142 @@ for (const [id, key] of [['chord-steps', 'chordSteps'], ['chord-hits', 'chordHit
   });
 }
 bindSelect('chord-rate', 'chordRate', Object.keys(RATES).map((r) => [r, r]));
-bindSelect('chord-wave', 'chordWave');
-bindSelect('chord-wave2', 'chordWave2');
-bindRange('chord-blend', 'chordBlend', (v) => (v === 0 ? 'Wave 1' : v === 100 ? 'Wave 2' : `${100 - v} / ${v}`));
-bindRange('chord-detune2', 'chordDetune2', (v) => `${v > 0 ? '+' : ''}${v} ct`);
 bindSelect('chord-sub', 'chordSub', null, () => { $('chord-sub-level').disabled = settings.chordSub === 'off'; });
 bindRange('chord-sub-level', 'chordSubLevel', (v) => `${v}%`);
-bindRange('chord-width', 'chordPulseWidth', (v) => `${v}%`);
-bindRange('chord-pwm-depth', 'chordPwmDepth', (v) => `${v}%`);
-bindRange('chord-pwm-rate', 'chordPwmRate', (v) => `${v.toFixed(2)} Hz`, (v) => synth?.setPwmRate(v));
-/** PWM only shapes Square waves: grey the row out when neither chord wave is Square. */
-function showPwm() {
-  const off = settings.chordWave !== 'square' && settings.chordWave2 !== 'square';
-  ['chord-width', 'chord-pwm-depth', 'chord-pwm-rate'].forEach((id) => { $(id).disabled = off; });
-  $('pwm-note').textContent = off ? 'Set Wave 1 or Wave 2 to Square to use PWM.' : '';
-}
-bindRange('arp-level', 'arpLevel', (v) => `${v}%`, applyFaders);
+bindRange('arp-level', 'arpLevel', (v) => `${v}%`);
 bindRange('osc1-level', 'osc1Level', (v) => `${v}%`);
-bindSelect('osc2-sound', 'osc2Sound', [['west', 'West-coast'], ['bass', 'Upright bass'], ['prodigy', 'Prodigy (Moog-style)'], ['ob', 'OB Brass']], renderOsc2Sound);
-for (const n of [1, 2]) {
-  bindRange(`osc${n}-ob-brass`, `osc${n}ObBrass`, (v) => `${v}%`);
-  bindLog(`osc${n}-ob-swell`, `osc${n}ObSwell`, 5, 1500, (v) => `${v} ms`);
-  bindRange(`osc${n}-ob-warmth`, `osc${n}ObWarmth`, (v) => `${v}%`);
-  bindRange(`osc${n}-ob-detune`, `osc${n}ObDetune`, (v) => `${v} ct`);
-  bindLog(`osc${n}-ob-release`, `osc${n}ObRelease`, 10, 3000, (v) => (v < 1000 ? `${v} ms` : `${(v / 1000).toFixed(1)} s`));
-}
-bindSelect('osc1-sound', 'osc1Sound', [['west', 'West-coast'], ['ob', 'OB Brass']], renderOsc1Sound);
-function renderOsc1Sound() {
-  const ob = settings.osc1Sound === 'ob';
-  $('osc1-panel').classList.toggle('ob', ob);
-  $('osc1-ob-row').hidden = !ob;
-}
-onRecall(renderOsc1Sound)();
-// The Prodigy's controls.
-bindSelect('prod-wave1', 'prodWave1', PRODIGY_WAVES);
-bindSelect('prod-wave2', 'prodWave2', PRODIGY_WAVES);
-bindSelect('prod-interval', 'prodInterval', Array.from({ length: 37 }, (_, k) => k - 12).map((n) => [String(n), `${n > 0 ? '+' : ''}${n}${n === 7 ? ' (5th)' : n === 12 ? ' (octave)' : n === 0 ? ' (unison)' : ''}`]));
-bindRange('prod-fine', 'prodFine', (v) => `${v > 0 ? '+' : ''}${v} ¢`);
-bindRange('prod-mix', 'prodMix', (v) => (v === 0 ? 'Osc 1' : v === 100 ? 'Osc 2' : `${100 - v}/${v}`));
-$('prod-sync').checked = !!settings.prodSync;
-$('prod-sync').addEventListener('change', () => { settings.prodSync = $('prod-sync').checked; renderProdigy(); save(); });
-bindRange('prod-sweep', 'prodSweep', (v) => `${Math.round((v / 100) * 36)} st`);
-bindLog('prod-cutoff', 'prodCutoff', 40, 8000, formatHz);
-bindRange('prod-emphasis', 'prodEmphasis', (v) => `${v}%`);
-bindRange('prod-contour', 'prodContour', (v) => `${v}%`);
-const msOrS = (v) => (v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(1)} s`);
-bindLog('prod-attack', 'prodAttack', 1, 2000, msOrS);
-bindLog('prod-fdecay', 'prodFDecay', 10, 4000, msOrS);
-bindRange('prod-fsustain', 'prodFSustain', (v) => `${v}%`);
-bindLog('prod-decay', 'prodDecay', 10, 4000, msOrS);
-bindRange('prod-sustain', 'prodSustain', (v) => `${v}%`);
-bindLog('prod-release', 'prodRelease', 5, 3000, msOrS);
-bindRange('prod-glide', 'prodGlide', (v) => (v ? `${v} ms` : 'off'));
-function renderProdigy() {
-  $('prod-sync').checked = !!settings.prodSync;
-  $('prod-sweep').disabled = !settings.prodSync;
-}
-onRecall(renderProdigy)();
-bindRange('bass-tone', 'bassTone', (v) => `${v}%`);
-bindLog('bass-decay', 'bassDecay', 300, 6000, (v) => (v < 1000 ? `${v} ms` : `${(v / 1000).toFixed(1)} s`));
-/** The upright bass has its own Tone and Decay; the west-coast controls don't apply to it. */
-function renderOsc2Sound() {
-  const bass = settings.osc2Sound === 'bass';
-  const prod = settings.osc2Sound === 'prodigy';
-  const ob = settings.osc2Sound === 'ob';
-  $('osc2-panel').classList.toggle('bass', bass || prod || ob); // the west-coast controls don't apply
-  $('bass-row').hidden = !bass;
-  $('osc2-ob-row').hidden = !ob;
-  $('prodigy-box').hidden = !prod;
-}
-onRecall(renderOsc2Sound)();
-// Choosing the bass by hand: put it in a bass register if it's still up with the arp.
-$('osc2-sound').addEventListener('change', () => {
-  if (['bass', 'prodigy'].includes(settings.osc2Sound) && settings.osc2Transpose > -12) {
-    settings.osc2Transpose = -12;
-    $('osc2-transpose').value = '-12';
-    save();
+
+// ---------------------------------------------------------------- UI: synth modules
+// Synth 1–4: each window is built from SYN_ROWS (synthmods.js); its Engine picks which rows
+// show. Every source (the arp's lines, the chords, the Score player, the mouse, the picture's
+// notes, sung lines) picks its synth with a Plays on menu in its own window.
+const SYN_SOURCES = () => {
+  const by = {};
+  const add = (m, name) => { if (m) (by[m] ||= []).push(name); };
+  add(settings.arpSynth, 'the arp');
+  add(settings.line2Synth, settings.osc2Mode === 'line' ? 'the bass line' : 'arp line 2');
+  add(settings.chordSynth, 'the chords');
+  add(synthOf(settings.mmTarget), 'the Harmony mouse');
+  if (settings.imgNotesTo !== 'off') add(synthOf(settings.imgNotesTo), 'the picture\'s notes');
+  const parts = new Set(score ? scoreVoices().map(synthOf) : []);
+  for (const m of parts) add(m, 'the Score player');
+  return by;
+};
+/** Each window says what plays on it. */
+function renderSynthUsers() {
+  const by = SYN_SOURCES();
+  for (const m of SYNTHS) {
+    const list = by[m] || [];
+    $(`syn${m}-users`).textContent = list.length ? `Played by ${list.join(', ')}` : 'Nothing plays on it yet: choose it in a window\'s Plays on.';
   }
+}
+/** Synth m's chorus and PWM LFO (the chorus's wobble is taken out for Pure tuning). */
+function applySynthFx(m) {
+  if (!choruses[m]) return;
+  const t = ctx.currentTime;
+  choruses[m].setMix(pure() ? 0 : sv(m, 'ChorusMix') / 100);
+  choruses[m].setRate(sv(m, 'ChorusRate'));
+  choruses[m].setDepth(sv(m, 'ChorusDepth') / 100);
+  pwmLfos[m].frequency.setTargetAtTime(sv(m, 'APwmRate'), t, 0.05);
+}
+/** Show synth m's engine's rows (and the controls that apply). */
+function renderSynth(m) {
+  const engine = synEngine(m);
+  const group = ENGINE_GROUP[engine];
+  const panel = $(`syn${m}-panel`);
+  for (const row of panel.querySelectorAll('.syn-row')) row.hidden = row.dataset.group !== 'all' && row.dataset.group !== group;
+  for (const label of panel.querySelectorAll('[data-only]')) label.hidden = !label.dataset.only.split(' ').includes(engine);
+  // PWM shapes Square waves only; the sync sweep needs Sync.
+  const pwm = sv(m, 'AWave1') === 'square' || sv(m, 'AWave2') === 'square';
+  for (const k of ['awidth', 'apwm', 'apwmrate']) $(`syn${m}-${k}`).disabled = !pwm;
+  $(`syn${m}-prodsweep`).disabled = !sv(m, 'ProdSync');
+  panel.dataset.engine = engine;
+}
+/** A synth control moved: what it changes beyond the next note. */
+function synControlChanged(m, k) {
+  if (k.startsWith('Chorus') || k === 'APwmRate') applySynthFx(m);
+  if (['ACutoff', 'ARes', 'FmBright'].includes(k)) applySynFilter(m);
+  if (['AWave1', 'AWave2', 'ProdSync'].includes(k)) renderSynth(m);
+}
+for (const m of SYNTHS) {
+  const box = $(`syn${m}-rows`);
+  for (const row of SYN_ROWS) {
+    const div = document.createElement('div');
+    div.className = 'row syn-row';
+    div.dataset.group = row.group;
+    if (row.label) {
+      const l = document.createElement('span');
+      l.className = 'row-label';
+      l.textContent = row.label;
+      if (row.title) l.title = row.title;
+      div.append(l);
+    }
+    for (const c of row.controls) {
+      const id = `syn${m}-${c.k.toLowerCase()}`;
+      const label = document.createElement('label');
+      if (c.kind === 'check') {
+        label.className = 'check';
+        const box2 = document.createElement('input');
+        box2.type = 'checkbox';
+        box2.id = id;
+        label.append(box2, ` ${c.label}`);
+      } else if (c.kind === 'select') {
+        label.className = 'field';
+        const sel = document.createElement('select');
+        sel.id = id;
+        label.append(`${c.label} `, sel);
+      } else {
+        label.className = 'field slider';
+        const out = document.createElement('output');
+        out.id = `${id}-val`;
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.id = id;
+        if (c.kind === 'log') { input.min = '0'; input.max = '1000'; input.step = '1'; } else {
+          input.min = String(c.min);
+          input.max = String(c.max);
+          if (c.step) input.step = String(c.step);
+        }
+        label.append(`${c.label} `, out, input);
+      }
+      if (c.title) label.title = c.title;
+      if (c.only) label.dataset.only = c.only.join(' ');
+      div.append(label);
+    }
+    box.append(div);
+  }
+  for (const row of SYN_ROWS) {
+    for (const c of row.controls) {
+      const id = `syn${m}-${c.k.toLowerCase()}`;
+      const key = synKey(m, c.k);
+      const changed = () => synControlChanged(m, c.k);
+      const fmt = (v) => formatSyn(c.fmt, v);
+      if (c.kind === 'select') bindSelect(id, key, c.options, changed);
+      else if (c.kind === 'range') bindRange(id, key, fmt, changed);
+      else if (c.kind === 'log') bindLog(id, key, c.min, c.max, fmt, changed);
+      else {
+        const el = $(id);
+        el.checked = !!settings[key];
+        onRecall(() => { el.checked = !!settings[key]; });
+        el.addEventListener('change', () => { settings[key] = el.checked; changed(); save(); });
+      }
+    }
+  }
+  bindSelect(`syn${m}-engine`, synKey(m, 'Engine'), Object.entries(ENGINES), (e) => {
+    renderSynth(m);
+    if (e !== 'prodigy') prodigies[m]?.silence();
+    if (ctx && padVoices.size) updatePad(ctx.currentTime); // a held pad swaps over to the new engine
+  });
+  bindRange(`syn${m}-level`, synKey(m, 'Level'), (v) => `${v}%`, applyFaders);
+  onRecall(() => renderSynth(m));
+  renderSynth(m);
+}
+// Plays on: the arp's line 1, line 2 (and its bass line), the chords.
+const SYNTH_CHOICES = SYNTHS.map((m) => [String(m), `Synth ${m}`]);
+bindSelect('arp-synth', 'arpSynth', SYNTH_CHOICES);
+bindSelect('osc2-synth', 'line2Synth', SYNTH_CHOICES);
+bindSelect('chord-synth', 'chordSynth', SYNTH_CHOICES, () => {
+  if (ctx && padVoices.size) updatePad(ctx.currentTime); // a held pad moves to the new synth
 });
 bindSelect('tuning', 'tuning', Object.entries(TUNINGS), () => {
   clearSweet();
@@ -2237,39 +2294,11 @@ bindSelect('tuning-key', 'tuningKey',
 renderPure(); // the audio side is applied when audio starts (ensureAudio)
 onRecall(applyPure);
 bindRange('humanize', 'humanize', (v) => (v ? `${v}%` : 'off'));
-bindSelect('chord-sound', 'chordSound', [['analog', 'Analog'], ['ep', 'FM E.Piano'], ['fmpad', 'FM Pad'], ['ob', 'OB Brass']], () => {
-  renderChordSound();
-  if (ctx && padVoices.size) updatePad(ctx.currentTime); // swap a held pad over to the new sound
-});
-bindRange('fm-bright', 'fmBright', (v) => `${v}%`, applyChordFilter);
-bindRange('fm-bell', 'fmBell', (v) => `${v}%`);
-bindRange('ob-brass', 'obBrass', (v) => `${v}%`);
-bindLog('ob-swell', 'obSwell', 5, 1500, (v) => `${v} ms`);
-bindRange('ob-warmth', 'obWarmth', (v) => `${v}%`);
-bindRange('ob-detune', 'obDetune', (v) => `${v} ct`);
-bindLog('fm-decay', 'fmDecay', 200, 10000, (v) => (v < 1000 ? `${v} ms` : `${(v / 1000).toFixed(2)} s`));
-/** FM sounds show their own row and grey out the analog voice, PWM and filter. */
-function renderChordSound() {
-  const ob = settings.chordSound === 'ob';
-  const fm = settings.chordSound !== 'analog' && !ob;
-  $('chord-panel').classList.toggle('fm', fm || ob);
-  $('chord-panel').classList.toggle('fm-pad', settings.chordSound === 'fmpad');
-  $('fm-row').hidden = !fm;
-  $('ob-row').hidden = !ob;
-  const pad = settings.chordMode === 'pad';
-  $('fm-note').textContent = settings.chordSound === 'ep'
-    ? (pad ? 'Each new chord note is struck and rings out; Release sets the damping.' : 'Tip: a Gate near 100% lets the piano ring.')
-    : fm ? (pad ? 'The swell follows Attack and Release.' : 'Pad mode suits it best: the swell then follows Attack and Release.') : '';
-}
-onRecall(renderChordSound)();
-$('chord-wave').addEventListener('change', showPwm);
-$('chord-wave2').addEventListener('change', showPwm);
-onRecall(showPwm)();
 onRecall(() => { $('chord-sub-level').disabled = settings.chordSub === 'off'; })();
 for (let o = -2; o <= 2; o++) $('chord-octave').add(new Option(o > 0 ? `+${o}` : String(o), String(o)));
 bindSelect('chord-octave', 'chordOctave');
 bindRange('chord-gate', 'chordGate', (v) => `${v}%`);
-bindRange('chord-level', 'chordLevel', (v) => `${v}%`, applyFaders);
+bindRange('chord-level', 'chordLevel', (v) => `${v}%`);
 bindSelect('chord-mode', 'chordMode', [['rhythm', 'Rhythm'], ['pad', 'Pad (always on)']], () => {
   renderChordMode();
   if (ctx && (playing || padVoices.size)) updatePad(ctx.currentTime); // start only while playing; always allow release
@@ -2286,17 +2315,9 @@ function renderChordMode() {
   }
   $('chord-pattern').closest('.field').classList.add('rhythm-only');
   $('pad-row').hidden = !pad;
-  if (typeof renderChordSound === 'function' && $('fm-note')) renderChordSound();
   $('pad-glide').closest('label').classList.toggle('dim', !settings.chordFollowSeq);
 }
 onRecall(renderChordMode)();
-bindCutoff('chord-cutoff', 'chordCutoff', applyChordFilter);
-bindRange('chord-res', 'chordResonance', (v) => v.toFixed(1), applyChordFilter);
-bindRange('chorus-mix', 'chordChorusMix', (v) => `${v}%`, applyChorusMix);
-/** The chorus's pitch wobble beats against pure intervals, so Pure tuning takes it out. */
-function applyChorusMix() { chorus?.setMix(pure() ? 0 : settings.chordChorusMix / 100); }
-bindRange('chorus-rate', 'chordChorusRate', (v) => `${v.toFixed(2)} Hz`, (v) => chorus?.setRate(v));
-bindRange('chorus-depth', 'chordChorusDepth', (v) => `${v}%`, (v) => chorus?.setDepth(v / 100));
 $('chord-syncopate').checked = settings.chordSyncopate;
 $('chord-syncopate').addEventListener('change', () => {
   settings.chordSyncopate = $('chord-syncopate').checked;
@@ -6458,6 +6479,7 @@ onRecall(() => {
 let learning = false;
 let learnArmed = null; // the control waiting for a CC
 if (!settings.midiMap || typeof settings.midiMap !== 'object') settings.midiMap = {};
+settings.midiMap = remapMidiMap(settings.midiMap); // controls that moved to the synth modules
 
 const LEARNABLE = 'main input[type="range"], main input[type="checkbox"], main select, main button[aria-pressed], .dock input, .dock button';
 function controlKey(el) {
@@ -6600,13 +6622,14 @@ const scoreFiles = {}; // id -> {name, data}
 let score = null; // the parsed chosen piece: {ppq, tempo, parts, length, id}
 let scoreStart = null; // clock pulse the piece started on
 const scoreSounding = []; // {n, end}: score notes sounding now (for just intonation)
-const SCORE_VOICES = [['arp', 'Arp voice'], ['osc2', 'Arp voice 2 (its Sound)'], ['chord', 'Chord synth'], ['mono', 'Mono synth'], ['off', 'Off']];
+const SYNTH_TARGETS = SYNTHS.map((m) => [`s${m}`, `Synth ${m}`]);
+const SCORE_VOICES = [...SYNTH_TARGETS, ['mono', 'Mono synth'], ['off', 'Off']];
 
 function scoreVoices() {
   if (!score) return [];
   const saved = settings.scoreVoices[score.id] || [];
   // First part on the arp voice, second on the mono synth, any more on the chord synth.
-  return score.parts.map((_, i) => saved[i] || (i === 0 ? 'arp' : i === 1 ? 'mono' : 'chord'));
+  return score.parts.map((_, i) => targetFromOld(saved[i] || (i === 0 ? 's1' : i === 1 ? 'mono' : 's3')));
 }
 
 function chooseScore(id) {
@@ -6724,23 +6747,15 @@ function playScorePulse(time, pulse, pulseDuration) {
 function playScoreNote({ voice, part, note, at, dur, vel }) {
   const velocity = humanLevel(vel);
   const t = settings.humanize > 0 ? at + humanizeOffset(settings.humanize / 100, dur) : at;
-  if (voice === 'arp') {
-    if (settings.osc1Sound === 'ob') arpOb(1, tuned(note), velocity, t, Math.max(0.05, dur));
-    else synth.playWest(tuned(note), velocity, t, dur, { ...westVoice(1), mono: `score${part}`, out: gates.osc1 });
-  } else if (voice === 'osc2') {
-    playBassNote(note, velocity, t, dur); // arp voice 2, in its own Sound (Prodigy, upright bass…)
-  } else if (voice === 'mono') {
+  if (voice === 'mono') {
     if (!monoSynth) return;
     monoSynth.noteOn(tuned(note), t, { velocity: velocity / 127 });
     monoSynth.noteOff(t + Math.max(0.02, dur));
-  } else if (settings.chordSound !== 'analog') {
-    altVoice(tuned(note), velocity, t).release(t + dur);
-  } else {
-    synth.play(tuned(note), velocity, t, dur, {
-      cutoff: modCutoff('chordCutoff', settings.chordCutoff), resonance: settings.chordResonance,
-      layers: chordLayers(), level: 1, out: chorus.input,
-    });
+    return;
   }
+  // A synth module (each part its own line, so a one-line engine plays the part's notes legato).
+  const m = synthOf(targetFromOld(voice));
+  if (m) synPlay(m, tuned(note), velocity, t, Math.max(0.03, dur), { mono: `score${part}` });
 }
 
 async function addScoreFiles(files) {
@@ -6881,8 +6896,7 @@ function applyImage() {
 }
 onRecall(() => { if (imgMatrix) imgAnalyse(); applyImage(); });
 const IMG_MOD_DESTS = {
-  off: 'Off', cutoff: 'Arp voice 1 cutoff', osc2Cutoff: 'Arp voice 2 cutoff (west-coast)', prodCutoff: 'Prodigy cutoff',
-  chordCutoff: 'Chord synth cutoff', monoCutoff: 'Mono synth cutoff', breakEvolve: 'Breakbeat Evolve', drumEvolve: 'Percussion Evolve',
+  off: 'Off', ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, `Synth ${m} cutoff`])), monoCutoff: 'Mono synth cutoff', breakEvolve: 'Breakbeat Evolve', drumEvolve: 'Percussion Evolve',
   delayFeedback: 'Delay feedback',
 };
 /** The rows' pitches changed (a new chord, or key): the oscillators, the notes sent, the spectrogram. */
@@ -6911,7 +6925,9 @@ function imgControlAnalyse() {
   renderImgControl();
 }
 let imgControlNotes = { mono: 0, poly: 0 };
-const IMG_TARGETS = { mono: 'the Mono synth', osc1: 'Arp voice 1', osc2: 'Arp voice 2', chord: 'the Chord synth', midi: 'MIDI out' };
+const IMG_TARGETS = { mono: 'the Mono synth', midi: 'MIDI out', ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, `Synth ${m}`])) };
+/** The picture plays chords (several notes at once) to MIDI and to a synth with a chord engine; one line otherwise. */
+const imgPoly = (to) => to === 'midi' || (!!synthOf(to) && POLY_ENGINES.has(synEngine(synthOf(to))));
 /** What the picture's controlling, said in its Controls row. */
 function renderImgControl() {
   const el = $('img-control-status');
@@ -6919,7 +6935,7 @@ function renderImgControl() {
   const parts = [];
   const to = settings.imgNotesTo;
   if (to && to !== 'off') {
-    const n = to === 'chord' || to === 'midi' ? imgControlNotes.poly : imgControlNotes.mono;
+    const n = imgPoly(to) ? imgControlNotes.poly : imgControlNotes.mono;
     parts.push(n ? `${n} notes a loop → ${IMG_TARGETS[to]}${to === 'midi' ? ` (ch ${settings.imgMidiCh + 1})` : ''}` : 'No notes bright enough: lower the Threshold (or Contrast)');
   }
   const mods = [1, 2].filter((k) => settings[`imgMod${k}Dest`] && settings[`imgMod${k}Dest`] !== 'off').map((k) => `${settings[`imgMod${k}Src`]} → ${IMG_MOD_DESTS[settings[`imgMod${k}Dest`]]}`);
@@ -6938,7 +6954,7 @@ function imgModReset() {
 function imgPlayNotes(col, time, colSec) {
   const to = settings.imgNotesTo;
   if (to === 'off' || !imgEvents) return;
-  const list = (to === 'chord' || to === 'midi' ? imgEvents.poly : imgEvents.mono).get(col);
+  const list = (imgPoly(to) ? imgEvents.poly : imgEvents.mono).get(col);
   if (!list) return;
   for (const n of list) {
     const note = imgRowNotes[n.row];
@@ -6947,10 +6963,8 @@ function imgPlayNotes(col, time, colSec) {
     const dur = Math.max(0.03, n.len * colSec * 0.98);
     if (to === 'midi') { midi.noteOn(note, vel, toPerfMs(time), settings.imgMidiCh); midi.noteOff(note, toPerfMs(time + dur), settings.imgMidiCh); continue; }
     if (!settings.synthOn || !synth) continue;
-    if (to === 'osc1' && settings.osc1Sound === 'ob') arpOb(1, tuned(note), vel, time, Math.max(0.05, dur));
-    else if (to === 'osc1') synth.playWest(tuned(note), vel, time, dur, { ...westVoice(1), mono: 'imgline', out: gates.osc1 });
-    else if (to === 'osc2') playBassNote(note, vel, time, dur);
-    else playScoreNote({ voice: to, part: 99, note, at: time, dur, vel }); // the mono synth, or the chord synth
+    if (to === 'mono') playScoreNote({ voice: to, part: 99, note, at: time, dur, vel });
+    else if (synthOf(to)) synPlay(synthOf(to), tuned(note), vel, time, dur, { mono: imgPoly(to) ? null : 'imgline' });
   }
 }
 function imagePulse(time, pulse, pulseDuration) {
@@ -6982,6 +6996,7 @@ function imagePulse(time, pulse, pulseDuration) {
     if (gone) imgModReset();
     imgModNow = next;
     if (next.monoCutoff !== undefined) monoSynth?.set({ cutoff: modCutoff('monoCutoff', settings.monoCutoff) });
+    for (const m of SYNTHS) if (next[`syn${m}`] !== undefined) applySynFilter(m); // held chords follow
     if (next.delayFeedback !== undefined && delayFx) delayFx.setFeedback(Math.min(0.9, modAmount('delayFeedback', settings.delayFeedback, 90) / 100));
   }
   if (col % 2 === 0) uiEvents.push({ kind: 'image', time, col, cols });
@@ -7005,7 +7020,7 @@ $('img-invert').checked = settings.imgInvert;
 $('img-invert').addEventListener('change', () => { settings.imgInvert = $('img-invert').checked; imgChanged({ store: false }); save(); });
 onRecall(() => { $('img-invert').checked = settings.imgInvert; });
 // What it controls.
-bindSelect('img-notes-to', 'imgNotesTo', [['off', 'Off'], ['mono', 'Mono synth'], ['osc1', 'Arp voice 1'], ['osc2', 'Arp voice 2 (its Sound)'], ['chord', 'Chord synth'], ['midi', 'MIDI out']], () => { applyImage(); renderImgControl(); });
+bindSelect('img-notes-to', 'imgNotesTo', [['off', 'Off'], ...SYNTH_TARGETS, ['mono', 'Mono synth'], ['midi', 'MIDI out']], () => { applyImage(); renderImgControl(); });
 bindSelect('img-pick', 'imgPick', null, imgControlAnalyse);
 bindRange('img-threshold', 'imgThreshold', (v) => `${v}%`, imgControlAnalyse);
 for (let c = 1; c <= 16; c++) $('img-midi-ch').add(new Option(String(c), String(c - 1)));
@@ -7154,11 +7169,12 @@ function mmPlay(note, i, time, dur) {
   const vel = 92;
   if (to === 'midi') { midi.noteOn(note, vel, toPerfMs(time), settings.mmMidiCh); midi.noteOff(note, toPerfMs(time + dur), settings.mmMidiCh); return; }
   if (!settings.synthOn || !synth) return;
-  playScoreNote({ voice: to === 'arp' ? 'arp' : to, part: 200 + i, note, at: time, dur, vel });
+  playScoreNote({ voice: to, part: 200 + i, note, at: time, dur, vel });
 }
-/** All four voices (a one-note synth: Arp voice 2 the lowest, the Mono synth the highest). */
+/** All four voices (a one-note synth: a Prodigy the lowest, the Mono synth the highest). */
 function mmStrike(voices, time, dur) {
-  const which = settings.mmTarget === 'osc2' ? [0] : settings.mmTarget === 'mono' ? [3] : [0, 1, 2, 3];
+  const m = synthOf(settings.mmTarget);
+  const which = m && synEngine(m) === 'prodigy' ? [0] : settings.mmTarget === 'mono' ? [3] : [0, 1, 2, 3];
   for (const i of which) mmPlay(voices[i], i, time, dur);
 }
 function mmUpdate({ strike = false } = {}) {
@@ -7230,7 +7246,7 @@ bindSelect('mm-pattern', 'mmPattern', Object.entries(MOUSE_PATTERNS));
 const MM_LABEL = (v) => (v === '1/1' ? '1 bar' : v.endsWith('D') ? `${v.slice(0, -1)} dotted` : v.endsWith('T') ? `${v.slice(0, -1)} triplet` : v);
 bindSelect('mm-rate', 'mmRate', ['1/2', '1/4D', '1/4', '1/8D', '1/8', '1/8T', '1/16D', '1/16', '1/16T', '1/32'].map((v) => [v, MM_LABEL(v)]));
 bindSelect('mm-len', 'mmLen', ['1/16', '1/16D', '1/8', '1/8D', '1/4', '1/4D', '1/2', '1/2D', '1/1'].map((v) => [v, MM_LABEL(v)]));
-bindSelect('mm-target', 'mmTarget', [['chord', 'Chord synth'], ['arp', 'Arp voice 1'], ['osc2', 'Arp voice 2 (lowest voice)'], ['mono', 'Mono synth (highest voice)'], ['midi', 'MIDI out']], () => { $('mm-midi-field').hidden = settings.mmTarget !== 'midi'; });
+bindSelect('mm-target', 'mmTarget', [...SYNTH_TARGETS, ['mono', 'Mono synth (highest voice)'], ['midi', 'MIDI out']], () => { $('mm-midi-field').hidden = settings.mmTarget !== 'midi'; });
 bindSelect('mm-midi-ch', 'mmMidiCh');
 bindSelect('mm-low', 'mmLow', null, mmRefresh);
 $('mm-midi-field').hidden = settings.mmTarget !== 'midi';
@@ -7334,7 +7350,7 @@ function renderSungLines() {
     voice.setAttribute('aria-label', `Synth for ${l.name}`);
     voice.title = 'Which synth plays this line';
     for (const [v, label] of SCORE_VOICES) voice.add(new Option(label, v));
-    voice.value = l.voice;
+    voice.value = targetFromOld(l.voice);
     voice.addEventListener('change', () => setSungVoice(i, voice.value));
     const del = document.createElement('button');
     del.textContent = '✕';
@@ -7392,9 +7408,11 @@ function singFinished(r, chans, sr) {
     const notes = quantizeLine(found, { secPerBeat: spb, grid: o.grid, bars: r.bars, scale, octave: o.octave });
     if (!notes.length) { singStatus('No notes found: sing a little louder, or closer to the microphone.', true); return; }
     if (!Array.isArray(settings.sungLines)) settings.sungLines = [];
-    const kind = o.voice === 'osc2' || o.voice === 'mono' ? 'Bass' : 'Line';
+    const voiceTo = targetFromOld(o.voice);
+    const bassy = voiceTo === 'mono' || ['bass', 'prodigy'].includes(synEngine(synthOf(voiceTo)));
+    const kind = bassy || o.octave < 0 ? 'Bass' : 'Line';
     const name = `${kind} ${settings.sungLines.filter((l) => l.name.startsWith(kind)).length + 1}`;
-    settings.sungLines.push({ name, voice: o.voice, bars: r.bars, notes });
+    settings.sungLines.push({ name, voice: voiceTo, bars: r.bars, notes });
     // Play it: the score player on, looping the sung lines.
     settings.scoreOn = true;
     settings.scoreMode = 'loop';
@@ -7434,7 +7452,7 @@ $('sing-cal').addEventListener('click', () => {
 
 // The choices, and the button.
 {
-  const o = () => ({ bars: 2, countIn: 1, grid: 0.25, snap: 'key', octave: 0, voice: 'osc2', click: true, ...(settings.singOpts || {}) });
+  const o = () => ({ bars: 2, countIn: 1, grid: 0.25, snap: 'key', octave: 0, voice: 's2', click: true, ...(settings.singOpts || {}) });
   const show = () => {
     const v = o();
     $('sing-bars').value = String(v.bars);
@@ -7442,7 +7460,7 @@ $('sing-cal').addEventListener('click', () => {
     $('sing-grid').value = [...$('sing-grid').options].find((x) => Math.abs(Number(x.value) - v.grid) < 1e-6)?.value ?? '0.25';
     $('sing-snap').value = v.snap;
     $('sing-octave').value = String(v.octave);
-    $('sing-voice').value = v.voice;
+    $('sing-voice').value = targetFromOld(v.voice);
     $('sing-click').checked = v.click;
   };
   const store = () => {
@@ -7507,11 +7525,11 @@ function updateDelayTime() {
 }
 let reverbTimer;
 // ---- section faders and pre/post-fader sends
-const SEND_SOURCES = { arp: 'Arp', chords: 'Chords', drums: 'Drums', break: 'Break', bass: 'Bass', image: 'Image' }; // Drums: the percussion
-const FADER_LEVELS = { arp: 'arpLevel', chords: 'chordLevel', bass: 'monoLevel', perc: 'drumLevel', break: 'breakLevel' };
+const SEND_SOURCES = { s1: 'Syn1', s2: 'Syn2', s3: 'Syn3', s4: 'Syn4', drums: 'Drums', break: 'Break', bass: 'Bass', image: 'Image' }; // Drums: the percussion
+const FADER_LEVELS = { s1: 's1Level', s2: 's2Level', s3: 's3Level', s4: 's4Level', bass: 'monoLevel', perc: 'drumLevel', break: 'breakLevel' };
 /** Each section's Level is its fader. */
 function applyFaders() {
-  if (!ctx || !faders.arp) return;
+  if (!ctx || !faders.s1) return;
   breakVolumesNow = null; // set afresh: the break's next step schedules its slot's again
   for (const [k, key] of Object.entries(FADER_LEVELS)) faders[k].gain.setTargetAtTime(settings[key] / 100, ctx.currentTime, 0.015);
 }
@@ -7570,7 +7588,7 @@ function applyFx() {
   delayFx.out.gain.setTargetAtTime(settings.delayMuted ? 0 : settings.delayReturn / 100, ctx.currentTime, 0.01);
   reverbFx.out.gain.setTargetAtTime(settings.reverbMuted ? 0 : settings.reverbReturn / 100, ctx.currentTime, 0.01);
   for (const fx of ['delay', 'reverb']) {
-    for (const src of ['arp', 'chords', 'drums', 'break', 'bass', 'image']) setSend(fx, src);
+    for (const src of Object.keys(SEND_SOURCES)) setSend(fx, src);
   }
 }
 bindSelect('delay-time', 'delayTime', DELAY_TIMES.map((d) => [d, d]), applyFx);
@@ -7591,7 +7609,7 @@ for (const fx of ['delay', 'reverb', 'harm']) {
     box.checked = !!settings[key];
     const label = document.createElement('label');
     label.className = 'check pre-send';
-    label.title = `Pre-fader: take this send before the ${src === 'Drums' ? 'percussion' : src === 'Break' ? 'breakbeat' : src === 'Image' ? 'Image synth' : src.toLowerCase()} Level, so turning that down (even to 0) doesn't change what goes to the effect. Off: after it (post-fader).`;
+    label.title = `Pre-fader: take this send before the ${src === 'Drums' ? 'percussion' : src === 'Break' ? 'breakbeat' : src === 'Image' ? 'Image synth' : src.startsWith('Syn') ? `Synth ${src[3]}` : src.toLowerCase()} Level, so turning that down (even to 0) doesn't change what goes to the effect. Off: after it (post-fader).`;
     label.append(box, ' Pre');
     // Keep the send and its Pre switch together, so they wrap as one on narrow screens.
     const field = slider.closest('label');
@@ -7646,7 +7664,7 @@ function applyHarm() {
     set('delayOut', settings.harmDelayLevel / 100);
   }
   harmOut.gain.setTargetAtTime(settings.harmMuted ? 0 : settings.harmLevel / 100, now, 0.02);
-  for (const src of ['arp', 'chords', 'drums', 'break', 'bass', 'image']) setSend('harm', src);
+  for (const src of Object.keys(SEND_SOURCES)) setSend('harm', src);
 }
 
 // Older saves had one Mode menu (0 Pitch … 6 Repeat): carry it over once.
@@ -7709,7 +7727,7 @@ for (const [id, key, fmt] of [
   bindRange(id, key, fmt, applyHarm);
   harmControls.push([id, key, fmt]);
 }
-for (const src of ['Arp', 'Chords', 'Drums', 'Break', 'Bass', 'Image']) {
+for (const src of Object.values(SEND_SOURCES)) {
   bindRange(`harm-send-${src.toLowerCase()}`, `harmSend${src}`, (v) => `${v}%`, applyHarm);
 }
 
@@ -7768,7 +7786,7 @@ harmPreset.addEventListener('change', () => {
   save();
 });
 for (const fx of ['delay', 'reverb']) {
-  for (const src of ['Arp', 'Chords', 'Drums', 'Break', 'Bass', 'Image']) {
+  for (const src of Object.values(SEND_SOURCES)) {
     bindRange(`${fx}-send-${src.toLowerCase()}`, `${fx}Send${src}`, (v) => `${v}%`, applyFx);
   }
 }
@@ -7776,7 +7794,7 @@ for (const fx of ['delay', 'reverb']) {
 // Each section's own sends, in its window: the same sends as in the Effects window (moving
 // either moves both).
 {
-  const SEND_PANELS = { arp: '.panel.arp', chords: '#chord-panel', bass: '#mono-panel', drums: '#drum-panel', break: '#break-panel', image: '#image-panel' };
+  const SEND_PANELS = { s1: '#syn1-panel', s2: '#syn2-panel', s3: '#syn3-panel', s4: '#syn4-panel', bass: '#mono-panel', drums: '#drum-panel', break: '#break-panel', image: '#image-panel' };
   const FX_LABELS = { delay: 'Delay', reverb: 'Reverb', harm: 'Harmonizer' };
   for (const [src, selector] of Object.entries(SEND_PANELS)) {
     const panel = document.querySelector(selector);
@@ -7803,7 +7821,7 @@ for (const fx of ['delay', 'reverb']) {
       save();
     });
     for (const [fx, name] of Object.entries(FX_LABELS)) {
-      const twin = $(`${fx}-send-${src}`);
+      const twin = $(`${fx}-send-${SEND_SOURCES[src].toLowerCase()}`);
       const key = `${fx}Send${SEND_SOURCES[src]}`;
       const label = document.createElement('label');
       label.className = 'field slider';
@@ -7867,7 +7885,6 @@ for (let t = -24; t <= 24; t++) {
   const oct = t % 12 === 0 && t !== 0 ? ` (${t > 0 ? '+' : ''}${t / 12} oct)` : '';
   $('osc2-transpose').add(new Option(`${t > 0 ? '+' : ''}${t}${oct}`, String(t)));
 }
-bindSelect('osc2-wave', 'osc2Wave');
 bindSelect('osc2-bass-style', 'osc2BassStyle', Object.entries(BASS_STYLES), () => { bassPlan = null; renderBassRate(); });
 bindSelect('osc2-bass-rate', 'osc2BassRate', Object.keys(BASS_RATES).map((r) => [r, r === 'auto' ? 'Auto (the style\'s)' : r]), () => { bassPlan = null; });
 /** Bossa has its own rhythm: the Rate doesn't apply to it. */
@@ -7875,15 +7892,9 @@ function renderBassRate() { $('osc2-bass-rate').disabled = bassStyle() === 'boss
 renderBassRate();
 onRecall(renderBassRate);
 bindSelect('osc2-transpose', 'osc2Transpose');
-bindRange('osc2-detune', 'osc2Detune', (v) => `${v > 0 ? '+' : ''}${v} ct`);
 bindRange('osc2-level', 'osc2Level', (v) => `${v}%`);
 for (let c = 1; c <= 16; c++) $('osc2-midi-ch').add(new Option(String(c), String(c - 1)));
 bindSelect('osc2-midi-ch', 'osc2MidiCh', null, () => midi.allNotesOff());
-bindRange('osc2-shape', 'osc2Shape', (v) => (v === 0 ? 'sine' : v === 100 ? 'wave' : `${v}%`));
-bindRange('osc2-timbre', 'osc2Timbre', (v) => `${v}%`);
-bindSelect('osc2-lpg', 'osc2Lpg', Object.entries(LPG_MODES));
-bindCutoff('osc2-cutoff', 'osc2Cutoff');
-bindRange('osc2-res', 'osc2Resonance', (v) => v.toFixed(1));
 bindSelect('osc2-mod', 'osc2Mod', Object.entries(MOD_TYPES), showModDepth);
 bindRange('osc2-mod-depth', 'osc2ModDepth', () => modDepthLabel());
 function modDepthLabel() {
@@ -7895,22 +7906,7 @@ function showModDepth() {
   $('osc2-mod-depth-val').textContent = modDepthLabel();
 }
 showModDepth();
-$('osc2-sync').checked = settings.osc2SyncCutoff;
-onRecall(() => { $('osc2-sync').checked = settings.osc2SyncCutoff; showModDepth(); showOsc2Cutoff(); });
-$('osc2-sync').addEventListener('change', () => {
-  settings.osc2SyncCutoff = $('osc2-sync').checked;
-  showOsc2Cutoff();
-  save();
-});
-/** While synced, Osc 2's cutoff slider follows Osc 1's and is locked. */
-function showOsc2Cutoff() {
-  const el = $('osc2-cutoff');
-  el.disabled = settings.osc2SyncCutoff;
-  const f = settings.osc2SyncCutoff ? settings.cutoff : settings.osc2Cutoff;
-  el.value = freqToSlider(f);
-  $('osc2-cutoff-val').textContent = settings.osc2SyncCutoff ? `${formatHz(f)} (sync)` : formatHz(f);
-}
-showOsc2Cutoff();
+onRecall(showModDepth);
 
 // ---------------------------------------------------------------- UI: sequencer
 const stepEls = [];
@@ -8380,19 +8376,15 @@ function frame() {
 const SECTION_KEYS = {
   seq: ['steps', 'length'],
   prog: ['progression', 'progLength', 'progSong', 'progStyle', 'progFill', 'progFillEvery', 'progFillLength', 'progFillChance', 'progNegative', 'progNegativeTonic'],
-  chords: ['chordRate', 'chordSteps', 'chordHits', 'chordRotate', 'chordMode', 'chordSyncopate', 'chordTie'],
+  chords: ['chordRate', 'chordSteps', 'chordHits', 'chordRotate', 'chordMode', 'chordSyncopate', 'chordTie', 'chordSynth'],
   mono: ['monoSeq'],
   // The Arpeggiator: on/off, mode (a solo or invention too), rate, octaves, gate, swing, and the
   // solo's and invention's settings.
-  arp: ['arpOn', 'mode', 'rate', 'octaves', 'gate', 'swing', 'soloSpace', 'soloBebop', 'soloBuild', 'bachSubject'],
-  // The arp's two voices: their sounds (and oscillator 2's sequence mode and bass line).
-  osc1: ['osc1Sound', 'wave', 'cutoff', 'arpShape', 'arpTimbre', 'lpgMode', 'arpResonance', 'arpAttack', 'arpRelease', 'osc1Level', 'osc1ObBrass', 'osc1ObSwell', 'osc1ObWarmth', 'osc1ObDetune', 'osc1ObRelease'],
-  osc2: [
-    'osc2On', 'osc2Mode', 'osc2Sound', 'osc2Wave', 'osc2Transpose', 'osc2Detune', 'osc2Level', 'osc2Shape', 'osc2Timbre',
-    'osc2Lpg', 'osc2Cutoff', 'osc2SyncCutoff', 'osc2Resonance', 'osc2Mod', 'osc2ModDepth', 'osc2Attack', 'osc2Release',
-    'bassTone', 'bassDecay', 'osc2BassStyle', 'osc2BassRate', ...Object.keys(prodigyDefaults),
-    'osc2ObBrass', 'osc2ObSwell', 'osc2ObWarmth', 'osc2ObDetune', 'osc2ObRelease',
-  ],
+  arp: ['arpOn', 'mode', 'rate', 'octaves', 'gate', 'swing', 'soloSpace', 'soloBebop', 'soloBuild', 'bachSubject', 'arpSynth'],
+  // The arp's line 2: on/off, its sequence mode, transpose, level and bass line, and its modulation of line 1.
+  osc2: ['osc2On', 'osc2Mode', 'osc2Transpose', 'osc2Level', 'osc2Mod', 'osc2ModDepth', 'osc2BassStyle', 'osc2BassRate', 'line2Synth'],
+  // The four synths: each one's engine, level, every engine's settings and its chorus.
+  ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, synthKeys(m)])),
   // The Image synth's playing (the picture itself is shared by every section).
   image: [
     'imgOn', 'imgBars', 'imgRows', 'imgScale', 'imgLow', 'imgOctaves', 'imgWave', 'imgLevel', 'imgGamma', 'imgSmooth', 'imgInvert',
@@ -8400,10 +8392,10 @@ const SECTION_KEYS = {
   ],
   mouse: ['mmOn', 'mmMode', 'mmSpread', 'mmMotion', 'mmPattern', 'mmRate', 'mmLen', 'mmTarget', 'mmLow', 'mmHold'],
 };
-const SECTION_HOME = { arp: 'arp-on', seq: 'length', prog: 'prog-length', chords: 'chord-on', mono: 'mono-on', osc1: 'wave', osc2: 'osc2-on', image: 'img-on', mouse: 'mm-on' }; // where the buttons go
-const SECTION_NAMES = { arp: 'arpeggiator', seq: 'sequencer', prog: 'progression', chords: 'chord rhythm', mono: 'mono sequence', osc1: 'arp voice (oscillator 1)', osc2: 'oscillator 2', drum: 'percussion', break: 'breakbeat', image: 'image synth', mouse: 'harmony mouse' };
+const SECTION_HOME = { arp: 'arp-on', seq: 'length', prog: 'prog-length', chords: 'chord-on', mono: 'mono-on', osc2: 'osc2-on', ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, `syn${m}-engine`])), image: 'img-on', mouse: 'mm-on' }; // where the buttons go
+const SECTION_NAMES = { arp: 'arpeggiator', seq: 'sequencer', prog: 'progression', chords: 'chord rhythm', mono: 'mono sequence', osc2: 'arp line 2', ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, `synth ${m}`])), drum: 'percussion', break: 'breakbeat', image: 'image synth', mouse: 'harmony mouse' };
 const pendingSections = new Map(); // module -> section, waiting for the bar line
-const SECTION_ALL = ['arp', 'seq', 'osc1', 'osc2', 'prog', 'chords', 'mono', 'drum', 'break', 'image', 'mouse']; // what Section (top bar) switches
+const SECTION_ALL = ['arp', 'seq', ...SYNTHS.map((m) => `syn${m}`), 'osc2', 'prog', 'chords', 'mono', 'drum', 'break', 'image', 'mouse']; // what Section (top bar) switches
 
 function sectionsOk() {
   if (!settings.sectionSlot || typeof settings.sectionSlot !== 'object') settings.sectionSlot = {};
@@ -8592,7 +8584,17 @@ function applyPendingScene() {
   for (const k of DEVICE_KEYS) if (k in settings) keep[k] = settings[k];
   if (editBreak === 2) selectEditBreak(1); // the scene's settings are the right way round: edit Break 1 again
   for (const k of Object.keys(settings)) delete settings[k];
-  Object.assign(settings, structuredClone(DEFAULTS), structuredClone(data), keep);
+  let scene = structuredClone(data);
+  if (scene && typeof scene === 'object' && scene.s1Engine === undefined) {
+    // Saved before the synth modules: its voices become Synth 1–4 (from its own settings, or the defaults').
+    const old = { ...structuredClone(DEFAULTS), ...scene };
+    for (const k of SYNTHS.flatMap(synthKeys)) delete old[k];
+    for (const fx of ['delay', 'reverb', 'harm']) for (const m of SYNTHS) { delete old[`${fx}SendSyn${m}`]; delete old[`${fx}PreSyn${m}`]; }
+    delete old.arpSynth; delete old.line2Synth; delete old.chordSynth;
+    migrateSynths(old);
+    scene = old;
+  }
+  Object.assign(settings, structuredClone(DEFAULTS), scene, keep);
   uiEvents.length = 0; // queued display updates refer to the old patterns
   for (const fn of recallHooks) {
     try { fn(); } catch (err) { console.error('scene recall:', err); }
@@ -8783,11 +8785,11 @@ document.querySelectorAll('main > .panel').forEach((panel) => {
 // rest (their effects sends too, but tails already in the delay/reverb ring out).
 // Not saved: a fresh load always starts with everything audible.
 const SOLO_PANELS = {
-  Arpeggiator: 'arp', 'Arp voice, oscillator 1': 'osc1', 'Oscillator 2': 'osc2', 'Chord rhythm': 'chords', 'Image synth': 'image',
+  'Synth 1': 's1', 'Synth 2': 's2', 'Synth 3': 's3', 'Synth 4': 's4', 'Image synth': 'image',
   'Mono synth': 'bass', Percussion: 'perc', 'Breakbeat slicer': 'break',
 };
-// Solos inside a section: soloing one opens its section and closes the section's other parts.
-const SOLO_PARENT = { osc1: 'arp', osc2: 'arp' };
+// Solos inside a section: soloing one opens its section and closes the section's other parts (none now).
+const SOLO_PARENT = {};
 /** Is a section heard, with these solos (itself, or one of its parts, soloed; or nothing is)? */
 const sectionHeard = (key) => soloed.size === 0 || soloed.has(key) || Object.entries(SOLO_PARENT).some(([c, p]) => p === key && soloed.has(c));
 /** Is a part of a section heard (it, or its whole section, soloed; or nothing is)? */
@@ -8800,9 +8802,6 @@ function applySolo(instant = false, at = null) {
   if (!ctx) return;
   const t = at ?? ctx.currentTime;
   const set = (node, v) => { if (!node) return; if (instant) node.gain.value = v; else node.gain.setTargetAtTime(v, t, 0.008); };
-  // The parts inside sections: arp voices 1 and 2, the Image synth, the chord layer's own sound.
-  for (const k of Object.keys(SOLO_PARENT)) set(gates[k], partHeard(k) ? 1 : 0);
-  set(gates.chordsOwn, soloed.size === 0 || soloed.has('chords') ? 1 : 0);
   // The Image synth has its own way to the mix: its gate is its Solo (and the mixer's mute).
   const img = sectionHeard('image') && !settings.mixMute?.image && !arrMuted.has('image') ? 1 : 0;
   set(gates.image, img);
@@ -8835,7 +8834,7 @@ const ARR_SECTIONS = {
   image: 'imgOn', mouse: 'mmOn', score: 'scoreOn', // the Image synth, the Harmony mouse, the Score player (and sung lines)
 };
 /** The windows Arr can mute, by its keys (for showing what it's muted). */
-const ARR_PANELS = { ...Object.fromEntries(Object.entries(SOLO_PANELS).map(([label, key]) => [key, label])), mouse: 'Harmony mouse', score: 'Score player' };
+const ARR_PANELS = { ...Object.fromEntries(Object.entries(SOLO_PANELS).map(([label, key]) => [key, label])), arp: 'Arpeggiator', chords: 'Chord rhythm', mouse: 'Harmony mouse', score: 'Score player' };
 
 /** On a bar line: maybe change the arrangement (called from the clock). */
 function arrPulse(pulse, time) {
@@ -8918,11 +8917,11 @@ document.querySelectorAll('main > .panel').forEach((panel) => {
 // Jump bar: one chip per window, in page order, grouped by what they do. A dot
 // shows which modules are switched on; clicking opens the window and scrolls to it.
 const DOCK_NAMES = {
-  Transport: 'Clock', Scenes: 'Scenes', Keyboard: 'Keys', Arpeggiator: 'Arp', Sequencer: 'Seq', 'Arp voice, oscillator 1': 'Osc 1',
-  'Oscillator 2': 'Osc 2', 'Chord progression': 'Prog', 'Chord rhythm': 'Chords', 'Mono synth': 'Mono', 'Score player': 'Score', 'Image synth': 'Image', 'Harmony mouse': 'Mouse',
+  Transport: 'Clock', Scenes: 'Scenes', Keyboard: 'Keys', Arpeggiator: 'Arp', Sequencer: 'Seq',
+  'Synth 1': 'Syn 1', 'Synth 2': 'Syn 2', 'Synth 3': 'Syn 3', 'Synth 4': 'Syn 4', 'Arp line 2': 'Line 2', 'Chord progression': 'Prog', 'Chord rhythm': 'Chords', 'Mono synth': 'Mono', 'Score player': 'Score', 'Image synth': 'Image', 'Harmony mouse': 'Mouse',
   Percussion: 'Drums', 'Breakbeat slicer': 'Break', Recorder: 'Rec', Song: 'Song', Effects: 'FX', 'Sound and MIDI': 'MIDI',
 };
-const DOCK_GROUP_STARTS = new Set(['Arpeggiator', 'Chord progression', 'Mono synth', 'Percussion', 'Effects']);
+const DOCK_GROUP_STARTS = new Set(['Arpeggiator', 'Chord progression', 'Mono synth', 'Synth 1', 'Percussion', 'Effects']);
 const dockChips = new Map(); // panel label -> its jump-bar chip
 document.querySelectorAll('main > .panel').forEach((panel) => {
   const label = panel.getAttribute('aria-label');
@@ -8989,8 +8988,7 @@ for (const [id, collapse] of [['collapse-all', true], ['expand-all', false]]) {
 // same setting as the window's own Level slider, so the two always agree.
 if (!settings.mixMute || typeof settings.mixMute !== 'object') settings.mixMute = {};
 const MIX_STRIPS = [
-  { key: 'arp', name: 'Arp', input: 'arp-level', on: 'arp-on', node: () => faders.arp, solo: 'arp' },
-  { key: 'chords', name: 'Chords', input: 'chord-level', on: 'chord-on', node: () => faders.chords, solo: 'chords' },
+  ...SYNTHS.map((m) => ({ key: `s${m}`, name: `Synth ${m}`, input: `syn${m}-level`, node: () => faders[`s${m}`], solo: `s${m}` })),
   { key: 'bass', name: 'Mono', input: 'mono-level', on: 'mono-on', node: () => faders.bass, solo: 'bass' },
   { key: 'perc', name: 'Drums', input: 'drum-level', on: 'drum-on', node: () => faders.perc, solo: 'perc' },
   { key: 'break', name: 'Break', input: 'break-level', on: 'break-on', node: () => faders.break, solo: 'break' },
@@ -9193,4 +9191,5 @@ onRecall(() => {
 buildChordPads();
 buildKeyboard();
 renderLearn(); // mark mapped controls built during boot (the sequencer steps)
+renderSynthUsers();
 requestAnimationFrame(frame);

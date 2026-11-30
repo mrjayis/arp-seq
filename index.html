@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=304" />
-  <link rel="stylesheet" href="mac.css?v=304" />
+  <link rel="stylesheet" href="styles.css?v=312" />
+  <link rel="stylesheet" href="mac.css?v=312" />
 </head>
 <body>
   <main class="device">
@@ -145,9 +145,12 @@
         <label class="field slider">Swing <output id="swing-val">0%</output>
           <input id="swing" type="range" min="0" max="75" value="0" />
         </label>
-        <label class="field slider" title="Overall level of the arpeggiator: both voices (Oscillator 2 keeps its own level on top). MIDI out isn't affected.">Level <output id="arp-level-val"></output>
+        <label class="field slider" title="Overall level of the arpeggiator: both lines (each keeps its own level on top). MIDI out isn't affected.">Level <output id="arp-level-val"></output>
           <input id="arp-level" type="range" min="0" max="100" value="100" />
         </label>
+        <label class="field" title="The synth the arpeggiator's notes play on (line 2 picks its own, in its window)">Plays on <select id="arp-synth"></select></label>
+        <label class="field slider" title="Line 1's own level (the arp's notes; line 2 has its own)">Line 1 level <output id="osc1-level-val"></output>
+          <input id="osc1-level" type="range" min="0" max="100" value="100" /></label>
         <button id="latch" aria-pressed="false" title="Hold notes after release">Latch</button>
       </div>
       <div class="row" id="bach-row" hidden>
@@ -184,95 +187,19 @@
       <div id="steps" class="steps"></div>
     </section>
 
-    <section class="panel voice" id="osc1-panel" aria-label="Arp voice, oscillator 1">
-      <h2>Arp Voice · Oscillator 1</h2>
-      <p class="hint">West-coast style, monophonic: a sine core folded by <b>Timbre</b>, blended by
-        <b>Shape</b> with a second wave, into a low-pass gate. <b>Combo</b> strikes the gate: Cutoff sets
-        brightness, loudness <i>and</i> how long it rings. <b>VCA</b> does the same without the filter.
-        <b>LP</b> holds the note for the arp Gate time.</p>
-      <div class="row">
-        <label class="field" title="West-coast: the voice described above. OB Brass: the chord synth's mellow analog brass (two detuned saws and a sub through a swelling filter), one voice per note, with its own settings below.">Sound <select id="osc1-sound"></select></label>
-        <label class="field west-only">Wave
-          <select id="wave">
-            <option value="sawtooth">Saw</option>
-            <option value="square">Square</option>
-            <option value="triangle">Triangle</option>
-            <option value="spike">Spike</option>
-            <option value="sine">Sine</option>
-          </select>
-        </label>
-        <label class="field slider west-only">Shape <output id="arp-shape-val"></output>
-          <input id="arp-shape" type="range" min="0" max="100" title="Sine (left) to the selected wave (right)" />
-        </label>
-        <label class="field slider west-only">Timbre <output id="arp-timbre-val"></output>
-          <input id="arp-timbre" type="range" min="0" max="100" title="Wavefolding of the sine core" />
-        </label>
-        <label class="field slider" title="This voice's own volume (the Arpeggiator's Level sets both voices together on top)">Level <output id="osc1-level-val"></output>
-          <input id="osc1-level" type="range" min="0" max="100" value="100" />
-        </label>
-      </div>
-      <div class="row west-row">
-        <label class="field">Gate
-          <select id="lpg-mode" title="Combo: filter + loudness · LP: filter only · VCA: loudness only"></select>
-        </label>
-        <label class="field slider">Cutoff <output id="cutoff-val"></output>
-          <input id="cutoff" type="range" min="0" max="1000" step="1" />
-        </label>
-        <label class="field slider">Resonance <output id="arp-res-val"></output>
-          <input id="arp-res" type="range" min="0.5" max="12" step="0.1" />
-        </label>
-      </div>
-      <div class="row west-row">
-        <span class="row-label">Envelope</span>
-        <label class="field slider">Attack <output id="arp-attack-val"></output>
-          <input id="arp-attack" type="range" min="0" max="1000" step="1" title="How quickly each note fades in (oscillator 1; oscillator 2 has its own)" />
-        </label>
-        <label class="field slider">Release <output id="arp-release-val"></output>
-          <input id="arp-release" type="range" min="0" max="1000" step="1" title="Extra tail on each note (oscillator 1; oscillator 2 has its own)" />
-        </label>
-        <span class="status hint">Oscillator 1. Oscillator 2 has its own, in its window.</span>
-      </div>
-      <div class="row" id="osc1-ob-row" hidden>
-        <span class="row-label">OB</span>
-        <label class="field slider" title="How far the filter envelope opens each note: mellow to a brighter brass blat. Harder notes open further.">Brass <output id="osc1-ob-brass-val"></output>
-          <input id="osc1-ob-brass" type="range" min="0" max="100" /></label>
-        <label class="field slider" title="How slowly each note swells: the filter opens over this time, the amp a little sooner. Short for a line, long for slow brass.">Swell <output id="osc1-ob-swell-val"></output>
-          <input id="osc1-ob-swell" type="range" min="0" max="1000" step="1" /></label>
-        <label class="field slider" title="The filter's resting cutoff: dark and round, or more open">Warmth <output id="osc1-ob-warmth-val"></output>
-          <input id="osc1-ob-warmth" type="range" min="0" max="100" /></label>
-        <label class="field slider" title="The two sawtooths' detuning, in cents (Just tuning turns it off)">Detune <output id="osc1-ob-detune-val"></output>
-          <input id="osc1-ob-detune" type="range" min="0" max="25" /></label>
-        <label class="field slider" title="How long each note fades after its gate">Release <output id="osc1-ob-release-val"></output>
-          <input id="osc1-ob-release" type="range" min="0" max="1000" step="1" /></label>
-      </div>
-    </section>
-
-    <section class="panel osc2" id="osc2-panel" aria-label="Oscillator 2">
-      <h2>Arp Voice · Oscillator 2</h2>
-      <p class="hint">A second monophonic arp voice on every arpeggiated note. It plays each sequencer
+    <section class="panel osc2" id="osc2-panel" aria-label="Arp line 2">
+      <h2>Arp Line 2</h2>
+      <p class="hint">A second line on every arpeggiated note, on a synth of its own choosing (Plays on). It plays each sequencer
         step's offset as-is (<b>Same</b>) or flipped (<b>Inverted</b>: +7 becomes −7), or its own
-        <b>Bass line</b> over the chords: walking, two-feel, bossa or roots, as a play-along app's bassist would. <b>Sync cutoff</b>
-        lets Oscillator 1's Cutoff drive both gates.</p>
+        <b>Bass line</b> over the chords: walking, two-feel, bossa or roots, as a play-along app's bassist would.</p>
       <div class="row">
         <button id="osc2-on" aria-pressed="true" title="Turn oscillator 2 on or off">On</button>
         <div class="field">Sequence
           <div class="seg" id="osc2-mode" role="radiogroup" aria-label="Oscillator 2 sequence"></div>
         </div>
-        <label class="field" title="West-coast: the same kind of voice as Oscillator 1. Upright bass: a plucked double bass that rings on until the next note. Prodigy: a Moog Prodigy-style mono synth (two oscillators with sync, a 24 dB filter, glide) for fat analog bass. OB Brass: the chord synth's mellow analog brass, with its own settings here.">Sound <select id="osc2-sound"></select></label>
-        <label class="field west-only">Wave
-          <select id="osc2-wave">
-            <option value="sawtooth">Saw</option>
-            <option value="square">Square</option>
-            <option value="triangle">Triangle</option>
-            <option value="spike">Spike</option>
-            <option value="sine">Sine</option>
-          </select>
-        </label>
+        <label class="field" title="The synth line 2 plays on (pick one with a bass engine, Upright bass or Prodigy, for a bass line)">Plays on <select id="osc2-synth"></select></label>
         <label class="field">Transpose <select id="osc2-transpose"></select></label>
-        <label class="field slider">Detune <output id="osc2-detune-val"></output>
-          <input id="osc2-detune" type="range" min="-50" max="50" value="0" />
-        </label>
-        <label class="field slider" title="This voice's own volume (the Arpeggiator's Level sets both voices together on top)">Level <output id="osc2-level-val"></output>
+        <label class="field slider" title="Line 2's own level (the Arpeggiator's Level sets both lines together on top)">Level <output id="osc2-level-val"></output>
           <input id="osc2-level" type="range" min="0" max="100" value="70" />
         </label>
         <label class="field">MIDI Out Ch
@@ -285,91 +212,15 @@
         <label class="field" title="The bass line's rhythm, as the arpeggiator's Rate: Walking plays a note per value (1/8 for an 8th-note line), Roots repeats the root at it (a pulsing bass), Two-feel alternates root and fifth. Auto: each style's own (quarters, halves, once a bar). Off-beat 8ths and 16ths take the Swing. Bossa keeps its own rhythm.">Rate <select id="osc2-bass-rate"></select></label>
         <span class="status hint" id="bassline-hint">Plays on the beat, following the progression (or the keys you hold), even with the arp off.</span>
       </div>
-      <div class="row" id="bass-row" hidden>
-        <span class="row-label">Bass</span>
-        <label class="field slider" title="Dark and thumpy (left) to bright and twangy (right). Aftertouch brightens it too.">Tone <output id="bass-tone-val"></output>
-          <input id="bass-tone" type="range" min="0" max="100" /></label>
-        <label class="field slider" title="How long a low E rings when left alone (higher notes ring a little shorter)">Decay <output id="bass-decay-val"></output>
-          <input id="bass-decay" type="range" min="0" max="1000" step="1" /></label>
-      </div>
-      <div class="row" id="osc2-ob-row" hidden>
-        <span class="row-label">OB</span>
-        <label class="field slider" title="How far the filter envelope opens each note: mellow to a brighter brass blat. Harder notes open further.">Brass <output id="osc2-ob-brass-val"></output>
-          <input id="osc2-ob-brass" type="range" min="0" max="100" /></label>
-        <label class="field slider" title="How slowly each note swells: the filter opens over this time, the amp a little sooner. Short for a line, long for slow brass.">Swell <output id="osc2-ob-swell-val"></output>
-          <input id="osc2-ob-swell" type="range" min="0" max="1000" step="1" /></label>
-        <label class="field slider" title="The filter's resting cutoff: dark and round, or more open">Warmth <output id="osc2-ob-warmth-val"></output>
-          <input id="osc2-ob-warmth" type="range" min="0" max="100" /></label>
-        <label class="field slider" title="The two sawtooths' detuning, in cents (Just tuning turns it off)">Detune <output id="osc2-ob-detune-val"></output>
-          <input id="osc2-ob-detune" type="range" min="0" max="25" /></label>
-        <label class="field slider" title="How long each note fades after its gate">Release <output id="osc2-ob-release-val"></output>
-          <input id="osc2-ob-release" type="range" min="0" max="1000" step="1" /></label>
-      </div>
-      <div id="prodigy-box" class="prodigy-box" hidden>
-        <div class="row">
-          <span class="row-label" title="Two oscillators, as on a Moog Prodigy">Oscillators</span>
-          <label class="field">Osc 1 <select id="prod-wave1"></select></label>
-          <label class="field">Osc 2 <select id="prod-wave2"></select></label>
-          <label class="field" title="Osc 2's interval from Osc 1, in semitones (with Sync: its harmonic colour, not a second pitch)">Interval <select id="prod-interval"></select></label>
-          <label class="field slider" title="Osc 2 detuned against Osc 1, for a beating, fatter sound">Fine <output id="prod-fine-val"></output><input id="prod-fine" type="range" min="-50" max="50" /></label>
-          <label class="field slider" title="The oscillator mix: Osc 1 (left) to Osc 2 (right)">Mix <output id="prod-mix-val"></output><input id="prod-mix" type="range" min="0" max="100" /></label>
-          <label class="check" title="Hard sync: Osc 2 restarts its cycle with every cycle of Osc 1, so it sounds at Osc 1's pitch with Osc 2's interval as a bright, tearing tone colour"><input id="prod-sync" type="checkbox" /> Sync</label>
-          <label class="field slider" title="With Sync: the filter contour sweeps Osc 2 up by this much as each note starts, then back as it decays (the classic sync sweep)">Sync sweep <output id="prod-sweep-val"></output><input id="prod-sweep" type="range" min="0" max="100" /></label>
-          <label class="field slider" title="Slide from note to note (when they overlap): portamento">Glide <output id="prod-glide-val"></output><input id="prod-glide" type="range" min="0" max="500" step="5" /></label>
-        </div>
-        <div class="row">
-          <span class="row-label" title="A 24 dB low-pass, as the Moog ladder, with its own contour">Filter</span>
-          <label class="field slider">Cutoff <output id="prod-cutoff-val"></output><input id="prod-cutoff" type="range" min="0" max="1000" /></label>
-          <label class="field slider" title="Resonance">Emphasis <output id="prod-emphasis-val"></output><input id="prod-emphasis" type="range" min="0" max="100" /></label>
-          <label class="field slider" title="How far the contour opens the filter (velocity adds to it)">Contour <output id="prod-contour-val"></output><input id="prod-contour" type="range" min="0" max="100" /></label>
-          <label class="field slider" title="Attack, for both contours">Attack <output id="prod-attack-val"></output><input id="prod-attack" type="range" min="0" max="1000" /></label>
-          <label class="field slider">Decay <output id="prod-fdecay-val"></output><input id="prod-fdecay" type="range" min="0" max="1000" /></label>
-          <label class="field slider">Sustain <output id="prod-fsustain-val"></output><input id="prod-fsustain" type="range" min="0" max="100" /></label>
-        </div>
-        <div class="row">
-          <span class="row-label">Loudness</span>
-          <label class="field slider">Decay <output id="prod-decay-val"></output><input id="prod-decay" type="range" min="0" max="1000" /></label>
-          <label class="field slider">Sustain <output id="prod-sustain-val"></output><input id="prod-sustain" type="range" min="0" max="100" /></label>
-          <label class="field slider" title="How long it takes to die away after the note (both contours)">Release <output id="prod-release-val"></output><input id="prod-release" type="range" min="0" max="1000" /></label>
-        </div>
-      </div>
-      <div class="row west-row">
-        <label class="field slider">Shape <output id="osc2-shape-val"></output>
-          <input id="osc2-shape" type="range" min="0" max="100" title="Sine (left) to the selected wave (right)" />
-        </label>
-        <label class="field slider">Timbre <output id="osc2-timbre-val"></output>
-          <input id="osc2-timbre" type="range" min="0" max="100" title="Wavefolding of the sine core" />
-        </label>
-        <label class="field">Gate
-          <select id="osc2-lpg" title="Combo: filter + loudness + ring · LP: filter, gate-length notes · VCA: loudness + ring"></select>
-        </label>
-        <label class="check" title="Use Oscillator 1's Cutoff for both voices">
-          <input id="osc2-sync" type="checkbox" /> Sync cutoff</label>
-        <label class="field slider">Cutoff <output id="osc2-cutoff-val"></output>
-          <input id="osc2-cutoff" type="range" min="0" max="1000" step="1" />
-        </label>
-        <label class="field slider">Resonance <output id="osc2-res-val"></output>
-          <input id="osc2-res" type="range" min="0.5" max="12" step="0.1" />
-        </label>
-      </div>
-      <div class="row west-row">
-        <span class="row-label">Envelope</span>
-        <label class="field slider">Attack <output id="osc2-attack-val"></output>
-          <input id="osc2-attack" type="range" min="0" max="1000" step="1" title="How quickly each oscillator 2 note fades in" />
-        </label>
-        <label class="field slider">Release <output id="osc2-release-val"></output>
-          <input id="osc2-release" type="range" min="0" max="1000" step="1" title="Extra tail on each oscillator 2 note" />
-        </label>
-      </div>
       <div class="row mod-row">
-        <span class="row-label">Mod → Osc 1</span>
+        <span class="row-label">Mod → line 1</span>
         <label class="field">Type
-          <select id="osc2-mod" title="Oscillator 2 modulates oscillator 1: amplitude (AM) or frequency (FM)"></select>
+          <select id="osc2-mod" title="Line 2 modulates line 1 at its own pitch: amplitude (AM) or frequency (FM). Only when line 1 plays on a West-coast synth."></select>
         </label>
         <label class="field slider">Depth <output id="osc2-mod-depth-val"></output>
           <input id="osc2-mod-depth" type="range" min="0" max="100" />
         </label>
-        <span class="status hint">Works with Osc 2 switched Off, too: it becomes a silent modulator.</span>
+        <span class="status hint">For a West-coast line 1. Works with line 2 Off, too: it becomes a silent modulator.</span>
       </div>
     </section>
 
@@ -481,32 +332,7 @@
         <span class="status hint">The chord holds while there are notes to play (keys, latch or the progression).</span>
       </div>
       <div class="row">
-        <span class="row-label">Voice</span>
-        <label class="field">Sound
-          <select id="chord-sound" title="Analog: the two-wave voice below. FM E.Piano and FM Pad: DX7-style FM sounds. OB Brass: a mellow analog poly brass with its own controls (the Wave, PWM and Filter controls don't apply to these)."></select>
-        </label>
-        <label class="field analog-only">Wave 1
-          <select id="chord-wave">
-            <option value="sawtooth">Saw</option>
-            <option value="square">Square</option>
-            <option value="triangle">Triangle</option>
-            <option value="sine">Sine</option>
-          </select>
-        </label>
-        <label class="field analog-only">Wave 2
-          <select id="chord-wave2">
-            <option value="sawtooth">Saw</option>
-            <option value="square">Square</option>
-            <option value="triangle">Triangle</option>
-            <option value="sine">Sine</option>
-          </select>
-        </label>
-        <label class="field slider analog-only">Blend <output id="chord-blend-val"></output>
-          <input id="chord-blend" type="range" min="0" max="100" title="Wave 1 (left) to Wave 2 (right)" />
-        </label>
-        <label class="field slider analog-only">Detune 2 <output id="chord-detune2-val"></output>
-          <input id="chord-detune2" type="range" min="-50" max="50" />
-        </label>
+        <label class="field" title="The synth the chords play on: pick one with a chord engine (Analog poly, OB Brass, FM E.Piano or FM Pad) for chords">Plays on <select id="chord-synth"></select></label>
         <label class="field">Sub
           <select id="chord-sub" title="One octave below the chord's lowest note">
             <option value="off">Off</option>
@@ -516,67 +342,6 @@
         </label>
         <label class="field slider">Sub level <output id="chord-sub-level-val"></output>
           <input id="chord-sub-level" type="range" min="0" max="100" />
-        </label>
-      </div>
-      <div class="row" id="fm-row" hidden>
-        <span class="row-label">FM</span>
-        <label class="field slider" title="Modulation index: how much the modulators colour the sound (DX7 operator levels)">Brightness <output id="fm-bright-val"></output>
-          <input id="fm-bright" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider ep-only" title="The 14:1 tine operator: the metallic 'ding' at the start of each note">Tine <output id="fm-bell-val"></output>
-          <input id="fm-bell" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider ep-only" title="How long a middle-C note rings (lower notes ring longer, higher shorter)">Decay <output id="fm-decay-val"></output>
-          <input id="fm-decay" type="range" min="0" max="1000" step="1" />
-        </label>
-        <span class="status hint" id="fm-note"></span>
-      </div>
-      <div class="row" id="ob-row" hidden>
-        <span class="row-label">OB</span>
-        <label class="field slider" title="How far the filter envelope opens each note: mellow at the low end, a brighter brass blat at the top. Harder notes open further.">Brass <output id="ob-brass-val"></output>
-          <input id="ob-brass" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider" title="How slowly each note swells: the filter opens over this time (the amp a little sooner), the classic slow brass attack. In Pad mode, the pad Attack can slow it further.">Swell <output id="ob-swell-val"></output>
-          <input id="ob-swell" type="range" min="0" max="1000" step="1" />
-        </label>
-        <label class="field slider" title="The filter's resting cutoff: dark and round, or more open">Warmth <output id="ob-warmth-val"></output>
-          <input id="ob-warmth" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider" title="The two sawtooths' detuning, in cents: the thickness (Just tuning turns it off, for pure chords)">Detune <output id="ob-detune-val"></output>
-          <input id="ob-detune" type="range" min="0" max="25" />
-        </label>
-        <span class="status hint">Two detuned saws and a sub through a 12 dB filter that swells open behind the note, in the manner of an early-80s 8-voice poly's brass. Aftertouch opens it further.</span>
-      </div>
-      <div class="row analog-row">
-        <span class="row-label">PWM</span>
-        <label class="field slider">Width <output id="chord-width-val"></output>
-          <input id="chord-width" type="range" min="5" max="95" title="Pulse width of the Square wave(s)" />
-        </label>
-        <label class="field slider">PWM depth <output id="chord-pwm-depth-val"></output>
-          <input id="chord-pwm-depth" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider">PWM rate <output id="chord-pwm-rate-val"></output>
-          <input id="chord-pwm-rate" type="range" min="0.05" max="8" step="0.05" />
-        </label>
-        <span class="status hint" id="pwm-note"></span>
-      </div>
-      <div class="row">
-        <span class="row-label analog-only">Filter</span>
-        <label class="field slider analog-only">Cutoff <output id="chord-cutoff-val"></output>
-          <input id="chord-cutoff" type="range" min="0" max="1000" step="1" />
-        </label>
-        <label class="field slider analog-only">Resonance <output id="chord-res-val"></output>
-          <input id="chord-res" type="range" min="0.5" max="15" step="0.1" />
-        </label>
-        <span class="row-label">Chorus</span>
-        <label class="field slider">Mix <output id="chorus-mix-val"></output>
-          <input id="chorus-mix" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider">Rate <output id="chorus-rate-val"></output>
-          <input id="chorus-rate" type="range" min="0.05" max="5" step="0.05" />
-        </label>
-        <label class="field slider">Depth <output id="chorus-depth-val"></output>
-          <input id="chorus-depth" type="range" min="0" max="100" />
         </label>
       </div>
     </section>
@@ -779,7 +544,7 @@
         <label class="field inline" title="Chord on move: the four voices sound each time the point moves to a new note. Pulse: the chord again in time. Up, Down, Up and down, Random: the voices one at a time, in time.">Pattern <select id="mm-pattern"></select></label>
         <label class="field inline" title="How fast the pattern goes (in time with the clock)">Rate <select id="mm-rate"></select></label>
         <label class="field inline" title="How long each note lasts">Length <select id="mm-len"></select></label>
-        <label class="field inline" title="The synth it plays (its mixer channel, sends and solo apply). One-note synths play one voice of a chord: Arp voice 2 the lowest, the Mono synth the highest.">Plays on <select id="mm-target"></select></label>
+        <label class="field inline" title="The synth it plays (its mixer channel, sends and solo apply). One-note synths play one voice of a chord: a Prodigy the lowest, the Mono synth the highest.">Plays on <select id="mm-target"></select></label>
         <label class="field inline" id="mm-midi-field">MIDI ch <select id="mm-midi-ch"></select></label>
         <label class="field inline" title="The lowest note (the lower pair covers two octaves from here, the upper pair the two above)">Low <select id="mm-low"></select></label>
         <label class="check" title="Keep the pattern going after you let go of the pad"><input id="mm-hold" type="checkbox" /> Hold</label>
@@ -787,6 +552,55 @@
       <p class="hint">In the spirit of Laurie Spiegel's Music Mouse (1986): a point on the pad sets four voices, left to right the lower pair, bottom to top the upper pair, all kept to the harmony, so any gesture is in tune. Drag on it (arrow keys move it a note at a time). It plays the synth you choose.</p>
       <div class="mm-box"><canvas id="mm-pad" width="720" height="440" aria-label="The pad: drag on it"></canvas><span class="status mm-notes" id="mm-notes"></span></div>
     </section>
+
+    <section class="panel synth" id="syn1-panel" aria-label="Synth 1" data-synth="1">
+      <h2>Synth 1</h2>
+      <p class="hint">A synth anything can play on: the arpeggiator's lines, the chord rhythm, the Score player, the Harmony mouse, the Image synth's notes, sung lines and MIDI in each pick a synth in their own window (Plays on). <b>Engine</b> sets its sound; it has its own mixer channel, chorus and effect sends.</p>
+      <div class="row syn-head">
+        <label class="field">Engine <select id="syn1-engine"></select></label>
+        <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn1-level-val"></output>
+          <input id="syn1-level" type="range" min="0" max="100" /></label>
+        <span class="status syn-users" id="syn1-users"></span>
+      </div>
+      <div class="syn-rows" id="syn1-rows"></div>
+    </section>
+
+    <section class="panel synth" id="syn2-panel" aria-label="Synth 2" data-synth="2">
+      <h2>Synth 2</h2>
+      <p class="hint">A synth anything can play on: the arpeggiator's lines, the chord rhythm, the Score player, the Harmony mouse, the Image synth's notes, sung lines and MIDI in each pick a synth in their own window (Plays on). <b>Engine</b> sets its sound; it has its own mixer channel, chorus and effect sends.</p>
+      <div class="row syn-head">
+        <label class="field">Engine <select id="syn2-engine"></select></label>
+        <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn2-level-val"></output>
+          <input id="syn2-level" type="range" min="0" max="100" /></label>
+        <span class="status syn-users" id="syn2-users"></span>
+      </div>
+      <div class="syn-rows" id="syn2-rows"></div>
+    </section>
+
+    <section class="panel synth" id="syn3-panel" aria-label="Synth 3" data-synth="3">
+      <h2>Synth 3</h2>
+      <p class="hint">A synth anything can play on: the arpeggiator's lines, the chord rhythm, the Score player, the Harmony mouse, the Image synth's notes, sung lines and MIDI in each pick a synth in their own window (Plays on). <b>Engine</b> sets its sound; it has its own mixer channel, chorus and effect sends.</p>
+      <div class="row syn-head">
+        <label class="field">Engine <select id="syn3-engine"></select></label>
+        <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn3-level-val"></output>
+          <input id="syn3-level" type="range" min="0" max="100" /></label>
+        <span class="status syn-users" id="syn3-users"></span>
+      </div>
+      <div class="syn-rows" id="syn3-rows"></div>
+    </section>
+
+    <section class="panel synth" id="syn4-panel" aria-label="Synth 4" data-synth="4">
+      <h2>Synth 4</h2>
+      <p class="hint">A synth anything can play on: the arpeggiator's lines, the chord rhythm, the Score player, the Harmony mouse, the Image synth's notes, sung lines and MIDI in each pick a synth in their own window (Plays on). <b>Engine</b> sets its sound; it has its own mixer channel, chorus and effect sends.</p>
+      <div class="row syn-head">
+        <label class="field">Engine <select id="syn4-engine"></select></label>
+        <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn4-level-val"></output>
+          <input id="syn4-level" type="range" min="0" max="100" /></label>
+        <span class="status syn-users" id="syn4-users"></span>
+      </div>
+      <div class="syn-rows" id="syn4-rows"></div>
+    </section>
+
 
     <section class="panel drums" id="drum-panel" aria-label="Percussion">
       <div class="seq-head">
@@ -1015,7 +829,7 @@
         <label class="field" title="Where the notes are put: on the nearest 16th, 8th or 8th-note triplet, or just as sung">Grid <select id="sing-grid"><option value="0.25">1/16</option><option value="0.5">1/8</option><option value="0.3333333333">1/8T</option><option value="0">As sung</option></select></label>
         <label class="field" title="Key: each note moved to the nearest note of the key (the tuning Key, or the progression's). Chromatic: the nearest semitone.">Snap <select id="sing-snap"><option value="key">Key</option><option value="chromatic">Chromatic</option></select></label>
         <label class="field" title="Move the line up or down: sing a bass line in your own range, then drop it">Octave <select id="sing-octave"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></label>
-        <label class="field" title="Which synth plays it (you can change it in the Score player later). Arp voice 2 plays it in its own Sound: Prodigy, Upright bass or West-coast.">Plays on <select id="sing-voice"><option value="osc2">Arp voice 2 (bass)</option><option value="mono">Mono synth</option><option value="arp">Arp voice</option><option value="chord">Chord synth</option></select></label>
+        <label class="field" title="Which synth plays it (you can change it in the Score player later): a synth module in its engine (for a bass line, one set to Upright bass or Prodigy), or the Mono synth.">Plays on <select id="sing-voice"><option value="s1">Synth 1</option><option value="s2">Synth 2</option><option value="s3">Synth 3</option><option value="s4">Synth 4</option><option value="mono">Mono synth</option></select></label>
         <label class="check" title="A click on every beat while you sing (the count-in always clicks)"><input id="sing-click" type="checkbox" checked /> Click</label>
         <button id="sing-cal" title="Measure how late your singing arrives (Bluetooth headphones are 150–300 ms behind): a bar to count in, then clap on every click for two bars. It sets Timing for this device.">Calibrate</button>
         <label class="field slider" title="How late what you sing arrives (after the click you hear), so the notes are moved back onto the beat. Set by Calibrate (clap along), or by hand. Kept on this device.">Timing <output id="sing-lat-val"></output><input id="sing-lat" type="range" min="-100" max="500" step="5" /></label>
@@ -1078,12 +892,14 @@
           <input id="delay-tone" type="range" min="0" max="1000" title="Darker repeats to the left" />
         </label>
         <label class="check"><input id="delay-pingpong" type="checkbox" /> Ping-pong</label>
-        <label class="field slider">Arp send <output id="delay-send-arp-val"></output>
-          <input id="delay-send-arp" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider">Chords send <output id="delay-send-chords-val"></output>
-          <input id="delay-send-chords" type="range" min="0" max="100" />
-        </label>
+        <label class="field slider">Synth 1 send <output id="delay-send-syn1-val"></output>
+          <input id="delay-send-syn1" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 2 send <output id="delay-send-syn2-val"></output>
+          <input id="delay-send-syn2" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 3 send <output id="delay-send-syn3-val"></output>
+          <input id="delay-send-syn3" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 4 send <output id="delay-send-syn4-val"></output>
+          <input id="delay-send-syn4" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The percussion">Perc send <output id="delay-send-drums-val"></output>
           <input id="delay-send-drums" type="range" min="0" max="100" />
         </label>
@@ -1109,12 +925,14 @@
         <label class="field slider">Tone <output id="reverb-tone-val"></output>
           <input id="reverb-tone" type="range" min="0" max="1000" />
         </label>
-        <label class="field slider">Arp send <output id="reverb-send-arp-val"></output>
-          <input id="reverb-send-arp" type="range" min="0" max="100" />
-        </label>
-        <label class="field slider">Chords send <output id="reverb-send-chords-val"></output>
-          <input id="reverb-send-chords" type="range" min="0" max="100" />
-        </label>
+        <label class="field slider">Synth 1 send <output id="reverb-send-syn1-val"></output>
+          <input id="reverb-send-syn1" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 2 send <output id="reverb-send-syn2-val"></output>
+          <input id="reverb-send-syn2" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 3 send <output id="reverb-send-syn3-val"></output>
+          <input id="reverb-send-syn3" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 4 send <output id="reverb-send-syn4-val"></output>
+          <input id="reverb-send-syn4" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The percussion">Perc send <output id="reverb-send-drums-val"></output>
           <input id="reverb-send-drums" type="range" min="0" max="100" />
         </label>
@@ -1159,10 +977,14 @@
           <input id="harm-level" type="range" min="0" max="100" /></label>
         <label class="field slider" title="DELAY output: the plain delayed signal, alongside the Main output (e.g. a harmony plus a slapback)">Delay level <output id="harm-delay-level-val"></output>
           <input id="harm-delay-level" type="range" min="0" max="100" /></label>
-        <label class="field slider">Arp send <output id="harm-send-arp-val"></output>
-          <input id="harm-send-arp" type="range" min="0" max="100" /></label>
-        <label class="field slider">Chords send <output id="harm-send-chords-val"></output>
-          <input id="harm-send-chords" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 1 send <output id="harm-send-syn1-val"></output>
+          <input id="harm-send-syn1" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 2 send <output id="harm-send-syn2-val"></output>
+          <input id="harm-send-syn2" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 3 send <output id="harm-send-syn3-val"></output>
+          <input id="harm-send-syn3" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 4 send <output id="harm-send-syn4-val"></output>
+          <input id="harm-send-syn4" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The percussion">Perc send <output id="harm-send-drums-val"></output>
           <input id="harm-send-drums" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The breakbeat">Break send <output id="harm-send-break-val"></output>
@@ -1220,6 +1042,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=304"></script>
+  <script type="module" src="src/app.js?v=312"></script>
 </body>
 </html>
