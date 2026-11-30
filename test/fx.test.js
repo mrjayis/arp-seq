@@ -45,3 +45,23 @@ test('dotted delay times: a dotted 16th and a dotted half', () => {
   assert.ok(Math.abs(delaySeconds('1/16D', 120) - 0.1875) < 1e-9); // ¾ of an 8th at 120
   assert.ok(Math.abs(delaySeconds('1/2D', 120) - 1.5) < 1e-9);
 });
+
+test('reverb characters: Dark and Darker tails have fewer highs than Normal', async () => {
+  const { REVERB_CHARACTERS } = await import('../src/fx.js');
+  const rate = 8000;
+  const highs = (name) => {
+    let seed = 11;
+    const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const c = REVERB_CHARACTERS[name];
+    const L = new Float32Array(rate * 2);
+    fillImpulse([L], rate, 1.5, c.damping, rng, c.base);
+    // energy in the sample-to-sample differences, against the energy: a measure of the highs
+    let e = 0;
+    let h = 0;
+    for (let i = 1; i < L.length; i++) { e += L[i] * L[i]; h += (L[i] - L[i - 1]) ** 2; }
+    return h / e;
+  };
+  const [b, n, d, dd] = ['bright', 'normal', 'dark', 'darker'].map(highs);
+  assert.ok(b > n && n > d && d > dd, `${b} ${n} ${d} ${dd}`);
+  assert.ok(dd < n / 4);
+});
