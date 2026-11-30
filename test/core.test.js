@@ -506,3 +506,18 @@ test('Arr mutes some sections, always leaving at least two playing', () => {
   // Everything comes up "mute": still two left.
   assert.equal(arrangeMutes(all, new Set(), () => 0).size, 3);
 });
+
+import { arrangeMutes as arrange } from '../src/core.js';
+
+test('Arr with two sections on: they take turns, never both out', () => {
+  let r = 3;
+  const rng = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+  let outs = 0;
+  for (let k = 0; k < 200; k++) {
+    const m = arrange(['perc', 'chords'], new Set(), rng, { minPlaying: 1 });
+    assert.ok(m.size <= 1);
+    outs += m.size;
+  }
+  assert.ok(outs > 40, `one out often enough: ${outs}`);
+  assert.equal(arrange(['perc'], new Set(), rng, { minPlaying: 1 }).size, 0); // one on: nothing to do
+});
