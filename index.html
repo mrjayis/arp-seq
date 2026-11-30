@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=317" />
-  <link rel="stylesheet" href="mac.css?v=317" />
+  <link rel="stylesheet" href="styles.css?v=318" />
+  <link rel="stylesheet" href="mac.css?v=318" />
 </head>
 <body>
   <main class="device">
@@ -148,7 +148,9 @@
         <label class="field slider" title="Overall level of the arpeggiator: both lines (each keeps its own level on top). MIDI out isn't affected.">Level <output id="arp-level-val"></output>
           <input id="arp-level" type="range" min="0" max="100" value="100" />
         </label>
-        <label class="field" title="The synth the arpeggiator's notes play on (line 2 picks its own, in its window)">Plays on <select id="arp-synth"></select></label>
+        <div class="field" title="The synths the arpeggiator's notes play on: any number at once, each playing every note (layer a West-coast pluck with an OB Brass, say). Line 2 picks its own, in its window.">Plays on
+          <div class="route-chips" id="arp-synths" role="group" aria-label="Synths the arp plays on"></div></div>
+        <span class="status" id="arp-synths-none" hidden>The arp is on no synth: choose one or more.</span>
         <label class="field slider" title="Line 1's own level (the arp's notes; line 2 has its own)">Line 1 level <output id="osc1-level-val"></output>
           <input id="osc1-level" type="range" min="0" max="100" value="100" /></label>
         <button id="latch" aria-pressed="false" title="Hold notes after release">Latch</button>
@@ -1082,6 +1084,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=317"></script>
+  <script type="module" src="src/app.js?v=318"></script>
 </body>
 </html>
