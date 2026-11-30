@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=303" />
-  <link rel="stylesheet" href="mac.css?v=303" />
+  <link rel="stylesheet" href="styles.css?v=304" />
+  <link rel="stylesheet" href="mac.css?v=304" />
 </head>
 <body>
   <main class="device">
@@ -184,14 +184,15 @@
       <div id="steps" class="steps"></div>
     </section>
 
-    <section class="panel voice" aria-label="Arp voice, oscillator 1">
+    <section class="panel voice" id="osc1-panel" aria-label="Arp voice, oscillator 1">
       <h2>Arp Voice · Oscillator 1</h2>
       <p class="hint">West-coast style, monophonic: a sine core folded by <b>Timbre</b>, blended by
         <b>Shape</b> with a second wave, into a low-pass gate. <b>Combo</b> strikes the gate: Cutoff sets
         brightness, loudness <i>and</i> how long it rings. <b>VCA</b> does the same without the filter.
         <b>LP</b> holds the note for the arp Gate time.</p>
       <div class="row">
-        <label class="field">Wave
+        <label class="field" title="West-coast: the voice described above. OB Brass: the chord synth's mellow analog brass (two detuned saws and a sub through a swelling filter), one voice per note, with its own settings below.">Sound <select id="osc1-sound"></select></label>
+        <label class="field west-only">Wave
           <select id="wave">
             <option value="sawtooth">Saw</option>
             <option value="square">Square</option>
@@ -200,17 +201,17 @@
             <option value="sine">Sine</option>
           </select>
         </label>
-        <label class="field slider">Shape <output id="arp-shape-val"></output>
+        <label class="field slider west-only">Shape <output id="arp-shape-val"></output>
           <input id="arp-shape" type="range" min="0" max="100" title="Sine (left) to the selected wave (right)" />
         </label>
-        <label class="field slider">Timbre <output id="arp-timbre-val"></output>
+        <label class="field slider west-only">Timbre <output id="arp-timbre-val"></output>
           <input id="arp-timbre" type="range" min="0" max="100" title="Wavefolding of the sine core" />
         </label>
         <label class="field slider" title="This voice's own volume (the Arpeggiator's Level sets both voices together on top)">Level <output id="osc1-level-val"></output>
           <input id="osc1-level" type="range" min="0" max="100" value="100" />
         </label>
       </div>
-      <div class="row">
+      <div class="row west-row">
         <label class="field">Gate
           <select id="lpg-mode" title="Combo: filter + loudness · LP: filter only · VCA: loudness only"></select>
         </label>
@@ -221,7 +222,7 @@
           <input id="arp-res" type="range" min="0.5" max="12" step="0.1" />
         </label>
       </div>
-      <div class="row">
+      <div class="row west-row">
         <span class="row-label">Envelope</span>
         <label class="field slider">Attack <output id="arp-attack-val"></output>
           <input id="arp-attack" type="range" min="0" max="1000" step="1" title="How quickly each note fades in (oscillator 1; oscillator 2 has its own)" />
@@ -230,6 +231,19 @@
           <input id="arp-release" type="range" min="0" max="1000" step="1" title="Extra tail on each note (oscillator 1; oscillator 2 has its own)" />
         </label>
         <span class="status hint">Oscillator 1. Oscillator 2 has its own, in its window.</span>
+      </div>
+      <div class="row" id="osc1-ob-row" hidden>
+        <span class="row-label">OB</span>
+        <label class="field slider" title="How far the filter envelope opens each note: mellow to a brighter brass blat. Harder notes open further.">Brass <output id="osc1-ob-brass-val"></output>
+          <input id="osc1-ob-brass" type="range" min="0" max="100" /></label>
+        <label class="field slider" title="How slowly each note swells: the filter opens over this time, the amp a little sooner. Short for a line, long for slow brass.">Swell <output id="osc1-ob-swell-val"></output>
+          <input id="osc1-ob-swell" type="range" min="0" max="1000" step="1" /></label>
+        <label class="field slider" title="The filter's resting cutoff: dark and round, or more open">Warmth <output id="osc1-ob-warmth-val"></output>
+          <input id="osc1-ob-warmth" type="range" min="0" max="100" /></label>
+        <label class="field slider" title="The two sawtooths' detuning, in cents (Just tuning turns it off)">Detune <output id="osc1-ob-detune-val"></output>
+          <input id="osc1-ob-detune" type="range" min="0" max="25" /></label>
+        <label class="field slider" title="How long each note fades after its gate">Release <output id="osc1-ob-release-val"></output>
+          <input id="osc1-ob-release" type="range" min="0" max="1000" step="1" /></label>
       </div>
     </section>
 
@@ -244,7 +258,7 @@
         <div class="field">Sequence
           <div class="seg" id="osc2-mode" role="radiogroup" aria-label="Oscillator 2 sequence"></div>
         </div>
-        <label class="field" title="West-coast: the same kind of voice as Oscillator 1. Upright bass: a plucked double bass that rings on until the next note. Prodigy: a Moog Prodigy-style mono synth (two oscillators with sync, a 24 dB filter, glide) for fat analog bass.">Sound <select id="osc2-sound"></select></label>
+        <label class="field" title="West-coast: the same kind of voice as Oscillator 1. Upright bass: a plucked double bass that rings on until the next note. Prodigy: a Moog Prodigy-style mono synth (two oscillators with sync, a 24 dB filter, glide) for fat analog bass. OB Brass: the chord synth's mellow analog brass, with its own settings here.">Sound <select id="osc2-sound"></select></label>
         <label class="field west-only">Wave
           <select id="osc2-wave">
             <option value="sawtooth">Saw</option>
@@ -277,6 +291,19 @@
           <input id="bass-tone" type="range" min="0" max="100" /></label>
         <label class="field slider" title="How long a low E rings when left alone (higher notes ring a little shorter)">Decay <output id="bass-decay-val"></output>
           <input id="bass-decay" type="range" min="0" max="1000" step="1" /></label>
+      </div>
+      <div class="row" id="osc2-ob-row" hidden>
+        <span class="row-label">OB</span>
+        <label class="field slider" title="How far the filter envelope opens each note: mellow to a brighter brass blat. Harder notes open further.">Brass <output id="osc2-ob-brass-val"></output>
+          <input id="osc2-ob-brass" type="range" min="0" max="100" /></label>
+        <label class="field slider" title="How slowly each note swells: the filter opens over this time, the amp a little sooner. Short for a line, long for slow brass.">Swell <output id="osc2-ob-swell-val"></output>
+          <input id="osc2-ob-swell" type="range" min="0" max="1000" step="1" /></label>
+        <label class="field slider" title="The filter's resting cutoff: dark and round, or more open">Warmth <output id="osc2-ob-warmth-val"></output>
+          <input id="osc2-ob-warmth" type="range" min="0" max="100" /></label>
+        <label class="field slider" title="The two sawtooths' detuning, in cents (Just tuning turns it off)">Detune <output id="osc2-ob-detune-val"></output>
+          <input id="osc2-ob-detune" type="range" min="0" max="25" /></label>
+        <label class="field slider" title="How long each note fades after its gate">Release <output id="osc2-ob-release-val"></output>
+          <input id="osc2-ob-release" type="range" min="0" max="1000" step="1" /></label>
       </div>
       <div id="prodigy-box" class="prodigy-box" hidden>
         <div class="row">
@@ -1193,6 +1220,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=303"></script>
+  <script type="module" src="src/app.js?v=304"></script>
 </body>
 </html>
