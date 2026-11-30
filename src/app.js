@@ -8,38 +8,38 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=317';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=317';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=317';
-import { Midi } from './midi.js?v=317';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=317';
+} from './core.js?v=318';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=318';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=318';
+import { Midi } from './midi.js?v=318';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=318';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=317';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=317';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=317';
-import { obVoice, obDefaults } from './obsynth.js?v=317';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=317';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=317';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=317';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=317';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=317';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=317';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=317';
-import { Invention, parseSubject } from './invention.js?v=317';
-import { ColtraneSolo } from './coltrane.js?v=317';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=317';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=317';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=317';
+} from './percussion.js?v=318';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=318';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=318';
+import { obVoice, obDefaults } from './obsynth.js?v=318';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=318';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=318';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=318';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=318';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=318';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=318';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=318';
+import { Invention, parseSubject } from './invention.js?v=318';
+import { ColtraneSolo } from './coltrane.js?v=318';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=318';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=318';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=318';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=317';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=317';
+} from './breaks.js?v=318';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=318';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=317';
+} from './mono.js?v=318';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -321,6 +321,7 @@ try {
     if (saved.s1Engine === undefined) { for (const k of SYNTHS.flatMap(synthKeys)) delete settings[k]; delete settings.chordSynths; migrateSynths(settings); }
     // Saved when the chords played on one synth: that one.
     if (!Array.isArray(saved.chordSynths)) { delete settings.chordSynths; chordSynthsFrom(settings); }
+    if (!Array.isArray(saved.arpSynths)) { delete settings.arpSynths; arpSynthsFrom(settings); } // …and the arp
   }
 } catch { /* storage unavailable */ }
 // Oscillator 2's attack and release used to be oscillator 1's: start from those, so a saved
@@ -504,12 +505,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=317', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=318', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=317', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=318', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -816,6 +817,11 @@ function renderPure() {
   $('tuning-key').disabled = settings.tuning === 'equal';
 }
 
+/** The synths the arp plays on (any number, each playing every note), in order. */
+const arpSyns = () => (Array.isArray(settings.arpSynths) ? settings.arpSynths : []).filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
+/** The arp's line on synth m (a one-line engine cuts its own last note, not another synth's). */
+const arpLine = (m) => `osc1:${m}`;
+
 function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   const on = toPerfMs(time);
   const off = toPerfMs(time + gateLen);
@@ -823,9 +829,13 @@ function playVoice(note, note2, velocity, time, gateLen, modNote, press = 0) {
   const out = arrMuted.has('arp');
   // Line 1 on its synth (aftertouch on the key this note comes from: brighter); line 2 on its own.
   if (!out) {
-    synPlay(settings.arpSynth, tuned(note), velocity, time, gateLen, {
-      level: (settings.arpLevel / 100) * (settings.osc1Level / 100), mono: 'osc1', press, mod: modSpec(modNote),
-    });
+    // On each of the arp's synths, each its own line (so one's next note cuts only its own).
+    const mod = modSpec(modNote);
+    for (const m of arpSyns()) {
+      synPlay(m, tuned(note), velocity, time, gateLen, {
+        level: (settings.arpLevel / 100) * (settings.osc1Level / 100), mono: arpLine(m), press, mod,
+      });
+    }
     midi.noteOn(note, velocity, on);
     midi.noteOff(note, off);
   }
@@ -930,7 +940,7 @@ function playArp(step, pulse = 0) {
     const modNote = osc2Note(ev, settings.osc2Mode, settings.osc2Transpose);
     const note2 = settings.osc2On && settings.osc2Mode !== 'line' ? modNote : null;
     if (settings.synthOn && synth) {
-      synth.retune('osc1', tuned(ev.note), step.time, tuned(modNote));
+      for (const m of arpSyns()) synth.retune(arpLine(m), tuned(ev.note), step.time, tuned(modNote));
       if (note2 !== null) synth.retune('osc2', tuned(note2), step.time);
       arpTail = { note: ev.note, note2, modNote, root: chordRoot() };
     }
@@ -1059,7 +1069,8 @@ function retuneArp(time) {
   if (root === arpTail.root) return;
   arpTail.root = root;
   const { note, note2, modNote } = arpTail;
-  const ringing = synth.retune('osc1', tuned(note, root), time, tuned(modNote, root));
+  let ringing = false;
+  for (const m of arpSyns()) ringing = synth.retune(arpLine(m), tuned(note, root), time, tuned(modNote, root)) || ringing;
   const ringing2 = note2 !== null && synth.retune('osc2', tuned(note2, root), time);
   if (!ringing && !ringing2) arpTail = null; // both finished: nothing left to retune
 }
@@ -2178,7 +2189,11 @@ function synRoutes() {
   const pick = (id, v) => { const el = $(id); if (el) el.value = String(v); };
   const asTarget = (m) => (m ? `s${m}` : 'off');
   const routes = [
-    { label: 'Arp', title: 'The arpeggiator (line 1)', get: () => settings.arpSynth, set: (m) => { settings.arpSynth = m; pick('arp-synth', m); } },
+    {
+      label: 'Arp', title: 'The arpeggiator (line 1, on any number of synths)', many: true,
+      has: (m) => arpSyns().includes(m), get: () => arpSyns()[0] || 0,
+      toggle: (m) => { setArpSynths(arpSyns().includes(m) ? arpSyns().filter((k) => k !== m) : [...arpSyns(), m]); },
+    },
     {
       label: settings.osc2Mode === 'line' ? 'Bass line' : 'Arp line 2', title: 'Arp line 2 (and its bass line)',
       get: () => settings.line2Synth, set: (m) => { settings.line2Synth = m; pick('osc2-synth', m); },
@@ -2340,31 +2355,41 @@ for (const m of SYNTHS) {
 }
 // Plays on: the arp's line 1, line 2 (and its bass line), the chords.
 const SYNTH_CHOICES = [...SYNTHS.map((m) => [String(m), `Synth ${m}`]), ['0', 'Off']];
-bindSelect('arp-synth', 'arpSynth', SYNTH_CHOICES);
 bindSelect('osc2-synth', 'line2Synth', SYNTH_CHOICES);
-// The chords' synths: any number, each switched on or off here (or with Chords in a Synth window).
+// The chords' and the arp's synths: any number, each switched on or off in their window (or
+// with Chords / Arp in a Synth window).
+const cleanSynths = (list) => [...new Set(list)].filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
 function setChordSynths(list) {
-  settings.chordSynths = [...new Set(list)].filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
-  renderChordSynths();
+  settings.chordSynths = cleanSynths(list);
+  renderSynthSets();
   if (ctx) updatePad(ctx.currentTime); // a held pad moves over
   save();
 }
-function renderChordSynths() {
-  const box = $('chord-synths');
-  box.replaceChildren(...SYNTHS.map((m) => {
+function setArpSynths(list) {
+  settings.arpSynths = cleanSynths(list);
+  renderSynthSets();
+  save();
+}
+/** A row of Synth 1–5 switches for a source that can play on several. */
+function renderSynthSet(boxId, noneId, list, set, what) {
+  $(boxId).replaceChildren(...SYNTHS.map((m) => {
     const b = document.createElement('button');
-    const on = chordSyns().includes(m);
+    const on = list.includes(m);
     b.className = 'route-chip';
     b.textContent = `Synth ${m}`;
     b.setAttribute('aria-pressed', String(on));
-    b.title = on ? `The chords play on Synth ${m}: press to take them off it` : `Press to play the chords on Synth ${m} too`;
-    b.addEventListener('click', () => { setChordSynths(on ? chordSyns().filter((k) => k !== m) : [...chordSyns(), m]); renderSynthUsers(); });
+    b.title = on ? `${what} play on Synth ${m}: press to take them off it` : `Press to play ${what.toLowerCase()} on Synth ${m} too`;
+    b.addEventListener('click', () => { set(on ? list.filter((k) => k !== m) : [...list, m]); renderSynthUsers(); });
     return b;
   }));
-  $('chord-synths-none').hidden = chordSyns().length > 0;
+  $(noneId).hidden = list.length > 0;
 }
-onRecall(renderChordSynths);
-renderChordSynths();
+function renderSynthSets() {
+  renderSynthSet('chord-synths', 'chord-synths-none', chordSyns(), setChordSynths, 'The chords');
+  renderSynthSet('arp-synths', 'arp-synths-none', arpSyns(), setArpSynths, 'The arp\'s notes');
+}
+onRecall(renderSynthSets);
+renderSynthSets();
 bindSelect('tuning', 'tuning', Object.entries(TUNINGS), () => {
   clearSweet();
   applyPure();
@@ -8469,7 +8494,7 @@ const SECTION_KEYS = {
   mono: ['monoSeq'],
   // The Arpeggiator: on/off, mode (a solo or invention too), rate, octaves, gate, swing, and the
   // solo's and invention's settings.
-  arp: ['arpOn', 'mode', 'rate', 'octaves', 'gate', 'swing', 'soloSpace', 'soloBebop', 'soloBuild', 'bachSubject', 'arpSynth'],
+  arp: ['arpOn', 'mode', 'rate', 'octaves', 'gate', 'swing', 'soloSpace', 'soloBebop', 'soloBuild', 'bachSubject', 'arpSynths'],
   // The arp's line 2: on/off, its sequence mode, transpose, level and bass line, and its modulation of line 1.
   osc2: ['osc2On', 'osc2Mode', 'osc2Transpose', 'osc2Level', 'osc2Mod', 'osc2ModDepth', 'osc2BassStyle', 'osc2BassRate', 'line2Synth'],
   // The five synths: each one's engine, level, every engine's settings and its chorus.
@@ -8679,13 +8704,17 @@ function applyPendingScene() {
     const old = { ...structuredClone(DEFAULTS), ...scene };
     for (const k of SYNTHS.flatMap(synthKeys)) delete old[k];
     for (const fx of ['delay', 'reverb', 'harm']) for (const m of SYNTHS) { delete old[`${fx}SendSyn${m}`]; delete old[`${fx}PreSyn${m}`]; }
-    delete old.arpSynth; delete old.line2Synth; delete old.chordSynth; delete old.chordSynths;
+    delete old.arpSynth; delete old.arpSynths; delete old.line2Synth; delete old.chordSynth; delete old.chordSynths;
     migrateSynths(old);
     scene = old;
   }
   if (scene && typeof scene === 'object' && !Array.isArray(scene.chordSynths)) {
     scene.chordSynth ??= DEFAULTS.chordSynth;
     chordSynthsFrom(scene); // saved when the chords played on one synth
+  }
+  if (scene && typeof scene === 'object' && !Array.isArray(scene.arpSynths)) {
+    scene.arpSynth ??= DEFAULTS.arpSynth;
+    arpSynthsFrom(scene); // …and the arp
   }
   Object.assign(settings, structuredClone(DEFAULTS), scene, keep);
   uiEvents.length = 0; // queued display updates refer to the old patterns

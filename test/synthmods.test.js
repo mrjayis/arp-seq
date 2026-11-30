@@ -92,3 +92,13 @@ test('the chords\' one synth becomes a list of synths', async () => {
   migrateSynths(fresh);
   assert.deepEqual(fresh.chordSynths, [3]);
 });
+
+test('the arp\'s one synth becomes a list of synths too', async () => {
+  const { arpSynthsFrom } = await import('../src/synthmods.js');
+  const o = { arpSynth: 5 };
+  assert.equal(arpSynthsFrom(o), true);
+  assert.deepEqual(o.arpSynths, [5]);
+  const fresh = {};
+  migrateSynths(fresh);
+  assert.deepEqual(fresh.arpSynths, [1]);
+});
