@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=299" />
-  <link rel="stylesheet" href="mac.css?v=299" />
+  <link rel="stylesheet" href="styles.css?v=300" />
+  <link rel="stylesheet" href="mac.css?v=300" />
 </head>
 <body>
   <main class="device">
@@ -67,7 +67,7 @@
         <button id="tap" title="Tap tempo">Tap</button>
         <button id="mixer-btn" class="arr" aria-pressed="false" title="Open or close the mixer: a fader, meter, mute and solo for every section, the effect returns and the master">Mixer</button>
         <button id="clear-all" class="arr" title="Put every sound, sequence, pattern, progression and effect back to how the app starts (scenes, loaded samples and breaks, the iReal list, theme, MIDI and audio settings are kept). Undo recall (in Scenes) brings it all back.">Clear all</button>
-        <button id="arr" class="arr" aria-pressed="false" title="Arr: arrange automatically. On the bar line, mute a random selection of the sections that are on (at least two keep playing) and change it every few bars. Press again for a new arrangement on the next bar.">Arr</button>
+        <button id="arr" class="arr" aria-pressed="false" title="Arr: arrange automatically. On the bar line, mute a random selection of the modules that are on (arp, chords, bass, percussion, breakbeat, image synth, harmony mouse, score player; at least one, or two of three or more, keep playing) and change it every few bars. Press again for a new arrangement on the next bar.">Arr</button>
         <button id="arr-cancel" class="arr" disabled title="Cancel Arr: everything plays again, now">Cancel</button>
         <select id="arr-bars" class="arr-bars" aria-label="How often Arr changes the arrangement"></select>
         <div class="field inline section-all" title="Switch every module to section A, B, C or D at once (Arpeggiator, Sequencer, both arp voices, Progression, Chord rhythm, Mono, Percussion and Breakbeat). While playing it changes on the next bar line.">Section <div class="seg slots" id="section-all" role="group" aria-label="Section for every module"></div></div>
@@ -1176,6 +1176,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=299"></script>
+  <script type="module" src="src/app.js?v=300"></script>
 </body>
 </html>

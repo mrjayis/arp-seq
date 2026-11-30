@@ -8,36 +8,36 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=299';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=299';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=299';
-import { Midi } from './midi.js?v=299';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=299';
+} from './core.js?v=300';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=300';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=300';
+import { Midi } from './midi.js?v=300';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=300';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=299';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=299';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=299';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=299';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=299';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=299';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=299';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=299';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=299';
-import { Invention, parseSubject } from './invention.js?v=299';
-import { ColtraneSolo } from './coltrane.js?v=299';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=299';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=299';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=299';
+} from './percussion.js?v=300';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=300';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=300';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=300';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=300';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=300';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=300';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=300';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=300';
+import { Invention, parseSubject } from './invention.js?v=300';
+import { ColtraneSolo } from './coltrane.js?v=300';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=300';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=300';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=300';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=299';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=299';
+} from './breaks.js?v=300';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=300';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=299';
+} from './mono.js?v=300';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -481,12 +481,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=299', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=300', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=299', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=300', import.meta.url)).then(() => {
       prodigy = new ProdigyVoice(ctx, gates.osc2);
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -8314,11 +8314,17 @@ const SECTION_KEYS = {
     'osc2Lpg', 'osc2Cutoff', 'osc2SyncCutoff', 'osc2Resonance', 'osc2Mod', 'osc2ModDepth', 'osc2Attack', 'osc2Release',
     'bassTone', 'bassDecay', 'osc2BassStyle', 'osc2BassRate', ...Object.keys(prodigyDefaults),
   ],
+  // The Image synth's playing (the picture itself is shared by every section).
+  image: [
+    'imgOn', 'imgBars', 'imgRows', 'imgScale', 'imgLow', 'imgOctaves', 'imgWave', 'imgLevel', 'imgGamma', 'imgSmooth', 'imgInvert',
+    'imgNotesTo', 'imgPick', 'imgThreshold', 'imgOwnSound', 'imgMod1Src', 'imgMod1Dest', 'imgMod1Amt', 'imgMod2Src', 'imgMod2Dest', 'imgMod2Amt',
+  ],
+  mouse: ['mmOn', 'mmMode', 'mmSpread', 'mmMotion', 'mmPattern', 'mmRate', 'mmLen', 'mmTarget', 'mmLow', 'mmHold'],
 };
-const SECTION_HOME = { arp: 'arp-on', seq: 'length', prog: 'prog-length', chords: 'chord-on', mono: 'mono-on', osc1: 'wave', osc2: 'osc2-on' }; // where the buttons go
-const SECTION_NAMES = { arp: 'arpeggiator', seq: 'sequencer', prog: 'progression', chords: 'chord rhythm', mono: 'mono sequence', osc1: 'arp voice (oscillator 1)', osc2: 'oscillator 2', drum: 'percussion', break: 'breakbeat' };
+const SECTION_HOME = { arp: 'arp-on', seq: 'length', prog: 'prog-length', chords: 'chord-on', mono: 'mono-on', osc1: 'wave', osc2: 'osc2-on', image: 'img-on', mouse: 'mm-on' }; // where the buttons go
+const SECTION_NAMES = { arp: 'arpeggiator', seq: 'sequencer', prog: 'progression', chords: 'chord rhythm', mono: 'mono sequence', osc1: 'arp voice (oscillator 1)', osc2: 'oscillator 2', drum: 'percussion', break: 'breakbeat', image: 'image synth', mouse: 'harmony mouse' };
 const pendingSections = new Map(); // module -> section, waiting for the bar line
-const SECTION_ALL = ['arp', 'seq', 'osc1', 'osc2', 'prog', 'chords', 'mono', 'drum', 'break']; // what Section (top bar) switches
+const SECTION_ALL = ['arp', 'seq', 'osc1', 'osc2', 'prog', 'chords', 'mono', 'drum', 'break', 'image', 'mouse']; // what Section (top bar) switches
 
 function sectionsOk() {
   if (!settings.sectionSlot || typeof settings.sectionSlot !== 'object') settings.sectionSlot = {};
