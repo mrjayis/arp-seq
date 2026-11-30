@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=314" />
-  <link rel="stylesheet" href="mac.css?v=314" />
+  <link rel="stylesheet" href="styles.css?v=315" />
+  <link rel="stylesheet" href="mac.css?v=315" />
 </head>
 <body>
   <main class="device">
@@ -560,6 +560,10 @@
         <label class="field">Engine <select id="syn1-engine"></select></label>
         <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn1-level-val"></output>
           <input id="syn1-level" type="range" min="0" max="100" /></label>
+      </div>
+      <div class="row syn-routes">
+        <span class="row-label" title="What plays on this synth: press one to play it here, again to switch it off. Each also has a Plays on menu in its own window.">Plays here</span>
+        <div class="route-chips" id="syn1-routes"></div>
         <span class="status syn-users" id="syn1-users"></span>
       </div>
       <div class="syn-rows" id="syn1-rows"></div>
@@ -572,6 +576,10 @@
         <label class="field">Engine <select id="syn2-engine"></select></label>
         <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn2-level-val"></output>
           <input id="syn2-level" type="range" min="0" max="100" /></label>
+      </div>
+      <div class="row syn-routes">
+        <span class="row-label" title="What plays on this synth: press one to play it here, again to switch it off. Each also has a Plays on menu in its own window.">Plays here</span>
+        <div class="route-chips" id="syn2-routes"></div>
         <span class="status syn-users" id="syn2-users"></span>
       </div>
       <div class="syn-rows" id="syn2-rows"></div>
@@ -584,6 +592,10 @@
         <label class="field">Engine <select id="syn3-engine"></select></label>
         <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn3-level-val"></output>
           <input id="syn3-level" type="range" min="0" max="100" /></label>
+      </div>
+      <div class="row syn-routes">
+        <span class="row-label" title="What plays on this synth: press one to play it here, again to switch it off. Each also has a Plays on menu in its own window.">Plays here</span>
+        <div class="route-chips" id="syn3-routes"></div>
         <span class="status syn-users" id="syn3-users"></span>
       </div>
       <div class="syn-rows" id="syn3-rows"></div>
@@ -596,6 +608,10 @@
         <label class="field">Engine <select id="syn4-engine"></select></label>
         <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn4-level-val"></output>
           <input id="syn4-level" type="range" min="0" max="100" /></label>
+      </div>
+      <div class="row syn-routes">
+        <span class="row-label" title="What plays on this synth: press one to play it here, again to switch it off. Each also has a Plays on menu in its own window.">Plays here</span>
+        <div class="route-chips" id="syn4-routes"></div>
         <span class="status syn-users" id="syn4-users"></span>
       </div>
       <div class="syn-rows" id="syn4-rows"></div>
@@ -608,6 +624,10 @@
         <label class="field">Engine <select id="syn5-engine"></select></label>
         <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn5-level-val"></output>
           <input id="syn5-level" type="range" min="0" max="100" /></label>
+      </div>
+      <div class="row syn-routes">
+        <span class="row-label" title="What plays on this synth: press one to play it here, again to switch it off. Each also has a Plays on menu in its own window.">Plays here</span>
+        <div class="route-chips" id="syn5-routes"></div>
         <span class="status syn-users" id="syn5-users"></span>
       </div>
       <div class="syn-rows" id="syn5-rows"></div>
@@ -1060,6 +1080,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=314"></script>
+  <script type="module" src="src/app.js?v=315"></script>
 </body>
 </html>

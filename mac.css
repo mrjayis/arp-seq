@@ -385,6 +385,7 @@
 :root[data-theme="mac"] .solo-btn[aria-pressed="true"] { background: #000; color: #fff; }
 /* Mute sits just left of Solo. */
 :root[data-theme="mac"] .mute-btn { right: 30px; }
+:root[data-theme="mac"] .route-chip[aria-pressed="true"] { background: #000; color: #fff; }
 :root[data-theme="mac"] .panel.muted > h2 { opacity: 1; color: #888; text-decoration: line-through; }
 :root[data-theme="mac"] .panel.silenced > h2,
 :root[data-theme="mac"] .panel.silenced > .seq-head > h2 { opacity: 1; color: #888; }
