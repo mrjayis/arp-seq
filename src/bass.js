@@ -2,7 +2,7 @@
 // a walking line in quarter notes, a two-feel, a bossa pattern, or just roots. Each
 // chord's line is planned when it starts, knowing the chord that comes next.
 
-import { CHORDS } from './core.js?v=294';
+import { CHORDS } from './core.js?v=295';
 
 export const BASS_STYLES = {
   auto: 'Auto (from the song)', walk: 'Walking', two: 'Two-feel', bossa: 'Bossa', roots: 'Roots',
@@ -30,6 +30,11 @@ const SCALES = {
   dom7b5: [0, 2, 4, 6, 8, 10], aug7: [0, 2, 4, 6, 8, 10], aug: [0, 2, 4, 6, 8, 10],
   hdim7: [0, 1, 3, 5, 6, 8, 10], dim: [0, 2, 3, 5, 6, 8, 9, 11], dim7: [0, 2, 3, 5, 6, 8, 9, 11],
   dom11: MIXO, maj9s11: [0, 2, 4, 6, 7, 9, 11], q4min: DORIAN, q5min: DORIAN, q4maj: IONIAN, q5maj: IONIAN, q4: MIXO,
+  // the jazz tensions: half-whole diminished for ♭9 with 13, Lydian dominant for ♯11, altered for ♭13…
+  dom13b9s11: [0, 1, 3, 4, 6, 7, 9, 10], dom7b9s11: [0, 1, 3, 4, 6, 7, 9, 10], dom13b9: [0, 1, 3, 4, 6, 7, 9, 10],
+  dom13s11: [0, 2, 4, 6, 7, 9, 10], dom9s11: [0, 2, 4, 6, 7, 9, 10], dom7b9b13: [0, 1, 4, 5, 7, 8, 10],
+  dom7s9b13: [0, 1, 3, 4, 6, 8, 10], dom13sus4: MIXO, dom7b9sus4: [0, 1, 5, 7, 10], maj13s11: [0, 2, 4, 6, 7, 9, 11],
+  min13: DORIAN, min11b5: [0, 1, 3, 5, 6, 8, 10],
 };
 
 /** A chord's tones (triad and seventh) and its scale, as pitch classes above its root. */
