@@ -884,6 +884,10 @@ h2.collapsible { cursor: pointer; user-select: none; }
 .img-spectro { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border: 1.5px solid var(--line); }
 .img-head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--mod); pointer-events: none; z-index: 1; }
 .image.off #img-canvas { opacity: 0.75; }
+.mm-box { position: relative; margin-top: 6px; }
+#mm-pad { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 720 / 440; max-height: 360px; border: 1.5px solid var(--line); background: var(--field); touch-action: none; cursor: crosshair; }
+.mm-notes { position: absolute; left: 8px; top: 6px; pointer-events: none; }
+.mouse.off #mm-pad { opacity: 0.6; }
 .tracker-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 6px; }
 .tracker-head .fold-toggle { margin-bottom: 0; }
 .fold-toggle {
