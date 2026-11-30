@@ -8,38 +8,38 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=312';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=312';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=312';
-import { Midi } from './midi.js?v=312';
-import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=312';
+} from './core.js?v=313';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=313';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=313';
+import { Midi } from './midi.js?v=313';
+import { Delay, Reverb, delaySeconds, DELAY_TIMES } from './fx.js?v=313';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=312';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=312';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=312';
-import { obVoice, obDefaults } from './obsynth.js?v=312';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=312';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=312';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=312';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=312';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=312';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=312';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=312';
-import { Invention, parseSubject } from './invention.js?v=312';
-import { ColtraneSolo } from './coltrane.js?v=312';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=312';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=312';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=312';
+} from './percussion.js?v=313';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=313';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=313';
+import { obVoice, obDefaults } from './obsynth.js?v=313';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=313';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=313';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=313';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=313';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=313';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=313';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=313';
+import { Invention, parseSubject } from './invention.js?v=313';
+import { ColtraneSolo } from './coltrane.js?v=313';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=313';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=313';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=313';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=312';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=312';
+} from './breaks.js?v=313';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=313';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=312';
+} from './mono.js?v=313';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -293,8 +293,8 @@ const settings = {
   breakSensitivity: 50,
   chordMidiCh: -1,
 };
-// The four synth modules (Synth 1–4), set up from the voices' defaults above: Synth 1 the arp's
-// west-coast voice, Synth 2 line 2's, Synth 3 the chord synth's analog voice, Synth 4 OB Brass.
+// The synth modules (Synth 1–5), set up from the voices' defaults above: Synth 1 the arp's
+// west-coast voice, Synth 2 line 2's, Synth 3 the chord synth's analog voice, Synth 4 OB Brass, Synth 5 a second west-coast voice.
 migrateSynths(settings);
 
 // What every setting starts as, for scenes saved before a setting existed.
@@ -317,7 +317,7 @@ try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
   if (saved && typeof saved === 'object') {
     Object.assign(settings, saved);
-    // Saved before the synth modules: the voices become Synth 1–4 (the defaults' synths go first).
+    // Saved before the synth modules: the voices become Synth 1–5 (the defaults' synths go first).
     if (saved.s1Engine === undefined) { for (const k of SYNTHS.flatMap(synthKeys)) delete settings[k]; migrateSynths(settings); }
   }
 } catch { /* storage unavailable */ }
@@ -502,12 +502,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=312', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=313', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=312', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=313', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -569,7 +569,7 @@ let imgModNow = {};
 const modCutoff = (dest, hz) => (imgModNow[dest] ? Math.min(18000, Math.max(20, hz * 2 ** (imgModNow[dest] * 4))) : hz);
 /** An amount (0..max) moved by it. */
 const modAmount = (dest, v, max) => (imgModNow[dest] ? Math.min(max, Math.max(0, v + imgModNow[dest] * max)) : v);
-// ---- The synth modules (Synth 1–4): every source plays its notes through these.
+// ---- The synth modules (Synth 1–5): every source plays its notes through these.
 const sv = (m, k) => settings[synKey(m, k)];
 const synEngine = (m) => sv(m, 'Engine');
 /** Synth m's west-coast voice settings (its Cutoff moved by the Image synth's modulation). */
@@ -607,7 +607,7 @@ function prodOf(m) {
   return p;
 }
 /** What plays on synth m (for its window), by the source settings. */
-const synthOf = (v) => (typeof v === 'string' && /^s[1-4]$/.test(v) ? Number(v[1]) : Number(v) || 0);
+const synthOf = (v) => (typeof v === 'string' && /^s[1-9]$/.test(v) ? Number(v[1]) : Number(v) || 0);
 
 /**
  * Play a struck note on synth `m`, `len` seconds long, in its engine. opts: level 0..1 (the
@@ -2145,7 +2145,7 @@ bindRange('arp-level', 'arpLevel', (v) => `${v}%`);
 bindRange('osc1-level', 'osc1Level', (v) => `${v}%`);
 
 // ---------------------------------------------------------------- UI: synth modules
-// Synth 1–4: each window is built from SYN_ROWS (synthmods.js); its Engine picks which rows
+// Synth 1–5: each window is built from SYN_ROWS (synthmods.js); its Engine picks which rows
 // show. Every source (the arp's lines, the chords, the Score player, the mouse, the picture's
 // notes, sung lines) picks its synth with a Plays on menu in its own window.
 const SYN_SOURCES = () => {
@@ -7525,8 +7525,8 @@ function updateDelayTime() {
 }
 let reverbTimer;
 // ---- section faders and pre/post-fader sends
-const SEND_SOURCES = { s1: 'Syn1', s2: 'Syn2', s3: 'Syn3', s4: 'Syn4', drums: 'Drums', break: 'Break', bass: 'Bass', image: 'Image' }; // Drums: the percussion
-const FADER_LEVELS = { s1: 's1Level', s2: 's2Level', s3: 's3Level', s4: 's4Level', bass: 'monoLevel', perc: 'drumLevel', break: 'breakLevel' };
+const SEND_SOURCES = { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, `Syn${m}`])), drums: 'Drums', break: 'Break', bass: 'Bass', image: 'Image' }; // Drums: the percussion
+const FADER_LEVELS = { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, `s${m}Level`])), bass: 'monoLevel', perc: 'drumLevel', break: 'breakLevel' };
 /** Each section's Level is its fader. */
 function applyFaders() {
   if (!ctx || !faders.s1) return;
@@ -7794,7 +7794,7 @@ for (const fx of ['delay', 'reverb']) {
 // Each section's own sends, in its window: the same sends as in the Effects window (moving
 // either moves both).
 {
-  const SEND_PANELS = { s1: '#syn1-panel', s2: '#syn2-panel', s3: '#syn3-panel', s4: '#syn4-panel', bass: '#mono-panel', drums: '#drum-panel', break: '#break-panel', image: '#image-panel' };
+  const SEND_PANELS = { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, `#syn${m}-panel`])), bass: '#mono-panel', drums: '#drum-panel', break: '#break-panel', image: '#image-panel' };
   const FX_LABELS = { delay: 'Delay', reverb: 'Reverb', harm: 'Harmonizer' };
   for (const [src, selector] of Object.entries(SEND_PANELS)) {
     const panel = document.querySelector(selector);
@@ -8383,7 +8383,7 @@ const SECTION_KEYS = {
   arp: ['arpOn', 'mode', 'rate', 'octaves', 'gate', 'swing', 'soloSpace', 'soloBebop', 'soloBuild', 'bachSubject', 'arpSynth'],
   // The arp's line 2: on/off, its sequence mode, transpose, level and bass line, and its modulation of line 1.
   osc2: ['osc2On', 'osc2Mode', 'osc2Transpose', 'osc2Level', 'osc2Mod', 'osc2ModDepth', 'osc2BassStyle', 'osc2BassRate', 'line2Synth'],
-  // The four synths: each one's engine, level, every engine's settings and its chorus.
+  // The five synths: each one's engine, level, every engine's settings and its chorus.
   ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, synthKeys(m)])),
   // The Image synth's playing (the picture itself is shared by every section).
   image: [
@@ -8586,7 +8586,7 @@ function applyPendingScene() {
   for (const k of Object.keys(settings)) delete settings[k];
   let scene = structuredClone(data);
   if (scene && typeof scene === 'object' && scene.s1Engine === undefined) {
-    // Saved before the synth modules: its voices become Synth 1–4 (from its own settings, or the defaults').
+    // Saved before the synth modules: its voices become Synth 1–5 (from its own settings, or the defaults').
     const old = { ...structuredClone(DEFAULTS), ...scene };
     for (const k of SYNTHS.flatMap(synthKeys)) delete old[k];
     for (const fx of ['delay', 'reverb', 'harm']) for (const m of SYNTHS) { delete old[`${fx}SendSyn${m}`]; delete old[`${fx}PreSyn${m}`]; }
@@ -8785,7 +8785,7 @@ document.querySelectorAll('main > .panel').forEach((panel) => {
 // rest (their effects sends too, but tails already in the delay/reverb ring out).
 // Not saved: a fresh load always starts with everything audible.
 const SOLO_PANELS = {
-  'Synth 1': 's1', 'Synth 2': 's2', 'Synth 3': 's3', 'Synth 4': 's4', 'Image synth': 'image',
+  ...Object.fromEntries(SYNTHS.map((m) => [`Synth ${m}`, `s${m}`])), 'Image synth': 'image',
   'Mono synth': 'bass', Percussion: 'perc', 'Breakbeat slicer': 'break',
 };
 // Solos inside a section: soloing one opens its section and closes the section's other parts (none now).
@@ -8918,7 +8918,7 @@ document.querySelectorAll('main > .panel').forEach((panel) => {
 // shows which modules are switched on; clicking opens the window and scrolls to it.
 const DOCK_NAMES = {
   Transport: 'Clock', Scenes: 'Scenes', Keyboard: 'Keys', Arpeggiator: 'Arp', Sequencer: 'Seq',
-  'Synth 1': 'Syn 1', 'Synth 2': 'Syn 2', 'Synth 3': 'Syn 3', 'Synth 4': 'Syn 4', 'Arp line 2': 'Line 2', 'Chord progression': 'Prog', 'Chord rhythm': 'Chords', 'Mono synth': 'Mono', 'Score player': 'Score', 'Image synth': 'Image', 'Harmony mouse': 'Mouse',
+  ...Object.fromEntries(SYNTHS.map((m) => [`Synth ${m}`, `Syn ${m}`])), 'Arp line 2': 'Line 2', 'Chord progression': 'Prog', 'Chord rhythm': 'Chords', 'Mono synth': 'Mono', 'Score player': 'Score', 'Image synth': 'Image', 'Harmony mouse': 'Mouse',
   Percussion: 'Drums', 'Breakbeat slicer': 'Break', Recorder: 'Rec', Song: 'Song', Effects: 'FX', 'Sound and MIDI': 'MIDI',
 };
 const DOCK_GROUP_STARTS = new Set(['Arpeggiator', 'Chord progression', 'Mono synth', 'Synth 1', 'Percussion', 'Effects']);

@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=312" />
-  <link rel="stylesheet" href="mac.css?v=312" />
+  <link rel="stylesheet" href="styles.css?v=313" />
+  <link rel="stylesheet" href="mac.css?v=313" />
 </head>
 <body>
   <main class="device">
@@ -601,6 +601,18 @@
       <div class="syn-rows" id="syn4-rows"></div>
     </section>
 
+    <section class="panel synth" id="syn5-panel" aria-label="Synth 5" data-synth="5">
+      <h2>Synth 5</h2>
+      <p class="hint">A synth anything can play on: the arpeggiator's lines, the chord rhythm, the Score player, the Harmony mouse, the Image synth's notes, sung lines and MIDI in each pick a synth in their own window (Plays on). <b>Engine</b> sets its sound; it has its own mixer channel, chorus and effect sends.</p>
+      <div class="row syn-head">
+        <label class="field">Engine <select id="syn5-engine"></select></label>
+        <label class="field slider" title="This synth's level: its mixer channel's fader">Level <output id="syn5-level-val"></output>
+          <input id="syn5-level" type="range" min="0" max="100" /></label>
+        <span class="status syn-users" id="syn5-users"></span>
+      </div>
+      <div class="syn-rows" id="syn5-rows"></div>
+    </section>
+
 
     <section class="panel drums" id="drum-panel" aria-label="Percussion">
       <div class="seq-head">
@@ -829,7 +841,7 @@
         <label class="field" title="Where the notes are put: on the nearest 16th, 8th or 8th-note triplet, or just as sung">Grid <select id="sing-grid"><option value="0.25">1/16</option><option value="0.5">1/8</option><option value="0.3333333333">1/8T</option><option value="0">As sung</option></select></label>
         <label class="field" title="Key: each note moved to the nearest note of the key (the tuning Key, or the progression's). Chromatic: the nearest semitone.">Snap <select id="sing-snap"><option value="key">Key</option><option value="chromatic">Chromatic</option></select></label>
         <label class="field" title="Move the line up or down: sing a bass line in your own range, then drop it">Octave <select id="sing-octave"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></label>
-        <label class="field" title="Which synth plays it (you can change it in the Score player later): a synth module in its engine (for a bass line, one set to Upright bass or Prodigy), or the Mono synth.">Plays on <select id="sing-voice"><option value="s1">Synth 1</option><option value="s2">Synth 2</option><option value="s3">Synth 3</option><option value="s4">Synth 4</option><option value="mono">Mono synth</option></select></label>
+        <label class="field" title="Which synth plays it (you can change it in the Score player later): a synth module in its engine (for a bass line, one set to Upright bass or Prodigy), or the Mono synth.">Plays on <select id="sing-voice"><option value="s1">Synth 1</option><option value="s2">Synth 2</option><option value="s3">Synth 3</option><option value="s4">Synth 4</option><option value="s5">Synth 5</option><option value="mono">Mono synth</option></select></label>
         <label class="check" title="A click on every beat while you sing (the count-in always clicks)"><input id="sing-click" type="checkbox" checked /> Click</label>
         <button id="sing-cal" title="Measure how late your singing arrives (Bluetooth headphones are 150–300 ms behind): a bar to count in, then clap on every click for two bars. It sets Timing for this device.">Calibrate</button>
         <label class="field slider" title="How late what you sing arrives (after the click you hear), so the notes are moved back onto the beat. Set by Calibrate (clap along), or by hand. Kept on this device.">Timing <output id="sing-lat-val"></output><input id="sing-lat" type="range" min="-100" max="500" step="5" /></label>
@@ -900,6 +912,8 @@
           <input id="delay-send-syn3" type="range" min="0" max="100" /></label>
         <label class="field slider">Synth 4 send <output id="delay-send-syn4-val"></output>
           <input id="delay-send-syn4" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 5 send <output id="delay-send-syn5-val"></output>
+          <input id="delay-send-syn5" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The percussion">Perc send <output id="delay-send-drums-val"></output>
           <input id="delay-send-drums" type="range" min="0" max="100" />
         </label>
@@ -933,6 +947,8 @@
           <input id="reverb-send-syn3" type="range" min="0" max="100" /></label>
         <label class="field slider">Synth 4 send <output id="reverb-send-syn4-val"></output>
           <input id="reverb-send-syn4" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 5 send <output id="reverb-send-syn5-val"></output>
+          <input id="reverb-send-syn5" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The percussion">Perc send <output id="reverb-send-drums-val"></output>
           <input id="reverb-send-drums" type="range" min="0" max="100" />
         </label>
@@ -985,6 +1001,8 @@
           <input id="harm-send-syn3" type="range" min="0" max="100" /></label>
         <label class="field slider">Synth 4 send <output id="harm-send-syn4-val"></output>
           <input id="harm-send-syn4" type="range" min="0" max="100" /></label>
+        <label class="field slider">Synth 5 send <output id="harm-send-syn5-val"></output>
+          <input id="harm-send-syn5" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The percussion">Perc send <output id="harm-send-drums-val"></output>
           <input id="harm-send-drums" type="range" min="0" max="100" /></label>
         <label class="field slider" title="The breakbeat">Break send <output id="harm-send-break-val"></output>
@@ -1042,6 +1060,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=312"></script>
+  <script type="module" src="src/app.js?v=313"></script>
 </body>
 </html>
