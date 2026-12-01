@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=328';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=328';
-import { MS20_WAVES, ms20Defaults } from './ms20.js?v=328';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=329';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=329';
+import { MS20_WAVES, ms20Defaults } from './ms20.js?v=329';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -176,6 +176,12 @@ export const SYN_ROWS = [
       { k: 'MsVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'ct', title: 'How deep (in cents)' },
       { k: 'MsVibRate', label: 'Rate', kind: 'range', min: 0.5, max: 12, step: 0.1, fmt: 'hz2' },
       { k: 'MsVibDelay', label: 'Delay', kind: 'log', min: 1, max: 3000, fmt: 'ms', title: 'How long a note holds before the vibrato comes in' },
+    ],
+  },
+  {
+    id: 'ms-at', group: 'ms20', label: 'Aftertouch', title: 'Pressing into a held key (on this synth\'s MIDI channel, or the Arp channel\'s keys for arp notes): lean in to make a note sing', controls: [
+      { k: 'MsAtFilter', label: 'Filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in opens the low-pass (up to 2 octaves)' },
+      { k: 'MsAtVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much vibrato pressing in adds, on top of the MG\'s (up to 60 cents), at the MG\'s Rate' },
     ],
   },
   {

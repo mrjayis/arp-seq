@@ -24,3 +24,14 @@ test('the defaults cover every control, with waves it knows', () => {
   assert.ok(waves.includes(ms20Defaults.MsWave1) && waves.includes(ms20Defaults.MsWave2));
   for (const [k, v] of Object.entries(ms20Defaults)) assert.notEqual(v, undefined, k);
 });
+
+test('aftertouch: none at 0; opens the filter and adds vibrato by the amounts', async () => {
+  const { ms20Pressure } = await import('../src/ms20.js');
+  assert.deepEqual(ms20Pressure(0, { MsAtFilter: 100, MsAtVib: 100 }), { filterCents: 0, vibCents: 0, gain: 1 });
+  const full = ms20Pressure(1, { MsAtFilter: 100, MsAtVib: 100 });
+  assert.equal(full.filterCents, 2400);
+  assert.equal(full.vibCents, 60);
+  assert.ok(full.gain > 1);
+  assert.equal(ms20Pressure(1, { MsAtFilter: 0, MsAtVib: 0 }).filterCents, 0);
+  assert.equal(ms20Pressure(2, { MsAtFilter: 50 }).filterCents, 1200); // clamped to full pressure
+});
