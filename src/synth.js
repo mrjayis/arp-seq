@@ -1,4 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
+import { planEnvelope } from './envplan.js?v=330';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -136,26 +137,6 @@ export function envelopeShape(adsr, vel, cutoff) {
     get tail() { return Math.max(this.r, this.fr) * 1.6 + 0.05; },
   };
 }
-/** The amp's ADSR on `g` from t0, let go at tOff (null: held until released). */
-function applyAmpEnv(g, e, peak, t0, tOff) {
-  g.setValueAtTime(0, t0);
-  g.linearRampToValueAtTime(peak, t0 + e.a);
-  g.setTargetAtTime(peak * e.s, t0 + e.a, e.d / 3);
-  if (tOff === null) return;
-  if (tOff > t0 + e.a) g.cancelAndHoldAtTime?.(tOff);
-  else { g.cancelScheduledValues(tOff); g.setValueAtTime(peak * Math.max(0.05, (tOff - t0) / e.a), tOff); }
-  g.setTargetAtTime(0, tOff, e.r / 4);
-}
-/** The filter envelope on `f` (a frequency) from t0, let go at tOff (null: held until released). */
-function applyFilterEnv(f, e, t0, tOff) {
-  f.setValueAtTime(e.base, t0);
-  f.exponentialRampToValueAtTime(e.top, t0 + e.fa);
-  f.setTargetAtTime(e.held, t0 + e.fa, e.fd / 3);
-  if (tOff === null) return;
-  if (tOff > t0 + e.fa) f.cancelAndHoldAtTime?.(tOff);
-  f.setTargetAtTime(e.base, Math.max(tOff, t0 + e.fa), e.fr / 3);
-}
-
 export class Synth {
   constructor(ctx) {
     this.ctx = ctx;
@@ -242,30 +223,97 @@ export class Synth {
     };
   }
 
-  /** A struck note with its own amp ADSR and filter envelope (play with `adsr`). */
-  _playEnv(note, velocity, t0, tOff, peak, { wave, detune, cutoff, resonance, out, layers, adsr }) {
+  /** A struck note with its own amp ADSR and filter envelope (play with `adsr`): held, then let go at tOff. */
+  _playEnv(note, velocity, t0, tOff, peak, opts) {
+    const v = this._envVoice(note, velocity, t0, peak, opts);
+    v.release(tOff);
+    return v;
+  }
+
+  /**
+   * An Analog poly note with an amp ADSR and a filter envelope, held until released, that
+   * follows its controls while it sounds (update). `pad`: the filter swells no faster than
+   * the amp does. Returns {end, release, update, setFilter, pressure, follow}.
+   */
+  _envVoice(note, velocity, t0, peak, { wave = this.wave, detune = 0, cutoff, resonance, out, layers = null, adsr, pad = false }) {
     const ctx = this.ctx;
-    const e = envelopeShape(adsr, velocity / 127, cutoff);
+    const vel = velocity / 127;
+    const shape = (a) => envelopeShape(pad ? { ...a, fa: Math.max(a.fa ?? 0, a.a ?? 0) } : a, vel, cutoff);
+    let e = shape(adsr);
+    let off = null;
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.Q.value = resonance;
-    applyFilterEnv(filter.frequency, e, t0, tOff);
     const amp = ctx.createGain();
-    applyAmpEnv(amp.gain, e, peak, t0, tOff);
-    filter.connect(amp).connect(out);
-    const end = tOff + e.tail;
+    const press = ctx.createGain(); // aftertouch: a little louder as you press
+    const trim = ctx.createGain(); // following the sequencer: a level trim
+    filter.connect(amp).connect(press).connect(trim).connect(out);
     const sources = this._stack(note, t0, layers || [{ wave, gain: 1, detune }], filter, amp);
-    for (const src of sources) src.stop(end);
-    return {
-      end,
-      /** Turned while the note sounds: the whole envelope moves with the cutoff (and the resonance follows). */
-      setFilter: (hz, q, t) => {
-        const at = Math.max(t, ctx.currentTime);
-        if (at >= end) return;
-        filter.detune.setTargetAtTime(1200 * Math.log2(Math.max(30, hz) / Math.max(30, cutoff)), at, 0.015);
-        filter.Q.setTargetAtTime(q, at, 0.015);
-      },
+    const bend = ctx.createConstantSource(); // following the sequencer: cents on every oscillator
+    bend.offset.value = 0;
+    for (const src of sources) if (src.detune) bend.connect(src.detune);
+    bend.start(t0);
+    sources.push(bend);
+    const handle = { end: Infinity };
+    /** Write the envelopes from `from` on, as the settings are now. */
+    const plan = (from) => {
+      planEnvelope(amp.gain, from, {
+        t0, start: 0, attackEnd: t0 + e.a, peak, attackShape: 'linear', attackTau: e.a / 3,
+        sustain: peak * e.s, decayTau: e.d / 3, off, floor: 0, releaseTau: e.r / 4,
+      });
+      planEnvelope(filter.frequency, from, {
+        t0, start: e.base, attackEnd: t0 + e.fa, peak: e.top, attackShape: 'exp', attackTau: e.fa / 3,
+        sustain: e.held, decayTau: e.fd / 3, off, floor: e.base, releaseTau: e.fr / 3,
+      });
+      if (off !== null) {
+        handle.end = Math.max(off, from) + e.tail;
+        for (const src of sources) { try { src.stop(handle.end); } catch { /* stopped */ } }
+      }
     };
+    plan(t0);
+    let pressCents = 0;
+    return Object.assign(handle, {
+      /** Let go at `t`: the amp and filter release from there. */
+      release: (t) => { if (off !== null) return; off = Math.max(t, t0); plan(ctx.currentTime); },
+      /**
+       * The controls moved while it sounds: {cutoff, resonance, layers, adsr}. The oscillators,
+       * the filter and both envelopes follow from now.
+       */
+      update: (o, t = ctx.currentTime) => {
+        const now = Math.max(t, ctx.currentTime);
+        if (now >= handle.end) return;
+        if (o.cutoff !== undefined) cutoff = o.cutoff;
+        if (o.resonance !== undefined) filter.Q.setTargetAtTime(o.resonance, now, 0.015);
+        if (o.layers) {
+          o.layers.forEach((l, i) => {
+            const part = sources.layers[i];
+            if (!part) return;
+            part.g.gain.setTargetAtTime(l.gain, now, 0.015);
+            part.osc.detune.setTargetAtTime(l.detune || 0, now, 0.015);
+            if (!part.pulse && l.wave !== part.osc.type && l.wave !== 'spike') part.osc.type = l.wave; // (a PWM pulse keeps its shape)
+          });
+        }
+        if (o.adsr) adsr = o.adsr;
+        e = shape(adsr); // (with the new cutoff too)
+        plan(now);
+      },
+      /** The cutoff (and resonance) turned while it sounds: the whole envelope moves with it. */
+      setFilter: (hz, q, t) => handle.update({ cutoff: hz, resonance: q }, t),
+      /** Aftertouch 0..1: opens the filter (up to `octaves`) and lifts the level a little. */
+      pressure: (p, t, octaves = 2) => {
+        const at = Math.max(t, ctx.currentTime);
+        pressCents = p * octaves * 1200;
+        filter.detune.setTargetAtTime(pressCents, at, 0.02);
+        press.gain.setTargetAtTime(1 + p * 0.35, at, 0.02);
+      },
+      follow: (semitones, scale, t, glide = 0.03) => {
+        if (off !== null) return;
+        const at = Math.max(t, ctx.currentTime);
+        const tau = Math.max(0.002, glide / 3); // ~95% of the way there after `glide`
+        bend.offset.setTargetAtTime(semitones * 100, at, tau);
+        trim.gain.setTargetAtTime(scale, at, Math.max(0.004, tau));
+      },
+    });
   }
 
   /**
@@ -276,7 +324,8 @@ export class Synth {
   _stack(note, t0, layers, filter, amp) {
     const ctx = this.ctx;
     const sources = [];
-    layers.filter((l) => l.gain > 0).forEach((layer, i) => {
+    sources.layers = []; // each layer's oscillator and gain (and whether it's a pulse), to change live
+    layers.forEach((layer, i) => {
       const osc = ctx.createOscillator();
       osc.detune.setValueAtTime(layer.detune || 0, t0);
       osc.frequency.setValueAtTime(mtof(note), t0);
@@ -284,7 +333,9 @@ export class Synth {
       g.gain.value = layer.gain;
       g.connect(filter);
       const p = layer.pulse;
-      if (layer.wave === 'square' && p && (p.center !== 0 || p.swing > 0)) {
+      const isPulse = layer.wave === 'square' && p && (p.center !== 0 || p.swing > 0);
+      sources.layers.push({ osc, g, pulse: !!isPulse });
+      if (isPulse) {
         // Variable-width pulse: saw + threshold → comparator, with the threshold's
         // own DC subtracted afterwards so off-centre widths don't thump.
         osc.type = 'sawtooth';
@@ -346,20 +397,17 @@ export class Synth {
     const ctx = this.ctx;
     const t0 = Math.max(time, ctx.currentTime);
     const peak = Math.pow(velocity / 127, 1.5) * 0.35 * level * 0.7;
+    // With an envelope (the Analog poly): the live voice, the pad's swell its attack and its fade
+    // its release; the filter's envelope swells no faster than the pad does.
+    if (adsr) return this._envVoice(note, velocity, t0, peak, { wave, detune, cutoff, resonance, out, layers, adsr: { ...adsr, a: attack, r: release }, pad: true });
+    const e = null;
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.Q.value = resonance;
-    // With an envelope, the pad's swell is its attack and its fade its release; the filter's
-    // envelope swells no faster than the pad does.
-    const e = adsr ? envelopeShape({ ...adsr, a: attack, r: release, fa: Math.max(adsr.fa ?? 0, attack) }, velocity / 127, cutoff) : null;
-    if (e) applyFilterEnv(filter.frequency, e, t0, null);
-    else filter.frequency.value = Math.max(30, cutoff);
+    filter.frequency.value = Math.max(30, cutoff);
     const amp = ctx.createGain();
-    if (e) applyAmpEnv(amp.gain, e, peak, t0, null);
-    else {
-      amp.gain.setValueAtTime(0, t0);
-      amp.gain.linearRampToValueAtTime(peak, t0 + Math.max(0.005, attack));
-    }
+    amp.gain.setValueAtTime(0, t0);
+    amp.gain.linearRampToValueAtTime(peak, t0 + Math.max(0.005, attack));
     // Following the sequencer: a level trim after the swell, and one pitch offset
     // (in cents) added to every oscillator's detune.
     const trim = ctx.createGain();
@@ -476,11 +524,6 @@ export class Synth {
     const tOff = t0 + Math.max(0.01, duration);
     const freq = mtof(note);
     const vel = velocity / 127;
-    const opening = gateOpening(cutoff);
-    const struck = lpg !== 'lp';
-    // Release lengthens the tail: added to the strike's ring, or the fade after an LP note's gate.
-    const ring = strikeDecay(opening) + Math.max(0, release);
-    const tau = ring / 5; // exponential fall, ~-43 dB after `ring` seconds
 
     // Sine core → wavefolder.
     const sine = ctx.createOscillator();
@@ -513,37 +556,48 @@ export class Synth {
     const amp = ctx.createGain();
 
     const floor = 40; // fully closed filter
-    const open = lpg === 'vca' ? 18000 : floor * Math.pow(cutoff / floor, 0.55 + 0.45 * vel);
-    const peak = Math.pow(vel, 1.5) * 0.35 * level * (lpg === 'lp' ? 1 : comboLevel(opening));
-    const rise = Math.max(0.002, attackTime);
-    // An LP note must finish its fade-in before its gate ends.
-    const attack = struck ? t0 + rise : Math.min(t0 + rise, tOff - 0.001);
-    const relTau = Math.max(0.012, release / 4);
-    const end = struck ? attack + ring * 1.3 : tOff + Math.max(0.1, release * 1.6);
-
-    if (struck) {
-      // Strike: open fast, then filter (Combo) and loudness fall together at once.
-      if (lpg === 'vca') filter.frequency.setValueAtTime(open, t0);
-      else {
-        filter.frequency.setValueAtTime(floor, t0);
-        filter.frequency.linearRampToValueAtTime(open, attack);
-        filter.frequency.setTargetAtTime(floor, attack, tau);
+    // The gate's shape from the controls: worked out again (and re-planned from now) when they move.
+    let g = null;
+    const shapeGate = () => {
+      const opening = gateOpening(cutoff);
+      const struck = lpg !== 'lp';
+      // Release lengthens the tail: added to the strike's ring, or the fade after an LP note's gate.
+      const ring = strikeDecay(opening) + Math.max(0, release);
+      const rise = Math.max(0.002, attackTime);
+      const attackEnd = struck ? t0 + rise : Math.min(t0 + rise, tOff - 0.001); // an LP note finishes its fade-in in its gate
+      return {
+        struck, attackEnd, tau: ring / 5, // exponential fall, ~-43 dB after `ring` seconds
+        open: lpg === 'vca' ? 18000 : floor * Math.pow(cutoff / floor, 0.55 + 0.45 * vel),
+        peak: Math.pow(vel, 1.5) * 0.35 * level * (struck ? comboLevel(opening) : 1),
+        relTau: Math.max(0.012, release / 4),
+        end: struck ? attackEnd + ring * 1.3 : tOff + Math.max(0.1, release * 1.6),
+      };
+    };
+    let cutAt = null; // cut off by the next note on its mono line
+    let allOscs = [];
+    let line = null;
+    /** Write the gate's filter and loudness from `from` on. */
+    const plan = (from) => {
+      g = shapeGate();
+      if (g.struck) {
+        // Strike: open fast, then filter (Combo) and loudness fall together at once.
+        const shut = lpg === 'vca' ? g.open : floor;
+        planEnvelope(filter.frequency, from, { t0, start: shut, attackEnd: g.attackEnd, peak: g.open, attackShape: 'linear', sustain: shut, decayTau: g.tau });
+        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: g.attackEnd, peak: g.peak, attackShape: 'linear', sustain: 0, decayTau: g.tau });
+      } else {
+        // LP: hold for exactly the gate time, then close over the release.
+        planEnvelope(filter.frequency, from, {
+          t0, start: floor, attackEnd: g.attackEnd, peak: g.open, attackShape: 'linear',
+          sustain: floor + (g.open - floor) * 0.8, decayTau: 0.12, off: tOff, floor, releaseTau: g.relTau,
+        });
+        planEnvelope(amp.gain, from, {
+          t0, start: 0, attackEnd: g.attackEnd, peak: g.peak, attackShape: 'linear', sustain: g.peak, decayTau: 0.01, off: tOff, floor: 0, releaseTau: g.relTau,
+        });
       }
-      amp.gain.setValueAtTime(0, t0);
-      amp.gain.linearRampToValueAtTime(peak, attack);
-      amp.gain.setTargetAtTime(0, attack, tau);
-    } else {
-      // LP: hold for exactly the gate time, then close over the release.
-      filter.frequency.setValueAtTime(floor, t0);
-      filter.frequency.linearRampToValueAtTime(open, attack);
-      filter.frequency.setTargetAtTime(floor + (open - floor) * 0.8, attack, 0.12);
-      filter.frequency.setValueAtTime(floor + (open - floor) * 0.8, tOff);
-      filter.frequency.setTargetAtTime(floor, tOff, relTau);
-      amp.gain.setValueAtTime(0, t0);
-      amp.gain.linearRampToValueAtTime(peak, attack);
-      amp.gain.setValueAtTime(peak, tOff);
-      amp.gain.setTargetAtTime(0, tOff, relTau);
-    }
+      if (cutAt === null) for (const osc of allOscs) { try { osc.stop(g.end); } catch { /* stopped */ } }
+      if (line) line.end = g.end;
+    };
+    const end = shapeGate().end;
 
     // AM stage between the oscillator mix and the gate (unity gain when unused).
     const amNode = ctx.createGain();
@@ -576,14 +630,14 @@ export class Synth {
         modGain.connect(amNode.gain);
       }
     }
-    const allOscs = modOsc ? [sine, other, modOsc] : [sine, other];
+    allOscs = modOsc ? [sine, other, modOsc] : [sine, other];
     // The choke sits after the gate so a later note on the same mono line can cut
     // this one off without touching its own envelope automation.
     const choke = ctx.createGain();
     filter.connect(amp).connect(choke).connect(out);
     if (mono) {
       this.monoLines.get(mono)?.cut(t0);
-      this.monoLines.set(mono, {
+      this.monoLines.set(mono, line = {
         start: t0,
         end,
         freq,
@@ -594,6 +648,7 @@ export class Synth {
         modFreq,
         modDepth: modType ? mod.depth : 0,
         cut: (at) => {
+          cutAt = at;
           const fade = 0.003;
           const from = Math.max(t0, at - fade);
           choke.gain.setValueAtTime(1, from);
@@ -606,7 +661,6 @@ export class Synth {
     }
     for (const osc of allOscs) {
       osc.start(t0);
-      osc.stop(end);
       const voice = { osc, amp };
       this.voices.add(voice);
       osc.onended = () => {
@@ -614,6 +668,36 @@ export class Synth {
         if (osc === sine) amp.disconnect();
       };
     }
+    plan(t0);
+    const handle = {
+      get end() { return cutAt ?? g.end; },
+      /**
+       * The controls moved while it sounds: {wave, shape, timbre, cutoff, resonance, detune, lpg,
+       * attack, release}. The oscillators follow at once; the gate is re-planned from now.
+       */
+      update: (o, t = ctx.currentTime) => {
+        const now = Math.max(t, ctx.currentTime);
+        if (now >= handle.end) return;
+        if (o.wave !== undefined && o.wave !== wave) {
+          wave = o.wave;
+          if (wave === 'spike') other.setPeriodicWave(this.spikeWave); else other.type = wave;
+        }
+        if (o.shape !== undefined || o.wave !== undefined) {
+          shape = Math.min(1, Math.max(0, o.shape ?? shape));
+          sineGain.gain.setTargetAtTime(Math.cos((shape * Math.PI) / 2), now, 0.015);
+          otherGain.gain.setTargetAtTime(Math.sin((shape * Math.PI) / 2) * (wave === 'spike' ? 2.4 : 1), now, 0.015);
+        }
+        if (o.timbre !== undefined) drive.gain.setTargetAtTime(foldDrive(o.timbre), now, 0.015);
+        if (o.detune !== undefined) for (const osc of [sine, other]) osc.detune.setTargetAtTime(o.detune, now, 0.015);
+        if (o.resonance !== undefined) filter.Q.setTargetAtTime(o.resonance, now, 0.015);
+        if (o.cutoff !== undefined) cutoff = o.cutoff;
+        if (o.lpg !== undefined) lpg = o.lpg;
+        if (o.attack !== undefined) attackTime = o.attack;
+        if (o.release !== undefined) release = o.release;
+        plan(now);
+      },
+    };
+    return handle;
   }
 
   /**
@@ -725,6 +809,22 @@ export class Synth {
         if (o === string) { amp.disconnect(); choke.disconnect(); }
       };
     }
+    return {
+      end,
+      /** Tone and Decay moved while it rings: its brightness and its ring follow from now. */
+      update: (o, t = ctx.currentTime) => {
+        const now = Math.max(t, ctx.currentTime, t0 + 0.08);
+        if (now >= tOff) return;
+        const tn = o.tone ?? tone;
+        const dk = o.decay ?? decay;
+        filter.frequency.cancelAndHoldAtTime(now);
+        filter.frequency.setTargetAtTime(Math.min(2500, freq * (2 + 3 * tn)), now, 0.05);
+        const ring2 = Math.max(0.25, dk * Math.pow(2, -(note - 28) / 18));
+        amp.gain.cancelAndHoldAtTime(now);
+        amp.gain.setTargetAtTime(0, now, ring2 / 4);
+        amp.gain.setTargetAtTime(0, tOff, 0.05); // the player damps the string
+      },
+    };
   }
 
   retune(mono, note, at, modNote = null) {
@@ -803,9 +903,11 @@ export class Synth {
       return { index, out, modHz: Math.min(nyq, f * modRatio) };
     };
     let peak;
+    // Lower notes ring longer, like a real tine piano (and the DX7's rate scaling).
+    const ringOf = (dk) => Math.max(0.2, dk * Math.pow(2, -(note - 60) / 24));
+    let ring = ringOf(decay);
+    let swell = Math.max(0.05, attack);
     if (kind === 'ep') {
-      // Lower notes ring longer, like a real tine piano (and the DX7's rate scaling).
-      const ring = Math.max(0.2, decay * Math.pow(2, -(note - 60) / 24));
       peak = Math.pow(vel, 1.2) * 0.32 * level;
       const body = pair(1, 1, 1);
       const bodyIndex = (0.5 + 1.6 * bright) * (0.4 + 0.6 * vel);
@@ -817,12 +919,8 @@ export class Synth {
       tine.index.gain.setTargetAtTime(0, t0, 0.012 + 0.02 * (1 - bright));
       tine.out.gain.setValueAtTime(0.55, t0);
       tine.out.gain.setTargetAtTime(0, t0, ring / 8);
-      amp.gain.setValueAtTime(0, t0);
-      amp.gain.linearRampToValueAtTime(peak, t0 + 0.002);
-      amp.gain.setTargetAtTime(0, t0 + 0.002, ring / 3);
     } else {
       peak = Math.pow(vel, 1.5) * 0.22 * level;
-      const swell = Math.max(0.05, attack);
       const pairs = [
         [pair(1, 1, 1, -6), 0.4 + 1.6 * bright],
         [pair(2, 1, 0.3, 7), 0.2 + 0.8 * bright],
@@ -842,9 +940,23 @@ export class Synth {
       lfo.connect(vib);
       for (const o of sources) if (o.detune) vib.connect(o.detune);
       sources.push(lfo);
-      amp.gain.setValueAtTime(0, t0);
-      amp.gain.linearRampToValueAtTime(peak, t0 + swell);
     }
+    // The loudness, planned from the start and again whenever a control moves: the E.Piano
+    // strikes and rings away over its Decay; the Pad swells in and holds. Both fade on release.
+    let off = null;
+    let end = Infinity;
+    const plan = (from) => {
+      if (kind === 'ep') {
+        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + 0.002, peak, attackShape: 'linear', sustain: 0, decayTau: ring / 3, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
+      } else {
+        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + swell, peak, attackShape: 'linear', sustain: peak, decayTau: 0.1, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
+      }
+      if (off !== null) {
+        end = Math.max(off, from) + Math.max(0.05, release) * 1.6;
+        for (const src of sources) { try { src.stop(end); } catch { /* stopped */ } }
+      }
+    };
+    plan(t0);
     // Every source is a voice, so panic stops them all (modulators and LFO included).
     for (const src of sources) {
       src.start(t0);
@@ -853,14 +965,23 @@ export class Synth {
       src.onended = () => { this.voices.delete(voice); if (src === sources[0]) amp.disconnect(); };
     }
     let released = false;
-    return {
+    const handle = {
+      get end() { return end; },
       release: (t) => {
         if (released) return;
         released = true;
-        const at = Math.max(t, ctx.currentTime);
-        amp.gain.cancelAndHoldAtTime(at);
-        amp.gain.setTargetAtTime(0, at, Math.max(0.01, release / 4));
-        for (const src of sources) { try { src.stop(at + Math.max(0.05, release) * 1.6); } catch { /* stopped */ } }
+        off = Math.max(t, t0);
+        plan(ctx.currentTime);
+      },
+      /** The controls moved while it sounds: {bright, decay (E.Piano), attack, release}. */
+      update: (o, t = ctx.currentTime) => {
+        const now = Math.max(t, ctx.currentTime);
+        if (now >= end) return;
+        if (o.bright !== undefined) handle.setBright(o.bright, now);
+        if (o.decay !== undefined) ring = ringOf(o.decay);
+        if (o.attack !== undefined) swell = Math.max(0.05, o.attack);
+        if (o.release !== undefined) release = o.release;
+        plan(now);
       },
       /** Aftertouch 0..1: deeper modulation (brighter, more bell) and a little louder. */
       pressure: (p, t) => {
@@ -883,6 +1004,7 @@ export class Synth {
         trim.gain.setTargetAtTime(scale, at, Math.max(0.004, tau));
       },
     };
+    return handle;
   }
 
   /** Quickly fade and kill every sounding or scheduled voice. */

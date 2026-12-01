@@ -7,6 +7,8 @@
 // Notes played legato (overlapping) slide without restarting the envelope, as a soloist wants.
 // The maths is pure (unit-tested); the voice is Web Audio.
 
+import { planEnvelope } from './envplan.js?v=330';
+
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 export const MS20_WAVES = [['sawtooth', 'Saw'], ['square', 'Square'], ['triangle', 'Triangle'], ['pulse', 'Narrow pulse']];
@@ -183,12 +185,56 @@ export class Ms20Voice {
     this.releaseBase = base;
     this.s = s;
     if (!legato) this.pressure(0, t); // a fresh note starts without pressure
+    // The note sounding, so its controls can move it while it plays (update).
+    this.cur = { t, note, vel, off, legato, f };
+  }
+
+  /**
+   * The controls moved while a note sounds (`s`: the Ms* settings): the VCOs, filters, drive and
+   * MG follow at once, and the EG (loudness and low-pass) is re-planned from now.
+   */
+  update(s, time = this.ctx.currentTime) {
+    const c0 = this.cur;
+    this.s = s;
+    if (!c0) return;
+    const ctx = this.ctx;
+    const now = Math.max(time, ctx.currentTime);
+    const ms = (v) => Math.max(0.001, v / 1000);
+    if (now > c0.off + ms(s.MsRelease) * 4) return; // long finished
+    setWave(this.vco1, s.MsWave1, ctx);
+    setWave(this.vco2, s.MsWave2, ctx);
+    const f2 = c0.f * Math.pow(2, (Number(s.MsInterval) + s.MsFine / 100) / 12);
+    this.vco2.frequency.cancelAndHoldAtTime(now);
+    this.vco2.frequency.setTargetAtTime(f2, now, 0.01);
+    const mix = s.MsMix / 100;
+    const ring = !!s.MsRing;
+    this.g1.gain.setTargetAtTime(1 - mix, now, 0.01);
+    this.g2.gain.setTargetAtTime(ring ? 0 : mix, now, 0.01);
+    this.ringOut.gain.setTargetAtTime(ring ? mix * 1.6 : 0, now, 0.01);
+    this.hp.frequency.setTargetAtTime(Math.max(20, s.MsHp), now, 0.01);
+    this.hp.Q.setTargetAtTime(peakQ(s.MsHpPeak), now, 0.01);
+    this.lp.Q.setTargetAtTime(peakQ(s.MsLpPeak), now, 0.01);
+    this.shaper.curve = driveCurve(s.MsDrive / 100);
+    this.makeup.gain.setTargetAtTime(0.9 / (1 + (s.MsDrive / 100) * 0.8), now, 0.01);
+    this.mg.frequency.setTargetAtTime(s.MsVibRate, now, 0.05);
+    const vibAt = c0.t + ms(s.MsVibDelay);
+    this.vib.gain.cancelAndHoldAtTime(now);
+    this.vib.gain.setTargetAtTime(s.MsVib, Math.max(now, vibAt), 0.25);
+    const { base, top, held } = ms20Cutoffs(c0.note, { lp: s.MsLp, env: s.MsEnv / 100, sustain: s.MsSustain / 100, vel: c0.vel, nyquist: ctx.sampleRate / 2 });
+    const a = ms(s.MsAttack);
+    const env = { t0: c0.t, attackEnd: c0.legato ? c0.t : c0.t + a, attackShape: 'target', attackTau: a / 3, decayTau: ms(s.MsDecay) / 3, off: c0.off, releaseTau: ms(s.MsRelease) / 3 };
+    const peak = 0.34 * (0.6 + 0.4 * c0.vel);
+    planEnvelope(this.amp.gain, now, { ...env, peak, sustain: peak * (s.MsSustain / 100), floor: 0 });
+    planEnvelope(this.lp.frequency, now, { ...env, start: c0.legato ? null : base, peak: top, sustain: held, floor: base });
+    this.releaseBase = base;
+    this.pressure(this.pressNow || 0, now, s); // aftertouch on top, by the new amounts
   }
 
   /** Aftertouch 0..1: opens the low-pass and adds vibrato, by the Aftertouch amounts. */
   pressure(p, time, s = this.s) {
     if (!s) return;
     const t = Math.max(time, this.ctx.currentTime);
+    this.pressNow = p;
     const { filterCents, vibCents, gain } = ms20Pressure(p, s);
     this.lp.detune.setTargetAtTime(filterCents, t, 0.03);
     this.atVib.gain.setTargetAtTime(vibCents, t, 0.05);
@@ -198,6 +244,7 @@ export class Ms20Voice {
   /** Let a held note go at `time` (s: the Ms* settings). */
   release(time, s) {
     const t = Math.max(time, this.ctx.currentTime);
+    if (this.cur) { this.heldUntil = Math.min(this.heldUntil, t); this.cur.off = Math.min(this.cur.off, t); this.update(s, this.ctx.currentTime); return; }
     this.amp.gain.cancelAndHoldAtTime(t);
     this.amp.gain.setTargetAtTime(0, t, Math.max(0.001, s.MsRelease / 1000) / 3);
     this.lp.frequency.cancelAndHoldAtTime(t);

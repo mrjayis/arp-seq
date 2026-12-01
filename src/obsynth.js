@@ -7,6 +7,8 @@
 // each voice drifts a few cents of its own, as the analog voice cards do.
 // The envelope maths is pure (unit-tested); the voice is Web Audio.
 
+import { planEnvelope } from './envplan.js?v=330';
+
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 export const obDefaults = { obBrass: 55, obSwell: 140, obWarmth: 40, obDetune: 7 };
@@ -69,13 +71,20 @@ export function obVoice(ctx, voices, note, velocity, time, {
   let { base, peak, sustain } = obCutoffs(note, {
     cutoff: cutoff ?? cutoffFromWarmth(warmth), track, brass, fsustain, vel, nyquist: ctx.sampleRate / 2,
   });
-  const times = obTimes(swell, fdecay);
-  const { filterAttack, filterDecay } = times;
-  // The amp's attack: its own (ampAttack), else a little sooner than the swell; a pad's slower one
-  // wins. The filter's attack is always its own.
-  const amp0 = ampAttack == null ? times.ampAttack : Math.max(0.002, ampAttack);
-  const aAtk = attack == null ? amp0 : Math.max(amp0, attack);
-  const fAtk = filterAttack;
+  // The times, worked out again when the controls move. The amp's attack: its own (ampAttack),
+  // else a little sooner than the swell; a pad's slower one wins. The filter's attack is its own.
+  let filterAttack;
+  let filterDecay;
+  let aAtk;
+  let fAtk;
+  const time$ = () => {
+    const times = obTimes(swell, fdecay);
+    ({ filterAttack, filterDecay } = times);
+    const amp0 = ampAttack == null ? times.ampAttack : Math.max(0.002, ampAttack);
+    aAtk = attack == null ? amp0 : Math.max(amp0, attack);
+    fAtk = filterAttack;
+  };
+  time$();
 
   // The filter: one 12 dB stage (2-pole) or two (4-pole), moved together.
   const stages = obStages(Number(poles) === 4 ? 4 : 2, res).map((q) => {
@@ -106,14 +115,16 @@ export function obVoice(ctx, voices, note, velocity, time, {
   const mix = ctx.createGain();
   mix.gain.value = 0.5;
   mix.connect(shaper);
-  for (const cents of [-half + drift(), half + drift()]) {
+  const saws = [];
+  for (const [side, dr] of [[-1, drift()], [1, drift()]]) {
     const o = ctx.createOscillator();
     o.type = 'sawtooth';
     o.frequency.value = f;
-    o.detune.value = cents;
+    o.detune.value = side * half + dr;
     bend.connect(o.detune);
     o.connect(mix);
     sources.push(o);
+    saws.push({ o, side, dr });
   }
   // A sub-octave square, quiet: the body the OB's brass has under it.
   const sub = ctx.createOscillator();
@@ -141,16 +152,24 @@ export function obVoice(ctx, voices, note, velocity, time, {
   for (const o of sources) if (o.detune) vib.connect(o.detune);
   sources.push(lfo);
 
-  // Filter envelope: from base, swell to the peak, settle to sustain.
-  each((b) => {
-    b.frequency.setValueAtTime(base, t0);
-    b.frequency.linearRampToValueAtTime(peak, t0 + fAtk);
-    b.frequency.setTargetAtTime(sustain, t0 + fAtk, filterDecay / 3);
-  });
-  // Amp: a quick-ish swell to full, held (the brass sustains).
+  // The envelopes, planned from the start and again whenever a control moves: the filter from
+  // its base swells to the peak and settles to its sustain; the amp swells to full and holds (the
+  // brass sustains); let go, both close over the Release.
   const top = 0.19 * level * (0.55 + 0.45 * vel); // (with the drive, about as loud as before it)
-  amp.gain.setValueAtTime(0, t0);
-  amp.gain.linearRampToValueAtTime(top, t0 + aAtk);
+  let off = null;
+  let end = Infinity;
+  const plan = (from) => {
+    const r = Math.max(0.02, release);
+    planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + aAtk, peak: top, attackShape: 'linear', sustain: top, decayTau: 0.05, off, floor: 0, releaseTau: r / 4 });
+    each((b) => planEnvelope(b.frequency, from, {
+      t0, start: base, attackEnd: t0 + fAtk, peak, attackShape: 'linear', sustain, decayTau: filterDecay / 3, off, floor: base, releaseTau: r / 3,
+    }));
+    if (off !== null) {
+      end = Math.max(off, from) + r * 1.6 + 0.05;
+      for (const src of sources) { try { src.stop(end); } catch { /* stopped */ } }
+    }
+  };
+  plan(t0);
 
   for (const src of sources) {
     src.start(t0);
@@ -162,38 +181,44 @@ export function obVoice(ctx, voices, note, velocity, time, {
   let pressCents = 0;
   let followCents = 0;
   const filterDetune = (at, tau) => each((b) => b.detune.setTargetAtTime(pressCents + followCents, at, tau));
-  return {
+  const handle = {
+    get end() { return end; },
     /**
-     * The filter's settings changed while the note is held (Cutoff, Resonance, Env, Key track,
-     * Sustain): it moves to them, mid-swell or settled, without restarting.
+     * The controls moved while the note sounds (any of obOpts: the filter's Cutoff, Resonance,
+     * Env, Key track, Attack (swell), Decay and Sustain; the amp's Attack and Release; Detune):
+     * it follows from now, mid-swell or settled, without restarting.
      */
-    setOb: (o, t) => {
-      if (released) return;
-      const at = Math.max(t, ctx.currentTime);
-      ({ base, peak, sustain } = obCutoffs(note, {
-        cutoff: o.cutoff, track: o.track, brass: o.brass, fsustain: o.fsustain, vel, nyquist: ctx.sampleRate / 2,
-      }));
-      const qs = obStages(Number(poles) === 4 ? 4 : 2, o.res);
-      stages.forEach((b, i) => b.Q.setTargetAtTime(qs[i] ?? qs[0], at, 0.02));
-      const top = t0 + fAtk;
-      each((b) => {
-        b.frequency.cancelAndHoldAtTime(at);
-        if (at < top) { b.frequency.linearRampToValueAtTime(peak, top); b.frequency.setTargetAtTime(sustain, top, filterDecay / 3); }
-        else b.frequency.setTargetAtTime(sustain, at, 0.03);
-      });
+    update: (o, t = ctx.currentTime) => {
+      const now = Math.max(t, ctx.currentTime);
+      if (now >= end) return;
+      if (o.cutoff !== undefined) cutoff = o.cutoff;
+      if (o.track !== undefined) track = o.track;
+      if (o.brass !== undefined) brass = o.brass;
+      if (o.fsustain !== undefined) fsustain = o.fsustain;
+      ({ base, peak, sustain } = obCutoffs(note, { cutoff: cutoff ?? cutoffFromWarmth(warmth), track, brass, fsustain, vel, nyquist: ctx.sampleRate / 2 }));
+      if (o.res !== undefined) {
+        const qs = obStages(Number(poles) === 4 ? 4 : 2, o.res);
+        stages.forEach((b, i) => b.Q.setTargetAtTime(qs[i] ?? qs[0], now, 0.02));
+      }
+      if (o.swell !== undefined) swell = o.swell;
+      if (o.fdecay !== undefined) fdecay = o.fdecay;
+      if (o.ampAttack !== undefined) ampAttack = o.ampAttack;
+      if (o.attack !== undefined) attack = o.attack; // a pad's swell
+      if (o.release !== undefined) release = o.release;
+      if (o.detune !== undefined) {
+        detune = o.detune;
+        for (const { o: osc, side, dr } of saws) osc.detune.setTargetAtTime(side * (detune * spread) / 2 + dr, now, 0.02);
+      }
+      time$();
+      plan(now);
     },
+    /** (Older name, for the filter settings alone.) */
+    setOb: (o, t) => handle.update(o, t),
     release: (t) => {
       if (released) return;
       released = true;
-      const at = Math.max(t, ctx.currentTime);
-      const r = Math.max(0.02, release);
-      amp.gain.cancelAndHoldAtTime(at);
-      amp.gain.setTargetAtTime(0, at, r / 4);
-      each((b) => {
-        b.frequency.cancelAndHoldAtTime(at);
-        b.frequency.setTargetAtTime(base, at, r / 3); // closes as it fades, as the brass does
-      });
-      for (const src of sources) { try { src.stop(at + r * 1.6 + 0.05); } catch { /* stopped */ } }
+      off = Math.max(t, t0);
+      plan(ctx.currentTime);
     },
     /** Aftertouch 0..1: the filter opens up to an octave and a half, and a little louder. */
     pressure: (p, t) => {
@@ -212,4 +237,5 @@ export function obVoice(ctx, voices, note, velocity, time, {
       trim.gain.setTargetAtTime(scale, at, Math.max(0.004, tau));
     },
   };
+  return handle;
 }
