@@ -5,17 +5,18 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=326';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=326';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=327';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=327';
+import { MS20_WAVES, ms20Defaults } from './ms20.js?v=327';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
-  west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)',
+  west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)', ms20: 'MS-20 (lead)',
 };
 /** Engines that hold a chord: a pad and live MIDI hold their notes on them. */
 export const POLY_ENGINES = new Set(['analog', 'ob', 'ep', 'fmpad']);
 /** Which control group each engine shows. */
-export const ENGINE_GROUP = { west: 'west', analog: 'analog', ob: 'ob', ep: 'fm', fmpad: 'fm', bass: 'bass', prodigy: 'prodigy' };
+export const ENGINE_GROUP = { west: 'west', analog: 'analog', ob: 'ob', ep: 'fm', fmpad: 'fm', bass: 'bass', prodigy: 'prodigy', ms20: 'ms20' };
 
 export const synKey = (m, k) => `s${m}${k}`;
 
@@ -142,6 +143,42 @@ export const SYN_ROWS = [
     ],
   },
   {
+    id: 'ms-vco', group: 'ms20', label: 'VCO', title: 'Two oscillators, as on the MS-20', controls: [
+      { k: 'MsWave1', label: 'VCO 1', kind: 'select', options: MS20_WAVES },
+      { k: 'MsWave2', label: 'VCO 2', kind: 'select', options: MS20_WAVES },
+      { k: 'MsInterval', label: 'Interval', kind: 'select', options: Array.from({ length: 25 }, (_, i) => i - 12).map((n) => [String(n), `${n > 0 ? '+' : ''}${n}${n === 7 ? ' (5th)' : n === 12 ? ' (octave)' : n === -12 ? ' (octave down)' : n === 0 ? ' (unison)' : ''}`]), title: 'VCO 2 from VCO 1, in semitones' },
+      { k: 'MsFine', label: 'Fine', kind: 'range', min: -50, max: 50, fmt: 'ct', title: 'VCO 2 detuned against VCO 1, for a thicker, beating lead' },
+      { k: 'MsMix', label: 'Mix', kind: 'range', min: 0, max: 100, fmt: 'mix', title: 'VCO 1 (left) to VCO 2 (right)' },
+      { k: 'MsRing', label: 'Ring', kind: 'check', title: 'Ring modulation: VCO 2 multiplied by VCO 1 in VCO 2\'s place, a metallic, bell-like clang (try Interval at odd values)' },
+      { k: 'MsGlide', label: 'Glide', kind: 'range', min: 0, max: 1000, fmt: 'glide', title: 'Portamento: how long each note slides from the last. Notes played legato also carry on without restarting the EG.' },
+    ],
+  },
+  {
+    id: 'ms-filter', group: 'ms20', label: 'Filters', title: 'The MS-20\'s high-pass and low-pass in series, each with its own Peak', controls: [
+      { k: 'MsHp', label: 'HP cutoff', kind: 'log', min: 20, max: 4000, fmt: 'hz', title: 'The high-pass: thins the bottom out (turn up with Peak for a nasal, honking lead)' },
+      { k: 'MsHpPeak', label: 'HP peak', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'MsLp', label: 'LP cutoff', kind: 'log', min: 60, max: 12000, fmt: 'hz', title: 'The low-pass: where it rests (following the keyboard by half), before the EG opens it' },
+      { k: 'MsLpPeak', label: 'LP peak', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'The low-pass resonance: from none, through a vocal bite, to a scream' },
+      { k: 'MsEnv', label: 'EG amount', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the EG opens the low-pass on each note (up to 5 octaves; harder notes further)' },
+      { k: 'MsDrive', label: 'Drive', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'The filter\'s overdrive: clean to the MS-20\'s raspy grit' },
+    ],
+  },
+  {
+    id: 'ms-eg', group: 'ms20', label: 'EG', title: 'The envelope: the loudness and the low-pass sweep', controls: [
+      { k: 'MsAttack', label: 'Attack', kind: 'log', min: 1, max: 3000, fmt: 'ms' },
+      { k: 'MsDecay', label: 'Decay', kind: 'log', min: 10, max: 5000, fmt: 'ms' },
+      { k: 'MsSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+      { k: 'MsRelease', label: 'Release', kind: 'log', min: 10, max: 5000, fmt: 'ms' },
+    ],
+  },
+  {
+    id: 'ms-mg', group: 'ms20', label: 'MG', title: 'Vibrato: fades in after each new note, so held notes bloom', controls: [
+      { k: 'MsVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'ct', title: 'How deep (in cents)' },
+      { k: 'MsVibRate', label: 'Rate', kind: 'range', min: 0.5, max: 12, step: 0.1, fmt: 'hz2' },
+      { k: 'MsVibDelay', label: 'Delay', kind: 'log', min: 1, max: 3000, fmt: 'ms', title: 'How long a note holds before the vibrato comes in' },
+    ],
+  },
+  {
     id: 'chorus', group: 'all', label: 'Chorus', controls: [
       { k: 'ChorusMix', label: 'Mix', kind: 'range', min: 0, max: 100, fmt: 'pct' },
       { k: 'ChorusRate', label: 'Rate', kind: 'range', min: 0.05, max: 5, step: 0.05, fmt: 'hz2' },
@@ -203,6 +240,7 @@ export function synthFromOld(o, m) {
   for (const [k, from] of Object.entries(ANALOG_FROM)) out[synKey(m, k)] = get(from);
   // The Analog poly's envelopes, as it always sounded: a quick pluck that settles (a fresh synth's too).
   Object.assign(out, Object.fromEntries(Object.entries(ANALOG_ENV).map(([k, v]) => [synKey(m, k), v])));
+  Object.assign(out, Object.fromEntries(Object.entries(ms20Defaults).map(([k, v]) => [synKey(m, k), v]))); // the MS-20 lead
   out[synKey(m, 'FmBright')] = get('fmBright');
   out[synKey(m, 'FmBell')] = get('fmBell');
   out[synKey(m, 'FmDecay')] = get('fmDecay');

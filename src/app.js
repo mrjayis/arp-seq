@@ -8,38 +8,39 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=326';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=326';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=326';
-import { Midi } from './midi.js?v=326';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=326';
+} from './core.js?v=327';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=327';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=327';
+import { Midi } from './midi.js?v=327';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=327';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=326';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=326';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=326';
-import { obVoice, obDefaults } from './obsynth.js?v=326';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=326';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=326';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=326';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=326';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=326';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=326';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=326';
-import { Invention, parseSubject } from './invention.js?v=326';
-import { ColtraneSolo } from './coltrane.js?v=326';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=326';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=326';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=326';
+} from './percussion.js?v=327';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=327';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=327';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=327';
+import { obVoice, obDefaults } from './obsynth.js?v=327';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=327';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=327';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=327';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=327';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=327';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=327';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=327';
+import { Invention, parseSubject } from './invention.js?v=327';
+import { ColtraneSolo } from './coltrane.js?v=327';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=327';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=327';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=327';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=326';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=326';
+} from './breaks.js?v=327';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=327';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=326';
+} from './mono.js?v=327';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -421,6 +422,15 @@ let drums = null;
 const choruses = {}; // each synth module's chorus (its input is where the synth's voices play)
 const pwmLfos = {}; // each synth module's PWM LFO
 const prodigies = {}; // each synth module's Prodigy voice (once its worklet has loaded)
+const ms20s = {}; // each synth module's MS-20 voice (made the first time it plays)
+const ms20Of = (m) => (ms20s[m] ??= new Ms20Voice(ctx, synOut(m)));
+/** Synth m's MS-20 settings, as the voice reads them (its low-pass moved by the Image synth's modulation). */
+function ms20Opts(m) {
+  const o = {};
+  for (const k of Object.keys(ms20Defaults)) o[k] = sv(m, k);
+  if (imgModNow[`syn${m}`]) o.MsLp = modCutoff(`syn${m}`, o.MsLp);
+  return o;
+}
 /** Where synth `m`'s voices play: into its chorus (dry when its Mix is 0). */
 const synOut = (m) => choruses[m].input;
 // Each source plays into its own bus; the buses feed the mix and the effect sends.
@@ -511,12 +521,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=326', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=327', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=326', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=327', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -651,6 +661,8 @@ function synPlay(m, note, velocity, time, len, { level = 1, mono = null, press =
     synth.playBass(note, velocity, time, ring ? Math.max(len, sv(m, 'BassDecay') / 1000) : Math.max(len, 0.05), {
       level, out, mono, tone: Math.min(1, sv(m, 'BassTone') / 100 + press * 0.5), decay: sv(m, 'BassDecay') / 1000,
     });
+  } else if (e === 'ms20') {
+    ms20Of(m).play(note, velocity, time, Math.max(len, 0.03), ms20Opts(m), level);
   } else if (e === 'prodigy' && prodigies[m]) {
     prodigies[m].play(note, velocity, time, Math.max(len, 0.05), prodOf(m), level);
   } else {
@@ -678,6 +690,13 @@ function synHold(m, note, velocity, time, { attack = null, release = null, level
   if (e === 'ob') return obVoice(ctx, synth.voices, note, velocity, time, { ...obOpts(m), out, level, attack, release: release ?? sv(m, 'ObRelease') / 1000 });
   const line = `held${m}`;
   const LONG = 8;
+  if (e === 'ms20') {
+    const v = ms20Of(m);
+    const s = ms20Opts(m);
+    v.play(note, velocity, time, LONG, s, level);
+    const mine = v.heldUntil;
+    return { release: (t) => { if (v.heldUntil === mine) v.release(Math.max(t, ctx.currentTime), s); }, follow() {}, pressure() {} };
+  }
   if (e === 'prodigy' && prodigies[m]) {
     const p = prodigies[m];
     const s = prodOf(m);
@@ -1502,6 +1521,7 @@ function setPlaying(on, { fromClock = false } = {}) {
     scoreSounding.length = 0;
     synth?.panic();
     padVoices.clear(); // panic already silenced them
+    for (const v of [...Object.values(ms20s), ...Object.values(prodigies)]) v.silence(); // the one-voice synths
     breakPlayer?.stop(ctx ? ctx.currentTime : 0);
     imgSynth?.hush();
     $('img-head').hidden = true;
@@ -2331,6 +2351,7 @@ for (const m of SYNTHS) {
   bindSelect(`syn${m}-engine`, synKey(m, 'Engine'), Object.entries(ENGINES), (e) => {
     renderSynth(m);
     if (e !== 'prodigy') prodigies[m]?.silence();
+    if (e !== 'ms20') ms20s[m]?.silence();
     if (ctx && padVoices.size) updatePad(ctx.currentTime); // a held pad swaps over to the new engine
   });
   bindRange(`syn${m}-level`, synKey(m, 'Level'), (v) => `${v}%`, applyFaders);
@@ -8233,6 +8254,7 @@ $('panic').addEventListener('click', () => {
   heldChords.clear();
   renderChordPads();
   synth?.panic();
+  for (const v of [...Object.values(ms20s), ...Object.values(prodigies)]) v.silence();
   padVoices.clear(); // silenced by panic; the next step restarts whatever should still sound
   midi.allNotesOff();
   renderKeyState();
