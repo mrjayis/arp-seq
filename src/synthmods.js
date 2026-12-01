@@ -5,8 +5,8 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=323';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=323';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=324';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=324';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -89,8 +89,7 @@ export const SYN_ROWS = [
   },
   {
     id: 'ob', group: 'ob', label: 'OB', controls: [
-      { k: 'ObAttack', label: 'Attack', kind: 'log', min: 2, max: 3000, fmt: 'ms', title: 'How quickly each note\'s loudness rises: short for a stab, long for a slow swell in (the filter opens over Swell)' },
-      { k: 'ObSwell', label: 'Swell', kind: 'log', min: 5, max: 1500, fmt: 'ms', title: 'The filter\'s attack: how long the filter takes to open to the top of its envelope (the brass "blat")' },
+      { k: 'ObAttack', label: 'Attack', kind: 'log', min: 2, max: 3000, fmt: 'ms', title: 'How quickly each note\'s loudness rises: short for a stab, long for a slow swell in (the filter has its own Attack, in the Filter row)' },
       { k: 'ObDetune', label: 'Detune', kind: 'range', min: 0, max: 25, fmt: 'ct', title: 'The two sawtooths\' detuning, the thickness (Just tuning turns it off)' },
       { k: 'ObRelease', label: 'Release', kind: 'log', min: 10, max: 3000, fmt: 'ms', title: 'How long each note fades (and the filter closes) after its gate' },
     ],
@@ -102,6 +101,7 @@ export const SYN_ROWS = [
       { k: 'ObRes', label: 'Resonance', kind: 'range', min: 0, max: 100, fmt: 'pct' },
       { k: 'ObBrass', label: 'Env', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the envelope opens the filter on each note: mellow to a bright brass blat (up to 5 octaves). Harder notes open further.' },
       { k: 'ObTrack', label: 'Key track', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far the cutoff follows the keyboard: 0 the same for every note, 100% an octave per octave' },
+      { k: 'ObSwell', label: 'Attack', kind: 'log', min: 2, max: 3000, fmt: 'ms', title: 'The filter\'s attack (its swell): how long the envelope takes to open the filter to the top, the brass "blat". Long with a short amp Attack: the note speaks at once and brightens as it goes.' },
       { k: 'ObFDecay', label: 'Decay', kind: 'log', min: 30, max: 4000, fmt: 'ms', title: 'How long the filter takes to fall from the swell to its Sustain' },
       { k: 'ObFSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Where the filter settles while a note is held, between the Cutoff and the swell\'s top' },
     ],
