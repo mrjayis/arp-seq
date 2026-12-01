@@ -5,14 +5,22 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=336';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=336';
-import { MS20_WAVES, ms20Defaults } from './ms20.js?v=336';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=339';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=339';
+import { MS20_WAVES, ms20Defaults } from './ms20.js?v=339';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
   west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)', ms20: 'MS-20 (lead)',
 };
+/**
+ * Each engine's trim (dB), so they all play about as loud at the same Level: measured at their
+ * starting settings (an arp-style line, and a held chord for the chord engines) and brought to
+ * about −18 dB. Without it, the Upright bass came out some 13 dB louder than the West-coast.
+ */
+export const ENGINE_TRIM_DB = { west: 7, analog: -2, ob: 2.5, ep: -1, fmpad: -2.5, bass: -5.5, prodigy: -0.5, ms20: 2 };
+export const engineTrim = (engine) => Math.pow(10, (ENGINE_TRIM_DB[engine] ?? 0) / 20);
+
 /** Engines that hold a chord: a pad and live MIDI hold their notes on them. */
 export const POLY_ENGINES = new Set(['analog', 'ob', 'ep', 'fmpad']);
 /** Which control group each engine shows. */
