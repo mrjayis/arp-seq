@@ -14,7 +14,14 @@ export const ms20Defaults = {
   MsWave1: 'sawtooth', MsWave2: 'pulse', MsInterval: 0, MsFine: 7, MsMix: 40, MsRing: false, MsGlide: 60,
   MsHp: 80, MsHpPeak: 10, MsLp: 1800, MsLpPeak: 55, MsEnv: 45, MsDrive: 40,
   MsAttack: 5, MsDecay: 400, MsSustain: 70, MsRelease: 180, MsVib: 15, MsVibRate: 5.5, MsVibDelay: 350,
+  MsAtFilter: 50, MsAtVib: 40, // aftertouch: how far pressing in opens the low-pass, and adds vibrato
 };
+
+/** What aftertouch `p` (0..1) does, by the amounts (0..100): the low-pass opened (cents, up to 2 octaves), vibrato added (cents, up to 60) and the level lifted. */
+export function ms20Pressure(p, { MsAtFilter = 50, MsAtVib = 40 } = {}) {
+  const q = Math.max(0, Math.min(1, p));
+  return { filterCents: q * (MsAtFilter / 100) * 2400, vibCents: q * (MsAtVib / 100) * 60, gain: 1 + q * 0.2 };
+}
 
 /** A filter's Peak (0..100) as a biquad Q (dB of peak): none at 0, a scream at the top. */
 export const peakQ = (peak) => -3 + (Math.max(0, Math.min(100, peak)) / 100) * 27;
@@ -88,7 +95,8 @@ export class Ms20Voice {
     this.vco2.connect(this.g2).connect(mix);
     this.vco2.connect(this.ring).connect(this.ringOut).connect(mix);
     this.vco1.connect(this.ring.gain); // ring modulation: VCO 1 sweeps VCO 2's level
-    mix.connect(this.hp).connect(this.lp).connect(this.shaper).connect(this.makeup).connect(this.amp).connect(this.level).connect(out);
+    this.level.connect(out);
+    mix.connect(this.hp).connect(this.lp).connect(this.shaper).connect(this.makeup).connect(this.amp);
     // Vibrato (MG): an LFO in cents on both VCOs, faded in after each new note.
     this.mg = ctx.createOscillator();
     this.mg.frequency.value = 5.5;
@@ -97,6 +105,15 @@ export class Ms20Voice {
     this.mg.connect(this.vib);
     this.vib.connect(this.vco1.detune);
     this.vib.connect(this.vco2.detune);
+    // Aftertouch's vibrato, on top of the MG's (the MG's own depth, set by pressure).
+    this.atVib = ctx.createGain();
+    this.atVib.gain.value = 0;
+    this.mg.connect(this.atVib);
+    this.atVib.connect(this.vco1.detune);
+    this.atVib.connect(this.vco2.detune);
+    this.press = ctx.createGain(); // aftertouch: a little louder
+    this.amp.connect(this.press).connect(this.level);
+    this.s = null;
     for (const o of [this.vco1, this.vco2, this.mg]) o.start();
     this.heldUntil = 0; // when the last note lets go (a note before then is legato)
     this.freq = 0;
@@ -164,6 +181,18 @@ export class Ms20Voice {
     fq.setTargetAtTime(base, off, ms(s.MsRelease) / 3);
     this.level.gain.setTargetAtTime(level, t, 0.01);
     this.releaseBase = base;
+    this.s = s;
+    if (!legato) this.pressure(0, t); // a fresh note starts without pressure
+  }
+
+  /** Aftertouch 0..1: opens the low-pass and adds vibrato, by the Aftertouch amounts. */
+  pressure(p, time, s = this.s) {
+    if (!s) return;
+    const t = Math.max(time, this.ctx.currentTime);
+    const { filterCents, vibCents, gain } = ms20Pressure(p, s);
+    this.lp.detune.setTargetAtTime(filterCents, t, 0.03);
+    this.atVib.gain.setTargetAtTime(vibCents, t, 0.05);
+    this.press.gain.setTargetAtTime(gain, t, 0.03);
   }
 
   /** Let a held note go at `time` (s: the Ms* settings). */

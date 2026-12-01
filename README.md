@@ -147,6 +147,7 @@ Five synths, each in its own window, each able to play any engine. They don't pl
 - **Filters:** the MS-20's pair in series, a **high-pass** then a **low-pass**, each with its own **Peak** (resonance): none at 0, through a vocal bite, to a scream at the top. The high-pass thins the bottom out (with its Peak up, a nasal, honking lead). **LP cutoff** follows the keyboard by half; **EG amount** is how far the envelope opens it on each note (up to 5 octaves; harder notes further); **Drive** is the filter's overdrive, clean to the MS-20's raspy grit.
 - **EG:** **Attack**, **Decay**, **Sustain** and **Release**, for the loudness and the low-pass sweep together.
 - **MG:** a **Vibrato** (in cents) at its **Rate**, fading in after each new note's **Delay**, so held notes bloom.
+- **Aftertouch:** pressing into a held key makes the note sing: **Filter** is how far it opens the low-pass (up to 2 octaves), **Vibrato** how much vibrato it adds on top of the MG's (up to 60 cents, at the MG's Rate), and it lifts the level a little. It works on the synth's own MIDI In channel (the note sounding) and for arp notes from keys on the Arp channel; a fresh note starts without pressure. The Aftertouch switch and Depth in Sound and MIDI apply.
 - **Legato:** notes that overlap (a long arp Gate, a held key while you play the next, a slurred Score part) slide to the next pitch without restarting the EG, as a soloist plays; detached notes restart it.
 
 ### Arr (automatic arranger)
@@ -398,7 +399,7 @@ A shared delay and reverb, with a **send** from each source into each one: **Syn
   - All notes off (CC 123/120) silences a module, and so does switching its channel off.
   - **Aftertouch** (on by default, with a **Depth**): polyphonic aftertouch shapes each note you press into. Keyboards that only send channel pressure work too, with the pressure applying to every held note.
     - **Mono synth:** the filter opens, following the note that's sounding.
-    - **Synth 1–5** (on their own channels): each pressed note's own filter opens (up to two octaves at full depth; OB Brass up to an octave and a half) and gets a little louder. FM sounds get brighter and more bell-like instead.
+    - **Synth 1–5** (on their own channels): each pressed note's own filter opens (up to two octaves at full depth; OB Brass up to an octave and a half) and gets a little louder. FM sounds get brighter and more bell-like instead; the MS-20 opens its low-pass and adds vibrato, by its Aftertouch amounts.
     - **Arp:** pressing into a held key makes the arp notes that come from it louder and brighter.
     - **Chord layer from the keys:** keys held on the Arp channel also drive the chords, note by note. In **Pad** mode each held pad note's filter follows its own key's pressure. In **Rhythm** mode each hit of a pressed key's note is brighter and louder (FM sounds get deeper modulation).
 - On-screen keyboard (click and drag), computer keys `A W S E D F T G Y H U J K O L P ;`, `Z`/`X` to change octave, `Space` to play or stop
