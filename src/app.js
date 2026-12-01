@@ -8,40 +8,40 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=333';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=333';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=333';
-import { Midi } from './midi.js?v=333';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=333';
+} from './core.js?v=334';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=334';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=334';
+import { Midi } from './midi.js?v=334';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=334';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=333';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=333';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=333';
-import { Arranger, ARR_SECTION_NAMES, drumLayer } from './arranger.js?v=333';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=333';
-import { obVoice, obDefaults } from './obsynth.js?v=333';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=333';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=333';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=333';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=333';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=333';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=333';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=333';
-import { Invention, parseSubject } from './invention.js?v=333';
-import { ColtraneSolo } from './coltrane.js?v=333';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=333';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=333';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=333';
+} from './percussion.js?v=334';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=334';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=334';
+import { Arranger, ARR_SECTION_NAMES, drumLayer } from './arranger.js?v=334';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=334';
+import { obVoice, obDefaults } from './obsynth.js?v=334';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=334';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=334';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=334';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=334';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=334';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=334';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=334';
+import { Invention, parseSubject } from './invention.js?v=334';
+import { ColtraneSolo } from './coltrane.js?v=334';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=334';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=334';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=334';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=333';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=333';
+} from './breaks.js?v=334';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=334';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=333';
+} from './mono.js?v=334';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -522,12 +522,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=333', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=334', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=333', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=334', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1680,22 +1680,77 @@ function arpPressureFor(sourceNote) {
 const MIDI_IN_MODULES = [
   // Each synth module on its own channel: played live, polyphonically on a chord engine (a
   // one-line engine plays the last note held), holding until you let go, at the synth's Level.
-  ...SYNTHS.map((m) => [`midiInSyn${m}`, {
-    on(note, vel) {
-      const t = liveNow();
-      if (!synth || !settings.synthOn) return;
-      const held = liveSyn[m];
-      held.get(note)?.release(t);
-      held.set(note, null); // in the chord before it's tuned, so it tunes with the rest
-      const voice = synHold(m, tuned(note), vel, t);
-      voice.m = m;
-      held.set(note, voice);
-    },
-    off(note) { liveSyn[m].get(note)?.release(liveNow()); liveSyn[m].delete(note); },
-    pressure(note, p) { liveSyn[m].get(note)?.pressure?.(p, liveNow()); },
-    channel(p) { const t = liveNow(); for (const v of liveSyn[m].values()) v?.pressure?.(p, t); },
-    all() { const t = liveNow(); for (const v of liveSyn[m].values()) v?.release(t); liveSyn[m].clear(); },
-  }]),
+  // On a one-line engine (MS-20, Prodigy, West-coast, Upright bass): last-note priority, as a mono
+  // synth plays. The newest key sounds; let go of it with others still held and it goes back to
+  // the newest of those (legato on the MS-20 and Prodigy: a glide, no new attack), for trills.
+  ...SYNTHS.map((m) => {
+    const order = []; // the keys held on a one-line engine, oldest first: the last one sounds
+    const vels = new Map();
+    let current = null; // the voice sounding (one-line engines)
+    const oneLine = () => !POLY_ENGINES.has(synEngine(m));
+    const sound = (note, vel, t) => {
+      current = synHold(m, tuned(note), vel, t);
+      current.m = m;
+      liveSyn[m].set(note, current);
+    };
+    return [`midiInSyn${m}`, {
+      on(note, vel) {
+        const t = liveNow();
+        if (!synth || !settings.synthOn) return;
+        const held = liveSyn[m];
+        if (oneLine()) {
+          const i = order.indexOf(note);
+          if (i >= 0) order.splice(i, 1);
+          order.push(note);
+          vels.set(note, vel);
+          held.set(note, null); // (held, for the tuning's chord)
+          sound(note, vel, t); // the new note takes over (the last one's voice lets go of itself)
+          return;
+        }
+        held.get(note)?.release(t);
+        held.set(note, null); // in the chord before it's tuned, so it tunes with the rest
+        const voice = synHold(m, tuned(note), vel, t);
+        voice.m = m;
+        held.set(note, voice);
+      },
+      off(note) {
+        const t = liveNow();
+        const i = order.indexOf(note);
+        if (i >= 0) {
+          // A one-line engine: back to the newest key still held, or let go if none is.
+          const wasTop = i === order.length - 1;
+          order.splice(i, 1);
+          vels.delete(note);
+          liveSyn[m].delete(note);
+          if (!wasTop) return;
+          if (order.length && synth && settings.synthOn) { const back = order[order.length - 1]; sound(back, vels.get(back) ?? 100, t); }
+          else { current?.release(t); current = null; }
+          return;
+        }
+        liveSyn[m].get(note)?.release(t);
+        liveSyn[m].delete(note);
+      },
+      // Only the note sounding responds on a one-line engine.
+      pressure(note, p) {
+        if (order.length) { if (order[order.length - 1] === note) current?.pressure?.(p, liveNow()); return; }
+        liveSyn[m].get(note)?.pressure?.(p, liveNow());
+      },
+      channel(p) {
+        const t = liveNow();
+        if (order.length) { current?.pressure?.(p, t); return; }
+        for (const v of liveSyn[m].values()) v?.pressure?.(p, t);
+      },
+      all() {
+        const t = liveNow();
+        current?.release(t);
+        current = null;
+        order.length = 0;
+        vels.clear();
+        for (const v of liveSyn[m].values()) v?.release(t);
+        liveSyn[m].clear();
+      },
+    }];
+  }),
   ['midiInMono', {
     // Last-note priority, like a mono synth: overlapping notes slide (legato) without retriggering.
     on(note, vel) {
