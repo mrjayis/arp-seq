@@ -1,0 +1,168 @@
+// Arr's arranger: an arrangement that moves in phrases, like a producer laying out a track,
+// rather than muting parts at random. Each part has a role (rhythm, bass, harmony, lead,
+// texture); each phrase is a section (Intro, Verse, Groove, Build, Drop, Breakdown) chosen as a
+// song goes (a Build leads to a Drop, a Breakdown usually back into a Build). Within a phrase
+// the parts change a step at a time: a Build or Intro adds one each step, a Verse holds with now
+// and then a swap; the big moves (a Drop, a Breakdown) land all at once on the phrase line.
+// Pure (unit-tested): `rng` is the only source of chance.
+
+/** What each part does in the arrangement. */
+export const ARR_ROLES = { perc: 'rhythm', break: 'rhythm', bass: 'bass', chords: 'harmony', image: 'texture', arp: 'lead', mouse: 'lead', score: 'lead' };
+const ROLE_OF = (k) => ARR_ROLES[k] || 'lead';
+/** The order parts come in as a section builds (and leave, the other way round, as it thins). */
+const BUILD_ORDER = ['harmony', 'texture', 'lead', 'bass', 'rhythm'];
+const rank = (k) => BUILD_ORDER.indexOf(ROLE_OF(k));
+
+export const ARR_SECTION_NAMES = { intro: 'Intro', verse: 'Verse', groove: 'Groove', build: 'Build', drop: 'Drop', breakdown: 'Breakdown' };
+/** What follows each section (with its weight). */
+const NEXT = {
+  intro: [['verse', 0.5], ['build', 0.5]],
+  verse: [['build', 0.45], ['verse', 0.2], ['breakdown', 0.2], ['groove', 0.15]],
+  groove: [['build', 0.5], ['verse', 0.5]],
+  build: [['drop', 1]],
+  drop: [['verse', 0.4], ['breakdown', 0.35], ['drop', 0.25]],
+  breakdown: [['build', 0.7], ['verse', 0.3]],
+};
+const pick = (list, rng) => {
+  let x = rng() * list.reduce((s, [, w]) => s + w, 0);
+  for (const [v, w] of list) { if ((x -= w) <= 0) return v; }
+  return list[list.length - 1][0];
+};
+const byRole = (keys, ...roles) => keys.filter((k) => roles.includes(ROLE_OF(k)));
+
+/** Each section's parts, from those switched on (`active`). */
+export function sectionTarget(type, active, rng = Math.random) {
+  const a = [...active];
+  switch (type) {
+    case 'drop': return new Set(a);
+    case 'breakdown': {
+      // The beat and the bass drop out; the harmony, leads and textures carry on (a beat if there's nothing else).
+      const s = byRole(a, 'harmony', 'texture', 'lead');
+      return new Set(s.length ? s : (byRole(a, 'rhythm').length ? byRole(a, 'rhythm') : a).slice(0, 1));
+    }
+    case 'groove': {
+      const s = byRole(a, 'rhythm', 'bass');
+      const lead = byRole(a, 'lead');
+      if (lead.length && rng() < 0.5) s.push(lead[Math.floor(rng() * lead.length)]);
+      return new Set(s.length ? s : a);
+    }
+    case 'verse': {
+      const s = byRole(a, 'rhythm', 'bass', 'harmony');
+      const extra = byRole(a, 'lead', 'texture');
+      if (extra.length && rng() < 0.6) s.push(extra[Math.floor(rng() * extra.length)]);
+      return new Set(s.length ? s : a);
+    }
+    case 'intro': {
+      const first = byRole(a, 'harmony', 'texture');
+      return new Set([(first.length ? first : a)[0]].filter(Boolean));
+    }
+    default: return new Set(a); // build: everything, by its end
+  }
+}
+
+/** One step from `cur` toward `target` (at most `max` moves: a part in, out, or one swapped for another): in by the build order, out the other way. */
+export function stepToward(cur, target, max = 1) {
+  const next = new Set(cur);
+  const add = [...target].filter((k) => !cur.has(k)).sort((x, y) => rank(x) - rank(y));
+  const drop = [...cur].filter((k) => !target.has(k)).sort((x, y) => rank(y) - rank(x));
+  // A part in and one out together are a swap (one move), so the count doesn't flicker up and back.
+  for (let n = 0; n < max && (add.length || drop.length); n++) {
+    if (add.length) next.add(add.shift());
+    if (drop.length && (!add.length || next.size > cur.size)) next.delete(drop.shift());
+  }
+  return next;
+}
+
+/**
+ * The parts playing over a phrase of `steps` steps of section `type`, from `cur`: a list of sets,
+ * one a step.
+ */
+export function planPhrase(type, cur, active, steps, rng = Math.random) {
+  const a = [...active];
+  const target = sectionTarget(type, a, rng);
+  const out = [];
+  let s = new Set([...cur].filter((k) => a.includes(k)));
+  if (type === 'drop' || type === 'breakdown' || type === 'groove') {
+    // Lands at once; a Drop may drop a lead or texture for a step, a Breakdown bring a beat back to end.
+    for (let i = 0; i < steps; i++) out.push(new Set(target));
+    if (type === 'drop' && steps > 2 && rng() < 0.35) {
+      const light = byRole([...target], 'texture', 'lead');
+      if (light.length && target.size > 2) out[steps - 2].delete(light[Math.floor(rng() * light.length)]);
+    }
+    if (type === 'breakdown' && steps > 1 && rng() < 0.4) {
+      const beat = byRole(a, 'rhythm');
+      if (beat.length) out[steps - 1].add(beat[0]);
+    }
+    return out;
+  }
+  if (type === 'build') {
+    // From thin to full, a part a step (spread so it's full on the last step); thinned first if it's (nearly) full already.
+    if (s.size >= a.length - 1) s = sectionTarget('breakdown', a, rng);
+    const missing = a.filter((k) => !s.has(k)).sort((x, y) => rank(x) - rank(y));
+    const per = Math.max(1, Math.ceil(missing.length / steps));
+    for (let i = 0; i < steps; i++) {
+      for (let j = 0; j < per && missing.length; j++) s.add(missing.shift());
+      out.push(new Set(s));
+    }
+    // A moment's breath before the drop: the beat out for the last step, now and then.
+    if (steps > 2 && rng() < 0.35) {
+      const last = out[steps - 1];
+      const beat = byRole([...last], 'rhythm');
+      if (beat.length && last.size - beat.length >= 1) for (const k of beat) last.delete(k);
+    }
+    return out;
+  }
+  // Intro and Verse: move toward the section a part a step, then hold; a Verse may swap a part midway.
+  if (type === 'intro') s = new Set([...target].slice(0, 1));
+  const goal = type === 'intro' ? sectionTarget('verse', a, rng) : target;
+  for (let i = 0; i < steps; i++) {
+    if (i > 0 || type !== 'intro') s = stepToward(s, goal, 1);
+    out.push(new Set(s));
+  }
+  if (type === 'verse' && steps > 2 && rng() < 0.4) {
+    const outside = byRole(a, 'lead', 'texture').filter((k) => !goal.has(k));
+    const inside = byRole([...goal], 'lead', 'texture');
+    const i = Math.floor(steps / 2);
+    if (outside.length && inside.length) {
+      for (let j = i; j < steps; j++) { out[j].delete(inside[0]); out[j].add(outside[0]); }
+    }
+  }
+  return out;
+}
+
+/**
+ * The arranger: call `next(active)` on each step (every few bars) for what to mute. It plans a
+ * phrase of `phraseSteps` steps at a time, choosing the next section as a song would.
+ * At least `minPlaying` keep playing (all of them when there are no more than that).
+ */
+export class Arranger {
+  constructor(rng = Math.random, { phraseSteps = 4 } = {}) {
+    this.rng = rng;
+    this.phraseSteps = phraseSteps;
+    this.reset();
+  }
+
+  /** Start again (a new arrangement): from an Intro, or, if `fresh` is false, the next section. */
+  reset(fresh = true) {
+    this.plan = [];
+    this.section = fresh ? null : this.section;
+    if (fresh) this.playing = null;
+  }
+
+  /** The next step: {muted (a Set), section (its type)}. */
+  next(active, { minPlaying = 2 } = {}) {
+    const a = [...active];
+    if (a.length <= minPlaying) { this.playing = new Set(a); return { muted: new Set(), section: this.section || 'drop' }; }
+    if (!this.plan.length) {
+      this.section = this.section ? pick(NEXT[this.section], this.rng) : 'intro';
+      const from = this.playing || new Set();
+      this.plan = planPhrase(this.section, from, a, this.phraseSteps, this.rng);
+    }
+    const s = new Set([...this.plan.shift()].filter((k) => a.includes(k)));
+    // Enough playing: bring parts back by the build order (the harmony first).
+    const order = [...a].sort((x, y) => rank(x) - rank(y));
+    for (const k of order) { if (s.size >= minPlaying) break; s.add(k); }
+    this.playing = s;
+    return { muted: new Set(a.filter((k) => !s.has(k))), section: this.section };
+  }
+}
