@@ -1305,3 +1305,6 @@ input.fader[type="range"]::-moz-range-thumb { width: 32px; height: 18px; border-
   .strip { width: 58px; }
   .strip-body { height: 170px; }
 }
+
+/* Arr: a drum voice sitting out (its layer isn't in this section) */
+.drum-name.arr-out { text-decoration: line-through; opacity: 0.5; }

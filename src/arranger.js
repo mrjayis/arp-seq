@@ -130,6 +130,46 @@ export function planPhrase(type, cur, active, steps, rng = Math.random) {
   return out;
 }
 
+// ---- The kit's layers: Arr thins the Percussion as well as the parts, a section at a time.
+/** The drum layers, as they come in through a Build. */
+export const DRUM_LAYERS = ['hats', 'perc', 'kick', 'backbeat', 'toms', 'cymbals'];
+/** A kit voice's layer, by its General MIDI note. */
+export function drumLayer(gm) {
+  if (gm === 35 || gm === 36) return 'kick';
+  if ([37, 38, 39, 40].includes(gm)) return 'backbeat'; // rim, snare, clap
+  if ([42, 44, 46, 54, 69, 70, 82].includes(gm)) return 'hats'; // hi-hats, tambourine, cabasa, maracas, shaker
+  if ([41, 43, 45, 47, 48, 50].includes(gm)) return 'toms';
+  if ([49, 51, 52, 53, 55, 57, 59].includes(gm)) return 'cymbals';
+  return 'perc'; // congas, bongos, cowbell, claves, guiro…
+}
+
+/**
+ * The drum layers for each step of a phrase of section `type` (a Set each, or null for the whole
+ * kit): an Intro starts on the hats (the kick joins at the end), a Verse keeps the toms and
+ * cymbals for the big moments, a Groove sometimes leaves the backbeat out, a Build adds the
+ * layers a step at a time, a Drop is the whole kit, and a Breakdown's beat (if it comes back) is
+ * just the hats.
+ */
+export function drumPlan(type, steps, rng = Math.random) {
+  const all = (n) => Array.from({ length: n }, () => null);
+  const each = (list) => Array.from({ length: steps }, () => new Set(list));
+  switch (type) {
+    case 'intro': {
+      const out = each(['hats', 'perc']);
+      if (steps > 1) out[steps - 1].add('kick');
+      return out;
+    }
+    case 'verse': return each(['kick', 'backbeat', 'hats', 'perc']);
+    case 'groove': return each(rng() < 0.5 ? ['kick', 'hats', 'perc'] : ['kick', 'backbeat', 'hats', 'perc']);
+    case 'build': {
+      // Spread evenly, so every step adds something and the last is the whole kit.
+      return Array.from({ length: steps }, (_, i) => new Set(DRUM_LAYERS.slice(0, Math.ceil((DRUM_LAYERS.length * (i + 1)) / steps))));
+    }
+    case 'breakdown': return each(['hats']);
+    default: return all(steps); // drop: the whole kit
+  }
+}
+
 /**
  * The arranger: call `next(active)` on each step (every few bars) for what to mute. It plans a
  * phrase of `phraseSteps` steps at a time, choosing the next section as a song would.
@@ -152,17 +192,19 @@ export class Arranger {
   /** The next step: {muted (a Set), section (its type)}. */
   next(active, { minPlaying = 2 } = {}) {
     const a = [...active];
-    if (a.length <= minPlaying) { this.playing = new Set(a); return { muted: new Set(), section: this.section || 'drop' }; }
+    if (a.length <= minPlaying) { this.playing = new Set(a); return { muted: new Set(), section: this.section || 'drop', drums: null }; }
     if (!this.plan.length) {
       this.section = this.section ? pick(NEXT[this.section], this.rng) : 'intro';
       const from = this.playing || new Set();
       this.plan = planPhrase(this.section, from, a, this.phraseSteps, this.rng);
+      this.drums = drumPlan(this.section, this.phraseSteps, this.rng);
     }
+    const drums = this.drums?.shift() ?? null;
     const s = new Set([...this.plan.shift()].filter((k) => a.includes(k)));
     // Enough playing: bring parts back by the build order (the harmony first).
     const order = [...a].sort((x, y) => rank(x) - rank(y));
     for (const k of order) { if (s.size >= minPlaying) break; s.add(k); }
     this.playing = s;
-    return { muted: new Set(a.filter((k) => !s.has(k))), section: this.section };
+    return { muted: new Set(a.filter((k) => !s.has(k))), section: this.section, drums };
   }
 }

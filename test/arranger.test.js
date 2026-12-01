@@ -68,3 +68,29 @@ test('two parts or fewer: nothing to arrange', () => {
   const arr = new Arranger(seeded(5));
   assert.equal(arr.next(['perc', 'chords'], { minPlaying: 2 }).muted.size, 0);
 });
+
+test('drum layers: by General MIDI note, and by section', async () => {
+  const { drumLayer, drumPlan, DRUM_LAYERS } = await import('../src/arranger.js');
+  assert.equal(drumLayer(36), 'kick');
+  assert.equal(drumLayer(38), 'backbeat');
+  assert.equal(drumLayer(39), 'backbeat');
+  assert.equal(drumLayer(42), 'hats');
+  assert.equal(drumLayer(47), 'toms');
+  assert.equal(drumLayer(49), 'cymbals');
+  assert.equal(drumLayer(63), 'perc');
+  // A Build adds layers each step and ends with the whole kit.
+  const build = drumPlan('build', 4);
+  for (let i = 1; i < 4; i++) assert.ok(build[i].size > build[i - 1].size);
+  assert.equal(build[3].size, DRUM_LAYERS.length);
+  assert.ok(drumPlan('drop', 4).every((x) => x === null)); // the whole kit
+  assert.ok(drumPlan('verse', 4).every((x) => !x.has('toms') && x.has('kick')));
+  const intro = drumPlan('intro', 4);
+  assert.ok(!intro[0].has('kick') && intro[3].has('kick'));
+});
+
+test('the Arranger gives a drum plan with each step', () => {
+  const arr = new Arranger(seeded(9));
+  const first = arr.next(ALL);
+  assert.equal(first.section, 'intro');
+  assert.ok(first.drums instanceof Set && first.drums.has('hats'));
+});
