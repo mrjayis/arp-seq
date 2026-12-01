@@ -114,3 +114,12 @@ test('OB Brass\'s Attack starts from its Swell, as it sounded', async () => {
   migrateSynths(fresh);
   assert.equal(fresh.s4ObAttack, obAttackFrom(fresh.s4ObSwell));
 });
+
+test('live velocity: 0% even, 100% the key\'s own, between scaled toward 100', async () => {
+  const { liveVelocity } = await import('../src/synthmods.js');
+  assert.equal(liveVelocity(30, 0), 100);
+  assert.equal(liveVelocity(127, 0), 100);
+  assert.equal(liveVelocity(30, 1), 30);
+  assert.equal(liveVelocity(30, 0.3), 79);
+  assert.equal(liveVelocity(127, 0.3), 108);
+});

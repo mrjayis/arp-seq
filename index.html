@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=345" />
-  <link rel="stylesheet" href="mac.css?v=345" />
+  <link rel="stylesheet" href="styles.css?v=347" />
+  <link rel="stylesheet" href="mac.css?v=347" />
 </head>
 <body>
   <main class="device">
@@ -1074,6 +1074,8 @@
         <span class="row-label" title="Play each module live from its own MIDI channel (a channel set here goes only to that module)">In channels</span>
         <label class="field" title="The channel that plays the Keyboard and arpeggiator (held notes, latch, sustain pedal). Omni: every channel not claimed by another module. Off: the arp ignores MIDI.">Arp
           <select id="midi-in-ch"><option value="-1">Omni</option><option value="-2">Off</option></select></label>
+        <label class="field slider" title="Arp velocity: how much how hard you strike keys on the Arp channel matters for what they play (the arp, the chords, the bass line): 0% every note the same, 100% fully. The sequencer's step volumes still shape the arp.">Arp velocity <output id="keys-vel-val"></output>
+          <input id="keys-vel" type="range" min="0" max="100" /></label>
         <label class="field" title="Play Synth 1 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 1
           <select id="midi-in-syn1"><option value="-1">Off</option></select></label>
         <label class="field" title="Play Synth 2 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 2
@@ -1098,6 +1100,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=345"></script>
+  <script type="module" src="src/app.js?v=347"></script>
 </body>
 </html>

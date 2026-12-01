@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=345';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=345';
-import { MS20_WAVES, ms20Defaults } from './ms20.js?v=345';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=347';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=347';
+import { MS20_WAVES, ms20Defaults } from './ms20.js?v=347';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -191,6 +191,12 @@ export const SYN_ROWS = [
       { k: 'MsAtFilter', label: 'LP filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in opens the low-pass (up to 2 octaves): brighter' },
       { k: 'MsAtHp', label: 'HP filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in raises the high-pass cutoff (up to 2 octaves): thinner and more nasal, the MS-20 lead honk (more with HP peak up)' },
       { k: 'MsAtVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much vibrato pressing in adds, on top of the MG\'s (up to 60 cents), at the MG\'s Rate' },
+      { k: 'MsAtLevel', label: 'Level', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much louder pressing in makes the note (at 100%, twice as loud, +6 dB, pressed right in): with Velocity low, aftertouch is the dynamics' },
+    ],
+  },
+  {
+    id: 'touch', group: 'all', label: 'Touch', title: 'Playing this synth live on its own MIDI channel', controls: [
+      { k: 'VelSens', label: 'Velocity', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much how hard you strike a key matters, played live on this synth\'s MIDI channel: 0% every note the same, 100% fully. Low, so the dynamics come from aftertouch (pressing in). The arp\'s and sequencer\'s notes aren\'t affected.' },
     ],
   },
   {
@@ -256,6 +262,7 @@ export function synthFromOld(o, m) {
   // The Analog poly's envelopes, as it always sounded: a quick pluck that settles (a fresh synth's too).
   Object.assign(out, Object.fromEntries(Object.entries(ANALOG_ENV).map(([k, v]) => [synKey(m, k), v])));
   Object.assign(out, Object.fromEntries(Object.entries(ms20Defaults).map(([k, v]) => [synKey(m, k), v]))); // the MS-20 lead
+  out[synKey(m, 'VelSens')] = 30; // played live: velocity matters a little (aftertouch, more)
   out[synKey(m, 'FmBright')] = get('fmBright');
   out[synKey(m, 'FmBell')] = get('fmBell');
   out[synKey(m, 'FmDecay')] = get('fmDecay');
@@ -405,3 +412,6 @@ export function obAttacksFrom(o) {
   }
   return added;
 }
+
+/** A key's velocity as synth playing live takes it: `sens` 0..1 of the way from an even 100 to the key's own. */
+export const liveVelocity = (vel, sens) => Math.max(1, Math.min(127, Math.round(100 + (vel - 100) * Math.max(0, Math.min(1, sens)))));
