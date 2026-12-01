@@ -66,15 +66,16 @@ export function obVoice(ctx, voices, note, velocity, time, {
   const t0 = Math.max(time, ctx.currentTime);
   const vel = Math.max(0, Math.min(1, velocity / 127));
   const f = mtof(note);
-  const { base, peak, sustain } = obCutoffs(note, {
+  let { base, peak, sustain } = obCutoffs(note, {
     cutoff: cutoff ?? cutoffFromWarmth(warmth), track, brass, fsustain, vel, nyquist: ctx.sampleRate / 2,
   });
   const times = obTimes(swell, fdecay);
   const { filterAttack, filterDecay } = times;
-  // The amp's attack: its own (ampAttack), else a little sooner than the swell; a pad's slower one wins.
+  // The amp's attack: its own (ampAttack), else a little sooner than the swell; a pad's slower one
+  // wins. The filter's attack is always its own.
   const amp0 = ampAttack == null ? times.ampAttack : Math.max(0.002, ampAttack);
   const aAtk = attack == null ? amp0 : Math.max(amp0, attack);
-  const fAtk = attack == null ? filterAttack : Math.max(filterAttack, attack * 1.1);
+  const fAtk = filterAttack;
 
   // The filter: one 12 dB stage (2-pole) or two (4-pole), moved together.
   const stages = obStages(Number(poles) === 4 ? 4 : 2, res).map((q) => {
@@ -162,6 +163,25 @@ export function obVoice(ctx, voices, note, velocity, time, {
   let followCents = 0;
   const filterDetune = (at, tau) => each((b) => b.detune.setTargetAtTime(pressCents + followCents, at, tau));
   return {
+    /**
+     * The filter's settings changed while the note is held (Cutoff, Resonance, Env, Key track,
+     * Sustain): it moves to them, mid-swell or settled, without restarting.
+     */
+    setOb: (o, t) => {
+      if (released) return;
+      const at = Math.max(t, ctx.currentTime);
+      ({ base, peak, sustain } = obCutoffs(note, {
+        cutoff: o.cutoff, track: o.track, brass: o.brass, fsustain: o.fsustain, vel, nyquist: ctx.sampleRate / 2,
+      }));
+      const qs = obStages(Number(poles) === 4 ? 4 : 2, o.res);
+      stages.forEach((b, i) => b.Q.setTargetAtTime(qs[i] ?? qs[0], at, 0.02));
+      const top = t0 + fAtk;
+      each((b) => {
+        b.frequency.cancelAndHoldAtTime(at);
+        if (at < top) { b.frequency.linearRampToValueAtTime(peak, top); b.frequency.setTargetAtTime(sustain, top, filterDecay / 3); }
+        else b.frequency.setTargetAtTime(sustain, at, 0.03);
+      });
+    },
     release: (t) => {
       if (released) return;
       released = true;
