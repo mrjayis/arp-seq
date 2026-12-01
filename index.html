@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=327" />
-  <link rel="stylesheet" href="mac.css?v=327" />
+  <link rel="stylesheet" href="styles.css?v=328" />
+  <link rel="stylesheet" href="mac.css?v=328" />
 </head>
 <body>
   <main class="device">
@@ -1082,11 +1082,13 @@
           <select id="midi-in-syn4"><option value="-1">Off</option></select></label>
         <label class="field" title="Play Synth 5 live from this channel, in its engine: chords on a chord engine (Analog poly, OB Brass, FM), one note at a time on a one-line engine. Notes hold until you let go.">Synth 5
           <select id="midi-in-syn5"><option value="-1">Off</option></select></label>
+        <label class="field" title="Play the mono synth live: the last note held sounds; overlapping notes slide (legato); aftertouch opens its filter">Mono synth
+          <select id="midi-in-mono"><option value="-1">Off</option></select></label>
         <label class="field" title="General MIDI drum notes (36 kick, 38 snare, 42 hat…) play the kit's matching sounds">Percussion
           <select id="midi-in-drums"><option value="-1">Off</option></select></label>
         <label class="field" title="C1 (note 36) plays slice 1, C♯1 slice 2, and so on">Breakbeat
           <select id="midi-in-break"><option value="-1">Off</option></select></label>
-        <label class="check" title="Polyphonic aftertouch (and channel pressure, for keyboards without it): pressing harder into a held key opens that note's filter and lifts it a little (a synth played on its channel, per note), brightens FM sounds, and makes the arp's notes from that key louder and brighter">
+        <label class="check" title="Polyphonic aftertouch (and channel pressure, for keyboards without it): pressing harder into a held key opens that note's filter and lifts it a little (a synth played on its channel, per note), brightens FM sounds, opens the mono synth's filter, and makes the arp's notes from that key louder and brighter">
           <input id="aftertouch" type="checkbox" /> Aftertouch</label>
         <label class="field slider">Depth <output id="aftertouch-depth-val"></output>
           <input id="aftertouch-depth" type="range" min="0" max="100" /></label>
@@ -1094,6 +1096,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=327"></script>
+  <script type="module" src="src/app.js?v=328"></script>
 </body>
 </html>

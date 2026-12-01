@@ -391,11 +391,13 @@ A shared delay and reverb, with a **send** from each source into each one: **Syn
   - **Other buttons** (Latch, Tap, Rest, a sequencer length…) press when the CC goes past 64, so a controller button triggers them.
   - Mappings are saved on this device and don't change with scenes. A mapped CC is used only for its control.
 - **MIDI In per module** (Sound & MIDI window): each module can be played live from its own MIDI channel. A channel set for a module goes only to that module. **Arp** (first in the row) plays the keyboard and arpeggiator: **Omni** gets every channel no other module has claimed, a channel number takes just that channel, and **Off** has the arp ignore MIDI.
-  - **Synth 1–5:** each synth module has its own channel: it plays live in its engine, chords on a chord engine (Analog poly, OB Brass, FM) and one note at a time on a one-line engine, holding until you let go, at the synth's Level. Just tuning sweetens what you hold. (The old Chord synth channel became the synth the chords play on first; the Mono synth no longer has a channel of its own.)
+  - **Synth 1–5:** each synth module has its own channel: it plays live in its engine, chords on a chord engine (Analog poly, OB Brass, FM) and one note at a time on a one-line engine, holding until you let go, at the synth's Level. Just tuning sweetens what you hold. (The old Chord synth channel became the synth the chords play on first.)
+  - **Mono synth:** last-note priority, like the real thing. Overlapping notes slide (legato), and letting go of the top note goes back to the one still held.
   - **Percussion:** General MIDI drum notes (36 kick, 38 snare, 42 closed hat…) play the current kit's matching sounds, with its mixer levels and tuning.
   - **Breakbeat:** C1 (note 36) plays slice 1, C♯1 slice 2, and so on, for finger-drumming the break.
   - All notes off (CC 123/120) silences a module, and so does switching its channel off.
   - **Aftertouch** (on by default, with a **Depth**): polyphonic aftertouch shapes each note you press into. Keyboards that only send channel pressure work too, with the pressure applying to every held note.
+    - **Mono synth:** the filter opens, following the note that's sounding.
     - **Synth 1–5** (on their own channels): each pressed note's own filter opens (up to two octaves at full depth; OB Brass up to an octave and a half) and gets a little louder. FM sounds get brighter and more bell-like instead.
     - **Arp:** pressing into a held key makes the arp notes that come from it louder and brighter.
     - **Chord layer from the keys:** keys held on the Arp channel also drive the chords, note by note. In **Pad** mode each held pad note's filter follows its own key's pressure. In **Rhythm** mode each hit of a pressed key's note is brighter and louder (FM sounds get deeper modulation).
