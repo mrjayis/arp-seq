@@ -8,38 +8,38 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic, arrangeMutes,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=325';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=325';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=325';
-import { Midi } from './midi.js?v=325';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=325';
+} from './core.js?v=326';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=326';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=326';
+import { Midi } from './midi.js?v=326';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=326';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=325';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=325';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=325';
-import { obVoice, obDefaults } from './obsynth.js?v=325';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=325';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=325';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=325';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=325';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=325';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=325';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=325';
-import { Invention, parseSubject } from './invention.js?v=325';
-import { ColtraneSolo } from './coltrane.js?v=325';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=325';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=325';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=325';
+} from './percussion.js?v=326';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=326';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=326';
+import { obVoice, obDefaults } from './obsynth.js?v=326';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=326';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=326';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=326';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=326';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=326';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=326';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=326';
+import { Invention, parseSubject } from './invention.js?v=326';
+import { ColtraneSolo } from './coltrane.js?v=326';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=326';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=326';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=326';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=325';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=325';
+} from './breaks.js?v=326';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=326';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=325';
+} from './mono.js?v=326';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -162,6 +162,7 @@ const settings = {
   osc1Level: 100, // %: oscillator 1's own level (oscillator 2 has osc2Level)
   arpOn: true, // off: the arp and sequencer keep stepping (chords can follow) but play nothing
   chordOn: true,
+  chordKeys: true, // the keys you hold (Arp channel, keyboard, chord pads) play the chords too; off: the progression only
   chordRate: '1/8',
   chordSteps: 8,
   chordHits: 3,
@@ -510,12 +511,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=325', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=326', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=325', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=326', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1108,7 +1109,7 @@ function updatePad(time) {
     return;
   }
   // Notes are keyed by the chord as held; following the sequencer slides them (padFollow).
-  const notes = chordVoicing(engine.notes, { octave: settings.chordOctave });
+  const notes = chordVoicing(chordHeld(), { octave: settings.chordOctave });
   // Every note on each of the chords' synths (keyed by synth and engine, so a change swaps them over).
   const want = new Map();
   for (const m of chordSynsHeard()) for (const n of notes) want.set(`n:${m}:${synEngine(m)}:${n.note}`, { ...n, m });
@@ -1169,17 +1170,20 @@ function padTune(v, time, glide) {
  */
 let chordPushed = false; // the last chordSource() was an early (syncopated) next chord
 
+/** The notes the chord layer plays: the progression's chord, with the keys you hold (Keys play the chords). */
+const chordHeld = (progression = engine.progression) => (settings.chordKeys ? engine.notesWith(progression) : progression);
+
 function chordSource(step) {
   chordPushed = false;
-  if (!settings.chordSyncopate || !settings.progOn) return engine.notes;
+  if (!settings.chordSyncopate || !settings.progOn) return chordHeld();
   const pulse = step.stepNumber * RATES[settings.chordRate];
   const slots = settings.progression.slice(0, settings.progLength);
   const next = anticipatedSlot(pulse, slots);
-  if (next < 0) return engine.notes;
+  if (next < 0) return chordHeld();
   // The pushed chord is in the key of the round it belongs to (it may be the next one).
   const shift = progShiftAt(pulse + PPQN / 2);
   chordPushed = true;
-  return engine.notesWith(progressionChord(shifted(voicingsOn(progressionRound(pulse + PPQN / 2, slots))[next]?.notes || [], shift)));
+  return chordHeld(progressionChord(shifted(voicingsOn(progressionRound(pulse + PPQN / 2, slots))[next]?.notes || [], shift)));
 }
 
 function playChord(step) {
@@ -2429,6 +2433,13 @@ onRecall(() => {
 });
 $('chord-gate-arp').checked = settings.chordGateArp;
 $('chord-gate-arp').addEventListener('change', () => { settings.chordGateArp = $('chord-gate-arp').checked; save(); });
+$('chord-keys').checked = settings.chordKeys;
+onRecall(() => { $('chord-keys').checked = settings.chordKeys; });
+$('chord-keys').addEventListener('change', () => {
+  settings.chordKeys = $('chord-keys').checked;
+  if (ctx) updatePad(ctx.currentTime); // a held pad lets go of (or takes up) the keys at once
+  save();
+});
 $('chord-follow').checked = settings.chordFollowSeq;
 $('chord-follow').addEventListener('change', () => {
   settings.chordFollowSeq = $('chord-follow').checked;
@@ -8471,7 +8482,7 @@ function frame() {
 const SECTION_KEYS = {
   seq: ['steps', 'length'],
   prog: ['progression', 'progLength', 'progSong', 'progStyle', 'progFill', 'progFillEvery', 'progFillLength', 'progFillChance', 'progNegative', 'progNegativeTonic'],
-  chords: ['chordRate', 'chordSteps', 'chordHits', 'chordRotate', 'chordMode', 'chordSyncopate', 'chordTie', 'chordSynths'],
+  chords: ['chordRate', 'chordSteps', 'chordHits', 'chordRotate', 'chordMode', 'chordSyncopate', 'chordTie', 'chordSynths', 'chordKeys'],
   mono: ['monoSeq'],
   // The Arpeggiator: on/off, mode (a solo or invention too), rate, octaves, gate, swing, and the
   // solo's and invention's settings.

@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=325" />
-  <link rel="stylesheet" href="mac.css?v=325" />
+  <link rel="stylesheet" href="styles.css?v=326" />
+  <link rel="stylesheet" href="mac.css?v=326" />
 </head>
 <body>
   <main class="device">
@@ -314,6 +314,8 @@
         <label class="field slider">Level <output id="chord-level-val"></output>
           <input id="chord-level" type="range" min="0" max="100" value="45" />
         </label>
+        <label class="check" title="The keys you hold (the Arp MIDI channel, the computer keyboard, the on-screen keys and chord pads) play the chords too, added to the progression's chord. Off: the chords play the progression only, and your keys play just the arp.">
+          <input id="chord-keys" type="checkbox" /> Keys play the chords</label>
         <label class="check" title="Shift and scale the chord by the sequencer step the arp is on. A pad slides to each step (see Glide).">
           <input id="chord-follow" type="checkbox" /> Follow sequencer</label>
         <label class="field">MIDI Out Ch
@@ -1092,6 +1094,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=325"></script>
+  <script type="module" src="src/app.js?v=326"></script>
 </body>
 </html>
