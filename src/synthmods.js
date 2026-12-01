@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=332';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=332';
-import { MS20_WAVES, ms20Defaults } from './ms20.js?v=332';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=333';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=333';
+import { MS20_WAVES, ms20Defaults } from './ms20.js?v=333';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -180,7 +180,8 @@ export const SYN_ROWS = [
   },
   {
     id: 'ms-at', group: 'ms20', label: 'Aftertouch', title: 'Pressing into a held key (on this synth\'s MIDI channel, or the Arp channel\'s keys for arp notes): lean in to make a note sing', controls: [
-      { k: 'MsAtFilter', label: 'Filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in opens the low-pass (up to 2 octaves)' },
+      { k: 'MsAtFilter', label: 'LP filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in opens the low-pass (up to 2 octaves): brighter' },
+      { k: 'MsAtHp', label: 'HP filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in raises the high-pass cutoff (up to 2 octaves): thinner and more nasal, the MS-20 lead honk (more with HP peak up)' },
       { k: 'MsAtVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much vibrato pressing in adds, on top of the MG\'s (up to 60 cents), at the MG\'s Rate' },
     ],
   },

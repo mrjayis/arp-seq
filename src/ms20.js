@@ -7,7 +7,7 @@
 // Notes played legato (overlapping) slide without restarting the envelope, as a soloist wants.
 // The maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=332';
+import { planEnvelope } from './envplan.js?v=333';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -16,13 +16,13 @@ export const ms20Defaults = {
   MsWave1: 'sawtooth', MsWave2: 'pulse', MsInterval: 0, MsFine: 7, MsMix: 40, MsRing: false, MsGlide: 60,
   MsHp: 80, MsHpPeak: 10, MsLp: 1800, MsLpPeak: 55, MsEnv: 45, MsDrive: 40,
   MsAttack: 5, MsDecay: 400, MsSustain: 70, MsRelease: 180, MsVib: 15, MsVibRate: 5.5, MsVibDelay: 350,
-  MsAtFilter: 50, MsAtVib: 40, // aftertouch: how far pressing in opens the low-pass, and adds vibrato
+  MsAtFilter: 50, MsAtHp: 35, MsAtVib: 40, // aftertouch: how far pressing in opens the low-pass, raises the high-pass, and adds vibrato
 };
 
 /** What aftertouch `p` (0..1) does, by the amounts (0..100): the low-pass opened (cents, up to 2 octaves), vibrato added (cents, up to 60) and the level lifted. */
-export function ms20Pressure(p, { MsAtFilter = 50, MsAtVib = 40 } = {}) {
+export function ms20Pressure(p, { MsAtFilter = 50, MsAtHp = 0, MsAtVib = 40 } = {}) {
   const q = Math.max(0, Math.min(1, p));
-  return { filterCents: q * (MsAtFilter / 100) * 2400, vibCents: q * (MsAtVib / 100) * 60, gain: 1 + q * 0.2 };
+  return { filterCents: q * (MsAtFilter / 100) * 2400, hpCents: q * (MsAtHp / 100) * 2400, vibCents: q * (MsAtVib / 100) * 60, gain: 1 + q * 0.2 };
 }
 
 /** A filter's Peak (0..100) as a biquad Q (dB of peak): none at 0, a scream at the top. */
@@ -235,8 +235,9 @@ export class Ms20Voice {
     if (!s) return;
     const t = Math.max(time, this.ctx.currentTime);
     this.pressNow = p;
-    const { filterCents, vibCents, gain } = ms20Pressure(p, s);
+    const { filterCents, hpCents, vibCents, gain } = ms20Pressure(p, s);
     this.lp.detune.setTargetAtTime(filterCents, t, 0.03);
+    this.hp.detune.setTargetAtTime(hpCents, t, 0.03); // the high-pass rises: thinner, more nasal
     this.atVib.gain.setTargetAtTime(vibCents, t, 0.05);
     this.press.gain.setTargetAtTime(gain, t, 0.03);
   }
