@@ -58,10 +58,20 @@ export function nearestIn(pcs, n) {
  * Contrary, with x the other way). Each pair's second voice is `spread` semitones above its
  * first, moved onto the harmony. Returns [v1, v2, v3, v4] (MIDI) and the steps {ix, iy}.
  */
-export function mouseVoices(x, y, { lower, upper, pcs, spread = 4, motion = 'free' }) {
-  const at = (list, f) => Math.max(0, Math.min(list.length - 1, Math.round(f * (list.length - 1))));
-  const ix = at(lower, x);
-  const iy = at(upper, motion === 'contrary' ? 1 - x : y);
+export function mouseVoices(x, y, { lower, upper, pcs, spread = 4, motion = 'free', lowRange = null, highRange = null }) {
+  // The point's place in pitch over each pair's range (two octaves), and the harmony's note
+  // nearest it: so when the harmony changes under a still point, each voice moves to the nearest
+  // note of the new one, not to whatever note sits at the same count along it.
+  const at = (list, f, range) => {
+    if (!list.length) return 0;
+    const [a, b] = range || [list[0], list[list.length - 1]];
+    const pitch = a + Math.max(0, Math.min(1, f)) * (b - a);
+    let best = 0;
+    list.forEach((n, i) => { if (Math.abs(n - pitch) < Math.abs(list[best] - pitch) - 1e-9) best = i; });
+    return best;
+  };
+  const ix = at(lower, x, lowRange);
+  const iy = at(upper, motion === 'contrary' ? 1 - x : y, highRange);
   const v1 = lower[ix];
   const v3 = upper[iy];
   const above = (n) => { const m = nearestIn(pcs, n + spread); return m > n ? m : nearestIn(pcs, n + spread + 1); };

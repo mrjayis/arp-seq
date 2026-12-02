@@ -43,3 +43,20 @@ test('patterns', () => {
   assert.deepEqual([0, 1, 2, 3].map((k) => patternStep('down', k)[0]), [3, 2, 1, 0]);
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map((k) => patternStep('updown', k)[0]), [0, 1, 2, 3, 2, 1, 0]);
 });
+
+test('a still point moves each voice to the nearest note when the harmony changes', () => {
+  const C = modePcs('chord', { chord: [0, 4, 7] });
+  const Cmaj7 = modePcs('chord', { chord: [0, 4, 7, 11] });
+  const Am = modePcs('chord', { chord: [9, 0, 4] });
+  for (let k = 0; k <= 20; k++) {
+    const x = k / 20;
+    const voices = (pcs) => mouseVoices(x, x, {
+      lower: harmonyNotes(pcs, 48, 2), upper: harmonyNotes(pcs, 72, 2), pcs, lowRange: [48, 72], highRange: [72, 96],
+    }).voices;
+    for (const next of [Cmaj7, Am]) {
+      const a = voices(C);
+      const b = voices(next);
+      for (const i of [0, 2]) assert.ok(Math.abs(a[i] - b[i]) <= 4, `x ${x}: voice ${i} ${a[i]} → ${b[i]}`);
+    }
+  }
+});

@@ -18,14 +18,27 @@ const STEPS = { chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], pentatonic: [
  * `rows` steps of the scale up from `low` (on `tonic`'s scale for the key ones), or for Free,
  * spread evenly over `octaves`.
  */
+/** The note of pitch classes `pcs` nearest the pitch `x` (fractional allowed; ties: the lower). */
+export function snapTo(pcs, x) {
+  const set = new Set(pcs.map((p) => ((p % 12) + 12) % 12));
+  let best = null;
+  for (let n = Math.floor(x) - 12; n <= Math.ceil(x) + 12; n++) {
+    if (!set.has(((n % 12) + 12) % 12)) continue;
+    if (best === null || Math.abs(n - x) < Math.abs(best - x) - 1e-9) best = n; // (ascending: a tie keeps the lower)
+  }
+  return best ?? Math.round(x);
+}
+
 export function rowNotes(rows, { low = 36, scale = 'chromatic', octaves = 4, tonic = 0, minor = false, chord = null } = {}) {
   if (scale === 'free') return Array.from({ length: rows }, (_, i) => low + (rows > 1 ? (i * octaves * 12) / (rows - 1) : 0));
-  // The chord: its notes (pitch classes), stacked up through the octaves from the low note.
+  // The chord: each row has its own place in pitch, spread over the Octaves from the low note, and
+  // sounds the chord's note nearest it (ties: the lower). So when the chord changes, every row
+  // moves to the nearest note of the new one (a step or two at most), however many notes the
+  // chords have, and the same chord always brings the same notes back. Rows near one chord note
+  // share it.
   if (scale === 'chord' && chord?.length) {
-    const pcs = new Set(chord.map((p) => ((p % 12) + 12) % 12));
-    const out = [];
-    for (let n = Math.ceil(low); out.length < rows && n < 140; n++) if (pcs.has(n % 12)) out.push(n);
-    return out;
+    const pcs = chord.map((p) => ((p % 12) + 12) % 12);
+    return Array.from({ length: rows }, (_, i) => snapTo(pcs, low + (rows > 1 ? (i * octaves * 12) / (rows - 1) : 0)));
   }
   if (scale === 'chord') scale = 'key'; // no chord just now: the key
   const steps = scale === 'key' ? (minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]) : STEPS[scale] || STEPS.chromatic;
