@@ -37,3 +37,13 @@ test('aftertouch: none at 0; opens the filter and adds vibrato by the amounts', 
   assert.equal(ms20Pressure(1, { MsAtFilter: 0, MsAtVib: 0 }).filterCents, 0);
   assert.equal(ms20Pressure(2, { MsAtFilter: 50 }).filterCents, 1200); // clamped to full pressure
 });
+
+test('the filter revisions: the late OTA filter peaks lower and drives less than the early Korg-35', async () => {
+  const { peakQ: q, ms20Drive } = await import('../src/ms20.js');
+  assert.equal(q(0, 'late'), q(0, 'early')); // both flat at 0
+  assert.ok(q(100, 'late') < q(100, 'early'));
+  const s = { MsDrive: 40, MsLpPeak: 90 };
+  assert.ok(ms20Drive({ ...s, MsFilter: 'late' }) < ms20Drive({ ...s, MsFilter: 'early' }));
+  assert.ok(ms20Drive({ ...s, MsFilter: 'early' }) > 0.4); // the Korg-35's peak adds grit
+  assert.equal(ms20Drive({ MsDrive: 40, MsLpPeak: 20, MsFilter: 'early' }), 0.4); // not below its scream
+});

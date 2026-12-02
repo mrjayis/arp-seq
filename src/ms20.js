@@ -7,14 +7,14 @@
 // Notes played legato (overlapping) slide without restarting the envelope, as a soloist wants.
 // The maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=349';
+import { planEnvelope } from './envplan.js?v=350';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 export const MS20_WAVES = [['sawtooth', 'Saw'], ['square', 'Square'], ['triangle', 'Triangle'], ['pulse', 'Narrow pulse']];
 export const ms20Defaults = {
   MsWave1: 'sawtooth', MsWave2: 'pulse', MsInterval: 0, MsFine: 7, MsMix: 40, MsRing: false, MsGlide: 60,
-  MsHp: 80, MsHpPeak: 10, MsLp: 1800, MsLpPeak: 55, MsEnv: 45, MsDrive: 40,
+  MsFilter: 'early', MsHp: 80, MsHpPeak: 10, MsLp: 1800, MsLpPeak: 55, MsEnv: 45, MsDrive: 40,
   MsAttack: 5, MsDecay: 400, MsSustain: 70, MsRelease: 180, MsVib: 15, MsVibRate: 5.5, MsVibDelay: 350,
   MsAtFilter: 50, MsAtHp: 35, MsAtVib: 40, MsAtLevel: 50, // aftertouch: how far pressing in opens the low-pass, raises the high-pass, adds vibrato, and lifts the level
 };
@@ -26,7 +26,20 @@ export function ms20Pressure(p, { MsAtFilter = 50, MsAtHp = 0, MsAtVib = 40, MsA
 }
 
 /** A filter's Peak (0..100) as a biquad Q (dB of peak): none at 0, a scream at the top. */
-export const peakQ = (peak) => -3 + (Math.max(0, Math.min(100, peak)) / 100) * 27;
+export const peakQ = (peak, filter = 'early') => -3 + (Math.max(0, Math.min(100, peak)) / 100) * (filter === 'late' ? 19 : 27);
+
+/**
+ * The filter's two revisions: the early MS-20's Korg-35 (screaming, its peak driving itself into
+ * grit as it's turned up) and the later OTA filter (smoother and cleaner, a more controlled peak,
+ * half the grit). The resonance's top (dB, via peakQ) and the overdrive into the shaper, 0..1.
+ */
+export const MS20_FILTERS = [['early', 'Early (Korg-35): screaming, gritty'], ['late', 'Late (OTA): smoother, cleaner']];
+export function ms20Drive(s) {
+  const drive = s.MsDrive / 100;
+  if (s.MsFilter === 'late') return drive * 0.5;
+  // The Korg-35: the higher the low-pass peak, the more it overdrives itself.
+  return Math.min(1, drive + (Math.max(0, s.MsLpPeak - 40) / 60) * 0.35);
+}
 
 /**
  * The low-pass cutoffs for a note: where it rests (`base`: the Cutoff, following the keyboard
@@ -149,10 +162,11 @@ export class Ms20Voice {
     this.ringOut.gain.setValueAtTime(ring ? mix * 1.6 : 0, t);
     // The filters: the high-pass and its peak, the low-pass and its peak, the drive.
     this.hp.frequency.setValueAtTime(Math.max(20, s.MsHp), t);
-    this.hp.Q.setValueAtTime(peakQ(s.MsHpPeak), t);
-    this.lp.Q.setValueAtTime(peakQ(s.MsLpPeak), t);
-    this.shaper.curve = driveCurve(s.MsDrive / 100);
-    this.makeup.gain.setValueAtTime(0.9 / (1 + (s.MsDrive / 100) * 0.8), t);
+    this.hp.Q.setValueAtTime(peakQ(s.MsHpPeak, s.MsFilter), t);
+    this.lp.Q.setValueAtTime(peakQ(s.MsLpPeak, s.MsFilter), t);
+    const dr = ms20Drive(s);
+    this.shaper.curve = driveCurve(dr);
+    this.makeup.gain.setValueAtTime(0.9 / (1 + dr * 0.8), t);
     // The EG: loudness and the low-pass sweep. Legato notes carry on from where they are.
     const { base, top, held } = ms20Cutoffs(note, { lp: s.MsLp, env: s.MsEnv / 100, sustain: s.MsSustain / 100, vel, nyquist: ctx.sampleRate / 2 });
     const a = ms(s.MsAttack);
@@ -212,10 +226,11 @@ export class Ms20Voice {
     this.g2.gain.setTargetAtTime(ring ? 0 : mix, now, 0.01);
     this.ringOut.gain.setTargetAtTime(ring ? mix * 1.6 : 0, now, 0.01);
     this.hp.frequency.setTargetAtTime(Math.max(20, s.MsHp), now, 0.01);
-    this.hp.Q.setTargetAtTime(peakQ(s.MsHpPeak), now, 0.01);
-    this.lp.Q.setTargetAtTime(peakQ(s.MsLpPeak), now, 0.01);
-    this.shaper.curve = driveCurve(s.MsDrive / 100);
-    this.makeup.gain.setTargetAtTime(0.9 / (1 + (s.MsDrive / 100) * 0.8), now, 0.01);
+    this.hp.Q.setTargetAtTime(peakQ(s.MsHpPeak, s.MsFilter), now, 0.01);
+    this.lp.Q.setTargetAtTime(peakQ(s.MsLpPeak, s.MsFilter), now, 0.01);
+    const dr = ms20Drive(s);
+    this.shaper.curve = driveCurve(dr);
+    this.makeup.gain.setTargetAtTime(0.9 / (1 + dr * 0.8), now, 0.01);
     this.mg.frequency.setTargetAtTime(s.MsVibRate, now, 0.05);
     const vibAt = c0.t + ms(s.MsVibDelay);
     this.vib.gain.cancelAndHoldAtTime(now);
