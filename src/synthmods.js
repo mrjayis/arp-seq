@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=349';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=349';
-import { MS20_WAVES, ms20Defaults } from './ms20.js?v=349';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=350';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=350';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=350';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -163,6 +163,7 @@ export const SYN_ROWS = [
   },
   {
     id: 'ms-filter', group: 'ms20', label: 'Filters', title: 'The MS-20\'s high-pass and low-pass in series, each with its own Peak', controls: [
+      { k: 'MsFilter', label: 'Type', kind: 'select', options: MS20_FILTERS, title: 'The MS-20\'s filter revision: the early Korg-35 (aggressive, screaming, its peak driving itself into grit) or the later OTA filter (smoother and cleaner, a more controlled peak, less grit)' },
       { k: 'MsHp', label: 'HP cutoff', kind: 'log', min: 20, max: 4000, fmt: 'hz', title: 'The high-pass: thins the bottom out (turn up with Peak for a nasal, honking lead)' },
       { k: 'MsHpPeak', label: 'HP peak', kind: 'range', min: 0, max: 100, fmt: 'pct' },
       { k: 'MsLp', label: 'LP cutoff', kind: 'log', min: 60, max: 12000, fmt: 'hz', title: 'The low-pass: where it rests (following the keyboard by half), before the EG opens it' },
