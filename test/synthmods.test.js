@@ -27,7 +27,7 @@ test('older voices become Synth 1–4: arp voice 1, arp voice 2, the chord synth
   assert.equal(old.s3ChorusMix, 40);
   assert.equal(old.s1ChorusMix, 0);
   assert.equal(old.s4Engine, 'ob');
-  assert.equal(old.s5Engine, 'west');
+  assert.equal(old.s5Engine, 'ms20');
   assert.equal(old.delaySendSyn5, 0);
   assert.equal(old.delaySendSyn1, 30);
   assert.equal(old.delaySendSyn2, 30);

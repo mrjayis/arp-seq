@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=348';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=348';
-import { MS20_WAVES, ms20Defaults } from './ms20.js?v=348';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=349';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=349';
+import { MS20_WAVES, ms20Defaults } from './ms20.js?v=349';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -238,7 +238,7 @@ const ENGINE_FROM = {
   2: (o) => (['bass', 'prodigy', 'ob'].includes(o.osc2Sound) ? o.osc2Sound : 'west'),
   3: (o) => (['ep', 'fmpad', 'ob'].includes(o.chordSound) ? o.chordSound : 'analog'),
   4: () => 'ob',
-  5: () => 'west', // a second West-coast voice, ready for a second line
+  5: () => 'ms20', // the MS-20 lead, ready for a solo
 };
 const FALLBACK = {
   ...prodigyDefaults, ...obDefaults, obRelease: 350, osc1ObBrass: 55, osc1ObSwell: 40, osc1ObWarmth: 45, osc1ObDetune: 6, osc1ObRelease: 200,
