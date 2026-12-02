@@ -121,8 +121,25 @@ test('notes: a threshold relative to the brightest part, and one-cell blips left
   assert.deepEqual(imageNotes(matrix(1, 2, []), { relative: true }), { poly: [], mono: [] });
 });
 
-test('rows on the chord: its notes stacked up from the low note', () => {
-  assert.deepEqual(rowNotes(7, { low: 48, scale: 'chord', chord: [0, 4, 7] }), [48, 52, 55, 60, 64, 67, 72]); // C major
-  assert.deepEqual(rowNotes(5, { low: 48, scale: 'chord', chord: [2, 5, 9, 0] }), [48, 50, 53, 57, 60]); // Dm7 from C
+test('rows on the chord: each row the chord note nearest its place in pitch', () => {
+  // 13 rows over one octave from C3: a semitone each, snapped to C major.
+  assert.deepEqual(rowNotes(13, { low: 48, octaves: 1, scale: 'chord', chord: [0, 4, 7] }), [48, 48, 48, 52, 52, 52, 55, 55, 55, 55, 60, 60, 60]);
+  assert.deepEqual(rowNotes(5, { low: 48, octaves: 1, scale: 'chord', chord: [2, 5, 9, 0] }), [48, 50, 53, 57, 60]); // Dm7 from C
   assert.deepEqual(rowNotes(3, { low: 48, scale: 'chord', chord: null, tonic: 0 }), [48, 50, 52]); // none: the key
+});
+
+test('rows on the chord move to the nearest note when the chord changes (a step or two, never more)', async () => {
+  const { snapTo } = await import('../src/imagesynth.js');
+  const chords = [[0, 4, 7], [9, 0, 4], [5, 9, 0, 2], [7, 11, 2, 5, 9], [2, 5, 9, 0]]; // C, Am, Fadd9-ish, G9, Dm7
+  for (let a = 0; a < chords.length; a++) {
+    for (let b = 0; b < chords.length; b++) {
+      const x = rowNotes(48, { low: 36, octaves: 5, scale: 'chord', chord: chords[a] });
+      const y = rowNotes(48, { low: 36, octaves: 5, scale: 'chord', chord: chords[b] });
+      for (let i = 0; i < 48; i++) assert.ok(Math.abs(x[i] - y[i]) <= 5, `row ${i}: ${x[i]} → ${y[i]}`);
+    }
+  }
+  // The same chord again: the same notes.
+  assert.deepEqual(rowNotes(48, { low: 36, octaves: 5, scale: 'chord', chord: [0, 4, 7] }), rowNotes(48, { low: 36, octaves: 5, scale: 'chord', chord: [7, 0, 4] }));
+  assert.equal(snapTo([0, 4, 7], 50), 48); // D: C and E equally near: the lower
+  assert.equal(snapTo([0, 4, 7], 50.5), 52);
 });
