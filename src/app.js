@@ -8,43 +8,44 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=359';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=359';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=359';
-import { Midi } from './midi.js?v=359';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=359';
+} from './core.js?v=360';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=360';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=360';
+import { Midi } from './midi.js?v=360';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=360';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=359';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=359';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=359';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=359';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=359';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=359';
+} from './percussion.js?v=360';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=360';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=360';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=360';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=360';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=360';
+import { spreadPans } from './spread.js?v=360';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=359';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=359';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=359';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=359';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=359';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=359';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=359';
-import { Invention, parseSubject } from './invention.js?v=359';
-import { ColtraneSolo } from './coltrane.js?v=359';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=359';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=359';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=359';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=360';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=360';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=360';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=360';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=360';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=360';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=360';
+import { Invention, parseSubject } from './invention.js?v=360';
+import { ColtraneSolo } from './coltrane.js?v=360';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=360';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=360';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=360';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=359';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=359';
+} from './breaks.js?v=360';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=360';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=359';
+} from './mono.js?v=360';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -125,6 +126,7 @@ const settings = {
   delayReturn: 100, // %: the mixer's Delay and Reverb return faders
   reverbReturn: 100,
   mixMute: {}, // the mixer's mutes for the sections: {arp: true, …}
+  mixPan: {}, // the mixer's Pan for each strip, −100 (left) … 100 (right): {s1: −40, …}
   reverbMuted: false,
   harmMuted: false,
   arrBars: 4, // Arr: how often the arrangement changes
@@ -311,7 +313,7 @@ migrateSynths(settings);
 // What every setting starts as, for scenes saved before a setting existed.
 const DEFAULTS = structuredClone(settings);
 // Tables filled in as the windows are built: empty to begin with.
-Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {} });
+Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {} });
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
@@ -451,6 +453,7 @@ function applyTrim(m) { if (trims[m]) trims[m].gain.setTargetAtTime(engineTrim(s
 const buses = {};
 const sends = { delay: {}, reverb: {}, harm: {} }; // each send: {pre, post} gains (one is used)
 const faders = {}; // each section's Level, after its solo gate
+const pans = {}; // each section's place left to right (the mixer's Pan), before its fader
 // Solo gates inside a section: arp voices 1 and 2 (in the arp's), and the Image synth and the
 // chord layer's own sound (in the chords'), so each can be soloed on its own.
 const gates = {};
@@ -483,7 +486,9 @@ function ensureAudio() {
     for (const k of [...SYNTHS.map((m) => `s${m}`), 'bass', 'perc', 'break']) {
       buses[k] = ctx.createGain();
       faders[k] = ctx.createGain();
+      pans[k] = ctx.createStereoPanner();
     }
+    pans.image = ctx.createStereoPanner();
     buses.drums = ctx.createGain(); // percussion + break after their faders, to the mix
     // Each synth module: its voices → its chorus → its solo gate (buses.sN) → its fader → the mix.
     // Each has its own PWM LFO (for its Analog engine's Square waves).
@@ -496,17 +501,20 @@ function ensureAudio() {
       lfo.type = 'triangle';
       lfo.start();
       pwmLfos[m] = lfo;
-      buses[`s${m}`].connect(faders[`s${m}`]).connect(synth.master);
+      buses[`s${m}`].connect(pans[`s${m}`]).connect(faders[`s${m}`]).connect(synth.master);
     }
     SYNTHS.forEach(applySynthFx);
     // The Image synth: its own way to the mix (after its Level, gated by its Solo), with a
     // tap before its Level for pre-fader sends (gated the same way).
     gates.image = ctx.createGain();
     gates.image.connect(synth.master);
+    gates.imageIn = ctx.createGain(); // the Image synth's sound, through its Pan, into its gate
+    gates.imageIn.connect(pans.image).connect(gates.image);
     gates.imagePre = ctx.createGain();
-    buses.bass.connect(faders.bass).connect(synth.master);
-    buses.perc.connect(faders.perc).connect(buses.drums);
-    buses.break.connect(faders.break).connect(buses.drums);
+    buses.bass.connect(pans.bass).connect(faders.bass).connect(synth.master);
+    buses.perc.connect(pans.perc).connect(faders.perc).connect(buses.drums);
+    buses.break.connect(pans.break).connect(faders.break).connect(buses.drums);
+    applyPans(true);
     // The Volume for the drums: they join after the synth's master gain (so the compressor
     // sees them at their own level), so the Volume needs its own stage here. At the default
     // Volume (50%) it's unity, so the balance with the synths is as it was.
@@ -538,12 +546,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=359', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=360', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=359', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=360', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -7245,7 +7253,7 @@ function applyImage() {
     return;
   }
   if (!ctx || !settings.imgOwnSound) return;
-  imgSynth ??= new ImageSynth(ctx, gates.image, gates.imagePre);
+  imgSynth ??= new ImageSynth(ctx, gates.imageIn, gates.imagePre);
   imgKey = settings.imgScale === 'key' ? JSON.stringify(inventionKey()) : '';
   imgSynth.setRows(imgNotes(), settings.imgWave);
   imgSynth.setLevel(settings.imgLevel / 100);
@@ -9511,6 +9519,62 @@ for (const m of SYNTHS) {
 onRecall(renderSynthMutes);
 renderSynthMutes();
 
+// ---- Pan: each strip's place left to right, and Spread, a stereo picture made by role.
+const PAN_KEYS = [...SYNTHS.map((m) => `s${m}`), 'bass', 'perc', 'break', 'image'];
+if (!settings.mixPan || typeof settings.mixPan !== 'object') settings.mixPan = {};
+/** Move every Pan to its setting (gliding, unless `now`). */
+function applyPans(now = false) {
+  if (!ctx) return;
+  for (const k of PAN_KEYS) {
+    const p = pans[k];
+    if (!p) continue;
+    const v = Math.max(-1, Math.min(1, (settings.mixPan?.[k] || 0) / 100));
+    if (now) p.pan.value = v;
+    else p.pan.setTargetAtTime(v, ctx.currentTime, 0.08);
+  }
+}
+function setPan(key, v) {
+  settings.mixPan[key] = Math.max(-100, Math.min(100, Math.round(v)));
+  applyPans();
+  save();
+}
+const panText = (v) => (!v ? 'C' : v < 0 ? `L${-v}` : `R${v}`);
+function renderPanValue(key, strip) {
+  const el = strip.querySelector('.strip-pan-val');
+  if (el) el.textContent = panText(settings.mixPan[key] || 0);
+}
+/** What each strip plays, for Spread: the bass line, chords, a lead, the arp, a texture. */
+function panRoles() {
+  const roles = { bass: 'bass', perc: 'perc', break: 'break', image: 'texture' };
+  const rank = ['bass', 'pad', 'lead', 'arp', 'texture', 'idle'];
+  for (const m of SYNTHS) {
+    const has = new Set();
+    if (settings.line2Synth === m) has.add(settings.osc2Mode === 'line' ? 'bass' : 'arp');
+    if (chordSynsHome().includes(m)) has.add('pad');
+    if (arpSynsHome().includes(m)) has.add('arp');
+    if (synthOf(settings.mmTarget) === m || synthOf(settings.imgNotesTo) === m) has.add('texture');
+    if (settings.scoreOn && scoreVoices().some((v) => synthOf(v) === m)) has.add('lead');
+    if (settings[`midiInSyn${m}`] >= 0) has.add(POLY_ENGINES.has(synEngine(m)) ? 'pad' : 'lead');
+    if (!has.size && synEngine(m) === 'bass') has.add('bass');
+    roles[`s${m}`] = rank.find((r) => has.has(r)) || 'idle';
+  }
+  return roles;
+}
+$('mixer-spread').addEventListener('click', () => {
+  ensureAudio();
+  Object.assign(settings.mixPan, spreadPans(panRoles()));
+  applyPans();
+  save();
+  renderMixer();
+});
+$('mixer-center').addEventListener('click', () => {
+  for (const k of PAN_KEYS) settings.mixPan[k] = 0;
+  applyPans();
+  save();
+  renderMixer();
+});
+onRecall(() => { if (!settings.mixPan || typeof settings.mixPan !== 'object') settings.mixPan = {}; applyPans(); });
+
 function buildMixer() {
   const wrap = $('mixer-strips');
   wrap.replaceChildren();
@@ -9521,6 +9585,7 @@ function buildMixer() {
     strip.innerHTML = `
       <div class="strip-name">${s.name}</div>
       <div class="strip-db"></div>
+      ${PAN_KEYS.includes(s.key) ? `<input class="strip-pan" type="range" min="-100" max="100" step="1" aria-label="${s.name} pan" title="Pan: where it sits, left to right (double-click: the middle)" /><div class="strip-pan-val"></div>` : '<div class="strip-pan-gap"></div>'}
       <div class="strip-body">
         <div class="meter"><div class="meter-fill"><div class="meter-grad"></div></div><div class="meter-peak"></div></div>
         <input class="fader" type="range" min="0" max="100" step="1" aria-label="${s.name} fader" />
@@ -9530,6 +9595,12 @@ function buildMixer() {
         <button class="mute" aria-pressed="false" aria-label="Mute ${s.name}">M</button>
         ${s.solo ? `<button class="solo" aria-pressed="false" aria-label="Solo ${s.name}">S</button>` : ''}
       </div>`;
+    const pan = strip.querySelector('.strip-pan');
+    if (pan) {
+      pan.value = String(settings.mixPan[s.key] || 0);
+      pan.addEventListener('input', () => { setPan(s.key, Number(pan.value)); renderPanValue(s.key, strip); });
+      pan.addEventListener('dblclick', () => { pan.value = '0'; pan.dispatchEvent(new Event('input')); });
+    }
     const fader = strip.querySelector('.fader');
     fader.value = String(stripValue(s));
     fader.addEventListener('input', () => { setStripValue(s, Number(fader.value)); renderStripValue(s, strip); });
@@ -9558,6 +9629,9 @@ function renderMixer() {
     const fader = strip.querySelector('.fader');
     if (document.activeElement !== fader) fader.value = String(stripValue(s));
     renderStripValue(s, strip);
+    const pan = strip.querySelector('.strip-pan');
+    if (pan && document.activeElement !== pan) pan.value = String(settings.mixPan[s.key] || 0);
+    if (pan) renderPanValue(s.key, strip);
     const muted = stripMuted(s);
     strip.querySelector('.mute').setAttribute('aria-pressed', String(muted));
     strip.classList.toggle('muted', muted);
