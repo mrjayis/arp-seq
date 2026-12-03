@@ -1231,7 +1231,11 @@ main > .panel.arr-muted > h2, main > .panel.arr-muted > .seq-head > h2 { opacity
 #mixer-3d[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
 .mixer-field-wrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
 .mixer-field-wrap[hidden] { display: none; }
-.mixer-field-wrap .hint { max-width: 220px; margin: 0; font-size: 12px; }
+.mixer-field-wrap .hint { max-width: 260px; margin: 0; font-size: 12px; }
+.field-side { display: flex; flex-direction: column; gap: 8px; }
+.field-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#path-rec[aria-pressed="true"] { background: #d9472b; border-color: #d9472b; color: #fff; }
+.strip-follow { width: 60px; font-size: 10px; padding: 1px; }
 .mixer-field { width: 300px; height: 300px; max-width: 100%; touch-action: none; cursor: grab; border: 1.5px solid var(--line); border-radius: 50%; background: var(--plate-2); }
 @media (max-width: 600px) { .mixer-field-wrap { flex-direction: column; align-items: center; } .mixer-field { width: min(300px, 80vw); height: min(300px, 80vw); } }
 @media (max-width: 600px) { .mixer-tip { display: none; } .mixer-head b { margin-right: auto; } }

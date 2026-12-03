@@ -66,3 +66,61 @@ export function imageTurn(motion, col, cols) {
   return 0;
 }
 export const IMAGE_MOTIONS = { still: 'Still', sweep: 'Sweep left to right', orbit: 'Orbit round you' };
+
+// ---- 4D: places that move with the music.
+// A path: a loop of `bars` bars, as points {f (0..1 round the loop), az, el, d}, sorted by f;
+// between them (and round from the last back to the first) the place glides.
+
+/** Shortest way round from a to b (degrees), as a signed difference. */
+const turnBy = (a, b) => ((((b - a) % 360) + 540) % 360) - 180;
+
+/** Where a path is at `f` (0..1 round its loop). */
+export function pathAt(pts, f) {
+  if (!pts?.length) return null;
+  if (pts.length === 1) return clampPos(pts[0]);
+  f = ((f % 1) + 1) % 1;
+  let i = pts.findIndex((p) => p.f > f);
+  if (i < 0) i = 0; // past the last: on the way round to the first
+  const b = pts[i];
+  const a = pts[(i - 1 + pts.length) % pts.length];
+  const span = ((b.f - a.f) % 1 + 1) % 1 || 1;
+  const u = (((f - a.f) % 1 + 1) % 1) / span;
+  return clampPos({ az: a.az + turnBy(a.az, b.az) * u, el: a.el + (b.el - a.el) * u, d: a.d + (b.d - a.d) * u });
+}
+
+/**
+ * Recording over a path, as a looper overdubs by replacing: a new point at `f` clears what
+ * was there since the last point recorded (`from`), so going round again rewrites the loop
+ * where you move, and keeps the rest. Returns the new points.
+ */
+export function recordPoint(pts, from, point) {
+  const f = point.f >= 0 && point.f < 1 ? point.f : ((point.f % 1) + 1) % 1;
+  const e = 1e-9;
+  const inside = (x) => (from === null ? false : from <= f ? x > from + e && x <= f : x > from + e || x <= f);
+  const kept = pts.filter((p) => !inside(p.f) && Math.abs(p.f - f) > 1e-4);
+  return [...kept, { ...clampPos(point), f }].sort((a, b) => a.f - b.f);
+}
+
+/** A whole path moved: turned by `daz` degrees and its distances scaled by `dk`. */
+export const movePath = (pts, daz, dk = 1) => pts.map((p) => ({ ...p, ...clampPos({ az: p.az + daz, el: p.el, d: p.d * dk }) }));
+
+/** What the music moves (each strip's Follow). */
+export const FOLLOWS = {
+  off: 'Still', pitch: 'Pitch → height', touch: 'Touch → near', chord: 'Chords move it', all: 'All three',
+};
+/**
+ * A place moved by the music: `pitch` raises it with the note (60 level, an octave ≈ 19° up),
+ * `touch` (velocity, or the key's aftertouch, 0..1) brings it nearer (softly played: a little
+ * further), and `chord` adds the swing a chord change gave it ({az, el}).
+ */
+export function followPos(pos, follow, { note = null, touch = null, chord = null } = {}) {
+  if (!follow || follow === 'off') return pos;
+  const p = { ...pos };
+  const on = (x) => follow === x || follow === 'all';
+  if (on('pitch') && note !== null) p.el += (note - 60) * 1.6;
+  if (on('touch') && touch !== null) p.d *= 1.5 - 0.9 * Math.max(0, Math.min(1, touch));
+  if (on('chord') && chord) { p.az += chord.az; p.el += chord.el; }
+  return clampPos(p);
+}
+/** A chord change's swing for a strip: somewhere else round you, 30–80° either way, a little up or down. */
+export const chordSwing = (rng = Math.random) => ({ az: (rng() < 0.5 ? -1 : 1) * (30 + rng() * 50), el: (rng() - 0.5) * 30 });
