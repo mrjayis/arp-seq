@@ -100,6 +100,8 @@ function play(solo, rounds, opts) {
 }
 const SCALES = { maj7: [0, 2, 4, 6, 7, 9, 11], dom7: [0, 2, 4, 5, 7, 9, 10, 11], min7: [0, 2, 3, 4, 5, 7, 9, 10] };
 const TONES = { maj7: [0, 4, 7, 11], dom7: [0, 4, 7, 10], min7: [0, 3, 7, 10] };
+// Where a line comes to rest: root, 3rd, 5th or 6th (never the 7th).
+const REST = { maj7: [0, 4, 7, 9], dom7: [0, 4, 7, 9], min7: [0, 3, 7, 9] };
 
 test('enclosures: a step above and a half step below, landing on a chord tone right on the change', () => {
   const out = play(new ColtraneSolo({ rng: seeded(31) }), 12, { bebop: 1, intensity: 0.5 });
@@ -108,7 +110,7 @@ test('enclosures: a step above and a half step below, landing on a chord tone ri
     const x = out[k];
     if (!x.first || x.kind !== 'enclosure' || x.n === null) continue;
     const [a, b] = [out[k - 2].n, out[k - 1].n];
-    assert.ok(TONES[x.type].includes(pc(x.n - x.root)), `landed on ${pc(x.n - x.root)} over ${x.type}`);
+    assert.ok(REST[x.type].includes(pc(x.n - x.root)), `landed on ${pc(x.n - x.root)} over ${x.type}`);
     // the two notes before surround it: one above (1-2 semitones), one a half step below
     const around = [a - x.n, b - x.n].sort((p, q) => p - q);
     if (around[0] === -1 && around[1] >= 1 && around[1] <= 2) landed++;
@@ -182,8 +184,31 @@ test('phrases can end on the downbeat: a last chord tone on the change, then the
   assert.ok(onChange.length / lasts.length > 0.5, `${onChange.length} of ${lasts.length} phrases end on a change`);
   for (const x of onChange) {
     assert.ok(x.ended, 'flagged as a phrase end (held on)');
-    assert.ok(TONES[x.type].includes(pc(x.n - x.root)), `ends on ${pc(x.n - x.root)} over ${x.type}`);
+    assert.ok(REST[x.type].includes(pc(x.n - x.root)), `ends on ${pc(x.n - x.root)} over ${x.type}`);
   }
   // and the breath really follows it
   for (const x of out.filter((y) => y.ended)) assert.equal(out[out.indexOf(x) + 1].n, null);
+});
+
+test('every phrase ends on a tone that rests: root, 3rd, 5th or 6th (never a 7th or a tension)', async () => {
+  const { restTones } = await import('../src/coltrane.js');
+  for (const space of [0.2, 0.5, 0.9]) {
+    const solo = new ColtraneSolo({ rng: seeded(Math.round(space * 100)) });
+    const out = [];
+    for (let r = 0; r < 20; r++) {
+      GS.forEach(([root, type, steps], i) => {
+        const [nr, nt] = GS[(i + 1) % GS.length];
+        for (let s = 0; s < steps; s++) {
+          const n = solo.next({ root, type }, { space, stepsPerBeat: 2, next: { root: nr, type: nt }, stepsLeft: steps - s, bebop: 0.7, intensity: 0.4, downbeat: s % 4 === 0 });
+          out.push({ n, root, type });
+        }
+      });
+    }
+    const lasts = out.filter((x, k) => x.n !== null && out[k + 1] && out[k + 1].n === null);
+    assert.ok(lasts.length > 5);
+    for (const x of lasts) assert.ok(REST[x.type].includes(pc(x.n - x.root)), `space ${space}: ends on ${pc(x.n - x.root)} over ${x.type}`);
+  }
+  // half-diminished: its own ♭5; an altered dominant: no 5th to rest on
+  assert.deepEqual(restTones({ root: 0, type: 'hdim7' }).map(([p]) => p).sort((a, b) => a - b), [0, 3, 6]);
+  assert.deepEqual(restTones({ root: 0, type: 'alt' }).map(([p]) => p).sort((a, b) => a - b), [0, 4]);
 });
