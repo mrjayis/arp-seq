@@ -8,45 +8,45 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=362';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=362';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=362';
-import { Midi } from './midi.js?v=362';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=362';
+} from './core.js?v=363';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=363';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=363';
+import { Midi } from './midi.js?v=363';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=363';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=362';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=362';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=362';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=362';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=362';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=362';
-import { spreadPans } from './spread.js?v=362';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS } from './space3d.js?v=362';
+} from './percussion.js?v=363';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=363';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=363';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=363';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=363';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=363';
+import { spreadPans } from './spread.js?v=363';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=363';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=362';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=362';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=362';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=362';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=362';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=362';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=362';
-import { Invention, parseSubject } from './invention.js?v=362';
-import { ColtraneSolo } from './coltrane.js?v=362';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=362';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=362';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=362';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=363';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=363';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=363';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=363';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=363';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=363';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=363';
+import { Invention, parseSubject } from './invention.js?v=363';
+import { ColtraneSolo } from './coltrane.js?v=363';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=363';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=363';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=363';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=362';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=362';
+} from './breaks.js?v=363';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=363';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=362';
+} from './mono.js?v=363';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -131,6 +131,9 @@ const settings = {
   space3d: false, // the mixer's 3D: every strip placed in a room round you (HRTF)
   mixPos: {}, // …each strip's place there: {s1: {az, el, d}, …} (space3d.js)
   imgMotion: 'still', // the Image synth's rows in 3D: still, sweeping left to right, or orbiting
+  mixPaths: {}, // 4D: recorded paths round the room, {s1: {bars, pts: [{f, az, el, d}]}}
+  mixFollow: {}, // 4D: what the music moves, per strip: pitch (height), touch (nearness), chord (swing)
+  pathBars: 2, // a new path's loop, in bars
   reverbMuted: false,
   harmMuted: false,
   arrBars: 4, // Arr: how often the arrangement changes
@@ -317,7 +320,7 @@ migrateSynths(settings);
 // What every setting starts as, for scenes saved before a setting existed.
 const DEFAULTS = structuredClone(settings);
 // Tables filled in as the windows are built: empty to begin with.
-Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {}, mixPos: {} });
+Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {}, mixPos: {}, mixPaths: {}, mixFollow: {} });
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
@@ -553,18 +556,22 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=362', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=363', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=362', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=363', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
     applySolo(true);
     drums = new DrumSynth(ctx, buses.perc);
     monoSynth = new MonoSynth(ctx, buses.bass);
+    { // 4D: the Mono's notes move it too (its Follow)
+      const on = monoSynth.noteOn.bind(monoSynth);
+      monoSynth.noteOn = (note, t, o = {}) => { spaceNote('bass', note, o.velocity ?? 0.8, t); return on(note, t, o); };
+    }
     applyMono();
     breakPlayer = new BreakPlayer(ctx, buses.break);
     breakPlayer.setLevel(settings.breakTrack1Level / 100); // its own volume, Break vol (the break fader is the Level)
@@ -703,6 +710,7 @@ function liveUpdateNow(m) {
 
 function synPlay(m, note, velocity, time, len, { level = 1, mono = null, press = 0, mod = null, ring = false } = {}) {
   if (!synth || !settings.synthOn || !choruses[m]) return;
+  spaceNote(`s${m}`, note, Math.max(velocity / 127, press), time);
   const out = synOut(m);
   const e = synEngine(m);
   const hitVel = press ? Math.min(127, Math.round(velocity * (1 + 0.35 * press))) : velocity;
@@ -747,6 +755,7 @@ function synPlay(m, note, velocity, time, len, { level = 1, mono = null, press =
  * new held note takes over from the last; a note lasts as long as it's held.
  */
 function synHold(m, note, velocity, time, { attack = null, release = null, level = 1, live = null } = {}) {
+  spaceNote(`s${m}`, note, velocity / 127, time);
   const out = synOut(m);
   const e = synEngine(m);
   // A pad's own Attack and Release, as they are now (`live`), or as given.
@@ -1502,6 +1511,7 @@ function onPulse(time, pulse, pulseDuration) {
   if (pendingSections.size && pulse % (PPQN * 4) === 0) applyPendingSections();
   if (settings.songOn && settings.songAll && pulse % (PPQN * 4) === 0) songSections(pulse);
   arrPulse(pulse, time);
+  spacePulse(time, pulse, pulseDuration);
   if (settings.clockOut && settings.sync === 'internal') midi.clock(toPerfMs(time));
   stepProgression(time, pulse);
   bassPulse(time, pulse, pulseDuration);
@@ -1931,8 +1941,8 @@ const midi = new Midi({
       if (isOn) play.on(d1, d2);
       else if (isOff) play.off(d1);
       else if (type === 0xb0 && (d1 === 123 || d1 === 120)) play.all?.(); // all notes / sound off
-      else if (type === 0xa0) play.pressure?.(d1, pressureAmount(d2)); // polyphonic aftertouch
-      else if (type === 0xd0) play.channel?.(pressureAmount(d1)); // channel pressure: every held note
+      else if (type === 0xa0) { play.pressure?.(d1, pressureAmount(d2)); spaceTouchFor(key, pressureAmount(d2)); } // polyphonic aftertouch
+      else if (type === 0xd0) { play.channel?.(pressureAmount(d1)); spaceTouchFor(key, pressureAmount(d1)); } // channel pressure: every held note
       return;
     }
     if (settings.midiInCh === -2 || (settings.midiInCh >= 0 && ch !== settings.midiInCh)) return; // -2: arp off
@@ -1941,7 +1951,12 @@ const midi = new Midi({
     else if (type === 0xa0) {
       if (d2 > 0) arpPressure.set(d1, pressureAmount(d2)); else arpPressure.delete(d1);
       padPressure();
-    } else if (type === 0xd0) { arpChannelPressure = pressureAmount(d1); padPressure(); }
+      if (d2 > 0) for (const m of new Set([...arpSyns(), ...chordSyns()])) spaceTouch(`s${m}`, pressureAmount(d2));
+    } else if (type === 0xd0) {
+      arpChannelPressure = pressureAmount(d1);
+      padPressure();
+      for (const m of new Set([...arpSyns(), ...chordSyns()])) spaceTouch(`s${m}`, arpChannelPressure);
+    }
     else if (type === 0xb0 && d1 === 64) { // sustain pedal toggles latch
       setLatch(d2 >= 64);
     }
@@ -9551,7 +9566,7 @@ function applyPans(now = false) {
       r.flat.gain.setTargetAtTime(flat, t, 0.05);
       r.room.gain.setTargetAtTime(1 - flat, t, 0.05);
     }
-    setXYZ(r.panner, toXYZ(posOf(k)), t, now ? 0 : 0.08);
+    setXYZ(r.panner, toXYZ(livePos(k, t)), t, now ? 0 : 0.08);
     // The room's way is linked only in 3D (an HRTF panner costs, even when silent).
     if (in3d && !own && !r.linked) { r.src.connect(r.room); r.linked = true; }
     if ((!in3d || own) && r.linked) {
@@ -9580,6 +9595,68 @@ function setPos(k, pos) {
   applyPans();
   save();
 }
+// ---- 4D: places that move with the music. A strip's place: its recorded path (a loop, in
+// time with the clock) or its spot, then moved by what it plays (its Follow).
+const spaceClock = { pulse: 0, time: 0, dur: 0.02 };
+let pathRec = false; // Rec path armed (not saved)
+const spaceHeard = {}; // strip -> {note, touch}: its latest note and how hard
+const spaceSwing = {}; // strip -> {az, el}: where the last chord change swung it
+let spaceChord = '';
+/** How far round strip k's path loop the clock is at audio time t (0..1). */
+function loopF(bars, t) {
+  const pulse = spaceClock.pulse + (t - spaceClock.time) / spaceClock.dur;
+  const len = Math.max(1, bars) * 4 * PPQN;
+  return (((pulse % len) + len) % len) / len;
+}
+const pathOf = (k) => (settings.mixPaths?.[k]?.pts?.length ? settings.mixPaths[k] : null);
+/** Strip k's place at audio time t: its path or spot, moved by the music. */
+function livePos(k, t = ctx?.currentTime ?? 0) {
+  const path = pathOf(k);
+  const base = path && playing ? pathAt(path.pts, loopF(path.bars, t)) : path ? pathAt(path.pts, 0) : posOf(k);
+  const h = spaceHeard[k] || {};
+  return followPos(base, settings.mixFollow?.[k], { note: h.note ?? null, touch: h.touch ?? null, chord: spaceSwing[k] || null });
+}
+/** Move strip k's panner to where it is at `time`. */
+function placeStrip(k, time, tau = 0.04) {
+  if (!ctx || !settings.space3d) return;
+  if (k === 'image') { if (settings.imgMotion === 'still') placeImage(time, null, tau); return; } // (moving: each column places it)
+  const r = rooms[k];
+  if (r) setXYZ(r.panner, toXYZ(livePos(k, time)), Math.max(time, ctx.currentTime), tau);
+}
+/** A note on strip k (0..1 how hard): Pitch and Touch follow it. */
+function spaceNote(k, note, touch, time) {
+  spaceHeard[k] = { note, touch };
+  const f = settings.mixFollow?.[k];
+  if (settings.space3d && f && f !== 'off' && f !== 'chord') placeStrip(k, time, 0.03);
+}
+/** Aftertouch on strip k: Touch follows it (nearer as you press). */
+function spaceTouch(k, p) {
+  if (!spaceHeard[k]) spaceHeard[k] = { note: null, touch: p };
+  else spaceHeard[k].touch = Math.max(p, 0.05);
+  const f = settings.mixFollow?.[k];
+  if (settings.space3d && ctx && (f === 'touch' || f === 'all')) placeStrip(k, ctx.currentTime, 0.05);
+}
+const spaceTouchFor = (key, p) => { const m = /^midiInSyn(\d)$/.exec(key); if (m) spaceTouch(`s${m[1]}`, p); else if (key === 'midiInMono') spaceTouch('bass', p); };
+/** From the clock: paths move, chord changes swing the strips that follow them. */
+function spacePulse(time, pulse, dur) {
+  spaceClock.pulse = pulse;
+  spaceClock.time = time;
+  spaceClock.dur = dur;
+  if (!settings.space3d || !ctx) return;
+  if (pulse % RATES['1/16'] === 0) {
+    const c = String(chordRoot() || '');
+    if (c !== spaceChord) {
+      spaceChord = c;
+      for (const k of PAN_KEYS) {
+        const f = settings.mixFollow?.[k];
+        if (f === 'chord' || f === 'all') { spaceSwing[k] = chordSwing(); placeStrip(k, time, 0.25); }
+      }
+    }
+  }
+  if (pulse % 3) return; // paths: a step every 32nd
+  for (const k of PAN_KEYS) if (pathOf(k) && !(fieldDrag?.k === k && pathRec)) placeStrip(k, time, 3 * dur);
+}
+
 /** The Image synth's rows in the room: bands round its place, turned by its motion at column `col`. */
 const IMG_BANDS = 8;
 function placeImage(time, col = null, tau = 0.08) {
@@ -9588,7 +9665,7 @@ function placeImage(time, col = null, tau = 0.08) {
   if (!settings.space3d) return;
   const cols = imgMatrix?.cols || 1;
   const turn = col === null ? (settings.imgMotion === 'sweep' ? imageTurn('sweep', 0, cols) : 0) : imageTurn(settings.imgMotion, col, cols);
-  imgSynth.placeBands(imageBands(IMG_BANDS, posOf('image'), turn).map(toXYZ), time, tau);
+  imgSynth.placeBands(imageBands(IMG_BANDS, livePos('image', time), turn).map(toXYZ), time, tau);
 }
 function setPan(key, v) {
   settings.mixPan[key] = Math.max(-100, Math.min(100, Math.round(v)));
@@ -9637,10 +9714,28 @@ $('mixer-center').addEventListener('click', () => {
 onRecall(() => {
   if (!settings.mixPan || typeof settings.mixPan !== 'object') settings.mixPan = {};
   if (!settings.mixPos || typeof settings.mixPos !== 'object') settings.mixPos = {};
+  for (const k of ['mixPaths', 'mixFollow']) if (!settings[k] || typeof settings[k] !== 'object') settings[k] = {};
+  $('path-bars').value = String(settings.pathBars);
   applyPans();
   render3d();
 });
 if (!settings.mixPos || typeof settings.mixPos !== 'object') settings.mixPos = {};
+for (const k of ['mixPaths', 'mixFollow']) if (!settings[k] || typeof settings[k] !== 'object') settings[k] = {};
+for (const n of [1, 2, 4, 8]) $('path-bars').add(new Option(`Loop ${n} bar${n > 1 ? 's' : ''}`, String(n)));
+$('path-bars').value = String(settings.pathBars);
+$('path-bars').addEventListener('change', () => { settings.pathBars = Number($('path-bars').value); save(); });
+$('path-rec').addEventListener('click', () => {
+  pathRec = !pathRec;
+  $('path-rec').setAttribute('aria-pressed', String(pathRec));
+  // Recording needs the clock running.
+  if (pathRec && !playing && settings.sync === 'internal') { ensureAudio(); setPlaying(true); }
+});
+$('path-clear').addEventListener('click', () => {
+  for (const k of Object.keys(settings.mixPaths)) { settings.mixPos[k] = clampPos(livePos(k)); delete settings.mixPaths[k]; }
+  applyPans();
+  save();
+  drawField();
+});
 $('mixer-3d').addEventListener('click', () => {
   settings.space3d = !settings.space3d;
   ensureAudio();
@@ -9659,8 +9754,7 @@ function render3d() {
 const FIELD_NAMES = { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, `S${m}`])), bass: 'Mono', perc: 'Drums', break: 'Break', image: 'Image' };
 const FIELD_MAX = 4; // the edge: this far away
 let fieldDrag = null;
-function fieldXY(k, w) {
-  const p = posOf(k);
+function fieldXY(k, w, p = livePos(k)) {
   const r = ((p.d * Math.cos((p.el * Math.PI) / 180)) / FIELD_MAX) * (w / 2 - 16);
   const a = (p.az * Math.PI) / 180;
   return { x: w / 2 + Math.sin(a) * r, y: w / 2 - Math.cos(a) * r, el: p.el };
@@ -9685,13 +9779,29 @@ function drawField() {
   g.beginPath(); g.moveTo(w / 2 - 4, w / 2 - 5); g.lineTo(w / 2, w / 2 - 13); g.lineTo(w / 2 + 4, w / 2 - 5); g.fill();
   g.font = '11px sans-serif';
   g.textAlign = 'center';
+  // Recorded paths: a dotted loop each.
+  g.strokeStyle = mod;
+  g.setLineDash([3, 4]);
+  for (const k of PAN_KEYS) {
+    const path = pathOf(k);
+    if (!path) continue;
+    g.globalAlpha = 0.6;
+    g.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const q = fieldXY(k, w, pathAt(path.pts, i / 48));
+      if (i) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y);
+    }
+    g.stroke();
+  }
+  g.setLineDash([]);
+  g.globalAlpha = 1;
   for (const k of PAN_KEYS) {
     const { x, y, el } = fieldXY(k, w);
     const heard = k === 'image' ? settings.imgOn : k === 'bass' ? settings.monoOn : k === 'perc' ? settings.drumOn : k === 'break' ? settings.breakOn : true;
     g.globalAlpha = heard ? 1 : 0.35;
     g.fillStyle = fieldDrag?.k === k ? mod : ink;
     g.beginPath(); g.arc(x, y, 6 + Math.max(0, (el + 40) / 120) * 6, 0, Math.PI * 2); g.fill();
-    g.fillText(FIELD_NAMES[k], x, y - 13);
+    g.fillText(FIELD_NAMES[k] + (pathOf(k) ? ' ∿' : '') + (settings.mixFollow?.[k] && settings.mixFollow[k] !== 'off' ? ' ♪' : ''), x, y - 13);
   }
   g.globalAlpha = 1;
 }
@@ -9707,9 +9817,24 @@ function drawField() {
       if (d < 22 && (!best || d < best.d)) best = { k, d };
     }
     if (!best) return;
-    fieldDrag = { k: best.k };
+    fieldDrag = { k: best.k, lastF: null, from: livePos(best.k) };
     cv.setPointerCapture(e.pointerId);
     drawField();
+  });
+  // Double-click a dot: clear its path.
+  cv.addEventListener('dblclick', (e) => {
+    const p = at(e);
+    for (const k of PAN_KEYS) {
+      const q = fieldXY(k, cv.width);
+      if (Math.hypot(q.x - p.x, q.y - p.y) < 22 && pathOf(k)) {
+        settings.mixPos[k] = clampPos(livePos(k));
+        delete settings.mixPaths[k];
+        applyPans();
+        save();
+        drawField();
+        return;
+      }
+    }
   });
   cv.addEventListener('pointermove', (e) => {
     if (!fieldDrag) return;
@@ -9721,10 +9846,26 @@ function drawField() {
     const flat = (Math.hypot(dx, dy) / (w / 2 - 16)) * FIELD_MAX;
     // (the dot's distance on the floor; its height is kept)
     const d = flat / Math.max(0.2, Math.cos((old.el * Math.PI) / 180));
-    setPos(fieldDrag.k, { az: (Math.atan2(dx, -dy) * 180) / Math.PI, el: old.el, d });
+    const k = fieldDrag.k;
+    const to = clampPos({ az: (Math.atan2(dx, -dy) * 180) / Math.PI, el: (pathOf(k) ? pathAt(pathOf(k).pts, 0) : posOf(k)).el, d });
+    if (pathRec && playing && ctx) {
+      // Recording: the movement goes into the loop where the clock is.
+      const bars = pathOf(k)?.bars || settings.pathBars;
+      const f = loopF(bars, ctx.currentTime);
+      settings.mixPaths[k] = { bars, pts: recordPoint(pathOf(k)?.pts || [], fieldDrag.lastF, { ...to, f }) };
+      fieldDrag.lastF = f;
+      setXYZ(rooms[k].panner, toXYZ(to), ctx.currentTime, 0.03);
+    } else if (pathOf(k)) {
+      // A path: the whole of it moves (turned round you, nearer or further).
+      const turn = to.az - fieldDrag.from.az;
+      const dk = to.d / Math.max(0.3, fieldDrag.from.d);
+      settings.mixPaths[k] = { ...pathOf(k), pts: movePath(pathOf(k).pts, turn, dk) };
+      fieldDrag.from = to;
+      applyPans();
+    } else setPos(k, to);
     drawField();
   });
-  const end = () => { if (fieldDrag) { fieldDrag = null; drawField(); renderMixer(); } };
+  const end = () => { if (fieldDrag) { fieldDrag = null; save(); drawField(); renderMixer(); } };
   cv.addEventListener('pointerup', end);
   cv.addEventListener('pointercancel', end);
 }
@@ -9739,7 +9880,7 @@ function buildMixer() {
     strip.innerHTML = `
       <div class="strip-name">${s.name}</div>
       <div class="strip-db"></div>
-      ${PAN_KEYS.includes(s.key) ? `<input class="strip-pan" type="range" min="-100" max="100" step="1" aria-label="${s.name} pan" title="Pan: where it sits, left to right (double-click: the middle)" /><div class="strip-pan-val"></div>` : '<div class="strip-pan-gap"></div>'}
+      ${PAN_KEYS.includes(s.key) ? `<input class="strip-pan" type="range" min="-100" max="100" step="1" aria-label="${s.name} pan" title="Pan: where it sits, left to right (double-click: the middle)" /><div class="strip-pan-val"></div><select class="strip-follow" aria-label="${s.name}: what the music moves in 3D" title="Follow (3D): the music moves it. Pitch → height: higher notes higher. Touch → near: harder (velocity, aftertouch) nearer. Chords move it: each chord change swings it somewhere else round you. All three together."></select>` : '<div class="strip-pan-gap"></div>'}
       <div class="strip-body">
         <div class="meter"><div class="meter-fill"><div class="meter-grad"></div></div><div class="meter-peak"></div></div>
         <input class="fader" type="range" min="0" max="100" step="1" aria-label="${s.name} fader" />
@@ -9749,6 +9890,18 @@ function buildMixer() {
         <button class="mute" aria-pressed="false" aria-label="Mute ${s.name}">M</button>
         ${s.solo ? `<button class="solo" aria-pressed="false" aria-label="Solo ${s.name}">S</button>` : ''}
       </div>`;
+    const follow = strip.querySelector('.strip-follow');
+    if (follow) {
+      for (const [v, label] of Object.entries(FOLLOWS)) follow.add(new Option(label, v));
+      follow.value = settings.mixFollow?.[s.key] || 'off';
+      follow.addEventListener('change', () => {
+        settings.mixFollow[s.key] = follow.value;
+        if (follow.value === 'off') delete spaceSwing[s.key];
+        applyPans();
+        save();
+        drawField();
+      });
+    }
     const pan = strip.querySelector('.strip-pan');
     if (pan) {
       pan.value = String(panSliderValue(s.key));
@@ -9790,6 +9943,8 @@ function renderMixer() {
     if (pan && document.activeElement !== pan) pan.value = String(panSliderValue(s.key));
     if (pan) pan.title = settings.space3d ? 'Height: how high it sits, below you to above (double-click: level with you)' : 'Pan: where it sits, left to right (double-click: the middle)';
     if (pan) renderPanValue(s.key, strip);
+    const follow = strip.querySelector('.strip-follow');
+    if (follow) { follow.hidden = !settings.space3d; if (document.activeElement !== follow) follow.value = settings.mixFollow?.[s.key] || 'off'; }
     const muted = stripMuted(s);
     strip.querySelector('.mute').setAttribute('aria-pressed', String(muted));
     strip.classList.toggle('muted', muted);
@@ -9826,6 +9981,8 @@ function meterLoop() {
   // Steadier playback: meters at about 15 frames a second.
   if (settings.stableMode && performance.now() - meterAt < 66) { mixRaf = requestAnimationFrame(meterLoop); return; }
   meterAt = performance.now();
+  // 4D: the Field shows where everything is now, as it moves.
+  if (settings.space3d && playing) drawField();
   for (const s of MIX_STRIPS) {
     let m = mixMeters.get(s.key);
     const node = ctx ? s.node() : null;

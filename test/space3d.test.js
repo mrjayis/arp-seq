@@ -36,3 +36,38 @@ test('3D Image: bands climb low to high; Sweep and Orbit turn it as the picture 
   assert.equal(imageTurn('sweep', 0, 10), -70);
   assert.equal(imageTurn('orbit', 5, 10), 180);
 });
+
+test('4D paths: glide between points and round the loop, the short way round', async () => {
+  const { pathAt } = await import('../src/space3d.js');
+  const pts = [{ f: 0, az: 170, el: 0, d: 1 }, { f: 0.5, az: -170, el: 40, d: 3 }];
+  const mid = pathAt(pts, 0.25);
+  assert.ok(Math.abs(Math.abs(mid.az) - 180) < 1e-6, 'through behind, not round the front');
+  assert.equal(mid.el, 20);
+  assert.equal(mid.d, 2);
+  assert.deepEqual(pathAt(pts, 1), pathAt(pts, 0));
+  const back = pathAt(pts, 0.75); // on the way from the last back round to the first
+  assert.equal(back.el, 20);
+});
+
+test('4D recording overwrites what it passes over, keeps the rest', async () => {
+  const { recordPoint } = await import('../src/space3d.js');
+  let pts = [0, 0.25, 0.5, 0.75].map((f) => ({ f, az: 0, el: 0, d: 1 }));
+  pts = recordPoint(pts, null, { f: 0.3, az: 90, el: 0, d: 1 });
+  pts = recordPoint(pts, 0.3, { f: 0.6, az: 90, el: 0, d: 1 });
+  assert.deepEqual(pts.map((p) => p.f), [0, 0.25, 0.3, 0.6, 0.75]); // 0.5 rewritten
+  const wrap = recordPoint(pts, 0.9, { f: 0.1, az: 0, el: 0, d: 1 });
+  assert.ok(!wrap.some((p) => p.f === 0), 'across the loop point too');
+});
+
+test('4D follow: pitch lifts, touch brings it near, chords swing it', async () => {
+  const { followPos } = await import('../src/space3d.js');
+  const at = { az: 0, el: 0, d: 2 };
+  assert.ok(followPos(at, 'pitch', { note: 84 }).el > 30);
+  assert.ok(followPos(at, 'pitch', { note: 36 }).el < -30);
+  assert.ok(followPos(at, 'touch', { touch: 1 }).d < 1.3);
+  assert.ok(followPos(at, 'touch', { touch: 0.2 }).d > 2.5);
+  assert.equal(followPos(at, 'chord', { chord: { az: 50, el: 0 } }).az, 50);
+  assert.deepEqual(followPos(at, 'off', { note: 90 }), at);
+  const all = followPos(at, 'all', { note: 72, touch: 1, chord: { az: -40, el: 0 } });
+  assert.ok(all.el > 15 && all.d < 1.3 && all.az === -40);
+});
