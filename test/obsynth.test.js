@@ -49,3 +49,13 @@ test('the amp leads the filter swell', () => {
   assert.ok(obTimes(0).ampAttack > 0);
   assert.deepEqual(Object.keys(obDefaults).sort(), ['obBrass', 'obDetune', 'obSwell', 'obWarmth']);
 });
+
+test('OB-8 voice pans: eight places from hard left to hard right, alternating sides, scaled by width', async () => {
+  const { OB_PANS, obPan } = await import('../src/obsynth.js');
+  assert.equal(OB_PANS.length, 8);
+  assert.deepEqual([...OB_PANS].sort((a, b) => a - b).map((x) => +x.toFixed(3)), [-1, -0.714, -0.429, -0.143, 0.143, 0.429, 0.714, 1]);
+  for (let i = 1; i < 8; i++) assert.ok(Math.sign(OB_PANS[i]) !== Math.sign(OB_PANS[i - 1]), 'each voice on the other side');
+  assert.equal(obPan(0, 0.5), -0.5);
+  assert.equal(obPan(8, 1), obPan(0, 1));
+  assert.equal(Math.abs(obPan(3, 0)), 0);
+});

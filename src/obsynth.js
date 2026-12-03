@@ -7,11 +7,21 @@
 // each voice drifts a few cents of its own, as the analog voice cards do.
 // The envelope maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=354';
+import { planEnvelope } from './envplan.js?v=355';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 export const obDefaults = { obBrass: 55, obSwell: 140, obWarmth: 40, obDetune: 7 };
+
+/**
+ * The OB-8's eight voices, each with its own pan knob: where voice 1…8 sits (−1 left … 1 right)
+ * at full width. Every position from hard left to hard right is used, and the voices are taken in
+ * turn (as the OB-8 assigns them), each on the other side from the last, so a chord fans out
+ * across the stereo field and a line moves about in it.
+ */
+export const OB_PANS = [-1, 5 / 7, -3 / 7, 1 / 7, -1 / 7, 3 / 7, -5 / 7, 1];
+/** Voice `slot`'s pan at `width` (0 = all in the middle, 1 = the full spread). */
+export const obPan = (slot, width = 1) => OB_PANS[((slot % 8) + 8) % 8] * Math.max(0, Math.min(1, width));
 
 /** The older Warmth (0..1) as a Cutoff (Hz at middle C), so older sounds keep their colour. */
 export const cutoffFromWarmth = (w) => Math.round(120 + 261.6 * (0.8 + 2.2 * w));
@@ -63,7 +73,7 @@ function drive() {
  */
 export function obVoice(ctx, voices, note, velocity, time, {
   out, level = 1, brass = 0.55, warmth = 0.4, cutoff = null, res = 0.15, poles = 2, track = 0.5, fdecay = null, fsustain = 0.38,
-  detune = 7, swell = 0.14, attack = null, ampAttack = null, release = 0.35, spread = 1,
+  detune = 7, swell = 0.14, attack = null, ampAttack = null, release = 0.35, spread = 1, pan = 0,
 } = {}) {
   const t0 = Math.max(time, ctx.currentTime);
   const vel = Math.max(0, Math.min(1, velocity / 127));
@@ -105,7 +115,16 @@ export function obVoice(ctx, voices, note, velocity, time, {
   const trim = ctx.createGain(); // follow: the sequencer step's level
   // Resonance takes a little level, as a real filter's does: made up so a resonant patch isn't quieter.
   amp.gain.value = 0;
-  last.connect(amp).connect(press).connect(trim).connect(out);
+  // This voice's own pan knob (left to right), as on the OB-8.
+  let tail = trim;
+  if (pan && ctx.createStereoPanner) {
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = Math.max(-1, Math.min(1, pan));
+    trim.connect(panner);
+    tail = panner;
+  }
+  last.connect(amp).connect(press).connect(trim);
+  tail.connect(out);
 
   const bend = ctx.createConstantSource(); // cents on both saws: follow, scoop
   bend.offset.value = 0;
@@ -175,7 +194,7 @@ export function obVoice(ctx, voices, note, velocity, time, {
     src.start(t0);
     const voice = { osc: src, amp };
     voices?.add(voice);
-    src.onended = () => { voices?.delete(voice); if (src === sources[0]) { try { trim.disconnect(); } catch { /* gone */ } } };
+    src.onended = () => { voices?.delete(voice); if (src === sources[0]) { try { trim.disconnect(); tail.disconnect(); } catch { /* gone */ } } };
   }
   let released = false;
   let pressCents = 0;
