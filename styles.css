@@ -1229,8 +1229,14 @@ main > .panel.arr-muted > h2, main > .panel.arr-muted > .seq-head > h2 { opacity
 #mixer-balance-status { order: 10; flex: 1 1 100%; min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
 #mixer-balance-status:empty { display: none; }
 #mixer-3d[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
-.worlds { margin-top: 12px; border-top: 1.5px solid var(--line); padding-top: 8px; }
-.worlds h3 { margin: 0 0 6px; font-size: 14px; }
+.worlds-about { margin: 0 0 8px; font-style: italic; color: var(--ink-2); }
+.worlds-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 4px; margin-top: 10px; }
+.worlds-map .wm { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 3px 6px; border: 1.5px solid var(--line); border-radius: 3px; font-size: 12px; }
+.worlds-map .wm b { font-size: 13px; min-width: 1.2em; text-align: center; border-radius: 2px; }
+.worlds-map .wm.same { opacity: .4; }
+.worlds-map .wm.to b { background: var(--ink); color: var(--plate); }
+.worlds-map .wm.flip { animation: wm-flip .5s ease-out; }
+@keyframes wm-flip { from { background: color-mix(in srgb, var(--ink) 25%, transparent); } to { background: transparent; } }
 .worlds-cap { display: flex; gap: 4px; }
 .worlds-cap button { font-size: 12px; }
 .worlds-cap button.has { font-weight: 700; }

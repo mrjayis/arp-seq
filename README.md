@@ -26,7 +26,7 @@ Whatever plays notes (the arpeggiator's two lines, the chord rhythm, the Score p
 - Scenes live in this browser. **Export…** downloads them all as a file, as a backup or to move them to another device. **Import…** adds the scenes from such a file to the ones you have.
 
 ### Worlds (parallel versions)
-In the Scenes window: up to three versions of the whole piece, **A**, **B** and **C**, and a **Possibility** between them.
+Its own window, **Worlds** (below Scenes, and **Worlds** in the jump bar, with a dot while the Possibility is on): up to three versions of the whole piece, **A**, **B** and **C**, and a **Possibility** between them.
 - **Capture** (**+ A**, **+ B**, **+ C**): keep everything as it is now as that world (every sound, pattern, the progression, the mix, places in the room). Set things up, capture A; change things, capture B (and C). A captured world shows **●**; capturing over one asks first.
 - **Possibility** (the slider, and its switch): where you are between them, A at the left, B in the middle (with three), C at the right. Only what differs between the worlds moves, so anything you change that's the same in all of them stays yours:
   - **Numbers glide**: levels, filters, envelopes, effect amounts, Swing, pans and places in the room are blended, halfway at halfway, as you move.
@@ -34,6 +34,7 @@ In the Scenes window: up to three versions of the whole piece, **A**, **B** and 
   - While playing, the numbers follow the slider at once and the rest comes in on the bar; stopped, everything follows when you let go.
 - **A / B / C** (the letters): go straight to that world.
 - **Drift**: the Possibility wanders by itself, a little each bar, turning back at the ends: a piece that keeps leaning towards its other versions.
+- **The map** (under the slider): every module, and whose version it's playing this bar, the letter lit when it's the further world's, flashing as it flips. Modules that are the same in both worlds are dimmed: nothing there to choose between.
 - **Clear** forgets the worlds. They're kept in this browser (apart from scenes), and the Possibility is saved with your settings.
 
 
