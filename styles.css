@@ -1221,9 +1221,14 @@ main > .panel.arr-muted > h2, main > .panel.arr-muted > .seq-head > h2 { opacity
   overflow: auto;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
-.mixer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mixer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
 .mixer-head b { font-size: 16px; }
+.mixer-head button { flex: 0 0 auto; }
 .mixer-tip { margin-right: auto; font-size: 12px; color: var(--ink-3); font-style: italic; }
+/* Auto-balance's report: its own line under the buttons, wrapping as text (never a squeezed column). */
+#mixer-balance-status { order: 10; flex: 1 1 100%; min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
+#mixer-balance-status:empty { display: none; }
+@media (max-width: 600px) { .mixer-tip { display: none; } .mixer-head b { margin-right: auto; } }
 .mixer-strips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
 .strip {
   flex: 0 0 auto;
