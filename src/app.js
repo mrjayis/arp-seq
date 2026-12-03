@@ -8,45 +8,46 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=363';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=363';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=363';
-import { Midi } from './midi.js?v=363';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=363';
+} from './core.js?v=364';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=364';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=364';
+import { Midi } from './midi.js?v=364';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=364';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=363';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=363';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=363';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=363';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=363';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=363';
-import { spreadPans } from './spread.js?v=363';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=363';
+} from './percussion.js?v=364';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=364';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=364';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=364';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=364';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=364';
+import { spreadPans } from './spread.js?v=364';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=364';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=364';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=363';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=363';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=363';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=363';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=363';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=363';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=363';
-import { Invention, parseSubject } from './invention.js?v=363';
-import { ColtraneSolo } from './coltrane.js?v=363';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=363';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=363';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=363';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=364';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=364';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=364';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=364';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=364';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=364';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=364';
+import { Invention, parseSubject } from './invention.js?v=364';
+import { ColtraneSolo } from './coltrane.js?v=364';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=364';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=364';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=364';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=363';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=363';
+} from './breaks.js?v=364';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=364';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=363';
+} from './mono.js?v=364';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -134,6 +135,9 @@ const settings = {
   mixPaths: {}, // 4D: recorded paths round the room, {s1: {bars, pts: [{f, az, el, d}]}}
   mixFollow: {}, // 4D: what the music moves, per strip: pitch (height), touch (nearness), chord (swing)
   pathBars: 2, // a new path's loop, in bars
+  room: 50, // 5D: the room, 0 open air … 25 booth … 50 studio … 75 hall … 100 cathedral
+  roomArr: false, // …and Arr shaping it by section
+  mixCloud: {}, // 5D: each strip from a point (0) to a diffuse cloud (100)
   reverbMuted: false,
   harmMuted: false,
   arrBars: 4, // Arr: how often the arrangement changes
@@ -320,7 +324,7 @@ migrateSynths(settings);
 // What every setting starts as, for scenes saved before a setting existed.
 const DEFAULTS = structuredClone(settings);
 // Tables filled in as the windows are built: empty to begin with.
-Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {}, mixPos: {}, mixPaths: {}, mixFollow: {} });
+Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {}, mixPos: {}, mixPaths: {}, mixFollow: {}, mixCloud: {} });
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
@@ -491,6 +495,7 @@ function ensureAudio() {
     // Each section: its solo gate (buses[x]) → its fader (the section's Level) → the mix.
     // Effect sends tap either after the fader (post) or, with Pre-fader on, before it
     // (after the solo gate, so soloing still works).
+    makeRoomVerb();
     for (const k of [...SYNTHS.map((m) => `s${m}`), 'bass', 'perc', 'break']) {
       buses[k] = ctx.createGain();
       faders[k] = ctx.createGain();
@@ -525,6 +530,7 @@ function ensureAudio() {
     faders.perc.connect(buses.drums);
     faders.break.connect(buses.drums);
     applyPans(true);
+    applyRoom();
     // The Volume for the drums: they join after the synth's master gain (so the compressor
     // sees them at their own level), so the Volume needs its own stage here. At the default
     // Volume (50%) it's unity, so the balance with the synths is as it was.
@@ -556,12 +562,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=363', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=364', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=363', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=364', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -9292,6 +9298,7 @@ function arrPulse(pulse, time) {
   arrSection = section;
   arrDrums = drums;
   arrRoute = arrOrchestrate(section);
+  if (settings.roomArr && settings.space3d) applyRoom(time); // the room changes with the section
   if (ctx) updatePad(time); // a held pad moves over with the chords
   arrMuted.clear();
   for (const k of muted) arrMuted.add(k);
@@ -9345,6 +9352,7 @@ $('arr-cancel').addEventListener('click', () => {
   arrDrums = null;
   arrRoute = null; // your synths back
   if (ctx) updatePad(ctx.currentTime);
+  applyRoom(); // your room back
   arrMuted.clear();
   applySolo(); // everything back, now
   renderArr();
@@ -9560,13 +9568,28 @@ function applyPans(now = false) {
     // In 3D the Image places its own rows (its bands), so its strip stays on the stereo way, centred.
     const own = k === 'image' && in3d;
     const v = own ? 0 : Math.max(-1, Math.min(1, (settings.mixPan?.[k] || 0) / 100));
-    const flat = in3d && !own ? 0 : 1;
-    if (now) { p.pan.value = v; r.flat.gain.value = flat; r.room.gain.value = 1 - flat; } else {
+    // A cloud: some of it (all, at 100) the diffuse way instead of from its place.
+    const mix = in3d ? cloudMix(cloudOf(k)) : { point: 1, cloud: 0 };
+    const flat = in3d && !own ? 0 : mix.point;
+    const placed = in3d && !own ? mix.point : 0;
+    if (mix.cloud > 0 && !r.cloudLinked) {
+      r.diffuser ??= (() => { const d = makeDiffuser(ctx); r.cloudIn.connect(d.input); d.output.connect(r.dest); return d; })();
+      r.src.connect(r.cloudIn);
+      r.cloudLinked = true;
+    }
+    if (mix.cloud === 0 && r.cloudLinked) {
+      r.cloudLinked = false;
+      setTimeout(() => { if (!r.cloudLinked) { try { r.src.disconnect(r.cloudIn); } catch { /* not linked */ } } }, 250);
+    }
+    if (now) { p.pan.value = v; r.flat.gain.value = flat; r.room.gain.value = placed; r.cloudIn.gain.value = mix.cloud; } else {
       p.pan.setTargetAtTime(v, t, 0.08);
       r.flat.gain.setTargetAtTime(flat, t, 0.05);
-      r.room.gain.setTargetAtTime(1 - flat, t, 0.05);
+      r.room.gain.setTargetAtTime(placed, t, 0.05);
+      r.cloudIn.gain.setTargetAtTime(mix.cloud, t, 0.08);
     }
-    setXYZ(r.panner, toXYZ(livePos(k, t)), t, now ? 0 : 0.08);
+    const where = livePos(k, t);
+    setXYZ(r.panner, toXYZ(where), t, now ? 0 : 0.08);
+    spaceTone(k, where, t, now ? 0.01 : 0.08);
     // The room's way is linked only in 3D (an HRTF panner costs, even when silent).
     if (in3d && !own && !r.linked) { r.src.connect(r.room); r.linked = true; }
     if ((!in3d || own) && r.linked) {
@@ -9583,9 +9606,64 @@ function wireSpace(k, src, dest) {
   const room = ctx.createGain();
   room.gain.value = 0;
   const panner = make3d(ctx);
+  const air = ctx.createBiquadFilter(); // the air between you and it: darker further off
+  air.type = 'lowpass';
+  air.frequency.value = 20000;
+  air.Q.value = 0.5;
   src.connect(pans[k]).connect(flat).connect(dest);
-  room.connect(panner).connect(dest);
-  rooms[k] = { src, flat, room, panner, linked: false };
+  room.connect(panner).connect(air).connect(dest);
+  // A cloud: the diffuse way (made when it's first wanted), and the room's share, after the fader.
+  const cloudIn = ctx.createGain();
+  cloudIn.gain.value = 0;
+  const wet = ctx.createGain();
+  wet.gain.value = 0;
+  dest.connect(wet).connect(roomVerb.input);
+  rooms[k] = { src, dest, flat, room, panner, air, cloudIn, wet, diffuser: null, linked: false, cloudLinked: false };
+}
+// ---- 5D: the room (its reverb, morphing between rooms) and each sound's Cloud.
+let roomVerb = null; // {input, a, b, ga, gb, on: 'a' | 'b', r}
+function makeRoomVerb() {
+  const input = ctx.createGain();
+  const mk = () => { const c = ctx.createConvolver(); c.normalize = true; const g = ctx.createGain(); g.gain.value = 0; input.connect(c).connect(g).connect(synth.master); return [c, g]; };
+  const [a, ga] = mk();
+  const [b, gb] = mk();
+  roomVerb = { input, a, b, ga, gb, on: null, r: null };
+}
+/** The room now: yours, or Arr's take on it for this section. */
+const roomNow = () => Math.max(0, Math.min(1, settings.room / 100 + (settings.roomArr && arrOn && arrSection ? ARR_ROOM[arrSection] || 0 : 0)));
+let roomTimer = 0;
+/** Build the room's reverb for where the Room is, crossfading from the last (a moment's glide). */
+function applyRoom(time = ctx?.currentTime) {
+  if (!ctx || !roomVerb) return;
+  const r = roomNow();
+  if (roomVerb.r !== null && Math.abs(roomVerb.r - r) < 0.01) return;
+  clearTimeout(roomTimer);
+  roomTimer = setTimeout(() => {
+    const room = roomAt(r);
+    const [L, R] = roomImpulse(ctx.sampleRate, room);
+    const buf = ctx.createBuffer(2, L.length, ctx.sampleRate);
+    buf.copyToChannel(L, 0);
+    buf.copyToChannel(R, 1);
+    const next = roomVerb.on === 'a' ? 'b' : 'a';
+    roomVerb[next].buffer = buf;
+    const t = Math.max(time ?? 0, ctx.currentTime);
+    roomVerb[next === 'a' ? 'ga' : 'gb'].gain.setTargetAtTime(1, t, 0.15);
+    roomVerb[next === 'a' ? 'gb' : 'ga'].gain.setTargetAtTime(0, t, 0.15);
+    roomVerb.on = next;
+    roomVerb.r = r;
+    applyPans(); // the sends and the air follow the room
+  }, roomVerb.r === null ? 0 : 60);
+}
+const cloudOf = (k) => Math.max(0, Math.min(1, (settings.mixCloud?.[k] || 0) / 100));
+/** The room's share of strip k and the air before it, for where it is now. */
+function spaceTone(k, pos, time, tau = 0.08) {
+  const r = rooms[k];
+  if (!r || !ctx) return;
+  const t = Math.max(time, ctx.currentTime);
+  const room = roomAt(roomNow());
+  const on = !!settings.space3d;
+  r.wet.gain.setTargetAtTime(on ? roomSend(room, pos.d, cloudOf(k)) : 0, t, tau);
+  r.air.frequency.setTargetAtTime(on ? airCutoff(room, pos.d) : 20000, t, tau);
 }
 /** A strip's place in the room (in front of you until it's been put somewhere). */
 const DEFAULT_POS = { az: 0, el: 0, d: 1.5 };
@@ -9621,7 +9699,10 @@ function placeStrip(k, time, tau = 0.04) {
   if (!ctx || !settings.space3d) return;
   if (k === 'image') { if (settings.imgMotion === 'still') placeImage(time, null, tau); return; } // (moving: each column places it)
   const r = rooms[k];
-  if (r) setXYZ(r.panner, toXYZ(livePos(k, time)), Math.max(time, ctx.currentTime), tau);
+  if (!r) return;
+  const where = livePos(k, time);
+  setXYZ(r.panner, toXYZ(where), Math.max(time, ctx.currentTime), tau);
+  spaceTone(k, where, time, tau);
 }
 /** A note on strip k (0..1 how hard): Pitch and Touch follow it. */
 function spaceNote(k, note, touch, time) {
@@ -9714,13 +9795,21 @@ $('mixer-center').addEventListener('click', () => {
 onRecall(() => {
   if (!settings.mixPan || typeof settings.mixPan !== 'object') settings.mixPan = {};
   if (!settings.mixPos || typeof settings.mixPos !== 'object') settings.mixPos = {};
-  for (const k of ['mixPaths', 'mixFollow']) if (!settings[k] || typeof settings[k] !== 'object') settings[k] = {};
+  for (const k of ['mixPaths', 'mixFollow', 'mixCloud']) if (!settings[k] || typeof settings[k] !== 'object') settings[k] = {};
   $('path-bars').value = String(settings.pathBars);
+  renderRoom();
+  applyRoom();
   applyPans();
   render3d();
 });
 if (!settings.mixPos || typeof settings.mixPos !== 'object') settings.mixPos = {};
-for (const k of ['mixPaths', 'mixFollow']) if (!settings[k] || typeof settings[k] !== 'object') settings[k] = {};
+for (const k of ['mixPaths', 'mixFollow', 'mixCloud']) if (!settings[k] || typeof settings[k] !== 'object') settings[k] = {};
+// The Room (5D), and Arr shaping it.
+const renderRoom = () => { $('room').value = String(settings.room); $('room-val').textContent = roomName(settings.room / 100); $('room-arr').checked = !!settings.roomArr; };
+$('room').addEventListener('input', () => { settings.room = Number($('room').value); renderRoom(); applyRoom(); save(); drawField(); });
+$('room').addEventListener('dblclick', () => { settings.room = 50; renderRoom(); applyRoom(); save(); });
+$('room-arr').addEventListener('change', () => { settings.roomArr = $('room-arr').checked; applyRoom(); save(); });
+renderRoom();
 for (const n of [1, 2, 4, 8]) $('path-bars').add(new Option(`Loop ${n} bar${n > 1 ? 's' : ''}`, String(n)));
 $('path-bars').value = String(settings.pathBars);
 $('path-bars').addEventListener('change', () => { settings.pathBars = Number($('path-bars').value); save(); });
@@ -9740,6 +9829,7 @@ $('mixer-3d').addEventListener('click', () => {
   settings.space3d = !settings.space3d;
   ensureAudio();
   applyPans();
+  applyRoom();
   save();
   render3d();
   renderMixer();
@@ -9773,6 +9863,13 @@ function drawField() {
   for (const d of [1, 2, 3]) { g.beginPath(); g.arc(w / 2, w / 2, (d / FIELD_MAX) * (w / 2 - 16), 0, Math.PI * 2); g.stroke(); }
   g.beginPath(); g.moveTo(w / 2, 8); g.lineTo(w / 2, w - 8); g.moveTo(8, w / 2); g.lineTo(w - 8, w / 2); g.stroke();
   g.globalAlpha = 1;
+  // The room you're in.
+  g.globalAlpha = 0.5;
+  g.fillStyle = ink;
+  g.font = 'italic 11px sans-serif';
+  g.textAlign = 'center';
+  g.fillText(roomName(roomNow()), w / 2, w - 30);
+  g.globalAlpha = 1;
   // You: a head, nose up.
   g.fillStyle = ink;
   g.beginPath(); g.arc(w / 2, w / 2, 7, 0, Math.PI * 2); g.fill();
@@ -9798,6 +9895,13 @@ function drawField() {
   for (const k of PAN_KEYS) {
     const { x, y, el } = fieldXY(k, w);
     const heard = k === 'image' ? settings.imgOn : k === 'bass' ? settings.monoOn : k === 'perc' ? settings.drumOn : k === 'break' ? settings.breakOn : true;
+    // A cloud: a haze round the dot, as wide as it's diffuse.
+    const c = cloudOf(k);
+    if (c > 0) {
+      g.globalAlpha = (heard ? 0.22 : 0.08) * (0.5 + c / 2);
+      g.fillStyle = ink;
+      g.beginPath(); g.arc(x, y, 8 + c * 34, 0, Math.PI * 2); g.fill();
+    }
     g.globalAlpha = heard ? 1 : 0.35;
     g.fillStyle = fieldDrag?.k === k ? mod : ink;
     g.beginPath(); g.arc(x, y, 6 + Math.max(0, (el + 40) / 120) * 6, 0, Math.PI * 2); g.fill();
@@ -9880,7 +9984,7 @@ function buildMixer() {
     strip.innerHTML = `
       <div class="strip-name">${s.name}</div>
       <div class="strip-db"></div>
-      ${PAN_KEYS.includes(s.key) ? `<input class="strip-pan" type="range" min="-100" max="100" step="1" aria-label="${s.name} pan" title="Pan: where it sits, left to right (double-click: the middle)" /><div class="strip-pan-val"></div><select class="strip-follow" aria-label="${s.name}: what the music moves in 3D" title="Follow (3D): the music moves it. Pitch → height: higher notes higher. Touch → near: harder (velocity, aftertouch) nearer. Chords move it: each chord change swings it somewhere else round you. All three together."></select>` : '<div class="strip-pan-gap"></div>'}
+      ${PAN_KEYS.includes(s.key) ? `<input class="strip-pan" type="range" min="-100" max="100" step="1" aria-label="${s.name} pan" title="Pan: where it sits, left to right (double-click: the middle)" /><div class="strip-pan-val"></div><select class="strip-follow" aria-label="${s.name}: what the music moves in 3D" title="Follow (3D): the music moves it. Pitch → height: higher notes higher. Touch → near: harder (velocity, aftertouch) nearer. Chords move it: each chord change swings it somewhere else round you. All three together."></select><input class="strip-cloud" type="range" min="0" max="100" step="1" aria-label="${s.name} cloud" title="Cloud (3D): from a point you can place (0) to a diffuse cloud all round you (100), with more of the room on it. Double-click: a point." /><div class="strip-cloud-val"></div>` : '<div class="strip-pan-gap"></div>'}
       <div class="strip-body">
         <div class="meter"><div class="meter-fill"><div class="meter-grad"></div></div><div class="meter-peak"></div></div>
         <input class="fader" type="range" min="0" max="100" step="1" aria-label="${s.name} fader" />
@@ -9890,6 +9994,12 @@ function buildMixer() {
         <button class="mute" aria-pressed="false" aria-label="Mute ${s.name}">M</button>
         ${s.solo ? `<button class="solo" aria-pressed="false" aria-label="Solo ${s.name}">S</button>` : ''}
       </div>`;
+    const cloud = strip.querySelector('.strip-cloud');
+    if (cloud) {
+      cloud.value = String(settings.mixCloud?.[s.key] || 0);
+      cloud.addEventListener('input', () => { settings.mixCloud[s.key] = Number(cloud.value); applyPans(); save(); renderMixer(); drawField(); });
+      cloud.addEventListener('dblclick', () => { cloud.value = '0'; cloud.dispatchEvent(new Event('input')); });
+    }
     const follow = strip.querySelector('.strip-follow');
     if (follow) {
       for (const [v, label] of Object.entries(FOLLOWS)) follow.add(new Option(label, v));
@@ -9945,6 +10055,15 @@ function renderMixer() {
     if (pan) renderPanValue(s.key, strip);
     const follow = strip.querySelector('.strip-follow');
     if (follow) { follow.hidden = !settings.space3d; if (document.activeElement !== follow) follow.value = settings.mixFollow?.[s.key] || 'off'; }
+    const cloud = strip.querySelector('.strip-cloud');
+    if (cloud) {
+      cloud.hidden = !settings.space3d;
+      if (document.activeElement !== cloud) cloud.value = String(settings.mixCloud?.[s.key] || 0);
+      const cv = strip.querySelector('.strip-cloud-val');
+      cv.hidden = !settings.space3d;
+      const c = settings.mixCloud?.[s.key] || 0;
+      cv.textContent = c ? `cloud ${c}%` : 'point';
+    }
     const muted = stripMuted(s);
     strip.querySelector('.mute').setAttribute('aria-pressed', String(muted));
     strip.classList.toggle('muted', muted);
