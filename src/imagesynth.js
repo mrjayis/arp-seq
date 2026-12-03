@@ -156,6 +156,27 @@ export function drawPattern(g, w, h, kind, seed = 7) {
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 /** The oscillator bank: one oscillator a row, each with a left and a right gain. */
+/** A 3D panner: HRTF (headphones), a gentle fall-off with distance. */
+export function make3d(ctx) {
+  const p = ctx.createPanner();
+  p.panningModel = 'HRTF';
+  p.distanceModel = 'inverse';
+  p.refDistance = 1;
+  p.rolloffFactor = 0.7;
+  p.maxDistance = 20;
+  setXYZ(p, { x: 0, y: 0, z: -1 }, ctx.currentTime, 0);
+  return p;
+}
+/** Move a panner to {x, y, z}, gliding (tau s) from `time` (or at once, tau 0). */
+export function setXYZ(p, { x, y, z }, time, tau = 0.05) {
+  if (p.positionX) {
+    for (const [param, v] of [[p.positionX, x], [p.positionY, y], [p.positionZ, z]]) {
+      if (tau > 0) param.setTargetAtTime(v, time, tau);
+      else param.setValueAtTime(v, time);
+    }
+  } else p.setPosition(x, y, z);
+}
+
 export class ImageSynth {
   /** `out`: after its Level; `pre` (optional): the same before its Level (for pre-fader sends). */
   constructor(ctx, out, pre = null) {
@@ -192,12 +213,59 @@ export class ImageSynth {
       const r = ctx.createGain();
       l.gain.value = 0;
       r.gain.value = 0;
-      osc.connect(l).connect(this.merger, 0, 0);
-      osc.connect(r).connect(this.merger, 0, 1);
+      osc.connect(l);
+      osc.connect(r);
       osc.start(t);
       return { osc, l, r, gl: 0, gr: 0 };
     });
+    this.voices.forEach((v, i) => this.route(v, i));
     this.last = null;
+  }
+
+  /** A row's two sides: to the stereo merger, or (in 3D) both into its band's place in the room. */
+  route(v, i) {
+    if (this.bands) {
+      const b = this.bands[Math.min(this.bands.length - 1, Math.floor((i * this.bands.length) / Math.max(1, this.voices.length)))];
+      v.l.connect(b.input);
+      v.r.connect(b.input);
+    } else {
+      v.l.connect(this.merger, 0, 0);
+      v.r.connect(this.merger, 0, 1);
+    }
+  }
+
+  /**
+   * 3D: `n` bands of rows (low to high), each with its own place in the room (an HRTF panner), or
+   * back to the stereo picture (n = 0). Their places are set with placeBands.
+   */
+  setSpace(n) {
+    const ctx = this.ctx;
+    if (!!this.bands === n > 0 && (!n || this.bands.length === n)) return;
+    for (const v of this.voices) { try { v.l.disconnect(); v.r.disconnect(); } catch { /* not connected */ } }
+    if (this.bands) {
+      for (const b of this.bands) { try { b.panner.disconnect(); } catch { /* gone */ } }
+      this.bands = null;
+      this.merger.connect(this.out);
+      if (this.pre) this.merger.connect(this.pre);
+    }
+    if (n > 0) {
+      try { this.merger.disconnect(); } catch { /* not connected */ }
+      this.bands = Array.from({ length: n }, () => {
+        const input = ctx.createGain();
+        input.gain.value = 0.7; // both sides summed
+        const panner = make3d(ctx);
+        input.connect(panner).connect(this.out);
+        if (this.pre) panner.connect(this.pre);
+        return { input, panner };
+      });
+    }
+    this.voices.forEach((v, i) => this.route(v, i));
+  }
+
+  /** Each band's place, as {x, y, z} (space3d.js toXYZ), gliding there from `time`. */
+  placeBands(xyz, time = this.ctx.currentTime, tau = 0.05) {
+    if (!this.bands) return;
+    this.bands.forEach((b, i) => setXYZ(b.panner, xyz[i] || xyz[xyz.length - 1], time, tau));
   }
 
   /** At `time`, the loudness of every row from column `c` of the matrix, gliding over `tau` seconds. */
