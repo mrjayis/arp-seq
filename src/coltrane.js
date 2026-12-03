@@ -21,8 +21,8 @@
 //    dense, higher and more chromatic, with brief side-slips a half step "outside" that
 //    resolve straight back in.
 
-import { chordScale } from './bass.js?v=358';
-import { CHORDS } from './core.js?v=358';
+import { chordScale } from './bass.js?v=359';
+import { CHORDS } from './core.js?v=359';
 
 const PENT = [0, 2, 4, 7, 9]; // major pentatonic: 1 2 3 5 6
 
@@ -98,6 +98,27 @@ function targetTones(chord) {
   return tones.map((i, k) => [pc12(chord.root + i), k === 1 || k === 3 ? 2 : 1]);
 }
 
+/**
+ * The tones a line can come to rest on over a chord (pitch classes, weighted): the root, the 3rd
+ * (most), the 5th and, where the chord's scale has it, the 6th. Never the 7th, 9th or an
+ * alteration: those pull on to somewhere else. The 5th is the chord's own (♭5 on a half-diminished
+ * or diminished chord, ♯5 on an augmented one), left out when its scale has none (an altered
+ * dominant); a sus chord's 4th stands in for its 3rd.
+ */
+export function restTones(chord) {
+  const iv = (CHORDS[chord.type]?.intervals || [0, 4, 7]).map(pc12);
+  const { scale } = chordScale(chord.type);
+  const out = [[0, 1.4]];
+  const third = iv.includes(4) ? 4 : iv.includes(3) ? 3 : iv.includes(5) ? 5 : scale.includes(4) ? 4 : null;
+  if (third !== null) out.push([third, 2]);
+  const fifth = ['hdim7', 'dim', 'dim7', 'min11b5'].includes(chord.type) ? 6
+    : ['aug', 'aug7', 'maj7s5'].includes(chord.type) ? 8
+      : scale.includes(7) ? 7 : null;
+  if (fifth !== null) out.push([fifth, 1.1]);
+  if (scale.includes(9) && fifth !== 6 && !iv.includes(8)) out.push([9, 0.6]);
+  return out.map(([i, w]) => [pc12(chord.root + i), w]);
+}
+
 export const FIGURES = ['pent', 'motif', 'bebop', 'chrom', 'outside', 'enclosure', 'end'];
 
 /**
@@ -160,9 +181,9 @@ export class ColtraneSolo {
   }
 
   /** A chord tone `min`..`max` semitones from the last note (in `dir`, or either way when 0). */
-  toneNear(chord, dir, min = 1, max = 5) {
+  toneNear(chord, dir, min = 1, max = 5, rest = false) {
     const from = this.last ?? Math.round((this.lo + this.hi) / 2);
-    const tones = targetTones(chord);
+    const tones = rest ? restTones(chord) : targetTones(chord);
     const cands = [];
     for (let d = -max; d <= max; d++) {
       if (Math.abs(d) < min || (dir && Math.sign(d) !== dir)) continue;
@@ -171,6 +192,7 @@ export class ColtraneSolo {
       if (hit && n >= this.lo && n <= this.hi) cands.push([n, hit[1] + (Math.abs(d) <= 3 ? 1 : 0)]);
     }
     if (cands.length) return weighted(cands, this.rng)[0];
+    if (rest) return dir || max < 7 ? this.toneNear(chord, 0, 1, 7, true) : from;
     return dir ? this.toneNear(chord, 0, 1, 7) : from;
   }
 
@@ -315,7 +337,7 @@ export class ColtraneSolo {
     if (!changed && nextKey && nextKey !== key && !this.leadIn && this.inPhrase && this.last !== null
       && stepsLeft >= 1 && stepsLeft <= 2 && rng() < bebop * 0.45) {
       this.leadIn = true;
-      const target = this.toneNear(next, 0, 1, 4);
+      const target = this.toneNear(next, 0, 1, 4, true); // an enclosure lands on a tone that rests
       const { scale } = chordScale(next.type);
       let above = target + 1;
       while (!scale.includes(pc12(above - next.root)) && above < target + 3) above++;
@@ -345,8 +367,12 @@ export class ColtraneSolo {
           if (this.inPhrase && breath > 0) {
             // On a chord change or a strong beat the line usually comes down on it: one
             // last note, a chord tone close by, and the breath after that.
-            if ((changed || downbeat) && this.last !== null && rng() < 0.8) {
-              return this.endPhrase(this.toneNear(chord, 0, 1, 4), { space, intensity, stepsPerBeat });
+            // Otherwise it stops where it is, if that's already a tone that rests; if not,
+            // it still comes down on one first. Either way a line ends on the root, 3rd,
+            // 5th or 6th.
+            const resting = this.last !== null && restTones(chord).some(([pc]) => pc === pc12(this.last));
+            if (this.last !== null && ((changed || downbeat) ? rng() < 0.8 || !resting : !resting)) {
+              return this.endPhrase(this.toneNear(chord, 0, 1, 4, true), { space, intensity, stepsPerBeat });
             }
             this.inPhrase = false;
             this.queue = [];
