@@ -9,7 +9,7 @@
 //    iv–♭VII7, V/V–V, ♭III–♭II; or one chord: V7, ♭II7, ♭VII7, vii°7, iv.
 // Pure (seeded by an rng), unit-tested.
 
-import { CHORDS } from './core.js?v=356';
+import { CHORDS } from './core.js?v=357';
 
 export const PROG_FILL_STYLES = { off: 'Off', tonnetz: 'Tonnetz', turnaround: 'Turnaround', negative: 'Negative harmony', mix: 'Mix' };
 export const PROG_FILL_EVERY = [1, 2, 4, 8];
@@ -29,6 +29,7 @@ export function triadOf(chord) {
   const iv = (CHORDS[chord.type]?.intervals || [0, 4, 7]).map((i) => i % 12); // as pitch classes (4ths, 5ths, 11ths…)
   const has = (n) => iv.includes(n);
   if (chord.type === 'hdim7') return { root: pc(chord.root + 3), minor: true };
+  if (CHORDS[chord.type]?.upper != null) return { root: pc(chord.root), minor: false }; // a polychord: its dominant (A♭/C7: C)
   if (has(3) && has(6) && !has(7)) return { root: pc(chord.root + 8), minor: false }; // dim, dim7
   return { root: pc(chord.root), minor: has(3) && !has(4) };
 }
@@ -72,7 +73,7 @@ export function flavour(type, minor) {
   const families = [
     [['dom7', 'dom7sus4', 'dom7b5', 'dom7s11', 'aug7'], 'dom7', 'min7'],
     [['dom9', 'dom13', 'dom7s9', 'dom7b9', 'alt'], 'dom9', 'min9'],
-    [['dom13b9s11', 'dom7b9s11', 'dom13b9', 'dom13s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'dom7b9sus4'], 'dom13s11', 'min13'],
+    [['dom13b9s11', 'dom7b9s11', 'dom13b9', 'dom13s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'dom7b9sus4', 'polyVI', 'polybVI', 'polybV'], 'dom13s11', 'min13'],
     [['maj13s11'], 'maj13s11', 'min13'],
     [['min13', 'min11b5'], 'maj13s11', 'min13'],
     [['maj7', 'maj7s11', 'maj7s5', 'min7', 'hdim7', 'dim7', 'minmaj7'], 'maj7', 'min7'],
@@ -211,14 +212,16 @@ export const TONNETZ_COLOURS = {
   fourths: { label: 'Stacked 4ths', types: ['q4maj', 'q4min'] },
   fifths: { label: 'Stacked 5ths', types: ['q5maj', 'q5min'] },
   // Jazz tensions: a major chord as an extended or altered dominant (or maj13♯11), a minor one as m11 / m13.
-  tensions: { label: 'Jazz tensions (13♭9♯11, 13♯11, 7♭9♭13…)', types: null, major: ['dom13b9s11', 'dom13s11', 'dom13b9', 'dom7b9s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'maj13s11'], minor: ['min11', 'min13'] },
+  tensions: { label: 'Jazz tensions (13♭9♯11, 13♯11, 7♭9♭13…)', types: null, major: ['dom13b9s11', 'dom13s11', 'dom13b9', 'dom7b9s11', 'dom9s11', 'dom7b9b13', 'dom7s9b13', 'dom13sus4', 'maj13s11', 'polyVI', 'polybVI', 'polybV'], minor: ['min11', 'min13'] },
+  // Polychords: each major chord a triad over its 7th (A/C7, A♭/C7, G♭/C7 over C), each minor one m11 / m13.
+  polychords: { label: 'Polychords (A/C7, A♭/C7, G♭/C7)', types: null, major: ['polyVI', 'polybVI', 'polybV'], minor: ['min11', 'min13'] },
   mixed: { label: 'Mixed (any of these)', types: null },
 };
 /** A triad's chord type in a colour (`rng` picks one for Mixed). */
 export function colourType(minor, colour = 'triads', rng = Math.random) {
   let c = TONNETZ_COLOURS[colour] || TONNETZ_COLOURS.triads;
   if (!c.types && !c.major) {
-    const rich = ['sevenths', 'ninths', 'elevenths', 'fourths', 'fifths', 'tensions'];
+    const rich = ['sevenths', 'ninths', 'elevenths', 'fourths', 'fifths', 'tensions', 'polychords'];
     c = TONNETZ_COLOURS[rich[Math.floor(rng() * rich.length)]];
   }
   if (c.major) { const list = minor ? c.minor : c.major; return list[Math.floor(rng() * list.length)]; }
