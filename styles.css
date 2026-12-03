@@ -1242,6 +1242,10 @@ main > .panel.arr-muted > h2, main > .panel.arr-muted > .seq-head > h2 { opacity
 .strip.master { background: color-mix(in srgb, var(--plate-2) 80%, var(--ink)); }
 .strip-name { font-weight: 700; font-size: 13px; }
 .strip-db { font-size: 10px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Pan: a small left-right slider over the fader, with where it sits (L40 · C · R25). */
+.strip-pan { width: 58px; height: 16px; margin: 0; }
+.strip-pan-val { font-size: 10px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-top: -6px; }
+.strip-pan-gap { height: 22px; }
 .strip-body { display: flex; align-items: stretch; gap: 6px; height: 200px; }
 .strip.muted .strip-body, .strip.silenced .strip-body { opacity: 0.4; }
 /* The meter: green to amber to red, −60 to 0 dB. */
