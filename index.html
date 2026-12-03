@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=366" />
-  <link rel="stylesheet" href="mac.css?v=366" />
+  <link rel="stylesheet" href="styles.css?v=367" />
+  <link rel="stylesheet" href="mac.css?v=367" />
 </head>
 <body>
   <main class="device">
@@ -111,18 +111,28 @@
     </section>
     <section class="panel worlds-panel" id="worlds-panel" aria-label="Worlds">
       <h2>Worlds</h2>
-        <p class="worlds-about" title="Parallel versions: up to three versions of the whole piece, and a Possibility between them. What differs between them blends: numbers glide (levels, filters, envelopes, places in the room); what can't glide (an engine, a pattern, a progression) is chosen bar by bar, module by module, with the odds of how near each world is, so between two you hear both possibilities interleaved.">Parallel versions of the whole piece, and a Possibility between them.</p>
-        <div class="row">
-          <div class="seg worlds-go" id="worlds-go" role="group" aria-label="Go to a world"></div>
-          <div class="worlds-cap" id="worlds-cap" role="group" aria-label="Capture a world"></div>
-          <button id="worlds-on" aria-pressed="false" title="Possibility on: the Possibility slider (and Drift) shape everything that differs between the worlds. Off: things stay as they are now.">Possibility</button>
-          <label class="field inline" title="Drift: the Possibility wanders by itself, a little each bar, turning back at the ends"><input type="checkbox" id="worlds-drift" /> Drift</label>
-          <button id="worlds-clear" title="Forget every world (click twice)">Clear</button>
-          <span class="status" id="worlds-status" aria-live="polite"></span>
+        <p class="worlds-about" title="Parallel versions: up to eight versions of the whole piece, and a Possibility between them. What differs between them blends: numbers glide (levels, filters, envelopes, places in the room); what can't glide (an engine, a pattern, a progression) is chosen bar by bar, module by module, with the odds of how near each world is, so between two you hear both possibilities interleaved.">Parallel versions of the whole piece, on a plane of possibilities: you move among them.</p>
+        <div class="worlds-body">
+          <canvas id="worlds-plane" class="worlds-plane" width="320" height="320" aria-label="The plane of worlds: drag the ring to move through them, drag a world to move it"></canvas>
+          <div class="worlds-side">
+            <div class="worlds-list" id="worlds-list" aria-label="The worlds"></div>
+            <div class="row">
+              <button id="worlds-capture" title="Capture a new world here, where you are on the plane: everything as it is now (every sound, pattern, the progression, the mix, places in the room)">+ Capture here</button>
+              <button id="worlds-seed" title="Seed a world: a new world grown from other starting conditions. Every synth's sound varied within each control's own range (its current engine's controls), and every sound's place in the room moved a little; set down near you on the plane.">✦ Seed</button>
+            </div>
+            <div class="row">
+              <button id="worlds-on" aria-pressed="false" title="Possibility on: where you are on the plane shapes everything that differs between the worlds. Off: things stay as they are now.">Possibility</button>
+              <label class="field inline" title="Drift: you wander the plane by yourself, slowly, a little each bar, glancing off the edges"><input type="checkbox" id="worlds-drift" /> Drift</label>
+              <button id="worlds-clear" title="Forget every world (click twice)">Clear</button>
+            </div>
+            <label class="field slider" title="Where you are, left to right (for MIDI Learn: map a knob to it)">X <output id="worlds-x-val"></output><input id="worlds-x" type="range" min="0" max="100" step="1" /></label>
+            <label class="field slider" title="Where you are, top to bottom (for MIDI Learn: map a knob to it)">Y <output id="worlds-y-val"></output><input id="worlds-y" type="range" min="0" max="100" step="1" /></label>
+            <div class="worlds-val" id="worlds-val" aria-live="polite"></div>
+            <span class="status" id="worlds-status" aria-live="polite"></span>
+          </div>
         </div>
-        <label class="field slider worlds-slider" title="Where you are between the worlds: at A, A's version of everything; halfway to B, numbers halfway and each module A's or B's, a coin toss a bar">Possibility <output id="worlds-val"></output><input id="worlds-pos" type="range" min="0" max="100" step="1" /></label>
-        <p class="hint">Capture <b>A</b> with everything as it is now, change things (sounds, patterns, the progression, the mix, places in the room), capture <b>B</b> (and <b>C</b>), then move the Possibility between them. Only what differs between the worlds moves; anything you change that's the same in all of them stays yours. Press a world's letter to go straight to it.</p>
-        <div class="worlds-map" id="worlds-map" aria-label="Which world each module plays this bar" title="This bar: which world's version each module is playing (between two worlds, a coin toss each bar)"></div>
+        <p class="hint">A plane of possible worlds. <b>Capture here</b> keeps everything as it is now as a world where you are; change things, move, capture again; or <b>Seed</b> one grown from other starting conditions. Then move the ring: every world is heard by how near you are to it. Numbers glide between them; what can't glide (an engine, a pattern, a progression) is each module's draw on every bar, with the nearer worlds likelier. Drag a world to move it; double-click one (or its letter) to go to it.</p>
+        <div class="worlds-map" id="worlds-map" aria-label="Which world each module plays this bar" title="This bar: which world's version each module is playing (a draw each bar, the nearer worlds likelier)"></div>
     </section>
 
     <section class="panel keys-panel" aria-label="Keyboard">
@@ -1119,6 +1129,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=366"></script>
+  <script type="module" src="src/app.js?v=367"></script>
 </body>
 </html>

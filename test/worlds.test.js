@@ -39,3 +39,30 @@ test('Worlds: picks follow the odds; drift wanders and turns back at the ends', 
   let s = { pos: 0.05, dir: -1 };
   for (let i = 0; i < 200; i++) { s = driftStep(s.pos, 2, s.dir, rng); assert.ok(s.pos >= 0 && s.pos <= 2); }
 });
+
+test('6D plane: weights by nearness, blending many worlds, a module picked by the odds', async () => {
+  const { planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } = await import('../src/worlds.js');
+  const places = { A: { x: 0.1, y: 0.5 }, B: { x: 0.9, y: 0.5 }, C: { x: 0.5, y: 0.1 } };
+  const onA = planeWeights(places, { x: 0.1, y: 0.5 });
+  assert.ok(onA.A > 0.99);
+  const mid = planeWeights(places, { x: 0.5, y: 0.5 });
+  assert.ok(Math.abs(mid.A - mid.B) < 1e-9 && Math.abs(mid.A + mid.B + mid.C - 1) < 1e-9);
+  const worlds = { A: { cut: 100, eng: 'west', same: 1 }, B: { cut: 300, eng: 'ob', same: 1 }, C: { cut: 200, eng: 'ms20', same: 1 } };
+  const r = blendPlane(worlds, { A: 0.5, B: 0.25, C: 0.25 }, () => 'syn1', { syn1: 'C' });
+  assert.equal(r.cut, 175);
+  assert.equal(r.eng, 'ms20');
+  assert.ok(!('same' in r));
+  assert.equal(blendPlane(worlds, { A: 0.6, B: 0.2, C: 0.2 }, () => null).eng, 'west', 'no module: the strongest world');
+  const rng = seeded(3);
+  const n = { A: 0, B: 0 };
+  for (let i = 0; i < 3000; i++) n[rollPlanePicks(['m'], { A: 0.75, B: 0.25 }, rng).m]++;
+  assert.ok(n.A > 2100 && n.A < 2400, JSON.stringify(n));
+  let d = { at: { x: 0.5, y: 0.5 }, vel: { x: 0, y: 0 } };
+  for (let i = 0; i < 500; i++) { d = driftPlane(d.at, d.vel, rng); assert.ok(d.at.x >= 0.03 && d.at.x <= 0.97 && d.at.y >= 0.03 && d.at.y <= 0.97); }
+  for (let i = 0; i < 100; i++) {
+    const v = seedValue(50, { kind: 'range', min: 0, max: 100 }, 0.3, rng);
+    assert.ok(v >= 20 && v <= 80 && Number.isInteger(v));
+    const f = seedValue(1000, { kind: 'log', min: 20, max: 20000 }, 0.3, rng);
+    assert.ok(f >= 20 && f <= 20000);
+  }
+});

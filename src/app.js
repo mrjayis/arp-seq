@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=366';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=366';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=366';
-import { Midi } from './midi.js?v=366';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=366';
+} from './core.js?v=367';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=367';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=367';
+import { Midi } from './midi.js?v=367';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=367';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=366';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=366';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=366';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=366';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=366';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=366';
-import { spreadPans } from './spread.js?v=366';
-import { blendWorlds, between, rollPicks, driftStep } from './worlds.js?v=366';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=366';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=366';
+} from './percussion.js?v=367';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=367';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=367';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=367';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=367';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=367';
+import { spreadPans } from './spread.js?v=367';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=367';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=367';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=367';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=366';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=366';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=366';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=366';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=366';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=366';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=366';
-import { Invention, parseSubject } from './invention.js?v=366';
-import { ColtraneSolo } from './coltrane.js?v=366';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=366';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=366';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=366';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=367';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=367';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=367';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=367';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=367';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=367';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=367';
+import { Invention, parseSubject } from './invention.js?v=367';
+import { ColtraneSolo } from './coltrane.js?v=367';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=367';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=367';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=367';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=366';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=366';
+} from './breaks.js?v=367';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=367';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=366';
+} from './mono.js?v=367';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -564,12 +564,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=366', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=367', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=366', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=367', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -9041,23 +9041,39 @@ const formatWhen = (iso) => {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 };
 
-// ---- Worlds: parallel versions of the whole piece (worlds.js), and a Possibility between them.
+// ---- Worlds: parallel versions of the whole piece (worlds.js), on a plane of possibilities
+// (the 6th dimension): up to eight worlds, each at its place, and you somewhere among them.
 const WORLDS_KEY = 'arp-seq-worlds-v1';
-const WORLD_LETTERS = ['A', 'B', 'C'];
-const WORLD_OWN = ['worldOn', 'worldPos', 'worldDrift']; // the Possibility itself: never part of a world
+const WORLD_OWN = ['worldOn', 'worldPos', 'worldDrift', 'worldXY', 'worldPlaces']; // the Possibility itself: never part of a world
 let worlds = readJson(WORLDS_KEY, {});
 if (!worlds || typeof worlds !== 'object') worlds = {};
 settings.worldOn ??= false;
-settings.worldPos ??= 0;
 settings.worldDrift ??= false;
-let worldPicks = {}; // module -> 0 | 1: whose version it plays this bar
-let worldDir = 0; // Drift's way
+// Worlds from the line (A, B, C, and a Possibility along it) find their places on the plane.
+if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') {
+  settings.worldPlaces = {};
+  for (const w of PLANE_LETTERS) if (worlds[w]) settings.worldPlaces[w] = { x: PLANE_HOME[w][0], y: PLANE_HOME[w][1] };
+}
+if (!settings.worldXY || typeof settings.worldXY !== 'object') {
+  const list = PLANE_LETTERS.filter((w) => worlds[w]);
+  const p = Math.max(0, Math.min(list.length - 1, settings.worldPos || 0));
+  const a = settings.worldPlaces[list[Math.floor(p)]];
+  const b = settings.worldPlaces[list[Math.min(list.length - 1, Math.floor(p) + 1)]];
+  const u = p - Math.floor(p);
+  settings.worldXY = a && b ? { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u } : { x: 0.5, y: 0.5 };
+}
+let worldPicks = {}; // module -> world letter: whose version it plays this bar
+let worldVel = { x: 0, y: 0 }; // Drift's momentum
 let worldDirty = false; // changed since the windows last re-read (they do on the bar, or when you let go)
 /** The module (Section) a setting belongs to: chosen bar by bar between worlds. */
 const WORLD_GROUP = new Map(Object.entries(SECTION_KEYS).flatMap(([m, keys]) => keys.map((k) => [k, m])));
 const worldGroupOf = (k) => WORLD_GROUP.get(k) || (/^drum/.test(k) ? 'drum' : /^break/.test(k) ? 'break' : null);
 const WORLD_GROUPS = [...Object.keys(SECTION_KEYS), 'drum', 'break'];
-const worldCount = () => WORLD_LETTERS.filter((w) => worlds[w]).length;
+const worldLetters = () => PLANE_LETTERS.filter((w) => worlds[w]);
+const worldPlace = (w) => settings.worldPlaces[w] || (settings.worldPlaces[w] = { x: PLANE_HOME[w][0], y: PLANE_HOME[w][1] });
+/** Each world's pull where you are. */
+const worldWeights = () => planeWeights(Object.fromEntries(worldLetters().map((w) => [w, worldPlace(w)])), settings.worldXY);
+const worldTop = (ws) => Object.keys(ws).reduce((a, b) => (ws[b] > ws[a] ? b : a), Object.keys(ws)[0]);
 function storeWorlds() {
   try { localStorage.setItem(WORLDS_KEY, JSON.stringify(worlds)); } catch { worldsStatus('Couldn\'t save the worlds: this browser\'s storage is full or blocked.'); }
 }
@@ -9072,17 +9088,17 @@ function worldSnapshot() {
   for (const k of WORLD_OWN) delete s[k];
   return s;
 }
-/** Make the Possibility's settings: numbers at once; the windows re-read (`full`) on the bar or when stopped. */
+/** Make the plane's settings where you are: numbers at once; the windows re-read (`full`) on the bar or when stopped. */
 function worldApply(full) {
-  if (!settings.worldOn || !between(worlds, settings.worldPos)) return;
-  const b = blendWorlds(worlds, settings.worldPos, worldGroupOf, worldPicks);
-  const changed = [];
+  if (!settings.worldOn || worldLetters().length < 2) { renderWorlds(); return; }
+  const b = blendPlane(worlds, worldWeights(), worldGroupOf, worldPicks);
+  let changed = false;
   for (const [k, v] of Object.entries(b)) {
     if (JSON.stringify(settings[k]) === JSON.stringify(v)) continue;
     settings[k] = structuredClone(v);
-    changed.push(k);
+    changed = true;
   }
-  if (changed.length) worldDirty = true;
+  if (changed) worldDirty = true;
   if (ctx) { applyFaders(); SYNTHS.forEach(liveUpdate); applyPans(); } // what sounds now follows at once
   if (full && worldDirty) {
     worldDirty = false;
@@ -9093,44 +9109,151 @@ function worldApply(full) {
   }
   renderWorlds();
 }
-/** On the bar line: Drift moves, each module tosses its coin, the windows catch up. */
+const rollWorldPicks = () => { worldPicks = rollPlanePicks(WORLD_GROUPS, worldWeights()); };
+/** On the bar line: Drift moves you, each module draws its world, the windows catch up. */
 function worldsBar() {
-  if (!settings.worldOn) return;
-  const at = between(worlds, settings.worldPos);
-  if (!at) return;
+  if (!settings.worldOn || worldLetters().length < 2) return;
   if (settings.worldDrift) {
-    const d = driftStep(settings.worldPos, at.list.length - 1, worldDir);
-    settings.worldPos = d.pos;
-    worldDir = d.dir;
+    const d = driftPlane(settings.worldXY, worldVel);
+    settings.worldXY = d.at;
+    worldVel = d.vel;
   }
-  worldPicks = rollPicks(WORLD_GROUPS, between(worlds, settings.worldPos).u);
+  rollWorldPicks();
   worldApply(true);
 }
-function renderWorlds() {
-  const n = worldCount();
-  const at = between(worlds, settings.worldPos);
-  $('worlds-go').querySelectorAll('button').forEach((b) => {
-    const w = b.dataset.w;
-    b.disabled = !worlds[w];
-    const i = at ? at.list.indexOf(w) : -1;
-    b.setAttribute('aria-pressed', String(!!settings.worldOn && i >= 0 && Math.abs(settings.worldPos - i) < 0.01));
-  });
-  $('worlds-cap').querySelectorAll('button').forEach((b) => { b.classList.toggle('has', !!worlds[b.dataset.w]); b.textContent = `${worlds[b.dataset.w] ? '●' : '+'} ${b.dataset.w}`; });
-  $('worlds-on').setAttribute('aria-pressed', String(!!settings.worldOn));
-  $('worlds-on').disabled = n < 2;
-  $('worlds-drift').checked = !!settings.worldDrift;
-  const pos = $('worlds-pos');
-  pos.max = String(Math.max(1, n - 1) * 100);
-  if (document.activeElement !== pos) pos.value = String(Math.round(settings.worldPos * 100));
-  pos.disabled = n < 2;
-  renderWorldMap(at);
-  $('worlds-val').textContent = !at ? (n ? 'capture another world' : 'capture A and B')
-    : at.u < 0.01 ? at.from : at.u > 0.99 ? at.to : `${at.from} ${Math.round((1 - at.u) * 100)}% · ${at.to} ${Math.round(at.u * 100)}%`;
+/** Move to (x, y) on the plane: the numbers follow at once, the rest on the bar (or now, stopped). */
+function worldMove(x, y, settle = !playing) {
+  settings.worldXY = { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
+  if (!settings.worldOn && worldLetters().length >= 2) settings.worldOn = true;
+  if (!playing) rollWorldPicks();
+  worldApply(settle);
 }
-// The map: each module, and whose version it plays this bar (dim: the same in both worlds).
+function nextLetter() { return PLANE_LETTERS.find((w) => !worlds[w]); }
+/** A new world, at `at` on the plane. */
+function addWorld(snapshot, at, what) {
+  const w = nextLetter();
+  if (!w) { worldsStatus('The plane holds eight worlds: clear one (×) first.'); return null; }
+  worlds[w] = snapshot;
+  settings.worldPlaces[w] = { x: Math.max(0.04, Math.min(0.96, at.x)), y: Math.max(0.04, Math.min(0.96, at.y)) };
+  storeWorlds();
+  save();
+  worldsStatus(`World ${w} ${what}.`);
+  renderWorlds();
+  return w;
+}
+/** Seed: the sounds as they are now from other starting conditions (each synth's controls, places in the room). */
+function seedSnapshot() {
+  const s = worldSnapshot();
+  for (const m of SYNTHS) {
+    const group = ENGINE_GROUP[s[synKey(m, 'Engine')]] || 'west';
+    const engine = s[synKey(m, 'Engine')];
+    for (const row of SYN_ROWS) {
+      if (row.group !== group && row.group !== 'all') continue;
+      for (const c of row.controls) {
+        if (c.k === 'Engine' || (c.only && !c.only.includes(engine))) continue;
+        const k = synKey(m, c.k);
+        if (k in s) s[k] = seedValue(s[k], c, 0.3);
+      }
+    }
+  }
+  // Every sound's place in the room, moved a little.
+  for (const [k, p] of Object.entries(s.mixPos || {})) s.mixPos[k] = clampPos({ az: p.az + (Math.random() - 0.5) * 80, el: p.el + (Math.random() - 0.5) * 30, d: p.d * (0.75 + Math.random() * 0.5) });
+  for (const [k, v] of Object.entries(s.mixPan || {})) s.mixPan[k] = Math.max(-100, Math.min(100, Math.round(v + (Math.random() - 0.5) * 60)));
+  return s;
+}
+
+// The plane: the worlds where they sit (bigger as they pull harder), and you, a ring.
+let worldDrag = null; // {kind: 'you'} | {kind: 'world', w}
+function drawPlane() {
+  const cv = $('worlds-plane');
+  const g = cv.getContext('2d');
+  const w = cv.width;
+  const css = getComputedStyle(cv);
+  const ink = css.getPropertyValue('--ink').trim() || '#000';
+  const mod = css.getPropertyValue('--mod').trim() || ink;
+  g.clearRect(0, 0, w, w);
+  const ws = worldLetters().length >= 2 ? worldWeights() : {};
+  // Each world's reach: a faint bell.
+  for (const l of worldLetters()) {
+    const p = worldPlace(l);
+    g.globalAlpha = 0.07 + 0.25 * (ws[l] || 0);
+    g.fillStyle = ink;
+    g.beginPath(); g.arc(p.x * w, p.y * w, 0.22 * w, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+  g.font = 'bold 13px sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  for (const l of worldLetters()) {
+    const p = worldPlace(l);
+    const r = 9 + 9 * (ws[l] || 0);
+    g.fillStyle = ink;
+    g.beginPath(); g.arc(p.x * w, p.y * w, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = css.getPropertyValue('--plate').trim() || '#fff';
+    g.fillText(l, p.x * w, p.y * w + 0.5);
+  }
+  // You.
+  const at = settings.worldXY;
+  g.strokeStyle = settings.worldOn ? mod : ink;
+  g.lineWidth = 3;
+  g.globalAlpha = settings.worldOn ? 1 : 0.5;
+  g.beginPath(); g.arc(at.x * w, at.y * w, 11, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(at.x * w - 17, at.y * w); g.lineTo(at.x * w - 6, at.y * w); g.moveTo(at.x * w + 6, at.y * w); g.lineTo(at.x * w + 17, at.y * w);
+  g.moveTo(at.x * w, at.y * w - 17); g.lineTo(at.x * w, at.y * w - 6); g.moveTo(at.x * w, at.y * w + 6); g.lineTo(at.x * w, at.y * w + 17); g.stroke();
+  g.globalAlpha = 1;
+  g.lineWidth = 1;
+}
+function renderWorlds() {
+  const letters = worldLetters();
+  const ws = letters.length >= 2 ? worldWeights() : {};
+  const top = letters.length >= 2 ? worldTop(ws) : null;
+  // The worlds, each: its letter (go there), recapture, forget.
+  const list = $('worlds-list');
+  const sig = letters.join('');
+  if (list.dataset.sig !== sig) {
+    list.dataset.sig = sig;
+    list.replaceChildren(...letters.map((l) => {
+      const box = document.createElement('span');
+      box.className = 'wl';
+      box.dataset.w = l;
+      const go = document.createElement('button');
+      go.className = 'go';
+      go.textContent = l;
+      go.title = `Go to world ${l}`;
+      go.addEventListener('click', () => { const p = worldPlace(l); worldMove(p.x, p.y, !playing); save(); });
+      const re = document.createElement('button');
+      re.textContent = '⟳';
+      re.title = `Recapture ${l}: replace it with everything as it is now (click twice)`;
+      confirmClick(re, () => { worlds[l] = worldSnapshot(); storeWorlds(); worldsStatus(`World ${l} recaptured.`); renderWorlds(); }, { ask: '⟳?' });
+      const del = document.createElement('button');
+      del.textContent = '×';
+      del.title = `Forget ${l} (click twice)`;
+      confirmClick(del, () => { delete worlds[l]; delete settings.worldPlaces[l]; storeWorlds(); save(); if (worldLetters().length < 2) settings.worldOn = false; worldApply(!playing); }, { ask: '×?' });
+      box.append(go, re, del);
+      return box;
+    }));
+  }
+  list.querySelectorAll('.wl').forEach((el) => el.classList.toggle('near', settings.worldOn && el.dataset.w === top));
+  $('worlds-on').setAttribute('aria-pressed', String(!!settings.worldOn));
+  $('worlds-on').disabled = letters.length < 2;
+  $('worlds-drift').checked = !!settings.worldDrift;
+  $('worlds-capture').disabled = !nextLetter();
+  $('worlds-seed').disabled = !nextLetter();
+  for (const ax of ['x', 'y']) {
+    const el = $(`worlds-${ax}`);
+    if (document.activeElement !== el) el.value = String(Math.round(settings.worldXY[ax] * 100));
+    $(`worlds-${ax}-val`).textContent = `${Math.round(settings.worldXY[ax] * 100)}`;
+  }
+  $('worlds-val').textContent = letters.length < 2 ? (letters.length ? 'Capture or seed another world.' : 'Capture a world, or seed one.')
+    : Object.entries(ws).filter(([, v]) => v >= 0.01).sort(([, a], [, b]) => b - a).map(([l, v]) => `${l} ${Math.round(v * 100)}%`).join(' · ');
+  renderWorldMap(letters.length >= 2 ? { letters, top } : null);
+  drawPlane();
+}
+// The map: each module, and whose version it plays this bar (dim: the same in every world).
 const WORLD_MAP_NAMES = { ...SECTION_NAMES, drum: 'percussion', break: 'breakbeat' };
 const worldMapEls = new Map();
 let worldMapLast = {};
+let worldDiffers = { sig: '', set: new Set() };
 function renderWorldMap(at) {
   const box = $('worlds-map');
   if (!worldMapEls.size) {
@@ -9145,66 +9268,90 @@ function renderWorldMap(at) {
   }
   box.hidden = !at;
   if (!at) return;
-  const A = worlds[at.from];
-  const B = worlds[at.to];
-  const differs = new Set();
-  for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) {
-    const g = worldGroupOf(k);
-    if (g && !differs.has(g) && JSON.stringify(A[k]) !== JSON.stringify(B[k])) differs.add(g);
+  // Which modules differ between any of the worlds (worked out again only when the worlds change).
+  const sig = at.letters.map((l) => `${l}${JSON.stringify(worlds[l]).length}`).join();
+  if (worldDiffers.sig !== sig) {
+    const set = new Set();
+    const first = worlds[at.letters[0]];
+    for (const l of at.letters.slice(1)) {
+      const o = worlds[l];
+      for (const k of new Set([...Object.keys(first), ...Object.keys(o)])) {
+        const g = worldGroupOf(k);
+        if (g && !set.has(g) && JSON.stringify(first[k]) !== JSON.stringify(o[k])) set.add(g);
+      }
+    }
+    worldDiffers = { sig, set };
   }
   for (const [g, el] of worldMapEls) {
-    const pick = settings.worldOn ? (worldPicks[g] ?? (at.u >= 0.5 ? 1 : 0)) : 0;
-    const letter = settings.worldOn ? (pick ? at.to : at.from) : '–';
-    el.classList.toggle('same', !differs.has(g));
-    el.classList.toggle('to', settings.worldOn && !!pick && differs.has(g));
+    const differs = worldDiffers.set.has(g);
+    const letter = settings.worldOn ? (worldPicks[g] || at.top) : '–';
+    el.classList.toggle('same', !differs);
+    el.classList.toggle('to', settings.worldOn && differs && letter !== at.top);
     const b = el.querySelector('b');
-    if (b.textContent !== letter && worldMapLast[g] !== undefined && differs.has(g)) { el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
+    if (b.textContent !== letter && worldMapLast[g] !== undefined && differs) { el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
     b.textContent = letter;
     worldMapLast[g] = letter;
   }
 }
-for (const w of WORLD_LETTERS) {
-  const go = document.createElement('button');
-  go.dataset.w = w;
-  go.textContent = w;
-  go.title = `Go to world ${w}: everything as it was captured there`;
-  go.addEventListener('click', () => {
-    const at = between(worlds, 0);
-    if (!at) return;
-    settings.worldOn = true;
-    settings.worldPos = at.list.indexOf(w);
-    worldPicks = rollPicks(WORLD_GROUPS, between(worlds, settings.worldPos).u);
-    worldApply(!playing); // (playing: on the bar)
-    save();
+{
+  const cv = $('worlds-plane');
+  const at = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+  const near = (p) => {
+    let best = null;
+    for (const l of worldLetters()) {
+      const q = worldPlace(l);
+      const d = Math.hypot(q.x - p.x, q.y - p.y);
+      if (d < 0.05 && (!best || d < best.d)) best = { l, d };
+    }
+    return best?.l;
+  };
+  cv.addEventListener('pointerdown', (e) => {
+    const p = at(e);
+    const you = Math.hypot(p.x - settings.worldXY.x, p.y - settings.worldXY.y) < 0.05;
+    const l = !you && near(p);
+    worldDrag = l ? { kind: 'world', w: l } : { kind: 'you' };
+    cv.setPointerCapture(e.pointerId);
+    if (!l) worldMove(p.x, p.y, false);
   });
-  $('worlds-go').append(go);
-  const cap = document.createElement('button');
-  cap.dataset.w = w;
-  cap.textContent = `${worlds[w] ? '●' : '+'} ${w}`;
-  cap.title = `Capture world ${w}: everything as it is now (every sound, pattern, the progression, the mix, places in the room)`;
-  confirmClick(cap, () => {
-    worlds[w] = worldSnapshot();
-    storeWorlds();
-    worldsStatus(`World ${w} captured.`);
-    renderWorlds();
-  }, { ask: `Replace ${w}?`, needed: () => !!worlds[w] });
-  $('worlds-cap').append(cap);
+  cv.addEventListener('pointermove', (e) => {
+    if (!worldDrag) return;
+    const p = at(e);
+    if (worldDrag.kind === 'world') {
+      settings.worldPlaces[worldDrag.w] = { x: Math.max(0.04, Math.min(0.96, p.x)), y: Math.max(0.04, Math.min(0.96, p.y)) };
+      worldApply(false);
+    } else worldMove(p.x, p.y, false);
+  });
+  const end = () => { if (!worldDrag) return; worldDrag = null; if (!playing) worldApply(true); save(); };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('dblclick', (e) => { const l = near(at(e)); if (l) { const q = worldPlace(l); worldMove(q.x, q.y, !playing); save(); } });
 }
+$('worlds-capture').addEventListener('click', () => addWorld(worldSnapshot(), settings.worldXY, 'captured here'));
+$('worlds-seed').addEventListener('click', () => {
+  // Set down a little way from you, somewhere free.
+  const a = Math.random() * Math.PI * 2;
+  const r = 0.18 + Math.random() * 0.12;
+  let x = settings.worldXY.x + Math.cos(a) * r;
+  let y = settings.worldXY.y + Math.sin(a) * r;
+  if (x < 0.05 || x > 0.95) x = settings.worldXY.x - Math.cos(a) * r;
+  if (y < 0.05 || y > 0.95) y = settings.worldXY.y - Math.sin(a) * r;
+  addWorld(seedSnapshot(), { x, y }, 'seeded');
+});
 $('worlds-on').addEventListener('click', () => {
   settings.worldOn = !settings.worldOn;
-  if (settings.worldOn) { worldPicks = rollPicks(WORLD_GROUPS, between(worlds, settings.worldPos)?.u ?? 0); worldApply(!playing); }
+  if (settings.worldOn) { rollWorldPicks(); worldApply(!playing); }
   save();
   renderWorlds();
 });
-$('worlds-pos').addEventListener('input', () => {
-  settings.worldPos = Number($('worlds-pos').value) / 100;
-  if (!settings.worldOn) settings.worldOn = true;
-  if (!playing) worldPicks = rollPicks(WORLD_GROUPS, between(worlds, settings.worldPos)?.u ?? 0);
-  worldApply(false); // the numbers glide as you move; the rest on the bar (or when you let go)
-});
-$('worlds-pos').addEventListener('change', () => { if (!playing) worldApply(true); save(); });
+for (const ax of ['x', 'y']) {
+  $(`worlds-${ax}`).addEventListener('input', () => {
+    const v = Number($(`worlds-${ax}`).value) / 100;
+    worldMove(ax === 'x' ? v : settings.worldXY.x, ax === 'y' ? v : settings.worldXY.y, false);
+  });
+  $(`worlds-${ax}`).addEventListener('change', () => { if (!playing) worldApply(true); save(); });
+}
 $('worlds-drift').addEventListener('change', () => { settings.worldDrift = $('worlds-drift').checked; save(); });
-confirmClick($('worlds-clear'), () => { worlds = {}; storeWorlds(); settings.worldOn = false; save(); renderWorlds(); }, { ask: 'Forget the worlds?' });
+confirmClick($('worlds-clear'), () => { worlds = {}; settings.worldPlaces = {}; storeWorlds(); settings.worldOn = false; save(); renderWorlds(); }, { ask: 'Forget the worlds?' });
 renderWorlds();
 onRecall(() => { if (!recallKeys) renderWorlds(); });
 
