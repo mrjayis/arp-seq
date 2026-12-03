@@ -2,7 +2,7 @@
 // a walking line in quarter notes, a two-feel, a bossa pattern, or just roots. Each
 // chord's line is planned when it starts, knowing the chord that comes next.
 
-import { CHORDS } from './core.js?v=356';
+import { CHORDS } from './core.js?v=357';
 
 export const BASS_STYLES = {
   auto: 'Auto (from the song)', walk: 'Walking', two: 'Two-feel', bossa: 'Bossa', roots: 'Roots',
@@ -35,12 +35,16 @@ const SCALES = {
   dom13s11: [0, 2, 4, 6, 7, 9, 10], dom9s11: [0, 2, 4, 6, 7, 9, 10], dom7b9b13: [0, 1, 4, 5, 7, 8, 10],
   dom7s9b13: [0, 1, 3, 4, 6, 8, 10], dom13sus4: MIXO, dom7b9sus4: [0, 1, 5, 7, 10], maj13s11: [0, 2, 4, 6, 7, 9, 11],
   min13: DORIAN, min11b5: [0, 1, 3, 5, 6, 8, 10],
+  // the polychords: half-whole under A/C7 (13♭9) and G♭/C7 (7♭9♯11), altered under A♭/C7
+  polyVI: [0, 1, 3, 4, 6, 7, 9, 10], polybV: [0, 1, 3, 4, 6, 7, 9, 10], polybVI: [0, 1, 3, 4, 6, 8, 10],
 };
 
 /** A chord's tones (triad and seventh) and its scale, as pitch classes above its root. */
 export function chordScale(type) {
   // (the root always counts: a chord voiced in 4ths or 5ths may not start on it)
-  const tones = [...new Set([0, ...(CHORDS[type]?.intervals || [0, 4, 7]).slice(0, 4).map((i) => i % 12)])];
+  // A polychord's bass plays its dominant (root, 3rd, ♭7), not the triad above it.
+  const tones = CHORDS[type]?.upper != null ? [0, 4, 10]
+    : [...new Set([0, ...(CHORDS[type]?.intervals || [0, 4, 7]).slice(0, 4).map((i) => i % 12)])];
   return { tones, scale: SCALES[type] || IONIAN };
 }
 

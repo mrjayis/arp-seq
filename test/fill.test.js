@@ -268,3 +268,17 @@ test('jazz tensions: the chords and the colour', () => {
   // a fill keeps the flavour
   assert.equal(flavour('dom13b9', true), 'min13');
 });
+
+test('Tonnetz Polychords colour: major chords as triads over their 7th, minor as m11/m13; a polychord sits on its dominant', async () => {
+  const { tonnetzProgression, triadOf, TONNETZ_COLOURS } = await import('../src/fill.js');
+  const { chordScale } = await import('../src/bass.js');
+  assert.ok(TONNETZ_COLOURS.polychords);
+  const prog = tonnetzProgression({ length: 8, colour: 'polychords', bright: true, rng: seeded(3) });
+  assert.ok(prog.every((c) => ['polyVI', 'polybVI', 'polybV'].includes(c.type)));
+  const mixed = tonnetzProgression({ length: 8, colour: 'polychords', rng: seeded(4) });
+  assert.ok(mixed.every((c) => ['polyVI', 'polybVI', 'polybV', 'min11', 'min13'].includes(c.type)));
+  for (const type of ['polyVI', 'polybVI', 'polybV']) {
+    assert.deepEqual(triadOf({ root: 0, type }), { root: 0, minor: false });
+    assert.deepEqual(chordScale(type).tones, [0, 4, 10]);
+  }
+});
