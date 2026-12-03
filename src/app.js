@@ -8,40 +8,40 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=353';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=353';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=353';
-import { Midi } from './midi.js?v=353';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=353';
+} from './core.js?v=354';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=354';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=354';
+import { Midi } from './midi.js?v=354';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=354';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=353';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=353';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=353';
-import { Arranger, ARR_SECTION_NAMES, drumLayer } from './arranger.js?v=353';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=353';
-import { obVoice, obDefaults } from './obsynth.js?v=353';
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=353';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=353';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=353';
-import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=353';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=353';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=353';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=353';
-import { Invention, parseSubject } from './invention.js?v=353';
-import { ColtraneSolo } from './coltrane.js?v=353';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=353';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=353';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=353';
+} from './percussion.js?v=354';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=354';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=354';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=354';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=354';
+import { obVoice, obDefaults } from './obsynth.js?v=354';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=354';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=354';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=354';
+import { ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=354';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=354';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=354';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=354';
+import { Invention, parseSubject } from './invention.js?v=354';
+import { ColtraneSolo } from './coltrane.js?v=354';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=354';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=354';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=354';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=353';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=353';
+} from './breaks.js?v=354';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=354';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=353';
+} from './mono.js?v=354';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -125,6 +125,7 @@ const settings = {
   reverbMuted: false,
   harmMuted: false,
   arrBars: 4, // Arr: how often the arrangement changes
+  arrSynths: true, // Arr: moves and layers the arp and the chords over the synths, section by section
   scoreOn: false,
   scoreId: '', // the piece chosen in the Score player
   scoreVoices: {}, // {pieceId: ['arp' | 'chord' | 'mono' | 'off', …]} one per part
@@ -534,12 +535,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=353', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=354', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=353', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=354', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -916,7 +917,9 @@ function renderPure() {
 }
 
 /** The synths the arp plays on (any number, each playing every note), in order. */
-const arpSyns = () => (Array.isArray(settings.arpSynths) ? settings.arpSynths : []).filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
+const arpSynsHome = () => (Array.isArray(settings.arpSynths) ? settings.arpSynths : []).filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
+/** …as they are just now (Arr may move or layer them, section by section). */
+const arpSyns = () => (arrOn && arrRoute ? arrRoute.arp : arpSynsHome());
 /** The arp's line on synth m (a one-line engine cuts its own last note, not another synth's). */
 const arpLine = (m) => `osc1:${m}`;
 
@@ -1221,7 +1224,9 @@ const padVoices = new Map(); // key ('n:60', 'sub:36') -> voice handle
 
 /** The chords' synth, and its sub (dark, under it, kept out of its chorus so the bass stays tight). */
 /** The synths the chords play on (any number of them, each playing the whole chord), in order. */
-const chordSyns = () => (Array.isArray(settings.chordSynths) ? settings.chordSynths : []).filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
+const chordSynsHome = () => (Array.isArray(settings.chordSynths) ? settings.chordSynths : []).filter((m) => SYNTHS.includes(m)).sort((a, b) => a - b);
+/** …as they are just now (Arr may move or layer them, section by section). */
+const chordSyns = () => (arrOn && arrRoute ? arrRoute.chords : chordSynsHome());
 /** The first of them: where the sub goes. */
 const chordSyn = () => chordSyns()[0] || 0;
 const subFilter = () => ({ cutoff: synEngine(chordSyn()) === 'analog' ? analogFilter(chordSyn()).cutoff : 1800, resonance: -3 });
@@ -2403,8 +2408,8 @@ function synRoutes() {
   const routes = [
     {
       label: 'Arp', title: 'The arpeggiator (line 1, on any number of synths)', many: true,
-      has: (m) => arpSyns().includes(m), get: () => arpSyns()[0] || 0,
-      toggle: (m) => { setArpSynths(arpSyns().includes(m) ? arpSyns().filter((k) => k !== m) : [...arpSyns(), m]); },
+      has: (m) => arpSynsHome().includes(m), get: () => arpSynsHome()[0] || 0,
+      toggle: (m) => { setArpSynths(arpSynsHome().includes(m) ? arpSynsHome().filter((k) => k !== m) : [...arpSynsHome(), m]); },
     },
     {
       label: settings.osc2Mode === 'line' ? 'Bass line' : 'Arp line 2', title: 'Arp line 2 (and its bass line)',
@@ -2413,8 +2418,8 @@ function synRoutes() {
     {
       // The chords can play on several synths at once: here it adds or removes this one only.
       label: 'Chords', title: 'The chord rhythm (and pad), and MIDI in on the chords\' channel (on any number of synths)', many: true,
-      has: (m) => chordSyns().includes(m), get: () => chordSyn(),
-      toggle: (m) => { setChordSynths(chordSyns().includes(m) ? chordSyns().filter((k) => k !== m) : [...chordSyns(), m]); },
+      has: (m) => chordSynsHome().includes(m), get: () => chordSynsHome()[0] || 0,
+      toggle: (m) => { setChordSynths(chordSynsHome().includes(m) ? chordSynsHome().filter((k) => k !== m) : [...chordSynsHome(), m]); },
     },
     { label: 'Mouse', title: 'The Harmony mouse', get: () => synthOf(settings.mmTarget), set: (m) => { settings.mmTarget = asTarget(m); pick('mm-target', settings.mmTarget); } },
     {
@@ -2599,8 +2604,8 @@ function renderSynthSet(boxId, noneId, list, set, what) {
   $(noneId).hidden = list.length > 0;
 }
 function renderSynthSets() {
-  renderSynthSet('chord-synths', 'chord-synths-none', chordSyns(), setChordSynths, 'The chords');
-  renderSynthSet('arp-synths', 'arp-synths-none', arpSyns(), setArpSynths, 'The arp\'s notes');
+  renderSynthSet('chord-synths', 'chord-synths-none', chordSynsHome(), setChordSynths, 'The chords');
+  renderSynthSet('arp-synths', 'arp-synths-none', arpSynsHome(), setArpSynths, 'The arp\'s notes');
 }
 onRecall(renderSynthSets);
 renderSynthSets();
@@ -7727,7 +7732,10 @@ function setSungVoice(i, voice) {
   line.voice = voice;
   settings.scoreVoices[SUNG_ID] = settings.sungLines.map((l) => l.voice);
   renderSungLines();
-  if (score?.id === SUNG_ID) renderScore();
+  // Changing a sung line's instrument means you're playing the sung lines: never another piece
+  // (a loaded invention) left in the Score player.
+  if (score?.id !== SUNG_ID && scoreFiles[SUNG_ID]) { settings.scoreId = SUNG_ID; chooseScore(SUNG_ID); }
+  else if (score?.id === SUNG_ID) renderScore();
   save();
 }
 
@@ -9195,6 +9203,26 @@ const ARR_PANELS = { ...Object.fromEntries(Object.entries(SOLO_PANELS).map(([lab
 const arranger = new Arranger(Math.random, { phraseSteps: 4 });
 let arrSection = null; // the section playing now (for the button)
 let arrDrums = null; // the drum layers Arr lets play just now (null: the whole kit)
+let arrRoute = null; // the synths Arr has the arp and the chords on just now (null: yours)
+/**
+ * Which synths the arp and the chords play on for this section (arranger.js orchestrate): yours,
+ * or for a Drop a second synth layered on each, for a Breakdown a soft pad and a gentle voice.
+ * Never a synth another source plays on, one played live on a MIDI in channel, or one turned down.
+ */
+function arrOrchestrate(section) {
+  const home = { arp: arpSynsHome(), chords: chordSynsHome() };
+  if (!settings.arrSynths || (!home.arp.length && !home.chords.length)) return null;
+  const others = new Set(synRoutes().filter((r) => !r.many).map((r) => r.get()).filter(Boolean));
+  const synths = SYNTHS.map((m) => ({
+    m, engine: synEngine(m),
+    reserved: others.has(m) || settings[`midiInSyn${m}`] >= 0 || !audible(`s${m}`) || !!settings.mixMute?.[`s${m}`],
+  }));
+  const out = orchestrate(section, home, synths);
+  // Nothing moved where there was nothing to move.
+  if (!home.arp.length) out.arp = [];
+  if (!home.chords.length) out.chords = [];
+  return out;
+}
 /** Is this Percussion voice sitting out (Arr's drum layers)? Never the whole kit: if none of its voices are in the layers, all play. */
 function arrDrumOut(id) {
   if (!arrOn || !arrDrums) return false;
@@ -9215,6 +9243,8 @@ function arrPulse(pulse, time) {
   const { muted, section, drums } = arranger.next(active, { minPlaying: active.length >= 3 ? 2 : 1 });
   arrSection = section;
   arrDrums = drums;
+  arrRoute = arrOrchestrate(section);
+  if (ctx) updatePad(time); // a held pad moves over with the chords
   arrMuted.clear();
   for (const k of muted) arrMuted.add(k);
   applySolo(false, time); // lands exactly on the bar line
@@ -9231,6 +9261,9 @@ function renderArr() {
   const where = arrSection ? ` ${ARR_SECTION_NAMES[arrSection]}` : '';
   $('arr').textContent = few ? 'Arr: turn on 2+' : arrOn ? `Arr${where}${arrMuted.size ? ` −${arrMuted.size}` : ''}` : 'Arr';
   $('arr-cancel').disabled = !arrOn && !arrMuted.size;
+  // Where Arr has the arp and the chords just now, when it's moved them.
+  const moved = arrOn && arrRoute && (String(arrRoute.arp) !== String(arpSynsHome()) || String(arrRoute.chords) !== String(chordSynsHome()));
+  $('arr-synths').textContent = moved ? `Synths: arp ${arrRoute.arp.join('+') || '–'}, chords ${arrRoute.chords.join('+') || '–'}` : 'Synths';
   // The kit's voices Arr has out just now: their names crossed out in the grid.
   for (const [id, el] of Object.entries(drumLabels)) el.classList.toggle('arr-out', arrDrumOut(id));
   for (const [key, label] of Object.entries(ARR_PANELS)) {
@@ -9250,6 +9283,7 @@ $('arr').addEventListener('click', () => {
     arranger.reset(true); // from an Intro
     arrSection = null;
     arrDrums = null;
+    arrRoute = null;
     arrReroll = true; // the first change on the next bar
     ensureAudio();
     if (!playing && settings.sync === 'internal') setPlaying(true);
@@ -9261,11 +9295,24 @@ $('arr-cancel').addEventListener('click', () => {
   arrReroll = false;
   arrSection = null;
   arrDrums = null;
+  arrRoute = null; // your synths back
+  if (ctx) updatePad(ctx.currentTime);
   arrMuted.clear();
   applySolo(); // everything back, now
   renderArr();
 });
 bindSelect('arr-bars', 'arrBars', [['1', '1 bar'], ['2', '2 bars'], ['4', '4 bars'], ['8', '8 bars']]);
+function renderArrSynths() { $('arr-synths').setAttribute('aria-pressed', String(!!settings.arrSynths)); }
+$('arr-synths').addEventListener('click', () => {
+  settings.arrSynths = !settings.arrSynths;
+  if (!settings.arrSynths && arrRoute) { arrRoute = null; if (ctx) updatePad(ctx.currentTime); }
+  else if (arrOn && arrSection) { arrRoute = arrOrchestrate(arrSection); if (ctx) updatePad(ctx.currentTime); }
+  renderArrSynths();
+  renderArr();
+  save();
+});
+renderArrSynths();
+onRecall(renderArrSynths);
 function renderSolo() {
   for (const [key, btn] of Object.entries(soloButtons)) {
     const on = soloed.has(key);
