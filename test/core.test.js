@@ -521,3 +521,19 @@ test('Arr with two sections on: they take turns, never both out', () => {
   assert.ok(outs > 40, `one out often enough: ${outs}`);
   assert.equal(arrange(['perc'], new Set(), rng, { minPlaying: 1 }).size, 0); // one on: nothing to do
 });
+
+test('polychords: a major triad in 2nd inversion over a 7th chord\'s root and 7th, in every key, never inverted', async () => {
+  const { slotNotes, progressionVoicings, CHORDS } = await import('../src/core.js');
+  const at = (root, type, inv = 0) => slotNotes({ root, type, beats: 4, inv }, 3);
+  assert.deepEqual(at(0, 'polyVI'), [48, 58, 64, 69, 73]); // C B♭ E A C♯
+  assert.deepEqual(at(0, 'polybVI'), [48, 58, 63, 68, 72]); // C B♭ E♭ A♭ C
+  assert.deepEqual(at(0, 'polybV'), [48, 58, 61, 66, 70]); // C B♭ D♭ G♭ B♭
+  assert.deepEqual(at(0, 'polyVI', 2), at(0, 'polyVI'));
+  for (let r = 0; r < 12; r++) assert.deepEqual(at(r, 'polyVI').map((n) => n - at(r, 'polyVI')[0]), CHORDS.polyVI.intervals);
+  const slots = [{ root: 2, type: 'min7', beats: 4 }, { root: 7, type: 'polybVI', beats: 4 }];
+  for (const mode of ['smooth', 'nearest']) {
+    const v = progressionVoicings(slots, 3, mode)[1].notes;
+    assert.deepEqual(v.map((n) => n - v[0]), CHORDS.polybVI.intervals, mode);
+    assert.equal(v[0] % 12, 7);
+  }
+});

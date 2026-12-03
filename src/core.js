@@ -306,6 +306,13 @@ export const CHORDS = {
   maj13s11: { label: 'maj13♯11', suffix: 'maj13♯11', intervals: [0, 4, 11, 14, 18, 21] },
   min13: { label: 'min13', suffix: 'm13', intervals: [0, 3, 10, 14, 17, 21], minor: true },
   min11b5: { label: 'm11♭5', suffix: 'm11♭5', intervals: [0, 3, 6, 10, 14, 17], minor: true },
+  // Polychords: a major triad in second inversion over a dominant's root and 7th (no 3rd or 5th
+  // below: the triad has them covered or replaces them). Voiced exactly so, from the bottom up,
+  // in every key (`fixed`: never inverted). `upper` is the triad's root above the bass; named
+  // as the triad over the 7th chord (A/C7).
+  polyVI: { label: 'VI/7 (A/C7: 13♭9)', suffix: '13♭9', intervals: [0, 10, 16, 21, 25], upper: 9, fixed: true }, // C B♭ | E A C♯
+  polybVI: { label: '♭VI/7 (A♭/C7: alt)', suffix: '7alt', intervals: [0, 10, 15, 20, 24], upper: 8, fixed: true, flatUpper: true }, // C B♭ | E♭ A♭ C
+  polybV: { label: '♭V/7 (G♭/C7: 7♭9♯11)', suffix: '7(♭9♯11)', intervals: [0, 10, 13, 18, 22], upper: 6, fixed: true, flatUpper: true }, // C B♭ | D♭ G♭ B♭
 };
 /** Diminished-family types (tuned with a diminished fifth). */
 export const DIM_TYPES = ['dim', 'dim7', 'hdim7'];
@@ -474,7 +481,7 @@ export function invertChord(notes, k) {
  */
 export function slotNotes(slot, octave) {
   if (!slot || slot.type === 'rest') return [];
-  return invertChord(chordNotes(slotBase(slot, octave), slot.type), slot.inv || 0);
+  return invertChord(chordNotes(slotBase(slot, octave), slot.type), CHORDS[slot.type]?.fixed ? 0 : slot.inv || 0);
 }
 
 /** Register shift per slot, in octaves. */
@@ -546,7 +553,7 @@ export function progressionVoicings(slots, octave, mode = 'set') {
   return slots.map((slot, i) => {
     const flat = { ...slot, oct: 0 };
     const notes = slotNotes(flat, octave);
-    if (!notes.length || mode === 'set' || prev === null || i === 0) {
+    if (!notes.length || mode === 'set' || prev === null || i === 0 || CHORDS[slot.type]?.fixed && mode === 'nearest') {
       if (notes.length) prev = notes;
       return { notes: lift(notes, slot), inv: notes.length ? clamp(slot.inv || 0, 0, notes.length - 1) : 0 };
     }
@@ -561,7 +568,8 @@ export function progressionVoicings(slots, octave, mode = 'set') {
       return { notes: lift(voiced, slot), inv: Math.max(0, root.findIndex((n) => n % 12 === bassPc)) };
     }
     let best = null;
-    for (let k = 0; k < root.length; k++) {
+    // A polychord keeps its voicing: only its octave moves, toward the last chord.
+    for (let k = 0; k < (CHORDS[slot.type]?.fixed ? 1 : root.length); k++) {
       for (const shift of [0, -12]) {
         const cand = invertChord(root, k).map((x) => x + shift);
         if (cand[0] < 0) continue;
