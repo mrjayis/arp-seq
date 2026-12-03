@@ -94,3 +94,26 @@ test('the Arranger gives a drum plan with each step', () => {
   assert.equal(first.section, 'intro');
   assert.ok(first.drums instanceof Set && first.drums.has('hats'));
 });
+
+test('orchestration: home for a Verse, layers for a Drop, soft pads for a Breakdown, never a reserved synth', async () => {
+  const { orchestrate } = await import('../src/arranger.js');
+  const synths = [
+    { m: 1, engine: 'west' }, { m: 2, engine: 'bass', reserved: true }, { m: 3, engine: 'analog' },
+    { m: 4, engine: 'ob' }, { m: 5, engine: 'ms20', reserved: true },
+  ];
+  const home = { arp: [1], chords: [3] };
+  assert.deepEqual(orchestrate('verse', home, synths, seeded(1)), home);
+  const drop = orchestrate('drop', home, synths, seeded(1));
+  assert.deepEqual(drop.chords, [3, 4]); // the OB layered on the Analog
+  assert.ok(drop.arp.length === 1 || drop.arp.length === 2);
+  for (let seed = 1; seed < 30; seed++) {
+    for (const section of ['drop', 'breakdown', 'groove', 'intro']) {
+      const o = orchestrate(section, home, synths, seeded(seed));
+      assert.ok(![...o.arp, ...o.chords].some((m) => m === 2 || m === 5), `${section}: a reserved synth used`);
+      assert.ok(o.chords.every((m) => m !== 1), 'chords never on a one-line engine');
+      assert.ok(o.arp.length >= 1 && o.chords.length >= 1);
+    }
+  }
+  const bd = orchestrate('breakdown', home, [...synths, { m: 6, engine: 'fmpad' }], seeded(2));
+  assert.deepEqual(bd.chords, [6]); // the softest pad
+});

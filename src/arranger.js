@@ -208,3 +208,52 @@ export class Arranger {
     return { muted: new Set(a.filter((k) => !s.has(k))), section: this.section, drums };
   }
 }
+
+// ---- Orchestration: which synths the arp and the chords play on, section by section.
+/** How well each engine suits each job (0: not at all). */
+const FIT = {
+  chords: { analog: 3, ob: 3, fmpad: 3, ep: 2 },
+  arp: { west: 3, ms20: 2, prodigy: 2, ep: 2, analog: 2, ob: 1, fmpad: 1 },
+  soft: { fmpad: 3, analog: 2, ep: 2, ob: 1 }, // a Breakdown's chords
+  gentle: { ep: 3, west: 2, fmpad: 2, analog: 1 }, // a Breakdown's arp
+};
+/** The free synths best for `job` (not `except`), shuffled among equals: [{m, engine}]. */
+function best(job, synths, except, rng) {
+  const fit = FIT[job];
+  return synths
+    .filter((s) => !s.reserved && !except.includes(s.m) && (fit[s.engine] || 0) > 0)
+    .map((s) => ({ ...s, score: fit[s.engine] + rng() * 0.5 }))
+    .sort((a, b) => b.score - a.score);
+}
+
+/**
+ * The synths the arp and the chords play on for a section, from your own routing (`home`:
+ * {arp: [m…], chords: [m…]}) and the synths (`synths`: [{m, engine, reserved}]; reserved: played
+ * live on its own channel, or the bass line's, so never borrowed). Intro, Verse and Build keep
+ * yours; a Drop layers a second synth on each, of another engine, for a bigger sound; a Breakdown
+ * moves the chords to the softest pad and the arp to a gentle voice; a Groove sometimes gives the
+ * arp a different lead. Returns {arp, chords} (lists of synth numbers).
+ */
+export function orchestrate(section, home, synths, rng = Math.random) {
+  const out = { arp: [...home.arp], chords: [...home.chords] };
+  const engineOf = (m) => synths.find((s) => s.m === m)?.engine;
+  const used = () => [...out.arp, ...out.chords];
+  if (section === 'drop') {
+    for (const job of ['chords', 'arp']) {
+      const mine = out[job].map(engineOf);
+      const add = best(job, synths, used(), rng).find((s) => !mine.includes(s.engine));
+      if (add) out[job].push(add.m);
+    }
+  } else if (section === 'breakdown') {
+    const pad = best('soft', synths, out.arp, rng)[0];
+    if (pad && out.chords.length) out.chords = [pad.m];
+    const gentle = best('gentle', synths, out.chords, rng)[0];
+    if (gentle && out.arp.length) out.arp = [gentle.m];
+  } else if (section === 'groove' && rng() < 0.5) {
+    const lead = best('arp', synths, [...out.chords, ...out.arp], rng)[0];
+    if (lead && out.arp.length) out.arp = [lead.m];
+  }
+  out.arp.sort((a, b) => a - b);
+  out.chords.sort((a, b) => a - b);
+  return out;
+}
