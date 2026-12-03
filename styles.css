@@ -1229,6 +1229,14 @@ main > .panel.arr-muted > h2, main > .panel.arr-muted > .seq-head > h2 { opacity
 #mixer-balance-status { order: 10; flex: 1 1 100%; min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
 #mixer-balance-status:empty { display: none; }
 #mixer-3d[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
+.worlds { margin-top: 12px; border-top: 1.5px solid var(--line); padding-top: 8px; }
+.worlds h3 { margin: 0 0 6px; font-size: 14px; }
+.worlds-cap { display: flex; gap: 4px; }
+.worlds-cap button { font-size: 12px; }
+.worlds-cap button.has { font-weight: 700; }
+.worlds-slider { display: block; margin-top: 8px; }
+.worlds-slider input { width: 100%; }
+#worlds-on[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
 .mixer-field-wrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
 .mixer-field-wrap[hidden] { display: none; }
 .mixer-field-wrap .hint { max-width: 260px; margin: 0; font-size: 12px; }

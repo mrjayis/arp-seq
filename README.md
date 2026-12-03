@@ -25,6 +25,18 @@ Whatever plays notes (the arpeggiator's two lines, the chord rhythm, the Score p
 - Not part of a scene: the look (theme), which windows are folded, MIDI ports and clock source, master volume, the built-in synth switch and the keyboard octave and chord root, since those belong to the device or the moment. Your drum samples and loaded break are stored once in the browser rather than in each scene, so a scene uses whichever ones are loaded.
 - Scenes live in this browser. **Export…** downloads them all as a file, as a backup or to move them to another device. **Import…** adds the scenes from such a file to the ones you have.
 
+### Worlds (parallel versions)
+In the Scenes window: up to three versions of the whole piece, **A**, **B** and **C**, and a **Possibility** between them.
+- **Capture** (**+ A**, **+ B**, **+ C**): keep everything as it is now as that world (every sound, pattern, the progression, the mix, places in the room). Set things up, capture A; change things, capture B (and C). A captured world shows **●**; capturing over one asks first.
+- **Possibility** (the slider, and its switch): where you are between them, A at the left, B in the middle (with three), C at the right. Only what differs between the worlds moves, so anything you change that's the same in all of them stays yours:
+  - **Numbers glide**: levels, filters, envelopes, effect amounts, Swing, pans and places in the room are blended, halfway at halfway, as you move.
+  - **What can't glide is a possibility**: an engine, a pattern, a sequence, the progression, a mode, a root. Each module (the Arpeggiator, Sequencer, each Synth, the Progression, the Chord rhythm, the Mono, Percussion, Breakbeat, the Image synth, the Mouse) tosses a coin on every bar line, with the odds of how near each world is: a quarter of the way to B, each module plays B's version about one bar in four; halfway, half the time. So between two worlds you hear both possibilities at once, interleaved, module by module and bar by bar. Settings outside the modules switch at the halfway point.
+  - While playing, the numbers follow the slider at once and the rest comes in on the bar; stopped, everything follows when you let go.
+- **A / B / C** (the letters): go straight to that world.
+- **Drift**: the Possibility wanders by itself, a little each bar, turning back at the ends: a piece that keeps leaning towards its other versions.
+- **Clear** forgets the worlds. They're kept in this browser (apart from scenes), and the Possibility is saved with your settings.
+
+
 ### Recorder
 Record samples (the **Rec** chip in the top bar):
 - **Source:** **This app** (resampling: the app's own sound, after the mix, or every pair when Outputs are separate), **Microphone / input** (any input, chosen in **Input**; the browser's echo cancelling, noise suppression and automatic gain are switched off so it's recorded as it is, or as near as the browser allows; the browser asks for permission the first time. On an iPhone the app switches Safari's audio session to play-and-record while it records and back to playback after, since a playback session isn't allowed the microphone. If it's refused, the message says why: not allowed (with where to allow it: on an iPhone, aA in the address bar, Website Settings, Microphone), busy in another app, or not found), or **Another tab or the system** (through the browser's screen sharing, which asks what to share: tick its "Share audio" / "Share system audio"; Chrome on a Mac can share a tab's audio, Windows the whole system's; the video is dropped at once).
