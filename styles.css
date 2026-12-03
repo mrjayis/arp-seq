@@ -1237,11 +1237,17 @@ main > .panel.arr-muted > h2, main > .panel.arr-muted > .seq-head > h2 { opacity
 .worlds-map .wm.to b { background: var(--ink); color: var(--plate); }
 .worlds-map .wm.flip { animation: wm-flip .5s ease-out; }
 @keyframes wm-flip { from { background: color-mix(in srgb, var(--ink) 25%, transparent); } to { background: transparent; } }
-.worlds-cap { display: flex; gap: 4px; }
-.worlds-cap button { font-size: 12px; }
-.worlds-cap button.has { font-weight: 700; }
-.worlds-slider { display: block; margin-top: 8px; }
-.worlds-slider input { width: 100%; }
+.worlds-body { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.worlds-plane { width: 320px; height: 320px; max-width: 100%; touch-action: none; cursor: crosshair; border: 1.5px solid var(--line); border-radius: 4px; background: var(--plate-2); }
+.worlds-side { display: flex; flex-direction: column; gap: 8px; min-width: 220px; flex: 1; }
+.worlds-side .slider input { width: 100%; }
+.worlds-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.worlds-list .wl { display: inline-flex; border: 1.5px solid var(--line); border-radius: 3px; }
+.worlds-list .wl button { border: 0; border-radius: 0; min-width: 0; padding: 2px 7px; font-size: 12px; }
+.worlds-list .wl .go { font-weight: 700; }
+.worlds-list .wl.near .go { background: var(--ink); color: var(--plate); }
+.worlds-val { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .worlds-plane { width: min(320px, 88vw); height: min(320px, 88vw); } }
 #worlds-on[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
 .mixer-field-wrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
 .mixer-field-wrap[hidden] { display: none; }

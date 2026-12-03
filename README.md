@@ -25,17 +25,18 @@ Whatever plays notes (the arpeggiator's two lines, the chord rhythm, the Score p
 - Not part of a scene: the look (theme), which windows are folded, MIDI ports and clock source, master volume, the built-in synth switch and the keyboard octave and chord root, since those belong to the device or the moment. Your drum samples and loaded break are stored once in the browser rather than in each scene, so a scene uses whichever ones are loaded.
 - Scenes live in this browser. **Export…** downloads them all as a file, as a backup or to move them to another device. **Import…** adds the scenes from such a file to the ones you have.
 
-### Worlds (parallel versions)
-Its own window, **Worlds** (below Scenes, and **Worlds** in the jump bar, with a dot while the Possibility is on): up to three versions of the whole piece, **A**, **B** and **C**, and a **Possibility** between them.
-- **Capture** (**+ A**, **+ B**, **+ C**): keep everything as it is now as that world (every sound, pattern, the progression, the mix, places in the room). Set things up, capture A; change things, capture B (and C). A captured world shows **●**; capturing over one asks first.
-- **Possibility** (the slider, and its switch): where you are between them, A at the left, B in the middle (with three), C at the right. Only what differs between the worlds moves, so anything you change that's the same in all of them stays yours:
-  - **Numbers glide**: levels, filters, envelopes, effect amounts, Swing, pans and places in the room are blended, halfway at halfway, as you move.
-  - **What can't glide is a possibility**: an engine, a pattern, a sequence, the progression, a mode, a root. Each module (the Arpeggiator, Sequencer, each Synth, the Progression, the Chord rhythm, the Mono, Percussion, Breakbeat, the Image synth, the Mouse) tosses a coin on every bar line, with the odds of how near each world is: a quarter of the way to B, each module plays B's version about one bar in four; halfway, half the time. So between two worlds you hear both possibilities at once, interleaved, module by module and bar by bar. Settings outside the modules switch at the halfway point.
-  - While playing, the numbers follow the slider at once and the rest comes in on the bar; stopped, everything follows when you let go.
-- **A / B / C** (the letters): go straight to that world.
-- **Drift**: the Possibility wanders by itself, a little each bar, turning back at the ends: a piece that keeps leaning towards its other versions.
-- **The map** (under the slider): every module, and whose version it's playing this bar, the letter lit when it's the further world's, flashing as it flips. Modules that are the same in both worlds are dimmed: nothing there to choose between.
-- **Clear** forgets the worlds. They're kept in this browser (apart from scenes), and the Possibility is saved with your settings.
+### Worlds (parallel versions, on a plane)
+Its own window, **Worlds** (below Scenes, and **Worlds** in the jump bar, with a dot while the Possibility is on): up to eight versions of the whole piece, **A** to **H**, each at its own place on a **plane of possibilities**, and you (the ring) somewhere among them.
+- **+ Capture here**: keep everything as it is now (every sound, pattern, the progression, the mix, places in the room) as a new world, where you are on the plane. Set things up, capture; change things, move, capture again.
+- **✦ Seed**: grow a new world from different starting conditions: everything as it is now, but each synth's controls (for its engine) nudged somewhere else, sometimes another wave or mode, and every sound's place in the room moved a little. It's set down a short way from you, so you can move towards it.
+- **The plane**: drag the ring to move among the worlds; drag a world to move it (nearer worlds are closer versions); double-click a world to go there. Each world pulls harder the nearer you are to it (its dot grows); the readout shows the pulls (A 62% · B 30% · C 8%). **X** and **Y** move the ring too (and can be MIDI-learned). Only what differs between the worlds moves, so anything you change that's the same in all of them stays yours:
+  - **Numbers glide**: levels, filters, envelopes, effect amounts, Swing, pans and places in the room are a blend of the worlds, weighted by their pull.
+  - **What can't glide is a possibility**: an engine, a pattern, a sequence, the progression, a mode, a root. Each module (the Arpeggiator, Sequencer, each Synth, the Progression, the Chord rhythm, the Mono, Percussion, Breakbeat, the Image synth, the Mouse) draws a world on every bar line, with the odds of each world's pull. So among the worlds you hear their possibilities at once, interleaved, module by module and bar by bar.
+  - While playing, the numbers follow at once and the rest comes in on the bar; stopped, everything follows when you let go.
+- **The worlds** (beside the plane): each letter goes there, **⟳** recaptures it as things are now, **×** forgets it (both ask first). The strongest world is lit.
+- **Drift**: you wander the plane by yourself, a little each bar, with momentum, turning back at the edges.
+- **The map** (under the plane): every module, and whose version it's playing this bar, lit when it isn't the strongest world's, flashing as it flips. Modules that are the same in every world are dimmed.
+- **Clear** forgets the worlds. They're kept in this browser (apart from scenes); where you are and where they sit are saved with your settings. Worlds from the earlier line (A, B, C) find places on the plane, left to right.
 
 
 ### Recorder
