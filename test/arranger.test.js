@@ -117,3 +117,45 @@ test('orchestration: home for a Verse, layers for a Drop, soft pads for a Breakd
   const bd = orchestrate('breakdown', home, [...synths, { m: 6, engine: 'fmpad' }], seeded(2));
   assert.deepEqual(bd.chords, [6]); // the softest pad
 });
+
+test('A and B: A for its steps ending on a Drop, B a Breakdown then a Build, A back on a Drop, round', () => {
+  const forms = [[16, 8], [8, 4], [32, 16], [6, 3], [4, 2], [16, 1], [64, 8], [12, 4]];
+  for (let seed = 1; seed <= 40; seed++) for (const [aSteps, bSteps] of forms) {
+    const arr = new Arranger(seeded(seed), { phraseSteps: 4 });
+    arr.setForm({ aSteps, bSteps });
+    const steps = Array.from({ length: (aSteps + bSteps) * 3 }, () => arr.next(ALL));
+    const cycle = aSteps + bSteps;
+    steps.forEach((st, i) => {
+      const at = i % cycle;
+      assert.equal(st.part, at < aSteps ? 'A' : 'B', `step ${i}`);
+    });
+    for (let c = 0; c < 3; c++) {
+      const a = steps.slice(c * cycle, c * cycle + aSteps);
+      const b = steps.slice(c * cycle + aSteps, (c + 1) * cycle);
+      if (c === 0) assert.equal(a[0].section, 'intro');
+      else assert.equal(a[0].section, 'drop', 'A comes back in on a Drop');
+      if (aSteps > 4) assert.equal(a[aSteps - 1].section, 'drop', 'A ends on a Drop');
+      assert.ok(a.every((st) => st.section !== 'breakdown'), 'no Breakdown in A: B is the Breakdown');
+      // …built up to: whatever comes before A's last Drop is a Build (or the Intro, in a short first A).
+      let j = aSteps - 1;
+      while (j >= 0 && a[j].section === 'drop') j--;
+      if (j >= 0) assert.ok(['build', 'intro'].includes(a[j].section), `before A's last Drop: ${a[j].section}`);
+      const down = Math.ceil(bSteps / 2);
+      b.forEach((st, j) => assert.equal(st.section, j < down ? 'breakdown' : 'build', `B step ${j}`));
+      // The beat and the bass out through B's Breakdown.
+      for (const st of b.slice(0, down - 1)) assert.ok(st.muted.has('perc') && st.muted.has('bass')); // (its last step may bring a beat back)
+    }
+  }
+});
+
+test('A and B: pressing Arr in B goes straight to the Build; no form, no parts', () => {
+  const arr = new Arranger(seeded(11), { phraseSteps: 4 });
+  arr.setForm({ aSteps: 4, bSteps: 8 });
+  for (let i = 0; i < 5; i++) arr.next(ALL); // A, then B's first step
+  arr.reset(false);
+  const rest = Array.from({ length: 7 }, () => arr.next(ALL));
+  assert.ok(rest.every((st) => st.part === 'B' && st.section === 'build'));
+  assert.equal(arr.next(ALL).part, 'A');
+  const free = new Arranger(seeded(12));
+  assert.equal(free.next(ALL).part, null);
+});

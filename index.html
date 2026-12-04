@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=372" />
-  <link rel="stylesheet" href="mac.css?v=372" />
+  <link rel="stylesheet" href="styles.css?v=373" />
+  <link rel="stylesheet" href="mac.css?v=373" />
 </head>
 <body>
   <main class="device">
@@ -70,6 +70,8 @@
         <button id="arr" class="arr" aria-pressed="false" title="Arr: arrange automatically, in phrases like a track: an Intro, then Verses, Grooves, Builds that add a part at a time into Drops (everything in), and Breakdowns (the beat and bass out). It changes on the bar line every few bars (the menu beside it), a part or two at a time, with the big moves on the phrase line. The button shows the section. Press again to move on to the next section.">Arr</button>
         <button id="arr-cancel" class="arr" disabled title="Cancel Arr: everything plays again, now">Cancel</button>
         <select id="arr-bars" class="arr-bars" aria-label="How often Arr changes the arrangement"></select>
+        <select id="arr-a-bars" class="arr-bars" aria-label="Arr's song form: how long section A plays before B" title="Song form: Arr plays section A (every module's Section A: your main chords and sounds) for this many bars, ending on a Drop, then switches every module to Section B for the B bars: a Breakdown (the beat and bass out, B's chords exposed), then a Build, back into A on a Drop. Round and round. A only: no B, as before."></select>
+        <select id="arr-b-bars" class="arr-bars" aria-label="How long section B plays" title="How long the B part plays (half Breakdown, half Build) before Arr goes back to A"></select>
         <button id="arr-synths" class="arr" aria-pressed="true" title="Arr changes synths too: a Drop layers a second synth on the arp and on the chords, a Breakdown moves the chords to the softest pad and the arp to a gentle voice, a Groove sometimes gives the arp another lead. It only borrows synths nothing else plays on (not the bass line's, the mouse's, the picture's, a score part's, or one played live on a MIDI in channel). Cancel puts yours back.">Synths</button>
         <div class="field inline section-all" title="Switch every module to section A, B, C or D at once (Arpeggiator, Sequencer, both arp voices, Progression, Chord rhythm, Mono, Percussion and Breakbeat). While playing it changes on the next bar line.">Section <div class="seg slots" id="section-all" role="group" aria-label="Section for every module"></div></div>
       </div>
@@ -1129,6 +1131,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=372"></script>
+  <script type="module" src="src/app.js?v=373"></script>
 </body>
 </html>
