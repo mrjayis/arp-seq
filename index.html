@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=384" />
-  <link rel="stylesheet" href="mac.css?v=384" />
+  <link rel="stylesheet" href="styles.css?v=385" />
+  <link rel="stylesheet" href="mac.css?v=385" />
 </head>
 <body>
   <main class="device">
@@ -356,16 +356,16 @@
       </div>
       <div class="row" id="pad-row" hidden>
         <span class="row-label">Pad</span>
-        <label class="field slider">Attack <output id="pad-attack-val"></output>
-          <input id="pad-attack" type="range" min="0" max="1000" step="1" title="How slowly new chord notes swell in" />
+        <label class="field slider" title="The chords play with each synth's own envelope. This shapes the Sub alone (unless the first chord synth is an Analog: then the sub uses its envelope)">Sub attack <output id="pad-attack-val"></output>
+          <input id="pad-attack" type="range" min="0" max="1000" step="1" />
         </label>
-        <label class="field slider">Release <output id="pad-release-val"></output>
-          <input id="pad-release" type="range" min="0" max="1000" step="1" title="How long old chord notes take to fade" />
+        <label class="field slider" title="How long the Sub fades when its note ends (unless the first chord synth is an Analog: then its Release)">Sub release <output id="pad-release-val"></output>
+          <input id="pad-release" type="range" min="0" max="1000" step="1" />
         </label>
         <label class="field slider" title="With Follow sequencer on: how long the pad takes to slide to each step's pitch and level">Glide <output id="pad-glide-val"></output>
           <input id="pad-glide" type="range" min="0" max="1000" step="1" />
         </label>
-        <span class="status hint">The chord holds while there are notes to play (keys, latch or the progression).</span>
+        <span class="status hint">The chord holds while there are notes to play (keys, latch or the progression), on each synth's own envelope: one that decays, decays.</span>
       </div>
       <div class="row">
         <div class="field" title="The synths the chords play on: any number at once, each playing the whole chord (layer an Analog poly with an OB Brass, say). Pick ones with a chord engine (Analog poly, OB Brass, FM E.Piano or FM Pad).">Plays on
@@ -1141,6 +1141,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=384"></script>
+  <script type="module" src="src/app.js?v=385"></script>
 </body>
 </html>
