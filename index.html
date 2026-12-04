@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=382" />
-  <link rel="stylesheet" href="mac.css?v=382" />
+  <link rel="stylesheet" href="styles.css?v=383" />
+  <link rel="stylesheet" href="mac.css?v=383" />
 </head>
 <body>
   <main class="device">
@@ -892,6 +892,7 @@
           <option value="0">Free</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option>
         </select></label>
         <label class="check" title="Free recordings: take the silence off the start and end (keeping the attack)"><input id="rec-trim" type="checkbox" checked /> Trim silence</label>
+        <label class="check" title="Recording this app: notes are scheduled a whole second ahead while it records (instead of a tenth), and the display updates less often, so a busy moment can't make a note late (a late note starts abruptly and clicks). Changes you make while it records come in up to a second later."><input id="rec-buffer" type="checkbox" checked /> Extra buffer</label>
         <div class="rec-meter" aria-hidden="true"><div id="rec-meter-fill"></div></div>
         <span id="rec-status" class="status" aria-live="polite"></span>
       </div>
@@ -1138,6 +1139,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=382"></script>
+  <script type="module" src="src/app.js?v=383"></script>
 </body>
 </html>
