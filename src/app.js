@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=380';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=380';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=380';
-import { Midi } from './midi.js?v=380';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=380';
+} from './core.js?v=381';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=381';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=381';
+import { Midi } from './midi.js?v=381';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=381';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=380';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=380';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=380';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=380';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=380';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=380';
-import { spreadPans } from './spread.js?v=380';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=380';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=380';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=380';
+} from './percussion.js?v=381';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=381';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=381';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=381';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=381';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=381';
+import { spreadPans } from './spread.js?v=381';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=381';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=381';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=381';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=380';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=380';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=380';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=380';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=380';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=380';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=380';
-import { Invention, parseSubject } from './invention.js?v=380';
-import { ColtraneSolo } from './coltrane.js?v=380';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=380';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=380';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=380';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=381';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=381';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=381';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=381';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=381';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=381';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=381';
+import { Invention, parseSubject } from './invention.js?v=381';
+import { ColtraneSolo } from './coltrane.js?v=381';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=381';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=381';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=381';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=380';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=380';
+} from './breaks.js?v=381';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=381';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=380';
+} from './mono.js?v=381';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -157,7 +157,7 @@ const settings = {
   imgNotesTo: 'off', imgPick: 'brightest', imgThreshold: 30, imgMidiCh: 0, imgOwnSound: true, // the picture's notes on another synth
   imgMod1Src: 'brightness', imgMod1Dest: 'off', imgMod1Amt: 50, imgMod2Src: 'height', imgMod2Dest: 'off', imgMod2Amt: 50, // …and modulating
   imgBrush: '#ffffff', imgSize: 8, imgView: 'picture', // painting, and the view (this device)
-  mmOn: false, mmMode: 'key', mmSpread: 4, mmMotion: 'free', mmPattern: 'chord', mmRate: '1/16', mmLen: '1/4', mmTarget: 'chord', mmMidiCh: 0, mmLow: 36, mmHold: false, // Harmony mouse
+  mmOn: false, mmMode: 'key', mmSpread: 4, mmMotion: 'free', mmPattern: 'chord', mmRate: '1/16', mmLen: '1/4', mmTarget: 'chord', mmMidiCh: 0, mmLow: 36, mmHold: false, mmB: false, mmBTarget: 'same', // Harmony mouse (mmB: its second point)
   sungLines: [], // lines sung in (Sing a line): {name, voice, bars, notes: [{beat, len, note, vel}]}, played as the 'Sung lines' piece
   singLatency: 0, // ms: how late singing arrives here (Calibrate: clap along); this device
   singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 's2', click: true }, // Sing a line's choices
@@ -598,12 +598,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=380', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=381', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=380', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=381', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -7942,8 +7942,15 @@ loadImage().then((url) => {
   }
 });
 
-// ---- Harmony mouse (mousepad.js): a point on the pad sets four voices in the harmony.
-const mm = { x: 0.3, y: 0.4, active: false, voices: null, ix: -1, iy: -1, key: '' };
+// ---- Harmony mouse (mousepad.js): a point on the pad sets four voices in the harmony. A second
+// point, B (when on), sets four more, in the same harmony, on its own synth if you like.
+const mmPoint = (x, y) => ({ x, y, active: false, voices: null, ix: -1, iy: -1, pointer: null });
+const mmPoints = [mmPoint(0.3, 0.4), mmPoint(0.7, 0.75)];
+const mm = mmPoints[0]; // point A
+let mmLast = 0; // the point last touched (the arrow keys move it)
+const mmLive = () => (settings.mmB ? mmPoints : [mm]);
+/** Where point `k` plays (B: its own choice, or A's). */
+const mmTargetOf = (k) => (k === 1 && settings.mmBTarget && settings.mmBTarget !== 'same' ? settings.mmBTarget : settings.mmTarget);
 const mmPad = $('mm-pad');
 function mmHarmony() {
   const key = inventionKey() || { tonic: 0, minor: false };
@@ -7953,73 +7960,83 @@ function mmLayout() {
   const pcs = mmHarmony();
   return { pcs, lower: harmonyNotes(pcs, settings.mmLow, 2), upper: harmonyNotes(pcs, settings.mmLow + 24, 2) };
 }
-/** The voices for where the point is (and the harmony now). */
-function mmVoices() {
+/** The voices for where point `p` is (and the harmony now). */
+function mmVoices(p = mm) {
   const l = mmLayout();
   const lo = settings.mmLow;
-  const v = mouseVoices(mm.x, mm.y, { ...l, spread: settings.mmSpread, motion: settings.mmMotion, lowRange: [lo, lo + 24], highRange: [lo + 24, lo + 48] });
+  const v = mouseVoices(p.x, p.y, { ...l, spread: settings.mmSpread, motion: settings.mmMotion, lowRange: [lo, lo + 24], highRange: [lo + 24, lo + 48] });
   return { ...v, ...l };
 }
 // Note values for its Rate and Length: the clock's, dotted ones included, and longer ones.
 const MM_VALUES = { ...RATES, '1/2': 48, '1/2D': 72, '1/1': 96 };
 const mmSecs = (rate) => ((MM_VALUES[rate] || RATES['1/4']) / PPQN) * (60 / currentBpm());
-/** Play voice `i` (0–3) of `voices` at `time` for `dur` seconds, on the chosen synth. */
-function mmPlay(note, i, time, dur) {
+/** Play voice `i` (0–3) of point `k` at `time` for `dur` seconds, on its synth. */
+function mmPlay(note, i, time, dur, k = 0) {
   if (arrMuted.has('mouse')) return; // Arr has it out for now
-  const to = settings.mmTarget;
+  const to = mmTargetOf(k);
   const vel = 92;
+  if (to === 'off') return;
   if (to === 'midi') { midi.noteOn(note, vel, toPerfMs(time), settings.mmMidiCh); midi.noteOff(note, toPerfMs(time + dur), settings.mmMidiCh); return; }
   if (!settings.synthOn || !synth) return;
-  playScoreNote({ voice: to, part: 200 + i, note, at: time, dur, vel });
+  playScoreNote({ voice: to, part: 200 + k * 10 + i, note, at: time, dur, vel });
 }
-/** All four voices (a one-note synth: a Prodigy the lowest, the Mono synth the highest). */
-function mmStrike(voices, time, dur) {
-  const m = synthOf(settings.mmTarget);
-  const which = m && synEngine(m) === 'prodigy' ? [0] : settings.mmTarget === 'mono' ? [3] : [0, 1, 2, 3];
-  for (const i of which) mmPlay(voices[i], i, time, dur);
+/** All four voices of point `k` (a one-note synth: a Prodigy the lowest, the Mono synth the highest). */
+function mmStrike(voices, time, dur, k = 0) {
+  const to = mmTargetOf(k);
+  const m = synthOf(to);
+  const which = m && synEngine(m) === 'prodigy' ? [0] : to === 'mono' ? [3] : [0, 1, 2, 3];
+  for (const i of which) mmPlay(voices[i], i, time, dur, k);
 }
-function mmUpdate({ strike = false } = {}) {
-  const v = mmVoices();
-  const changed = !mm.voices || v.voices.some((n, i) => n !== mm.voices[i]);
-  mm.voices = v.voices;
-  mm.ix = v.ix;
-  mm.iy = v.iy;
-  if (settings.mmOn && changed && (strike || mm.active) && (settings.mmPattern === 'chord' || !playing) && ctx) mmStrike(v.voices, ctx.currentTime + 0.005, mmSecs(settings.mmLen));
-  mmDraw(v);
+function mmUpdate({ strike = false, only = null } = {}) {
+  mmLive().forEach((p, k) => {
+    const v = mmVoices(p);
+    const changed = !p.voices || v.voices.some((n, i) => n !== p.voices[i]);
+    p.voices = v.voices;
+    p.ix = v.ix;
+    p.iy = v.iy;
+    const mine = only === null || only === k;
+    if (mine && settings.mmOn && changed && (strike || p.active) && (settings.mmPattern === 'chord' || !playing) && ctx) mmStrike(v.voices, ctx.currentTime + 0.005, mmSecs(settings.mmLen), k);
+  });
+  mmDraw();
 }
 function mousePulse(time, pulse, pulseDuration) {
-  if (!settings.mmOn || !(mm.active || settings.mmHold)) return;
-  // The chord playing may have changed (Harmony: The chord): follow it, on the 16th.
-  if (pulse % RATES['1/16'] === 0 && settings.mmMode === 'chord') {
-    const v = mmVoices();
-    if (mm.voices && v.voices.some((n, i) => n !== mm.voices[i])) {
-      mm.voices = v.voices;
-      if (settings.mmPattern === 'chord') mmStrike(v.voices, time, mmSecs(settings.mmLen));
-      uiEvents.push({ kind: 'mouse', time });
+  if (!settings.mmOn) return;
+  mmLive().forEach((p, k) => {
+    if (!(p.active || settings.mmHold)) return;
+    // The chord playing may have changed (Harmony: The chord): follow it, on the 16th.
+    if (pulse % RATES['1/16'] === 0 && settings.mmMode === 'chord') {
+      const v = mmVoices(p);
+      if (p.voices && v.voices.some((n, i) => n !== p.voices[i])) {
+        p.voices = v.voices;
+        if (settings.mmPattern === 'chord') mmStrike(v.voices, time, mmSecs(settings.mmLen), k);
+        uiEvents.push({ kind: 'mouse', time });
+      }
     }
-  }
-  if (settings.mmPattern === 'chord' || !mm.voices) return;
-  const step = MM_VALUES[settings.mmRate] || RATES['1/16'];
-  if (pulse % step) return;
-  const k = pulse / step;
-  const dur = Math.min(mmSecs(settings.mmLen), step * pulseDuration * 4);
-  const idx = patternStep(settings.mmPattern, k);
-  // Swing, as the arp's: every other 8th or 16th comes late.
-  const at = time + ((step === PPQN / 2 || step === PPQN / 4) && k % 2 === 1 ? (settings.swing / 100) * 0.5 * step * pulseDuration : 0);
-  if (idx.length === 4) mmStrike(mm.voices, at, dur);
-  else for (const i of idx) mmPlay(mm.voices[i], i, at, dur);
+    if (settings.mmPattern === 'chord' || !p.voices) return;
+    const step = MM_VALUES[settings.mmRate] || RATES['1/16'];
+    if (pulse % step) return;
+    const n = pulse / step;
+    const dur = Math.min(mmSecs(settings.mmLen), step * pulseDuration * 4);
+    const idx = patternStep(settings.mmPattern, n);
+    // Swing, as the arp's: every other 8th or 16th comes late.
+    const at = time + ((step === PPQN / 2 || step === PPQN / 4) && n % 2 === 1 ? (settings.swing / 100) * 0.5 * step * pulseDuration : 0);
+    if (idx.length === 4) mmStrike(p.voices, at, dur, k);
+    else for (const i of idx) mmPlay(p.voices[i], i, at, dur, k);
+  });
 }
-/** The pad: a line for every note each pair can be on, the point, and the voices named. */
-function mmDraw(v = mmVoices()) {
+/** The pad: a line for every note each pair can be on, the points, and the voices named. */
+function mmDraw() {
+  const v = mmVoices(mm);
   const g = mmPad.getContext('2d');
   const w = mmPad.width;
   const h = mmPad.height;
   const css = getComputedStyle(mmPad);
   const ink = css.getPropertyValue('--ink').trim() || '#000';
   const mod = css.getPropertyValue('--mod').trim() || ink;
-  g.fillStyle = css.getPropertyValue('--field').trim() || '#fff';
+  const field = css.getPropertyValue('--field').trim() || '#fff';
+  g.fillStyle = field;
   g.fillRect(0, 0, w, h);
-  // Each note's line at its place in pitch (two octaves a side), where the point finds it.
+  // Each note's line at its place in pitch (two octaves a side), where the points find it.
   const lo = settings.mmLow;
   const xs = (i) => ((v.lower[i] - lo) / 24) * (w - 20) + 10;
   const ys = (i) => h - 10 - ((v.upper[i] - lo - 24) / 24) * (h - 20);
@@ -8028,22 +8045,48 @@ function mmDraw(v = mmVoices()) {
   v.lower.forEach((n, i) => { g.globalAlpha = n % 12 === tonic ? 0.45 : 0.15; g.fillStyle = ink; g.fillRect(Math.round(xs(i)), 0, 1, h); });
   v.upper.forEach((n, i) => { g.globalAlpha = n % 12 === tonic ? 0.45 : 0.15; g.fillStyle = ink; g.fillRect(0, Math.round(ys(i)), w, 1); });
   g.globalAlpha = 1;
-  if (mm.ix >= 0) {
-    const iy = settings.mmMotion === 'contrary' ? mm.iy : mm.iy;
-    g.fillStyle = mod;
-    g.fillRect(Math.round(xs(mm.ix)) - 1, 0, 3, h);
-    g.fillRect(0, Math.round(ys(iy)) - 1, w, 3);
-    g.beginPath();
-    g.arc(xs(mm.ix), ys(iy), 7, 0, Math.PI * 2);
-    g.fill();
-  }
-  const names = (mm.voices || v.voices).map((n) => noteName(n));
-  $('mm-notes').textContent = `${names[2]} ${names[3]} · ${names[0]} ${names[1]}`;
+  // B first (under A): a dashed cross and a ring with its letter; A solid, as it always was.
+  [...mmLive().keys()].reverse().forEach((k) => {
+    const p = mmPoints[k];
+    if (p.ix < 0) return;
+    const px = xs(p.ix);
+    const py = ys(p.iy);
+    if (k === 0) {
+      g.fillStyle = mod;
+      g.fillRect(Math.round(px) - 1, 0, 3, h);
+      g.fillRect(0, Math.round(py) - 1, w, 3);
+      g.beginPath();
+      g.arc(px, py, 7, 0, Math.PI * 2);
+      g.fill();
+    } else {
+      g.strokeStyle = mod;
+      g.lineWidth = 2;
+      g.setLineDash([6, 5]);
+      g.beginPath();
+      g.moveTo(Math.round(px), 0); g.lineTo(Math.round(px), h);
+      g.moveTo(0, Math.round(py)); g.lineTo(w, Math.round(py));
+      g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = field;
+      g.beginPath();
+      g.arc(px, py, 10, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      g.fillStyle = mod;
+      g.font = 'bold 12px sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('B', px, py + 0.5);
+      g.lineWidth = 1;
+    }
+  });
+  const named = (p) => { const n = (p.voices || mmVoices(p).voices).map((x) => noteName(x)); return `${n[2]} ${n[3]} · ${n[0]} ${n[1]}`; };
+  $('mm-notes').textContent = settings.mmB ? `A: ${named(mm)} / B: ${named(mmPoints[1])}` : named(mm);
 }
 // Controls.
 for (const n of [24, 28, 31, 33, 36, 40, 43, 45, 48]) $('mm-low').add(new Option(noteName(n), String(n)));
 for (let c = 1; c <= 16; c++) $('mm-midi-ch').add(new Option(String(c), String(c - 1)));
-const mmRefresh = () => { mm.voices = null; mmUpdate(); };
+const mmRefresh = () => { for (const p of mmPoints) p.voices = null; mmUpdate(); };
 bindSelect('mm-mode', 'mmMode', Object.entries(MOUSE_MODES), mmRefresh);
 bindSelect('mm-spread', 'mmSpread', Object.entries(MOUSE_SPREADS), mmRefresh);
 bindSelect('mm-motion', 'mmMotion', null, mmRefresh);
@@ -8051,10 +8094,11 @@ bindSelect('mm-pattern', 'mmPattern', Object.entries(MOUSE_PATTERNS));
 const MM_LABEL = (v) => (v === '1/1' ? '1 bar' : v.endsWith('D') ? `${v.slice(0, -1)} dotted` : v.endsWith('T') ? `${v.slice(0, -1)} triplet` : v);
 bindSelect('mm-rate', 'mmRate', ['1/2', '1/4D', '1/4', '1/8D', '1/8', '1/8T', '1/16D', '1/16', '1/16T', '1/32'].map((v) => [v, MM_LABEL(v)]));
 bindSelect('mm-len', 'mmLen', ['1/16', '1/16D', '1/8', '1/8D', '1/4', '1/4D', '1/2', '1/2D', '1/1'].map((v) => [v, MM_LABEL(v)]));
-bindSelect('mm-target', 'mmTarget', [...SYNTH_TARGETS, ['mono', 'Mono synth (highest voice)'], ['midi', 'MIDI out'], ['off', 'Off']], () => { $('mm-midi-field').hidden = settings.mmTarget !== 'midi'; });
+const mmMidiShown = () => { $('mm-midi-field').hidden = settings.mmTarget !== 'midi' && !(settings.mmB && mmTargetOf(1) === 'midi'); };
+bindSelect('mm-target', 'mmTarget', [...SYNTH_TARGETS, ['mono', 'Mono synth (highest voice)'], ['midi', 'MIDI out'], ['off', 'Off']], mmMidiShown);
+bindSelect('mm-b-target', 'mmBTarget', [['same', 'Same as A'], ...SYNTH_TARGETS, ['mono', 'Mono synth (highest voice)'], ['midi', 'MIDI out'], ['off', 'Off']], mmMidiShown);
 bindSelect('mm-midi-ch', 'mmMidiCh');
 bindSelect('mm-low', 'mmLow', null, mmRefresh);
-$('mm-midi-field').hidden = settings.mmTarget !== 'midi';
 $('mm-hold').checked = settings.mmHold;
 $('mm-hold').addEventListener('change', () => { settings.mmHold = $('mm-hold').checked; save(); });
 function renderMouse() {
@@ -8062,7 +8106,10 @@ function renderMouse() {
   $('mm-on').textContent = settings.mmOn ? 'On' : 'Off';
   $('mouse-panel').classList.toggle('off', !settings.mmOn);
   $('mm-hold').checked = settings.mmHold;
-  $('mm-midi-field').hidden = settings.mmTarget !== 'midi';
+  $('mm-b').setAttribute('aria-pressed', String(!!settings.mmB));
+  $('mm-b').textContent = settings.mmB ? 'Point B: On' : 'Point B: Off';
+  $('mm-b-target-field').hidden = !settings.mmB;
+  mmMidiShown();
 }
 onRecall(() => { if (recallSkips(/^mm/)) return; renderMouse(); mmRefresh(); });
 renderMouse();
@@ -8072,29 +8119,67 @@ $('mm-on').addEventListener('click', () => {
   renderMouse();
   save();
 });
-// The pad.
+$('mm-b').addEventListener('click', () => {
+  settings.mmB = !settings.mmB;
+  const b = mmPoints[1];
+  b.active = false;
+  b.pointer = null;
+  if (!settings.mmB && mmLast === 1) mmLast = 0;
+  renderMouse();
+  mmRefresh();
+  save();
+});
+// The pad. A press takes the nearer point (or, with a finger already on one, the other), so two
+// fingers play both; a mouse drags whichever you grab.
 {
-  const at = (e) => {
+  const at = (e, p) => {
     const r = mmPad.getBoundingClientRect();
-    mm.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    mm.y = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height));
+    p.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    p.y = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height));
+  };
+  const pick = (e) => {
+    const live = mmLive();
+    if (live.length === 1) return 0;
+    const free = [0, 1].filter((k) => mmPoints[k].pointer === null);
+    if (free.length === 1) return free[0];
+    const r = mmPad.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = 1 - (e.clientY - r.top) / r.height;
+    const d = (p) => (p.x - x) ** 2 + ((p.y - y) * (r.height / r.width)) ** 2;
+    return d(mmPoints[1]) < d(mm) ? 1 : 0;
   };
   mmPad.addEventListener('pointerdown', (e) => {
     if (!settings.mmOn) { settings.mmOn = true; renderMouse(); save(); }
     ensureAudio();
     // A pattern plays in time, with the transport: pressing the pad doesn't start it (stopped,
     // the pad plays its chord on each move, to try the notes).
-    mm.active = true;
+    const k = pick(e);
+    const p = mmPoints[k];
+    if (p.pointer !== null) return; // (both taken)
+    p.pointer = e.pointerId;
+    p.active = true;
+    mmLast = k;
     mmPad.setPointerCapture(e.pointerId);
-    at(e);
-    mm.voices = null;
-    mmUpdate({ strike: true });
+    at(e, p);
+    p.voices = null;
+    mmUpdate({ strike: true, only: k });
   });
-  mmPad.addEventListener('pointermove', (e) => { if (!mm.active) return; at(e); mmUpdate(); });
-  const up = () => { mm.active = false; };
+  const held = (e) => mmPoints.findIndex((p) => p.pointer === e.pointerId);
+  mmPad.addEventListener('pointermove', (e) => {
+    const k = held(e);
+    if (k < 0) return;
+    at(e, mmPoints[k]);
+    mmUpdate({ only: k });
+  });
+  const up = (e) => {
+    const k = held(e);
+    if (k < 0) return;
+    mmPoints[k].active = false;
+    mmPoints[k].pointer = null;
+  };
   mmPad.addEventListener('pointerup', up);
   mmPad.addEventListener('pointercancel', up);
-  // Arrow keys: a note at a time (after touching the window).
+  // Arrow keys: a note at a time (after touching the window), the point last touched.
   let focus = false;
   document.addEventListener('pointerdown', (e) => { focus = !!e.target.closest?.('#mouse-panel'); }, true);
   document.addEventListener('keydown', (e) => {
@@ -8103,12 +8188,14 @@ $('mm-on').addEventListener('click', () => {
     const { lower, upper } = mmLayout();
     const dx = 1 / Math.max(1, lower.length - 1);
     const dy = 1 / Math.max(1, upper.length - 1);
-    if (e.key === 'ArrowLeft') mm.x = Math.max(0, mm.x - dx);
-    if (e.key === 'ArrowRight') mm.x = Math.min(1, mm.x + dx);
-    if (e.key === 'ArrowUp') mm.y = Math.min(1, mm.y + dy);
-    if (e.key === 'ArrowDown') mm.y = Math.max(0, mm.y - dy);
+    const k = settings.mmB ? mmLast : 0;
+    const p = mmPoints[k];
+    if (e.key === 'ArrowLeft') p.x = Math.max(0, p.x - dx);
+    if (e.key === 'ArrowRight') p.x = Math.min(1, p.x + dx);
+    if (e.key === 'ArrowUp') p.y = Math.min(1, p.y + dy);
+    if (e.key === 'ArrowDown') p.y = Math.max(0, p.y - dy);
     ensureAudio();
-    mmUpdate({ strike: true });
+    mmUpdate({ strike: true, only: k });
   });
 }
 mmUpdate();
@@ -9203,7 +9290,7 @@ const SECTION_KEYS = {
     'imgOn', 'imgBars', 'imgRows', 'imgScale', 'imgLow', 'imgOctaves', 'imgWave', 'imgLevel', 'imgGamma', 'imgSmooth', 'imgInvert',
     'imgNotesTo', 'imgPick', 'imgThreshold', 'imgOwnSound', 'imgMod1Src', 'imgMod1Dest', 'imgMod1Amt', 'imgMod2Src', 'imgMod2Dest', 'imgMod2Amt',
   ],
-  mouse: ['mmOn', 'mmMode', 'mmSpread', 'mmMotion', 'mmPattern', 'mmRate', 'mmLen', 'mmTarget', 'mmLow', 'mmHold'],
+  mouse: ['mmOn', 'mmMode', 'mmSpread', 'mmMotion', 'mmPattern', 'mmRate', 'mmLen', 'mmTarget', 'mmLow', 'mmHold', 'mmB', 'mmBTarget'],
 };
 const SECTION_HOME = { arp: 'arp-on', seq: 'length', prog: 'prog-length', chords: 'chord-on', mono: 'mono-on', osc2: 'osc2-on', ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, `syn${m}-engine`])), image: 'img-on', mouse: 'mm-on' }; // where the buttons go
 const SECTION_NAMES = { arp: 'arpeggiator', seq: 'sequencer', prog: 'progression', chords: 'chord rhythm', mono: 'mono sequence', osc2: 'arp line 2', ...Object.fromEntries(SYNTHS.map((m) => [`syn${m}`, `synth ${m}`])), drum: 'percussion', break: 'breakbeat', image: 'image synth', mouse: 'harmony mouse' };
@@ -10723,7 +10810,7 @@ function panRoles() {
     if (settings.line2Synth === m) has.add(settings.osc2Mode === 'line' ? 'bass' : 'arp');
     if (chordSynsHome().includes(m)) has.add('pad');
     if (arpSynsHome().includes(m)) has.add('arp');
-    if (synthOf(settings.mmTarget) === m || synthOf(settings.imgNotesTo) === m) has.add('texture');
+    if (synthOf(settings.mmTarget) === m || (settings.mmB && synthOf(mmTargetOf(1)) === m) || synthOf(settings.imgNotesTo) === m) has.add('texture');
     if (settings.scoreOn && scoreVoices().some((v) => synthOf(v) === m)) has.add('lead');
     if (settings[`midiInSyn${m}`] >= 0) has.add(POLY_ENGINES.has(synEngine(m)) ? 'pad' : 'lead');
     if (!has.size && synEngine(m) === 'bass') has.add('bass');
