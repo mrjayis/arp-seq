@@ -7,7 +7,7 @@
 // the halfway point.
 
 /** Numbers that are choices, not amounts (a root, a channel, a count, a slot): never in between. */
-const CHOICE_WORDS = /root|tonic|transpose|channel|slot|rows|bars|length|steps|hits|rate|every|low$|octave|tuning|mode|subject|seed|bpm|tempo|index|^inv|poles|wave|engine/i;
+const CHOICE_WORDS = /root|tonic|transpose|channel|slot|rows|bars|length|steps|hits|samplerate|every|low$|octave|tuning|mode|subject|seed|bpm|tempo|index|^inv|poles|wave|engine/i;
 const CHOICE = { test: (k) => CHOICE_WORDS.test(k) || /Ch$/.test(k) };
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);

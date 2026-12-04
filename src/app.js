@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=368';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=368';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=368';
-import { Midi } from './midi.js?v=368';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=368';
+} from './core.js?v=373';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=373';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=373';
+import { Midi } from './midi.js?v=373';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=373';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=368';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=368';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=368';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=368';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=368';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=368';
-import { spreadPans } from './spread.js?v=368';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=368';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=368';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=368';
+} from './percussion.js?v=373';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=373';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=373';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=373';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=373';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=373';
+import { spreadPans } from './spread.js?v=373';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=373';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=373';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=373';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=368';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=368';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=368';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=368';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=368';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=368';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=368';
-import { Invention, parseSubject } from './invention.js?v=368';
-import { ColtraneSolo } from './coltrane.js?v=368';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=368';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=368';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=368';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=373';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=373';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=373';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=373';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=373';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=373';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=373';
+import { Invention, parseSubject } from './invention.js?v=373';
+import { ColtraneSolo } from './coltrane.js?v=373';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=373';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=373';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData } from './samples.js?v=373';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=368';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=368';
+} from './breaks.js?v=373';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=373';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=368';
+} from './mono.js?v=373';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -142,6 +142,8 @@ const settings = {
   reverbMuted: false,
   harmMuted: false,
   arrBars: 4, // Arr: how often the arrangement changes
+  arrABars: 0, // Arr's song form: section A for this many bars, then B (0: off, one part)
+  arrBBars: 16, // …B for this many bars (a Breakdown, then a Build), then A again
   arrSynths: true, // Arr: moves and layers the arp and the chords over the synths, section by section
   scoreOn: false,
   scoreId: '', // the piece chosen in the Score player
@@ -336,6 +338,28 @@ const DEVICE_KEYS = [
 // in page order (repairs first, then controls, then drawing). See recallLive().
 const recallHooks = [];
 let recallKeys = null; // a partial recall (Worlds): the keys that changed, so a window can skip re-reading
+/**
+ * In a partial recall (Worlds, on the bar line), did none of a window's settings change? Then it
+ * needn't re-read them (re-reading the lot every bar, inside the audio scheduler, stalled it long
+ * enough for notes to be late). `test`: a key, a RegExp, or a predicate on keys.
+ */
+/**
+ * Redraw a window's grid or rows: now, or, while sections switch on a bar line (inside the audio
+ * scheduler: barLine), on the next frame, once, so the bar's notes aren't held up by drawing.
+ */
+let barLine = false;
+const drawLater = new Map();
+function drawSoon(key, fn) {
+  if (!barLine) { fn(); return; }
+  if (!drawLater.size) requestAnimationFrame(() => { const fns = [...drawLater.values()]; drawLater.clear(); for (const f of fns) f(); });
+  drawLater.set(key, fn);
+}
+const recallSkips = (test) => {
+  if (!recallKeys) return false;
+  const hit = typeof test === 'string' ? (k) => k === test : test instanceof RegExp ? (k) => test.test(k) : test;
+  for (const k of recallKeys) if (hit(k)) return false;
+  return true;
+};
 const onRecall = (fn) => { recallHooks.push(fn); return fn; };
 let pendingScene = null; // a recalled scene waiting for the next bar: {data, currentId, name}
 
@@ -421,7 +445,7 @@ function applyEngineSettings() {
   settings.steps = engine.steps.map((s) => ({ ...s }));
 }
 applyEngineSettings();
-onRecall(applyEngineSettings);
+onRecall(() => { if (!recallSkips(/^(mode|octaves|latch|length|steps)$/)) applyEngineSettings(); });
 
 // Repair a stored progression (older saves have none, or a different shape).
 onRecall(repairProgression)();
@@ -564,12 +588,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=368', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=373', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=368', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=373', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -2018,7 +2042,7 @@ function bindSelect(id, key, options, onChange) {
   if (options) for (const [value, label] of options) el.add(new Option(label, value));
   el.value = String(settings[key]);
   if (!DEVICE_KEYS.includes(key)) {
-    onRecall(() => { el.value = String(settings[key]); onChange?.(settings[key]); });
+    onRecall(() => { if (recallSkips(key)) return; el.value = String(settings[key]); onChange?.(settings[key]); });
   }
   el.addEventListener('change', () => {
     const v = el.value;
@@ -2035,7 +2059,7 @@ function bindRange(id, key, format, onChange) {
   const show = () => { if (out) out.textContent = format(Number(el.value)); };
   show();
   if (!DEVICE_KEYS.includes(key)) {
-    onRecall(() => { el.value = settings[key]; show(); onChange?.(settings[key]); });
+    onRecall(() => { if (recallSkips(key)) return; el.value = settings[key]; show(); onChange?.(settings[key]); });
   }
   el.addEventListener('input', () => {
     settings[key] = Number(el.value);
@@ -2057,7 +2081,7 @@ function bindLog(id, key, min, max, format, onChange) {
   el.value = freqToSlider(settings[key], min, max);
   const show = () => { out.textContent = format(settings[key]); };
   show();
-  onRecall(() => { el.value = freqToSlider(settings[key], min, max); show(); onChange?.(settings[key]); });
+  onRecall(() => { if (recallSkips(key)) return; el.value = freqToSlider(settings[key], min, max); show(); onChange?.(settings[key]); });
   el.addEventListener('input', () => {
     settings[key] = sliderToFreq(Number(el.value), min, max);
     show();
@@ -2108,7 +2132,7 @@ $('bpm').disabled = $('tap').disabled = settings.sync === 'external';
 
 $('clock-out').checked = settings.clockOut;
 onRecall(() => { $('clock-out').checked = settings.clockOut; });
-onRecall(() => setLatch(!!settings.latch));
+onRecall(() => { if (!recallSkips('latch')) setLatch(!!settings.latch); });
 $('clock-out').addEventListener('change', () => { settings.clockOut = $('clock-out').checked; save(); });
 
 bindSelect('mode', 'mode', [...MODES.map((m) => [m, MODE_LABELS[m]]), ['coltrane', 'Coltrane solo'], ['bach', 'Bach invention']], (m) => {
@@ -2598,7 +2622,7 @@ for (const m of SYNTHS) {
       else {
         const el = $(id);
         el.checked = !!settings[key];
-        onRecall(() => { el.checked = !!settings[key]; });
+        onRecall(() => { if (recallSkips(key)) return; el.checked = !!settings[key]; });
         el.addEventListener('change', () => { settings[key] = el.checked; changed(); save(); });
       }
     }
@@ -2611,7 +2635,7 @@ for (const m of SYNTHS) {
     if (ctx && padVoices.size) updatePad(ctx.currentTime); // a held pad swaps over to the new engine
   });
   bindRange(`syn${m}-level`, synKey(m, 'Level'), (v) => `${v}%`, applyFaders);
-  onRecall(() => { renderSynth(m); if (ctx) applyTrim(m); });
+  onRecall(() => { if (recallSkips(/^s\d+(Engine|AWave|ProdSync)/)) return; renderSynth(m); if (ctx) applyTrim(m); });
   renderSynth(m);
 }
 // Plays on: the arp's line 1, line 2 (and its bass line), the chords.
@@ -3275,7 +3299,7 @@ try {
   const saved = JSON.parse(localStorage.getItem(IREAL_KEY) || 'null');
   if (saved?.text) { irealSongs = readSongs(saved.text); $('ireal-status').textContent = irealSongs.length ? `${irealSongs.length} songs from ${saved.from || 'your last import'}.` : ''; }
 } catch { /* storage unavailable */ }
-onRecall(() => { progIndex = -1; renderProgression(); })();
+onRecall(() => { if (recallSkips(/^prog|^tonnetz|^tuningKey$/)) return; progIndex = -1; renderProgression(); })();
 
 // ---------------------------------------------------------------- UI: percussion
 // The current kit's pattern, preset and mutes live in settings.drumRows / drumPreset /
@@ -3378,9 +3402,7 @@ function selectDrumSlot(slot) {
   $('drum-evolve-val').textContent = settings.drumEvolve ? `${settings.drumEvolve}%` : 'off';
   $('drum-fill-every').value = String(settings.drumFillEvery);
   loadKitState();
-  buildDrumGrid();
-  fillDrumPresets();
-  renderDrumGrid();
+  drawSoon('drumGrid', () => { buildDrumGrid(); fillDrumPresets(); renderDrumGrid(); });
   renderSlotButtons();
   save();
 }
@@ -3850,6 +3872,7 @@ $('sample-tools').hidden = settings.drumKit !== 'user';
 renderDrumMix();
 renderDrumGrid();
 onRecall(() => {
+  if (recallSkips(/^(drum|sample)/)) return; // (Worlds: the percussion's untouched)
   loadKitState();
   if (!settings.drumKitStore || typeof settings.drumKitStore !== 'object') settings.drumKitStore = {};
   for (const k of ['drumMix', 'sampleLevels', 'sampleTunes']) {
@@ -3860,10 +3883,8 @@ onRecall(() => {
   $('drum-kit').value = settings.drumKit;
   $('sample-tools').hidden = settings.drumKit !== 'user';
   $('drum-cond').disabled = settings.drumTapMode !== 'cond';
-  buildDrumGrid();
-  fillDrumPresets();
+  drawSoon('drumGrid', () => { buildDrumGrid(); fillDrumPresets(); renderDrumGrid(); });
   renderDrumMix();
-  renderDrumGrid();
 });
 loadSamples().then(async (stored) => {
   // Once: re-sort samples loaded under the old keyword matching with the
@@ -6116,12 +6137,14 @@ $('break-slices').disabled = settings.breakSliceMode === 'transient';
 buildBreakRows();
 renderBreakPanel();
 onRecall(() => {
+  if (recallSkips(/^(break|track)/)) return; // (Worlds: the break's untouched: no rebuilding its rows)
   $('break-fit').checked = settings.breakFit;
   $('break-sensitivity').disabled = settings.breakSliceMode !== 'transient';
   $('break-slices').disabled = settings.breakSliceMode === 'transient';
-  if (breakSource) applyBreakTrim();
-  else buildBreakRows();
-  renderBreakPanel();
+  // (Its audio re-cut only if how it's cut changed: a section switch changes just the pattern.)
+  if (breakSource && !recallSkips(/^break(Trim|Bars|Fit|Slice|Sensitivity|Custom|Pitch)/)) applyBreakTrim();
+  else drawSoon('breakRows', buildBreakRows);
+  drawSoon('breakPanel', renderBreakPanel);
 });
 // Your saved break, decoded without needing an audio context yet; else the demo.
 // Break 2, likewise (it waits, ready, for the Break 2 track and for editing).
@@ -6211,7 +6234,7 @@ function selectBreakSlot(slot) {
   settings.breakSlot = slot;
   settings.breakPattern = resizePattern(next, settings.breakSteps);
   settings.breakPatternAuto = false;
-  buildBreakRows();
+  drawSoon('breakRows', buildBreakRows);
   renderSlotButtons();
   save();
 }
@@ -6351,7 +6374,7 @@ document.querySelectorAll('[data-add-bar]').forEach((b) => b.addEventListener('c
   save();
 }));
 $('song-clear').addEventListener('click', () => { settings.songChain = []; renderSong(); save(); });
-onRecall(() => { renderSong(); renderSlotButtons(); })();
+onRecall(() => { if (recallSkips(/^(song|drumSlot|breakSlot)/)) return; renderSong(); renderSlotButtons(); })();
 
 // ---------------------------------------------------------------- UI: mono synth (101-style)
 let monoSynth = null;
@@ -6486,7 +6509,7 @@ function recordSubjectNote(note) {
   applySubject();
   if (settings.synthOn && synth) playVoice(note, null, 96, ctx.currentTime + 0.01, 0.25, note);
 }
-onRecall(() => { $('bach-subject').value = settings.bachSubject || ''; applySubject(); });
+onRecall(() => { if (recallSkips('bachSubject')) return; $('bach-subject').value = settings.bachSubject || ''; applySubject(); });
 applySubject();
 
 // One tap to hear it: a Baroque progression, both voices, a Bach tempo, from the top.
@@ -6859,6 +6882,7 @@ bindRange('mono-level', 'monoLevel', pct, applyFaders);
 renderMonoPanel();
 renderMonoSteps();
 onRecall(() => {
+  if (recallSkips(/^mono/)) return; // (Worlds: the mono synth's untouched)
   $('mono-keys').checked = settings.monoKeys;
   if (!settings.monoKeys) monoKeyTranspose = 0;
   if (!settings.monoOn) monoAllOff();
@@ -7668,7 +7692,7 @@ function renderMouse() {
   $('mm-hold').checked = settings.mmHold;
   $('mm-midi-field').hidden = settings.mmTarget !== 'midi';
 }
-onRecall(() => { renderMouse(); mmRefresh(); });
+onRecall(() => { if (recallSkips(/^mm/)) return; renderMouse(); mmRefresh(); });
 renderMouse();
 $('mm-on').addEventListener('click', () => {
   settings.mmOn = !settings.mmOn;
@@ -7738,7 +7762,7 @@ function buildSungPiece() {
   else renderScore();
   renderSungLines();
 }
-onRecall(() => { if (Object.keys(scoreFiles).length || settings.sungLines?.length) buildSungPiece(); });
+onRecall(() => { if (recallSkips(/^(score|sung)/)) return; if (Object.keys(scoreFiles).length || settings.sungLines?.length) buildSungPiece(); });
 const VOICE_NAMES = Object.fromEntries(SCORE_VOICES);
 function renderSungLines() {
   const box = $('sing-lines');
@@ -8042,7 +8066,7 @@ for (const fx of ['delay', 'reverb', 'harm']) {
 }
 bindLog('delay-tone', 'delayTone', 300, 12000, formatHz, applyFx);
 $('delay-pingpong').checked = settings.delayPingPong;
-onRecall(() => { $('delay-pingpong').checked = settings.delayPingPong; applyFx(); updateDelayTime(); });
+onRecall(() => { if (recallSkips(/^(delay|reverb)/)) return; $('delay-pingpong').checked = settings.delayPingPong; applyFx(); updateDelayTime(); });
 $('delay-pingpong').addEventListener('change', () => { settings.delayPingPong = $('delay-pingpong').checked; applyFx(); save(); });
 bindLog('reverb-size', 'reverbSize', 300, 8000, (ms) => `${(ms / 1000).toFixed(1)} s`, applyFx);
 bindRange('reverb-pre', 'reverbPre', (v) => `${v} ms`, applyFx);
@@ -8867,26 +8891,43 @@ function songSections(pulse) {
   const want = chain[Math.floor(pulse / (PPQN * 4)) % chain.length];
   const move = SECTION_ALL.filter((m) => sectionOf(m) !== want);
   if (!move.length) return;
-  for (const m of move) switchSection(m, want);
+  sectionsChange(() => { for (const m of move) switchSection(m, want); });
   pendingSections.clear();
   uiEvents.length = 0;
-  afterSections();
+  renderSections();
 }
 
 function applyPendingSections() {
-  for (const [m, slot] of pendingSections) switchSection(m, slot);
+  sectionsChange(() => { for (const [m, slot] of pendingSections) switchSection(m, slot); });
   pendingSections.clear();
   uiEvents.length = 0; // queued display updates refer to the old patterns
-  afterSections();
+  renderSections();
 }
 
-/** Every window re-reads its settings (as for a scene), then the buttons. */
-function afterSections() {
+/** Every window re-reads its settings (as for a scene; only those in `changed`, if given), then the buttons. */
+function afterSections(changed = null) {
+  recallKeys = changed;
   for (const fn of recallHooks) {
     try { fn(); } catch (err) { console.error('section:', err); }
   }
+  recallKeys = null;
   renderSections();
   save();
+}
+/**
+ * Switch sections (`change`) on a bar line, then have the windows re-read only the settings that
+ * changed: re-reading every window here, inside the audio scheduler, held it up long enough for
+ * the bar's notes to come late (a cut-out right on the section change).
+ */
+function sectionsChange(change) {
+  const before = new Map(Object.keys(settings).map((k) => [k, JSON.stringify(settings[k])]));
+  barLine = true; // (the grids and rows redraw on the next frame)
+  try {
+    change();
+    const changed = new Set();
+    for (const k of new Set([...before.keys(), ...Object.keys(settings)])) if (before.get(k) !== JSON.stringify(settings[k])) changed.add(k);
+    afterSections(changed);
+  } finally { barLine = false; }
 }
 
 function renderSections() {
@@ -8937,7 +8978,7 @@ for (const m of Object.keys(SECTION_KEYS)) {
   (home.closest('label') || home).after(wrap);
 }
 sectionButtons($('section-all'), 'Every module: section', (s) => requestSections(SECTION_ALL, s));
-onRecall(() => { sectionsOk(); pendingSections.clear(); });
+onRecall(() => { if (recallSkips(/^section/)) return; sectionsOk(); pendingSections.clear(); });
 onRecall(renderSections);
 renderSections();
 
@@ -8952,30 +8993,43 @@ const SCENES_KEY = 'arp-seq-scenes-v1';
 const UNDO_KEY = 'arp-seq-scene-undo-v1';
 const CURRENT_SCENE_KEY = 'arp-seq-scene-current-v1';
 
-const readJson = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; }
-};
-let scenes = readJson(SCENES_KEY, []);
-if (!Array.isArray(scenes)) scenes = [];
+// Scenes, the worlds and the undo are kept in IndexedDB (loadData / saveData: room for many
+// scenes with worlds, and written off the main thread); they arrive a moment after the page.
+let scenes = [];
+let sceneUndo = null; // the state before the last recall
+let persistAsked = false;
+/** Ask the browser to keep this site's storage (not cleared to make room): once, on a save. */
+function askPersist() {
+  if (persistAsked) return;
+  persistAsked = true;
+  navigator.storage?.persist?.().catch(() => {});
+}
 const sceneId = () => Math.random().toString(36).slice(2, 10);
 
-// Where you are among the Worlds (and where they sit): kept apart from scenes, like the worlds themselves.
+// Where you are among the Worlds (and where they sit): not part of a world itself, but saved with
+// a scene, with the scene's own worlds (sceneWithWorlds).
 const WORLD_OWN = ['worldOn', 'worldPos', 'worldDrift', 'worldXY', 'worldPlaces'];
+/** The settings, without this device's or the Worlds' own (what a world captures). */
 function sceneSnapshot() {
   const copy = JSON.parse(JSON.stringify(canonicalSettings()));
   for (const k of DEVICE_KEYS) delete copy[k];
   for (const k of WORLD_OWN) delete copy[k];
   return copy;
 }
+/** A scene as saved: the settings, and its own worlds with where you are among them. */
+function sceneWithWorlds() {
+  const s = sceneSnapshot();
+  for (const k of WORLD_OWN) if (k in settings) s[k] = JSON.parse(JSON.stringify(settings[k]));
+  s.worlds = JSON.parse(JSON.stringify(worlds));
+  return s;
+}
 
+/** Keep the scenes: resolves true once kept, false (and says why) if they couldn't be. */
 function storeScenes() {
-  try {
-    localStorage.setItem(SCENES_KEY, JSON.stringify(scenes));
-    return true;
-  } catch {
-    sceneStatus('Couldn\'t save: this browser\'s storage is full or blocked.');
+  return saveData('scenes', scenes, SCENES_KEY).then(() => true, (err) => {
+    sceneStatus(err?.name === 'QuotaExceededError' ? 'Couldn\'t save: this browser\'s storage is full.' : 'Couldn\'t save: this browser\'s storage is blocked.');
     return false;
-  }
+  });
 }
 
 let statusTimer;
@@ -8999,12 +9053,15 @@ function applyPendingScene() {
   if (!pendingScene) return;
   const { data, currentId, name, done } = pendingScene;
   pendingScene = null;
-  const undo = sceneSnapshot();
+  const undo = sceneWithWorlds();
   const keep = {};
-  for (const k of [...DEVICE_KEYS, ...WORLD_OWN]) if (k in settings) keep[k] = settings[k];
+  for (const k of DEVICE_KEYS) if (k in settings) keep[k] = settings[k];
   if (editBreak === 2) selectEditBreak(1); // the scene's settings are the right way round: edit Break 1 again
   for (const k of Object.keys(settings)) delete settings[k];
   let scene = structuredClone(data);
+  // The scene's own worlds (none, if it was saved without any): never the last scene's.
+  const sceneWorlds = scene && typeof scene === 'object' && scene.worlds && typeof scene.worlds === 'object' ? scene.worlds : {};
+  if (scene && typeof scene === 'object') delete scene.worlds;
   if (scene && typeof scene === 'object' && scene.s1Engine === undefined) {
     // Saved before the synth modules: its voices become Synth 1–5 (from its own settings, or the defaults').
     const old = { ...structuredClone(DEFAULTS), ...scene };
@@ -9024,12 +9081,14 @@ function applyPendingScene() {
     arpSynthsFrom(scene); // …and the arp
   }
   Object.assign(settings, structuredClone(DEFAULTS), scene, keep);
+  takeSceneWorlds(sceneWorlds);
   uiEvents.length = 0; // queued display updates refer to the old patterns
   for (const fn of recallHooks) {
     try { fn(); } catch (err) { console.error('scene recall:', err); }
   }
   try {
-    localStorage.setItem(UNDO_KEY, JSON.stringify(undo));
+    sceneUndo = undo;
+    saveData('undo', undo, UNDO_KEY).catch(() => { /* kept for this visit only */ });
     if (currentId) localStorage.setItem(CURRENT_SCENE_KEY, currentId);
     else localStorage.removeItem(CURRENT_SCENE_KEY);
   } catch { /* storage blocked: the recall still works */ }
@@ -9047,26 +9106,29 @@ const formatWhen = (iso) => {
 // ---- Worlds: parallel versions of the whole piece (worlds.js), on a plane of possibilities
 // (the 6th dimension): up to eight worlds, each at its place, and you somewhere among them.
 const WORLDS_KEY = 'arp-seq-worlds-v1';
-let worlds = readJson(WORLDS_KEY, {});
-if (!worlds || typeof worlds !== 'object') worlds = {};
+let worlds = {}; // (loaded from IndexedDB a moment after the page: see the end of this section)
+let worldsTouched = false; // changed before they'd loaded (then what's here wins)
 settings.worldOn ??= false;
 settings.worldDrift ??= false;
-// Worlds from the line (A, B, C, and a Possibility along it) find their places on the plane.
-if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') {
-  settings.worldPlaces = {};
-  for (const w of PLANE_LETTERS) if (worlds[w]) settings.worldPlaces[w] = { x: PLANE_HOME[w][0], y: PLANE_HOME[w][1] };
+/** Worlds from the line (A, B, C, and a Possibility along it) find their places on the plane. */
+function placeLineWorlds() {
+  if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') {
+    settings.worldPlaces = {};
+    for (const w of PLANE_LETTERS) if (worlds[w]) settings.worldPlaces[w] = { x: PLANE_HOME[w][0], y: PLANE_HOME[w][1] };
+  }
+  if (!settings.worldXY || typeof settings.worldXY !== 'object') {
+    const list = PLANE_LETTERS.filter((w) => worlds[w]);
+    const p = Math.max(0, Math.min(list.length - 1, settings.worldPos || 0));
+    const a = settings.worldPlaces[list[Math.floor(p)]];
+    const b = settings.worldPlaces[list[Math.min(list.length - 1, Math.floor(p) + 1)]];
+    const u = p - Math.floor(p);
+    settings.worldXY = a && b ? { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u } : { x: 0.5, y: 0.5 };
+  }
 }
-if (!settings.worldXY || typeof settings.worldXY !== 'object') {
-  const list = PLANE_LETTERS.filter((w) => worlds[w]);
-  const p = Math.max(0, Math.min(list.length - 1, settings.worldPos || 0));
-  const a = settings.worldPlaces[list[Math.floor(p)]];
-  const b = settings.worldPlaces[list[Math.min(list.length - 1, Math.floor(p) + 1)]];
-  const u = p - Math.floor(p);
-  settings.worldXY = a && b ? { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u } : { x: 0.5, y: 0.5 };
-}
+placeLineWorlds();
 let worldPicks = {}; // module -> world letter: whose version it plays this bar
 let worldVel = { x: 0, y: 0 }; // Drift's momentum
-let worldDirty = false; // changed since the windows last re-read (they do on the bar, or when you let go)
+let worldDirty = new Set(); // the keys changed since the windows last re-read (they do on the bar, or when you let go)
 /** The module (Section) a setting belongs to: chosen bar by bar between worlds. */
 const WORLD_GROUP = new Map(Object.entries(SECTION_KEYS).flatMap(([m, keys]) => keys.map((k) => [k, m])));
 const worldGroupOf = (k) => WORLD_GROUP.get(k) || (/^drum/.test(k) ? 'drum' : /^break/.test(k) ? 'break' : null);
@@ -9077,7 +9139,10 @@ const worldPlace = (w) => settings.worldPlaces[w] || (settings.worldPlaces[w] = 
 const worldWeights = () => planeWeights(Object.fromEntries(worldLetters().map((w) => [w, worldPlace(w)])), settings.worldXY);
 const worldTop = (ws) => Object.keys(ws).reduce((a, b) => (ws[b] > ws[a] ? b : a), Object.keys(ws)[0]);
 function storeWorlds() {
-  try { localStorage.setItem(WORLDS_KEY, JSON.stringify(worlds)); } catch { worldsStatus('Couldn\'t save the worlds: this browser\'s storage is full or blocked.'); }
+  worldsTouched = true;
+  saveData('worlds', worlds, WORLDS_KEY).catch((err) => {
+    worldsStatus(err?.name === 'QuotaExceededError' ? 'Couldn\'t save the worlds: this browser\'s storage is full.' : 'Couldn\'t save the worlds: this browser\'s storage is blocked.');
+  });
 }
 let worldsTimer = 0;
 function worldsStatus(text) {
@@ -9094,17 +9159,16 @@ function worldSnapshot() {
 function worldApply(full) {
   if (!settings.worldOn || worldLetters().length < 2) { renderWorlds(); return; }
   const b = blendPlane(worlds, worldWeights(), worldGroupOf, worldPicks);
-  let changed = false;
   for (const [k, v] of Object.entries(b)) {
     if (JSON.stringify(settings[k]) === JSON.stringify(v)) continue;
     settings[k] = structuredClone(v);
-    changed = true;
+    worldDirty.add(k);
   }
-  if (changed) worldDirty = true;
   if (ctx) { applyFaders(); SYNTHS.forEach(liveUpdate); applyPans(); } // what sounds now follows at once
-  if (full && worldDirty) {
-    worldDirty = false;
-    recallKeys = new Set(Object.keys(b));
+  if (full && worldDirty.size) {
+    // Only what changed since the last re-read: each window skips the rest (see recallSkips).
+    recallKeys = worldDirty;
+    worldDirty = new Set();
     for (const fn of recallHooks) { try { fn(); } catch (err) { console.error('worlds:', err); } }
     recallKeys = null;
     save();
@@ -9122,6 +9186,21 @@ function worldsBar() {
   }
   rollWorldPicks();
   worldApply(true);
+}
+/** A recalled scene's worlds become the worlds (its settings are in place: where you are among them, or none). */
+function takeSceneWorlds(w) {
+  worlds = {};
+  for (const l of PLANE_LETTERS) if (w[l] && typeof w[l] === 'object') worlds[l] = w[l];
+  settings.worldOn = !!settings.worldOn && worldLetters().length >= 2;
+  settings.worldDrift = !!settings.worldDrift;
+  if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') settings.worldPlaces = {};
+  for (const l of Object.keys(settings.worldPlaces)) if (!worlds[l]) delete settings.worldPlaces[l];
+  if (!settings.worldXY || typeof settings.worldXY !== 'object') settings.worldXY = { x: 0.5, y: 0.5 };
+  worldPicks = {};
+  worldVel = { x: 0, y: 0 };
+  worldDirty = new Set();
+  if (settings.worldOn) rollWorldPicks();
+  storeWorlds();
 }
 /** Move to (x, y) on the plane: the numbers follow at once, the rest on the bar (or now, stopped). */
 function worldMove(x, y, settle = !playing) {
@@ -9356,6 +9435,13 @@ $('worlds-drift').addEventListener('change', () => { settings.worldDrift = $('wo
 confirmClick($('worlds-clear'), () => { worlds = {}; settings.worldPlaces = {}; storeWorlds(); settings.worldOn = false; save(); renderWorlds(); }, { ask: 'Forget the worlds?' });
 renderWorlds();
 onRecall(() => { if (!recallKeys) renderWorlds(); });
+loadData('worlds', WORLDS_KEY).then((w) => {
+  if (worldsTouched || !w || typeof w !== 'object') return; // (a recall or a change got here first)
+  worlds = w;
+  placeLineWorlds();
+  if (settings.worldOn && worldLetters().length >= 2) rollWorldPicks();
+  renderWorlds();
+});
 
 function renderScenes() {
   const list = $('scene-list');
@@ -9384,12 +9470,11 @@ function renderScenes() {
       title, when,
       btn('Recall', 'Switch to this scene: on the next bar while playing, at once when stopped', () => applyScene(scene.settings, scene.id, scene.name)),
       btn('Update', 'Replace this scene with everything as it is now (click twice)', () => {
-        scenes[i] = { ...scene, saved: new Date().toISOString(), settings: sceneSnapshot() };
-        if (storeScenes()) {
-          try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
-          renderScenes();
-          sceneStatus(`Updated "${scene.name}".`);
-        }
+        scenes[i] = { ...scene, saved: new Date().toISOString(), settings: sceneWithWorlds() };
+        askPersist();
+        try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
+        renderScenes();
+        storeScenes().then((ok) => { if (ok) sceneStatus(`Updated "${scene.name}".`); });
       }, 'Sure? Update'),
       btn('Rename', 'Give this scene a new name', () => {
         // Edit the name in place (Enter saves, Esc cancels): no dialog, so the music keeps going.
@@ -9422,7 +9507,8 @@ function renderScenes() {
       }),
       btn('Delete', 'Delete this scene (click twice)', () => {
         scenes.splice(i, 1);
-        if (storeScenes()) renderScenes();
+        renderScenes();
+        storeScenes();
       }, 'Sure? Delete'),
     );
     list.append(li);
@@ -9431,17 +9517,26 @@ function renderScenes() {
 
 $('scene-save').addEventListener('click', () => {
   const name = ($('scene-name').value.trim() || `Scene ${scenes.length + 1}`).slice(0, 40);
-  const scene = { id: sceneId(), name, saved: new Date().toISOString(), settings: sceneSnapshot() };
+  const scene = { id: sceneId(), name, saved: new Date().toISOString(), settings: sceneWithWorlds() };
   scenes.push(scene);
-  if (!storeScenes()) { scenes.pop(); return; }
+  askPersist();
   try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
   $('scene-name').value = '';
   renderScenes();
-  sceneStatus(`Saved "${name}".`);
+  storeScenes().then((ok) => {
+    if (ok) { sceneStatus(`Saved "${name}".`); return; }
+    scenes = scenes.filter((s) => s !== scene); // (not kept: off the list, so it doesn't look saved)
+    renderScenes();
+  });
 });
 $('scene-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('scene-save').click(); });
 
-$('scene-undo').hidden = !localStorage.getItem(UNDO_KEY);
+$('scene-undo').hidden = true;
+loadData('undo', UNDO_KEY).then((u) => {
+  if (sceneUndo || !u || typeof u !== 'object') return;
+  sceneUndo = u;
+  $('scene-undo').hidden = false;
+});
 // Clear all: back to how the app starts, as a recall of the defaults (so it comes in on
 // the next bar while playing, and Undo recall brings everything back).
 confirmClick($('clear-all'), () => {
@@ -9452,8 +9547,7 @@ confirmClick($('clear-all'), () => {
 }, { ask: 'Sure? Clear all' });
 
 $('scene-undo').addEventListener('click', () => {
-  const before = readJson(UNDO_KEY, null);
-  if (before) applyScene(before);
+  if (sceneUndo) applyScene(sceneUndo);
 });
 
 $('scene-export').addEventListener('click', () => {
@@ -9483,15 +9577,21 @@ $('scene-file').addEventListener('change', async () => {
         name: s.name.slice(0, 40), saved: s.saved || new Date().toISOString(), settings: s.settings,
       });
     }
-    if (storeScenes()) {
-      renderScenes();
-      sceneStatus(`Imported ${incoming.length} scene${incoming.length > 1 ? 's' : ''}.`);
-    }
+    renderScenes();
+    askPersist();
+    storeScenes().then((ok) => { if (ok) sceneStatus(`Imported ${incoming.length} scene${incoming.length > 1 ? 's' : ''}.`); });
   } catch {
     sceneStatus('That file has no arp·seq scenes in it.');
   }
 });
 renderScenes();
+loadData('scenes', SCENES_KEY).then((list) => {
+  if (!Array.isArray(list) || !list.length) return;
+  const made = scenes; // (any saved or imported before they'd loaded go after them)
+  scenes = [...list, ...made.filter((s) => !list.some((l) => l.id === s.id))];
+  renderScenes();
+  if (made.length) storeScenes();
+});
 
 // ---------------------------------------------------------------- UI: collapsible windows
 // Each panel folds down to its header (the title, plus its header row of controls
@@ -9584,6 +9684,21 @@ const arranger = new Arranger(Math.random, { phraseSteps: 4 });
 let arrSection = null; // the section playing now (for the button)
 let arrDrums = null; // the drum layers Arr lets play just now (null: the whole kit)
 let arrRoute = null; // the synths Arr has the arp and the chords on just now (null: yours)
+let arrPart = null; // the song form's part playing: 'A' or 'B' (null: no form)
+/** Arr's song form in steps (A for so many bars, then B), or null: off, or Song mode is choosing the sections. */
+function arrForm() {
+  if (!settings.arrABars || (settings.songOn && settings.songAll)) return null;
+  const per = Number(settings.arrBars) || 4;
+  return { aSteps: Math.max(1, Math.round(settings.arrABars / per)), bSteps: Math.max(1, Math.round(settings.arrBBars / per)) };
+}
+/** Every module to section `slot` now, on this bar line (Arr's form: A or B). */
+function arrToPart(slot) {
+  const move = SECTION_ALL.filter((m) => sectionOf(m) !== slot);
+  if (!move.length) return;
+  sectionsChange(() => { for (const m of move) switchSection(m, slot); });
+  pendingSections.clear();
+  uiEvents.length = 0; // queued display updates refer to the old patterns
+}
 /**
  * Which synths the arp and the chords play on for this section (arranger.js orchestrate): yours,
  * or for a Drop a second synth layered on each, for a Breakdown a soft pad and a gentle voice.
@@ -9619,8 +9734,12 @@ function arrPulse(pulse, time) {
   if (!arrReroll && bar % settings.arrBars !== 0) return;
   arrReroll = false;
   const active = arrActive();
+  arranger.setForm(arrForm());
   // At least two keep playing (with only two on, at least one: they take turns).
-  const { muted, section, drums } = arranger.next(active, { minPlaying: active.length >= 3 ? 2 : 1 });
+  const { muted, section, drums, part } = arranger.next(active, { minPlaying: active.length >= 3 ? 2 : 1 });
+  // The song form: every module to the part's section (A or B) as the part begins.
+  if (part && part !== arrPart) arrToPart(part);
+  arrPart = part;
   arrSection = section;
   arrDrums = drums;
   arrRoute = arrOrchestrate(section);
@@ -9639,7 +9758,7 @@ function renderArr() {
   $('arr').setAttribute('aria-pressed', String(arrOn));
   // With only one section on there's nothing to arrange: say so.
   const few = arrOn && arrActive().length < 2;
-  const where = arrSection ? ` ${ARR_SECTION_NAMES[arrSection]}` : '';
+  const where = `${arrPart ? ` ${arrPart}` : ''}${arrSection ? ` ${ARR_SECTION_NAMES[arrSection]}` : ''}`;
   $('arr').textContent = few ? 'Arr: turn on 2+' : arrOn ? `Arr${where}${arrMuted.size ? ` −${arrMuted.size}` : ''}` : 'Arr';
   $('arr-cancel').disabled = !arrOn && !arrMuted.size;
   // Where Arr has the arp and the chords just now, when it's moved them.
@@ -9663,6 +9782,7 @@ $('arr').addEventListener('click', () => {
     arrOn = true;
     arranger.reset(true); // from an Intro
     arrSection = null;
+    arrPart = null;
     arrDrums = null;
     arrRoute = null;
     arrReroll = true; // the first change on the next bar
@@ -9674,6 +9794,8 @@ $('arr').addEventListener('click', () => {
 $('arr-cancel').addEventListener('click', () => {
   arrOn = false;
   arrReroll = false;
+  if (arrPart === 'B') requestSections(SECTION_ALL, 'A'); // (back to A: on the next bar while playing)
+  arrPart = null;
   arrSection = null;
   arrDrums = null;
   arrRoute = null; // your synths back
@@ -9684,6 +9806,10 @@ $('arr-cancel').addEventListener('click', () => {
   renderArr();
 });
 bindSelect('arr-bars', 'arrBars', [['1', '1 bar'], ['2', '2 bars'], ['4', '4 bars'], ['8', '8 bars']]);
+bindSelect('arr-a-bars', 'arrABars', [['0', 'A only'], ['16', 'A 16 bars, then B'], ['32', 'A 32 bars, then B'], ['64', 'A 64 bars, then B'], ['128', 'A 128 bars, then B']], renderArrForm);
+bindSelect('arr-b-bars', 'arrBBars', [['8', 'B 8 bars'], ['16', 'B 16 bars'], ['32', 'B 32 bars']]);
+function renderArrForm() { $('arr-b-bars').hidden = !settings.arrABars; }
+renderArrForm();
 function renderArrSynths() { $('arr-synths').setAttribute('aria-pressed', String(!!settings.arrSynths)); }
 $('arr-synths').addEventListener('click', () => {
   settings.arrSynths = !settings.arrSynths;
@@ -10557,6 +10683,7 @@ buildSteps();
 renderLengthButtons();
 renderOsc2(); // also renders the steps
 onRecall(() => {
+  if (recallSkips(/^(length|steps|osc2|wave$|cutoff$|latch$)/)) return; // (Worlds: the faders follow in worldApply)
   renderLengthButtons();
   renderOsc2();
   if (synth) { synth.wave = settings.wave; synth.cutoff = settings.cutoff; }

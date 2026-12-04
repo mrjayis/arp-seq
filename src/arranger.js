@@ -174,38 +174,97 @@ export function drumPlan(type, steps, rng = Math.random) {
  * The arranger: call `next(active)` on each step (every few bars) for what to mute. It plans a
  * phrase of `phraseSteps` steps at a time, choosing the next section as a song would.
  * At least `minPlaying` keep playing (all of them when there are no more than that).
+ *
+ * With a form (setForm: {aSteps, bSteps}) the song has two parts. Part A is arranged freely for
+ * `aSteps` steps (no Breakdowns: B is the Breakdown), its last phrases a Build into a Drop. Then part B for `bSteps` steps opens as a Breakdown
+ * and ends with a Build. Then A again, from a Drop, and round. Each step says its `part`.
  */
 export class Arranger {
   constructor(rng = Math.random, { phraseSteps = 4 } = {}) {
     this.rng = rng;
     this.phraseSteps = phraseSteps;
+    this.form = null;
     this.reset();
+  }
+
+  /** Two parts (A for `aSteps` steps, then B for `bSteps`), or null: one part, arranged freely. */
+  setForm(form) {
+    const ok = form && form.aSteps > 0 && form.bSteps > 0;
+    if (!ok) { if (this.form) { this.form = null; this.part = null; this.left = 0; } return; }
+    this.form = { aSteps: Math.round(form.aSteps), bSteps: Math.round(form.bSteps) };
   }
 
   /** Start again (a new arrangement): from an Intro, or, if `fresh` is false, the next section. */
   reset(fresh = true) {
     this.plan = [];
+    this.drums = [];
+    this.sections = [];
     this.section = fresh ? null : this.section;
-    if (fresh) this.playing = null;
+    if (fresh) { this.playing = null; this.part = null; this.left = 0; }
   }
 
-  /** The next step: {muted (a Set), section (its type)}. */
+  /** Plan `steps` steps of section `type` from what's playing (after anything already planned). */
+  queue(type, steps, a) {
+    if (steps <= 0) return;
+    const from = this.plan.length ? this.plan[this.plan.length - 1] : this.playing || new Set();
+    this.plan.push(...planPhrase(type, from, a, steps, this.rng));
+    this.drums.push(...drumPlan(type, steps, this.rng));
+    this.sections.push(...Array.from({ length: steps }, () => type));
+  }
+
+  /** The next step: {muted (a Set), section (its type), drums, part ('A', 'B', or null without a form)}. */
   next(active, { minPlaying = 2 } = {}) {
     const a = [...active];
-    if (a.length <= minPlaying) { this.playing = new Set(a); return { muted: new Set(), section: this.section || 'drop', drums: null }; }
-    if (!this.plan.length) {
-      this.section = this.section ? pick(NEXT[this.section], this.rng) : 'intro';
-      const from = this.playing || new Set();
-      this.plan = planPhrase(this.section, from, a, this.phraseSteps, this.rng);
-      this.drums = drumPlan(this.section, this.phraseSteps, this.rng);
+    // The form: on to the next part when this one's steps are up.
+    if (this.form) {
+      if (this.left <= 0) {
+        const into = this.part === 'A' ? 'B' : 'A';
+        const first = this.part === null;
+        this.part = into;
+        this.left = into === 'A' ? this.form.aSteps : this.form.bSteps;
+        this.plan = []; this.drums = []; this.sections = [];
+        if (into === 'B') {
+          // A Breakdown (B's chords exposed), then a Build back up.
+          const down = Math.ceil(this.left / 2);
+          this.queue('breakdown', down, a);
+          this.queue('build', this.left - down, a);
+        } else if (!first) this.section = 'build'; // (so A comes back in on a Drop)
+      }
+      this.left--;
     }
-    const drums = this.drums?.shift() ?? null;
+    if (a.length <= minPlaying) {
+      this.plan.shift(); this.drums.shift();
+      const section = this.sections.shift() || this.section || 'drop';
+      this.section = section;
+      this.playing = new Set(a);
+      return { muted: new Set(), section, drums: null, part: this.form ? this.part : null };
+    }
+    if (!this.plan.length) {
+      let type = this.section ? pick(NEXT[this.section], this.rng) : 'intro';
+      let steps = this.phraseSteps;
+      if (this.form && this.part === 'B') type = 'build'; // (Arr pressed during B: straight to the Build)
+      else if (this.form) {
+        const left = this.left + 1; // (this step included)
+        steps = Math.min(steps, left);
+        // B is the Breakdown, so A has none of its own (a Drop goes on to a Verse or another Drop).
+        if (type === 'breakdown') type = this.section === 'drop' ? (this.rng() < 0.6 ? 'verse' : 'drop') : 'verse';
+        if (left <= this.phraseSteps && this.section) type = 'drop'; // A ends on a Drop, into B's Breakdown…
+        else if (left <= 2 * this.phraseSteps && this.section && this.section !== 'build') {
+          type = 'build'; // …built up to (a short Build, so the Drop gets its whole phrase)
+          steps = Math.min(steps, left - Math.min(this.phraseSteps, left - 1));
+        }
+      }
+      if (this.form && this.part === 'B') steps = this.left + 1;
+      this.queue(type, steps, a);
+    }
+    this.section = this.sections.shift();
+    const drums = this.drums.shift() ?? null;
     const s = new Set([...this.plan.shift()].filter((k) => a.includes(k)));
     // Enough playing: bring parts back by the build order (the harmony first).
     const order = [...a].sort((x, y) => rank(x) - rank(y));
     for (const k of order) { if (s.size >= minPlaying) break; s.add(k); }
     this.playing = s;
-    return { muted: new Set(a.filter((k) => !s.has(k))), section: this.section, drums };
+    return { muted: new Set(a.filter((k) => !s.has(k))), section: this.section, drums, part: this.form ? this.part : null };
   }
 }
 
