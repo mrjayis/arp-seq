@@ -60,6 +60,18 @@ export function soundSpan(chans, sampleRate, { thresholdDb = -50, padMs = 5 } = 
   return [Math.max(0, s - pad), Math.min(len, e + pad * 4)];
 }
 
+/** The fade-out's level at `t` (0 at its start, 1 at its end): falling slowly at first, then faster, as a mixing desk's fader drawn down by ear. */
+export const fadeOutGain = (t) => (t <= 0 ? 1 : t >= 1 ? 0 : (1 - t) ** 3);
+
+/** Fade the last `frames` of some channels out to silence (in place). */
+export function fadeOut(chans, frames) {
+  const len = chans[0]?.length || 0;
+  const n = Math.min(len, Math.max(0, Math.round(frames)));
+  if (!n) return chans;
+  for (const c of chans) for (let i = 0; i < n; i++) c[len - n + i] *= fadeOutGain((i + 1) / n);
+  return chans;
+}
+
 /** A WAV file (16-bit PCM) of some channels. */
 export function encodeWav(chans, sampleRate) {
   const n = chans[0].length;
