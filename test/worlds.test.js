@@ -66,3 +66,13 @@ test('6D plane: weights by nearness, blending many worlds, a module picked by th
     assert.ok(f >= 20 && f <= 20000);
   }
 });
+
+test('Worlds: speeds (chorus, PWM, vibrato, LFO rates) glide; note rates and a take\'s sample rate don\'t', () => {
+  for (const k of ['s1ChorusRate', 's3APwmRate', 's5MsVibRate', 'chordChorusRate', 'chordPwmRate', 'monoLfoRate']) {
+    assert.ok(glides(k, 0.5, 2), k);
+    assert.equal(blendValue(k, 0.5, 2.5, 0.5, 0), 1.5);
+  }
+  assert.equal(glides('rate', '1/16', '1/8'), false);
+  assert.equal(blendValue('chordRate', '1/16', '1/8', 0.4, 1), '1/8');
+  assert.equal(glides('sampleRate', 44100, 48000), false);
+});
