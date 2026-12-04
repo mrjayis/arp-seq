@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=377" />
-  <link rel="stylesheet" href="mac.css?v=377" />
+  <link rel="stylesheet" href="styles.css?v=378" />
+  <link rel="stylesheet" href="mac.css?v=378" />
 </head>
 <body>
   <main class="device">
@@ -914,6 +914,10 @@
           <span class="status" id="rec-trim-at"></span>
           <button id="rec-trim-sound" title="Trim to where the sound is (the quiet before and after taken off)">Trim to sound</button>
           <button id="rec-trim-reset" title="Use the whole take">Whole take</button>
+          <label class="field inline" title="Fade the end of the take out to silence, over this many bars (at the tempo it was recorded at), up to where it's trimmed: for Play, Download and the rest">Fade out <select id="rec-fade">
+            <option value="0">Off</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option>
+          </select></label>
+          <span class="status" id="rec-fade-at"></span>
         </div>
         <div class="row">
           <button id="rec-play">▶ Play</button>
@@ -1131,6 +1135,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=377"></script>
+  <script type="module" src="src/app.js?v=378"></script>
 </body>
 </html>

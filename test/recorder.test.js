@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { framesBetween, soundSpan, encodeWav, peakOf } from '../src/recorder.js';
+import { framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from '../src/recorder.js';
+
+test('fadeOut fades just the end, smoothly down to silence', () => {
+  const chans = [new Float32Array(1000).fill(1), new Float32Array(1000).fill(-1)];
+  fadeOut(chans, 400);
+  assert.equal(chans[0][599], 1);
+  assert.equal(chans[0][999], 0);
+  assert.equal(chans[1][999], -0);
+  for (let i = 601; i < 1000; i++) assert.ok(chans[0][i] <= chans[0][i - 1]);
+  assert.ok(chans[0][800] > 0.1 && chans[0][800] < 0.2); // halfway: (1/2)^3
+  assert.equal(fadeOutGain(0), 1);
+  fadeOut(chans, 5000); // longer than the take: the whole of it
+  assert.ok(Math.abs(chans[0][0] - fadeOutGain(1 / 1000)) < 1e-6);
+});
 
 const block = (frame, n, f) => ({ frame, ch: [Float32Array.from({ length: n }, (_, i) => f(frame + i)), Float32Array.from({ length: n }, (_, i) => -f(frame + i))] });
 
