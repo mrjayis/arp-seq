@@ -47,3 +47,10 @@ test('the filter revisions: the late OTA filter peaks lower and drives less than
   assert.ok(ms20Drive({ ...s, MsFilter: 'early' }) > 0.4); // the Korg-35's peak adds grit
   assert.equal(ms20Drive({ MsDrive: 40, MsLpPeak: 20, MsFilter: 'early' }), 0.4); // not below its scream
 });
+
+test('the MS-20 starts on the late (OTA) filter, with no glide and no low-pass peak', () => {
+  assert.equal(ms20Defaults.MsFilter, 'late');
+  assert.equal(ms20Defaults.MsGlide, 0);
+  assert.equal(ms20Defaults.MsLpPeak, 0);
+  assert.ok(peakQ(ms20Defaults.MsLpPeak, ms20Defaults.MsFilter) <= 0, 'no resonant peak at all');
+});

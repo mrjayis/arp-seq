@@ -7,14 +7,14 @@
 // Notes played legato (overlapping) slide without restarting the envelope, as a soloist wants.
 // The maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=374';
+import { planEnvelope } from './envplan.js?v=375';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 export const MS20_WAVES = [['sawtooth', 'Saw'], ['square', 'Square'], ['triangle', 'Triangle'], ['pulse', 'Narrow pulse']];
 export const ms20Defaults = {
-  MsWave1: 'sawtooth', MsWave2: 'pulse', MsInterval: 0, MsFine: 7, MsMix: 40, MsRing: false, MsGlide: 60,
-  MsFilter: 'early', MsHp: 80, MsHpPeak: 10, MsLp: 1800, MsLpPeak: 55, MsEnv: 45, MsDrive: 40,
+  MsWave1: 'sawtooth', MsWave2: 'pulse', MsInterval: 0, MsFine: 7, MsMix: 40, MsRing: false, MsGlide: 0,
+  MsFilter: 'late', MsHp: 80, MsHpPeak: 10, MsLp: 1800, MsLpPeak: 0, MsEnv: 45, MsDrive: 40,
   MsAttack: 5, MsDecay: 400, MsSustain: 70, MsRelease: 180, MsVib: 15, MsVibRate: 5.5, MsVibDelay: 350,
   MsAtFilter: 50, MsAtHp: 35, MsAtVib: 40, MsAtLevel: 50, // aftertouch: how far pressing in opens the low-pass, raises the high-pass, adds vibrato, and lifts the level
 };
