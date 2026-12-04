@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=382';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=382';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=382';
-import { Midi } from './midi.js?v=382';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=382';
+} from './core.js?v=383';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=383';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=383';
+import { Midi } from './midi.js?v=383';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=383';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=382';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=382';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=382';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=382';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=382';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=382';
-import { spreadPans } from './spread.js?v=382';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=382';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=382';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=382';
+} from './percussion.js?v=383';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=383';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=383';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=383';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=383';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=383';
+import { spreadPans } from './spread.js?v=383';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=383';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=383';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=383';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=382';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=382';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=382';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=382';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=382';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=382';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=382';
-import { Invention, parseSubject } from './invention.js?v=382';
-import { ColtraneSolo } from './coltrane.js?v=382';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=382';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=382';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=382';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=383';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=383';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=383';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=383';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=383';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=383';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=383';
+import { Invention, parseSubject } from './invention.js?v=383';
+import { ColtraneSolo } from './coltrane.js?v=383';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=383';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=383';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=383';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=382';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=382';
+} from './breaks.js?v=383';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=383';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=382';
+} from './mono.js?v=383';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -332,7 +332,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
   'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'aftertouch', 'aftertouchDepth', 'midiMap',
-  'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'singLatency', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode',
+  'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'singLatency', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode', 'recBuffer',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
 // in page order (repairs first, then controls, then drawing). See recallLive().
@@ -598,12 +598,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=382', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=383', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=382', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=383', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1666,7 +1666,8 @@ function playDrums(step) {
 
 const internalClock = new InternalClock({ getTime: audioTime, onPulse, bpm: settings.bpm });
 // Steadier playback schedules further ahead, so a stall on the page doesn't make notes late.
-const applyLookahead = () => { internalClock.lookahead = settings.stableMode ? 0.35 : 0.12; };
+let printing = false; // recording this app's sound with the extra buffer (see the Recorder)
+const applyLookahead = () => { internalClock.lookahead = printing ? 1 : settings.stableMode ? 0.35 : 0.12; };
 applyLookahead();
 const externalClock = new ExternalClock({
   getTime: audioTime,
@@ -4980,6 +4981,7 @@ async function startRecording({ sing = null } = {}) {
   // An input arrives late by its latency: a bar-synced take from one is shifted to match.
   const track = source.stream?.getAudioTracks()[0];
   const late = kind === 'app' ? 0 : (track?.getSettings?.().latency || 0) + (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
+  if (kind === 'app' && !sing && settings.recBuffer !== false) { printing = true; applyLookahead(); }
   rec = { kind, bars, source, node, mute, blocks: [], late, peak: 0, began: ctx.currentTime, start: null, end: null, sing, countIn: sing ? Math.max(0, Math.min(4, Math.round(sing.countIn ?? 1))) : 0, click: !!sing?.click };
   rec.countBars = rec.countIn;
   node.port.onmessage = (e) => {
@@ -5070,6 +5072,7 @@ function finishRecording(cancel = false) {
   if (!rec) return;
   const r = rec;
   rec = null;
+  if (printing) { printing = false; applyLookahead(); }
   $('sing-status').classList.remove('counting');
   try { r.node.port.onmessage = null; r.node.disconnect(); r.mute.disconnect(); } catch { /* gone */ }
   r.source.stop();
@@ -5212,6 +5215,8 @@ $('rec-fade').addEventListener('change', renderTakeTrim);
 const takeFile = () => new File([encodeWav(finishedTake(), take.sampleRate)], take.name, { type: 'audio/wav' });
 
 $('rec-go').addEventListener('click', () => { if (rec) finishRecording(); else startRecording(); });
+$('rec-buffer').checked = settings.recBuffer !== false;
+$('rec-buffer').addEventListener('change', () => { settings.recBuffer = $('rec-buffer').checked; save(); });
 $('rec-source').addEventListener('change', () => { $('rec-device-field').hidden = $('rec-source').value !== 'mic'; if ($('rec-source').value === 'mic') listRecInputs(); });
 async function listRecInputs() {
   if (!navigator.mediaDevices?.enumerateDevices) return;
@@ -5283,7 +5288,13 @@ async function setTrackSample(n, name, data, { path = '' } = {}) {
 function playTrackSample(n, time, gain = 1) {
   const s = trackSamples[n];
   if (!s?.buffer || !ctx || !buses.break) return;
-  trackVoices[n]?.src.stop(time);
+  const prev = trackVoices[n];
+  if (prev) { // (a short fade, so the cut doesn't click)
+    const t = Math.max(time, prev.at + 0.001);
+    prev.g.gain.setValueAtTime(prev.g.gain.value, t);
+    prev.g.gain.linearRampToValueAtTime(0, t + 0.004);
+    try { prev.src.stop(t + 0.01); } catch { /* already stopped */ }
+  }
   const src = ctx.createBufferSource();
   src.buffer = s.buffer;
   src.playbackRate.value = sampleRate(n);
@@ -9194,7 +9205,7 @@ function frame() {
   if (playing && settings.sync === 'internal') internalClock.pump();
   // Steadier playback: the display updates about 15 times a second, leaving the rest for sound.
   const nowMs = performance.now();
-  if (settings.stableMode && nowMs - lastFrameAt < 66) { requestAnimationFrame(frame); return; }
+  if ((settings.stableMode || printing) && nowMs - lastFrameAt < 66) { requestAnimationFrame(frame); return; }
   lastFrameAt = nowMs;
   const now = audioTime();
   showTuning(performance.now());
@@ -10015,6 +10026,9 @@ function renderScenes() {
         renderScenes();
         storeScenes().then((ok) => { if (ok) sceneStatus(`Updated "${scene.name}".`); });
       }, 'Sure? Update'),
+      btn('Export', 'Save just this scene to a file (with its picture and sounds): Import… brings it back, here or in another browser', () => {
+        exportScenes([scene], `arp-seq-scene-${fileSafe(scene.name)}.json`).then(() => sceneStatus(`Exported "${scene.name}".`));
+      }),
       btn('Rename', 'Give this scene a new name', () => {
         // Edit the name in place (Enter saves, Esc cancels): no dialog, so the music keeps going.
         const input = document.createElement('input');
@@ -10054,12 +10068,36 @@ function renderScenes() {
   });
 }
 
+// ---- Duplicates: a scene with the same name and exactly the same settings as one before it.
+const stableJson = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x)
+  ? Object.fromEntries(Object.keys(x).sort().map((key) => [key, x[key]])) : x));
+/** Drop scenes that copy an earlier one exactly (the earlier one stays): how many went. */
+function dropDuplicateScenes() {
+  const kept = new Map(); // its contents -> the id kept
+  const current = localStorage.getItem(CURRENT_SCENE_KEY);
+  const before = scenes.length;
+  scenes = scenes.filter((sc) => {
+    const key = `${sc.name}\u0000${stableJson(sc.settings)}`;
+    const first = kept.get(key);
+    if (first === undefined) { kept.set(key, sc.id); return true; }
+    if (sc.id === current) { try { localStorage.setItem(CURRENT_SCENE_KEY, first); } catch { /* ignore */ } }
+    return false;
+  });
+  return before - scenes.length;
+}
+
 $('scene-save').addEventListener('click', () => {
   const name = ($('scene-name').value.trim() || `Scene ${scenes.length + 1}`).slice(0, 40);
   const scene = { id: sceneId(), name, saved: new Date().toISOString(), settings: sceneWithWorlds() };
   scenes.push(scene);
-  askPersist();
   try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
+  if (dropDuplicateScenes()) { // the same as one already saved under that name: no copy
+    $('scene-name').value = '';
+    renderScenes();
+    sceneStatus(`"${name}" is saved already, just as it is.`);
+    return;
+  }
+  askPersist();
   $('scene-name').value = '';
   renderScenes();
   storeScenes().then((ok) => {
@@ -10089,17 +10127,16 @@ $('scene-undo').addEventListener('click', () => {
   if (sceneUndo) applyScene(sceneUndo);
 });
 
-$('scene-export').addEventListener('click', async () => {
-  if (!scenes.length) { sceneStatus('No scenes to export yet.'); return; }
-  // The scenes' pictures go along (each once), so the file brings them back.
+/** Save scenes to a file, with their pictures and sounds (each once), so importing brings them back. */
+async function exportScenes(list, fileName) {
   const pictures = {};
-  for (const id of new Set(scenes.map((sc) => sc.settings?.picture).filter((id) => typeof id === 'string'))) {
+  for (const id of new Set(list.map((sc) => sc.settings?.picture).filter((id) => typeof id === 'string'))) {
     const url = await loadData(`picture:${id}`).catch(() => undefined);
     if (typeof url === 'string') pictures[id] = url;
   }
   // …and their sounds (each once, as data URLs).
   const sounds = {};
-  for (const id of new Set(scenes.flatMap((sc) => soundsUsed(sc.settings?.sounds)))) {
+  for (const id of new Set(list.flatMap((sc) => soundsUsed(sc.settings?.sounds)))) {
     if (id === 'demo') continue;
     const e = await loadData(`sound:${id}`).catch(() => undefined);
     if (!(e?.data instanceof ArrayBuffer)) continue;
@@ -10111,12 +10148,17 @@ $('scene-export').addEventListener('click', async () => {
     });
     if (typeof url === 'string') sounds[id] = { name: String(e.name || 'sound'), url };
   }
-  const blob = new Blob([JSON.stringify({ app: 'arp-seq', version: 1, scenes, pictures, sounds }, null, 1)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'arp-seq', version: 1, scenes: list, pictures, sounds }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `arp-seq-scenes-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = fileName;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const fileSafe = (name) => name.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'scene';
+$('scene-export').addEventListener('click', () => {
+  if (!scenes.length) { sceneStatus('No scenes to export yet.'); return; }
+  exportScenes(scenes, `arp-seq-scenes-${new Date().toISOString().slice(0, 10)}.json`);
 });
 $('scene-import').addEventListener('click', () => $('scene-file').click());
 $('scene-file').addEventListener('change', async () => {
@@ -10174,9 +10216,11 @@ $('scene-file').addEventListener('change', async () => {
         name: s.name.slice(0, 40), saved: s.saved || new Date().toISOString(), settings: settingsIn,
       });
     }
+    const copies = dropDuplicateScenes(); // (importing a file twice adds nothing the second time)
     renderScenes();
     askPersist();
-    storeScenes().then((ok) => { if (ok) sceneStatus(`Imported ${incoming.length} scene${incoming.length > 1 ? 's' : ''}.`); });
+    const added = incoming.length - copies;
+    storeScenes().then((ok) => { if (ok) sceneStatus(added > 0 ? `Imported ${added} scene${added > 1 ? 's' : ''}${copies ? ` (${copies} already here)` : ''}.` : 'Those scenes are all here already.'); });
   } catch {
     sceneStatus('That file has no arp·seq scenes in it.');
   }
@@ -10186,8 +10230,10 @@ loadData('scenes', SCENES_KEY).then((list) => {
   if (!Array.isArray(list) || !list.length) return;
   const made = scenes; // (any saved or imported before they'd loaded go after them)
   scenes = [...list, ...made.filter((s) => !list.some((l) => l.id === s.id))];
+  const copies = dropDuplicateScenes();
   renderScenes();
-  if (made.length) storeScenes();
+  if (made.length || copies) storeScenes();
+  if (copies) sceneStatus(`Removed ${copies} duplicate scene${copies > 1 ? 's' : ''} (exact copies of another, same name and all).`);
 });
 // Tidy up: pictures no scene (nor the undo) keeps any more, once both have loaded.
 Promise.all([loadData('scenes'), loadData('undo')]).then(async ([stored, undo]) => {
@@ -11158,7 +11204,7 @@ let meterAt = 0;
 function meterLoop() {
   if ($('mixer').hidden) { mixRaf = 0; return; }
   // Steadier playback: meters at about 15 frames a second.
-  if (settings.stableMode && performance.now() - meterAt < 66) { mixRaf = requestAnimationFrame(meterLoop); return; }
+  if ((settings.stableMode || printing) && performance.now() - meterAt < 66) { mixRaf = requestAnimationFrame(meterLoop); return; }
   meterAt = performance.now();
   // 4D: the Field shows where everything is now, as it moves.
   if (settings.space3d && playing) drawField();
