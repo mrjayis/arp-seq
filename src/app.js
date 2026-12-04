@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=379';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=379';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=379';
-import { Midi } from './midi.js?v=379';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=379';
+} from './core.js?v=380';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=380';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=380';
+import { Midi } from './midi.js?v=380';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=380';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=379';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=379';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=379';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=379';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=379';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=379';
-import { spreadPans } from './spread.js?v=379';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=379';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=379';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=379';
+} from './percussion.js?v=380';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=380';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=380';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=380';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=380';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=380';
+import { spreadPans } from './spread.js?v=380';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=380';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=380';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=380';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=379';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=379';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=379';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=379';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=379';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=379';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=379';
-import { Invention, parseSubject } from './invention.js?v=379';
-import { ColtraneSolo } from './coltrane.js?v=379';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=379';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=379';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=379';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=380';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=380';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=380';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=380';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=380';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=380';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=380';
+import { Invention, parseSubject } from './invention.js?v=380';
+import { ColtraneSolo } from './coltrane.js?v=380';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=380';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=380';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=380';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=379';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=379';
+} from './breaks.js?v=380';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=380';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=379';
+} from './mono.js?v=380';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -598,12 +598,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=379', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=380', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=379', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=380', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1560,6 +1560,7 @@ function onPulse(time, pulse, pulseDuration) {
   bassPulse(time, pulse, pulseDuration);
   inventionPulse(time, pulse, pulseDuration);
   recPulse(time, pulse, pulseDuration);
+  auditionPulse(time, pulse);
   imagePulse(time, pulse, pulseDuration);
   mousePulse(time, pulse, pulseDuration);
   const swing = settings.swing / 100;
@@ -4534,66 +4535,100 @@ function renderTrim() {
   drawTrimZoom();
 }
 
-// ---- Audition: the trimmed part on a loop, while you trim. The loop's edges follow the trim as
-// you move them; when you stop moving one, playback jumps to just before it (the end: a second
-// before, so you hear the join round to the start; the start: the start itself).
-var audition = null; // {src, gain, buffer, timer} (a var: renderTrim may run before this line has)
+// ---- Audition: the trimmed part, in time, while you trim. It plays as the tracker would play it
+// whole: fitted to the tempo (Fit, Break is / Loop is, Pitch), from the top every Break-is bars,
+// on the bar lines. While the transport plays it lines up with its bars (starting on the next bar
+// at the place in the loop that bar is); stopped, it keeps its own bars at the tempo. A change to
+// the trim is heard from the next bar line, at the same place in the loop.
+var audition = null; // {out, voice, timer, nextBar, barIndex, dirty} (a var: renderTrim may run before this line has)
+function auditionLoop() {
+  const buf = trimSource();
+  if (!buf) return null;
+  const t = trimGet();
+  const from = t.start * buf.duration;
+  const len = Math.max(0.002, (t.end - t.start) * buf.duration);
+  const c = trimTarget === 'break'
+    ? { bars: settings.breakBars, pitch: settings.breakPitch, fit: settings.breakFit }
+    : slicingOf(trimSlot());
+  const bars = Math.max(1, Number(c.bars) || 1);
+  return { buf, from, len, bars, rate: fitRate(len, bars, currentBpm(), c.pitch, c.fit) };
+}
+/** A bar line at `time` (the `barIndex`th): from the top every loop, or at its place after a change. */
+function auditionBar(time, barIndex) {
+  const a = audition;
+  if (!a) return;
+  const L = auditionLoop();
+  if (!L) return;
+  const phase = ((barIndex % L.bars) + L.bars) % L.bars;
+  if (a.voice && !a.dirty && phase) return; // carrying on
+  a.dirty = false;
+  const offset = (phase / L.bars) * L.bars * (240 / currentBpm()) * L.rate; // into the trimmed part, in its own seconds
+  if (a.voice) {
+    const v = a.voice;
+    v.gain.gain.setValueAtTime(1, time);
+    v.gain.gain.linearRampToValueAtTime(0, time + 0.004);
+    try { v.src.stop(time + 0.005); } catch { /* gone */ }
+    a.voice = null;
+  }
+  if (offset >= L.len - 0.002) return; // (already past its end: silence until the top)
+  const src = ctx.createBufferSource();
+  src.buffer = L.buf;
+  src.playbackRate.value = L.rate;
+  const gain = ctx.createGain();
+  const left = (L.len - offset) / L.rate; // how long it sounds
+  gain.gain.setValueAtTime(0, time);
+  gain.gain.linearRampToValueAtTime(1, time + 0.003);
+  gain.gain.setValueAtTime(1, time + Math.max(0.003, left - 0.003));
+  gain.gain.linearRampToValueAtTime(0, time + left);
+  src.connect(gain).connect(a.out);
+  src.start(time, L.from + offset, L.len - offset);
+  a.voice = { src, gain };
+  src.onended = () => { if (audition?.voice?.src === src) audition.voice = null; };
+}
+/** From the clock: each bar line, while the transport plays. */
+function auditionPulse(time, pulse) {
+  if (!audition || pulse % (PPQN * 4)) return;
+  auditionBar(time, pulse / (PPQN * 4));
+  audition.nextBar = null; // (its own bars start afresh when the transport stops)
+}
+/** Stopped: its own bars, at the tempo. */
+function auditionTick() {
+  const a = audition;
+  if (!a || playing) return;
+  const barSec = 240 / currentBpm();
+  const now = ctx.currentTime;
+  if (a.nextBar == null || a.nextBar < now) { a.nextBar = now + 0.05; a.barIndex = 0; a.dirty = true; }
+  while (a.nextBar < now + 0.15) {
+    auditionBar(a.nextBar, a.barIndex);
+    a.barIndex += 1;
+    a.nextBar += barSec;
+  }
+}
 function stopAudition() {
   if (!audition) return;
-  clearTimeout(audition.timer);
-  const { src, gain } = audition;
+  const { out, timer } = audition;
+  clearInterval(timer);
   audition = null;
-  try {
-    gain.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
-    src.stop(ctx.currentTime + 0.06);
-  } catch { /* gone */ }
+  out.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
+  setTimeout(() => out.disconnect(), 200);
   $('trim-audition').setAttribute('aria-pressed', 'false');
   $('trim-audition').textContent = '▶ Audition';
 }
-function auditionFrom(at) {
-  const buf = trimSource();
-  if (!buf) { stopAudition(); return; }
-  if (audition) {
-    const { src, gain } = audition;
-    gain.gain.setTargetAtTime(0, ctx.currentTime, 0.005);
-    try { src.stop(ctx.currentTime + 0.03); } catch { /* gone */ }
-  }
-  const t = trimGet();
-  const src = ctx.createBufferSource();
-  src.buffer = buf;
-  src.loop = true;
-  src.loopStart = t.start * buf.duration;
-  src.loopEnd = t.end * buf.duration;
-  const gain = ctx.createGain();
-  gain.gain.setValueAtTime(0, ctx.currentTime);
-  gain.gain.setTargetAtTime(1, ctx.currentTime, 0.004);
-  src.connect(gain).connect(synth.master);
-  src.start(ctx.currentTime, Math.min(Math.max(at, src.loopStart), Math.max(src.loopStart, src.loopEnd - 0.001)));
-  audition = { src, gain, buffer: buf, timer: audition?.timer ?? 0 };
-}
-/** The trim changed (or what it trims): the loop follows at once, and replays from the edge once you stop. */
+/** The trim changed (or what it trims): heard from the next bar line. */
 function auditionFollow() {
   if (!audition) return;
-  const buf = trimSource();
-  if (buf !== audition.buffer) { if (buf) auditionFrom(trimGet().start * buf.duration); else stopAudition(); return; }
-  const t = trimGet();
-  const { src } = audition;
-  const from = t.start * buf.duration;
-  const to = t.end * buf.duration;
-  if (Math.abs(src.loopStart - from) < 1e-6 && Math.abs(src.loopEnd - to) < 1e-6) return;
-  src.loopStart = from;
-  src.loopEnd = to;
-  clearTimeout(audition.timer);
-  audition.timer = setTimeout(() => {
-    if (!audition) return;
-    auditionFrom(trimEdge === 'end' ? Math.max(from, to - 1) : from);
-  }, 250);
+  if (!trimSource()) { stopAudition(); return; }
+  audition.dirty = true;
 }
 $('trim-audition').addEventListener('click', () => {
   if (audition) { stopAudition(); return; }
   if (!trimSource()) return;
   ensureAudio();
-  auditionFrom(trimGet().start * trimSource().duration);
+  const out = ctx.createGain();
+  out.connect(synth.master);
+  audition = { out, voice: null, nextBar: null, barIndex: 0, dirty: true, timer: 0 };
+  audition.timer = setInterval(auditionTick, 25);
+  auditionTick();
   $('trim-audition').setAttribute('aria-pressed', 'true');
   $('trim-audition').textContent = '■ Stop';
 });
