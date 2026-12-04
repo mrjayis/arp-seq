@@ -511,12 +511,32 @@ export class DrumSynth {
 
   play(id, time, gain = 1, tune = 0) {
     const t = Math.max(time, this.ctx.currentTime);
-    if (id.startsWith('u_')) return this.playSample(id, t, gain, tune);
-    const fn = this[id];
-    if (typeof fn !== 'function') return;
-    // Tuning: every frequency the voice uses is scaled by this factor while it's built.
-    this.k = tuneRate(tune);
-    try { fn.call(this, t, gain); } finally { this.k = 1; }
+    // Each hit through its own gate, so Stop can silence hits already booked ahead (see halt).
+    const shared = this.out;
+    const gate = this.ctx.createGain();
+    gate.connect(shared);
+    this.out = gate;
+    try {
+      if (id.startsWith('u_')) this.playSample(id, t, gain, tune);
+      else {
+        const fn = this[id];
+        if (typeof fn !== 'function') return;
+        // Tuning: every frequency the voice uses is scaled by this factor while it's built.
+        this.k = tuneRate(tune);
+        try { fn.call(this, t, gain); } finally { this.k = 1; }
+      }
+    } finally {
+      this.out = shared;
+    }
+    const now = this.ctx.currentTime;
+    this.hits = (this.hits || []).filter((h) => h.t > now - 0.5);
+    this.hits.push({ gate, t });
+  }
+
+  /** Stop: hits booked to start after `time` never sound (those already ringing ring on). */
+  halt(time = this.ctx.currentTime) {
+    for (const h of this.hits || []) if (h.t > time) h.gate.gain.setValueAtTime(0, time);
+    this.hits = [];
   }
 
   /** A frequency scaled by the current tuning, kept below Nyquist. */
