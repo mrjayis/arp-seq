@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=374';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=374';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=374';
-import { Midi } from './midi.js?v=374';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=374';
+} from './core.js?v=377';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=377';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=377';
+import { Midi } from './midi.js?v=377';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=377';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=374';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=374';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=374';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=374';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=374';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=374';
-import { spreadPans } from './spread.js?v=374';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=374';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=374';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=374';
+} from './percussion.js?v=377';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=377';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=377';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=377';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=377';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=377';
+import { spreadPans } from './spread.js?v=377';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=377';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=377';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=377';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=374';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=374';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=374';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=374';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=374';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=374';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=374';
-import { Invention, parseSubject } from './invention.js?v=374';
-import { ColtraneSolo } from './coltrane.js?v=374';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=374';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=374';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData } from './samples.js?v=374';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=377';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=377';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=377';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=377';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=377';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=377';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=377';
+import { Invention, parseSubject } from './invention.js?v=377';
+import { ColtraneSolo } from './coltrane.js?v=377';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=377';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=377';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=377';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=374';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=374';
+} from './breaks.js?v=377';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=377';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=374';
+} from './mono.js?v=377';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -373,6 +373,16 @@ try {
     // started, it was never chosen.
     if (saved.padAttack === 600 && !saved.padAttack5) settings.padAttack = 5;
     settings.padAttack5 = true;
+    // The MS-20 used to start with the early filter, a 60 ms glide and the low-pass peak at 55: a
+    // synth still on those starting values moves to the new ones (late filter, no glide, no peak), once.
+    if (!saved.ms20Late) {
+      for (const m of SYNTHS) {
+        if (saved[synKey(m, 'MsFilter')] === 'early') settings[synKey(m, 'MsFilter')] = 'late';
+        if (saved[synKey(m, 'MsGlide')] === 60) settings[synKey(m, 'MsGlide')] = 0;
+        if (saved[synKey(m, 'MsLpPeak')] === 55) settings[synKey(m, 'MsLpPeak')] = 0;
+      }
+    }
+    settings.ms20Late = true;
     // Saved when the chords played on one synth: that one.
     if (!Array.isArray(saved.chordSynths)) { delete settings.chordSynths; chordSynthsFrom(settings); }
     if (!Array.isArray(saved.arpSynths)) { delete settings.arpSynths; arpSynthsFrom(settings); } // …and the arp
@@ -588,12 +598,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=374', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=377', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=374', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=377', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -3927,7 +3937,7 @@ const isSampleTrack = (t = trackView) => t >= 2 && t <= 4;
 const breakOfTrack = (t = trackView) => (t === B2_TRACK ? 2 : 1); // which break a break track plays
 
 // The break not being edited: its file, trimmed buffer, slice points, name and player.
-const parked = { source: null, buffer: null, name: '', points: [0], player: null };
+const parked = { source: null, buffer: null, name: '', points: [0], player: null, entry: null };
 /** A break's audio and play settings, wherever they are just now (the edited one is in the globals). */
 function breakAudio(n) {
   const get = n === 1 ? b1Setting : b2Setting;
@@ -3954,6 +3964,7 @@ function selectEditBreak(n) {
   [breakSource, parked.source] = [parked.source, breakSource];
   [breakBuffer, parked.buffer] = [parked.buffer, breakBuffer];
   [breakName, parked.name] = [parked.name, breakName];
+  [breakEntry, parked.entry] = [parked.entry, breakEntry];
   [breakPoints, parked.points] = [parked.points, breakPoints];
   [breakPlayer, parked.player] = [parked.player, breakPlayer];
   editBreak = n;
@@ -4441,6 +4452,7 @@ async function renderDemoBreak() {
 }
 
 let breakSource = null; // the whole loaded file; breakBuffer is the trimmed part of it
+let breakEntry = null; // …and as it's stored: {name, data (the file's bytes; null for the demo)}
 
 /** Use a newly loaded break. `keepTrim`: a stored break restored with its saved trim. */
 function setBreak(buffer, name, { keepTrim = false } = {}) {
@@ -4751,6 +4763,7 @@ async function loadBreakFile(file, { path = '', restore = false } = {}) {
   if (mem && !restore) applyBreakFileSettings(mem);
   if (!restore && editBreak === 1) settings.breakPatternAuto = true; // a new break starts in order
   setBreak(buffer, file.name, { keepTrim: restore || !!mem });
+  breakEntry = { name: file.name, data };
   if (!restore && editBreak === 2) fillB2InOrderIfEmpty();
   if (path) $('break-lib').value = String(Math.max(0, breakLib.findIndex((b) => b.path === path)));
   save();
@@ -6006,8 +6019,10 @@ async function reloadFromFolder() {
   if (other) {
     try {
       const file = await libFile(other);
-      parked.source = await decodeAudioFile(await file.arrayBuffer());
+      const data = await file.arrayBuffer();
+      parked.source = await decodeAudioFile(data);
       parked.name = file.name;
+      parked.entry = { name: file.name, data };
       prepareParked();
       renderEditBreak();
     } catch { /* the copy stays */ }
@@ -6096,6 +6111,7 @@ $('break-demo').addEventListener('click', async () => {
   $('break-bars').value = '2';
   if (editBreak === 1) settings.breakPatternAuto = true;
   setBreak(await renderDemoBreak(), 'Demo break (synthesized)');
+  breakEntry = { name: 'demo', data: null };
   if (editBreak === 2) fillB2InOrderIfEmpty();
   save();
   try { await saveBreak({ name: 'demo', data: null }, editBreak === 2 ? 'break2' : 'break'); } catch { /* ignore */ }
@@ -6155,9 +6171,11 @@ loadBreak('break2').then(async (stored) => {
     try { buffer = await decodeAudioFile(stored.data); name = stored.name; } catch { /* unreadable: none */ }
   } else if (stored?.name === 'demo') { buffer = await renderDemoBreak(); name = 'Demo break (synthesized)'; }
   if (!buffer) return;
-  if (editBreak === 2) { setBreak(buffer, name, { keepTrim: true }); return; } // being edited already
+  const entry = { name: stored.name, data: stored.data || null };
+  if (editBreak === 2) { setBreak(buffer, name, { keepTrim: true }); breakEntry = entry; return; } // being edited already
   parked.source = buffer;
   parked.name = name;
+  parked.entry = entry;
   prepareParked();
   renderEditBreak();
 });
@@ -6166,10 +6184,12 @@ loadBreak().then(async (stored) => {
     try {
       const buffer = await decodeAudioFile(stored.data);
       setBreak(buffer, stored.name, { keepTrim: true });
+      breakEntry = { name: stored.name, data: stored.data };
       return;
     } catch { /* fall back to the demo */ }
   }
   setBreak(await renderDemoBreak(), 'Demo break (synthesized)');
+  breakEntry = { name: 'demo', data: null };
 });
 
 // ---------------------------------------------------------------- UI: song mode & slots
@@ -7282,13 +7302,235 @@ function renderImgView() {
 $('img-view').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { settings.imgView = b.dataset.view; renderImgView(); save(); }));
 window.addEventListener('resize', () => renderImgView());
 let imgAnalyseTimer = 0;
+let imgPending = false; // changed, and not yet read (it is 60 ms after the last change)
 const imgChanged = ({ store = true } = {}) => {
   clearTimeout(imgAnalyseTimer);
+  imgPending = true;
   imgAnalyseTimer = setTimeout(() => {
+    imgPending = false;
     imgAnalyse();
-    if (store) { try { saveImage(imgCanvas.toDataURL('image/png')); } catch { /* storage unavailable */ } }
+    const url = imgCanvas.toDataURL('image/png');
+    notePicture(url);
+    if (store) { try { saveImage(url); } catch { /* storage unavailable */ } }
   }, 60);
 };
+
+// ---- The picture with the scenes: a scene keeps the picture it was saved with, by a fingerprint of
+// it (a picture many scenes share is kept once), in the scenes' database (IndexedDB).
+let pictureNow = null; // the picture now: {id, url (a PNG data URL)}
+/** A fingerprint of a picture (cyrb53 of its data URL, and its length). */
+function pictureId(url) {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < url.length; i++) {
+    const ch = url.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return `${(4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36)}-${url.length.toString(36)}`;
+}
+function notePicture(url) { pictureNow = { id: pictureId(url), url }; }
+const picturesKept = new Set(); // kept in the database this visit
+/** Keep the picture as it is now, for a scene: its id (null if there's none yet). */
+function keepPicture() {
+  if (imgPending) { // (changed in the last moment: read it now)
+    clearTimeout(imgAnalyseTimer);
+    imgPending = false;
+    imgAnalyse();
+    const url = imgCanvas.toDataURL('image/png');
+    notePicture(url);
+    try { saveImage(url); } catch { /* storage unavailable */ }
+  }
+  if (!pictureNow) return null;
+  const { id, url } = pictureNow;
+  if (!picturesKept.has(id)) {
+    picturesKept.add(id);
+    saveData(`picture:${id}`, url).catch(() => picturesKept.delete(id));
+  }
+  return id;
+}
+let pictureWanted = null; // the picture a recall asked for (the last one wins)
+/** A recalled scene's picture (by its id): it takes over a moment later, once read (Undo in the Image window brings the last one back). */
+function recallPicture(id) {
+  pictureWanted = id;
+  if (!id || id === pictureNow?.id) return;
+  loadData(`picture:${id}`).then((url) => {
+    if (typeof url !== 'string' || pictureWanted !== id) return;
+    const im = new Image();
+    im.onload = () => {
+      if (pictureWanted !== id) return;
+      imgBefore();
+      imgG.fillStyle = '#000';
+      imgG.fillRect(0, 0, imgCanvas.width, imgCanvas.height);
+      imgG.drawImage(im, 0, 0, imgCanvas.width, imgCanvas.height);
+      $('img-status').textContent = '';
+      imgChanged();
+    };
+    im.src = url;
+  });
+}
+// ---- The sounds with the scenes: a scene keeps the breaks (Break 1 and 2), the "Your samples"
+// rows and the Breakbeat's samples (S1–8) it was saved with, each by a fingerprint of its file
+// (a sound many scenes share is kept once), in the scenes' database (IndexedDB).
+const soundIds = new WeakMap(); // a file's bytes -> its fingerprint
+/** A sound's fingerprint (a hash of its bytes, and their length); 'demo' for the synthesized break. */
+function soundId(entry) {
+  if (!entry) return null;
+  const data = entry.data;
+  if (!(data instanceof ArrayBuffer)) return entry.name === 'demo' ? 'demo' : null;
+  let id = soundIds.get(data);
+  if (id) return id;
+  const n4 = data.byteLength >> 2;
+  const words = new Uint32Array(data, 0, n4);
+  const tail = new Uint8Array(data, n4 * 4);
+  let h1 = 0xdeadbeef ^ data.byteLength;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < n4; i++) {
+    const w = words[i];
+    h1 = Math.imul(h1 ^ w, 2654435761);
+    h2 = Math.imul(h2 ^ w, 1597334677);
+  }
+  for (let i = 0; i < tail.length; i++) {
+    h1 = Math.imul(h1 ^ tail[i], 2654435761);
+    h2 = Math.imul(h2 ^ tail[i], 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  id = `${(4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36)}-${data.byteLength.toString(36)}`;
+  soundIds.set(data, id);
+  return id;
+}
+const soundsKept = new Set(); // used this visit (kept from the tidy-up)
+const soundsStored = new Set(); // in the database already (not written again)
+listData('sound:').then((keys) => { for (const k of keys) soundsStored.add(k.slice('sound:'.length)); });
+function keepSound(entry) {
+  const id = soundId(entry);
+  if (!id || id === 'demo') return id;
+  soundsKept.add(id);
+  if (!soundsStored.has(id)) {
+    soundsStored.add(id);
+    saveData(`sound:${id}`, { name: entry.name, data: entry.data }).catch(() => soundsStored.delete(id));
+  }
+  return id;
+}
+const breakEntryOf = (n) => (n === editBreak ? breakEntry : parked.entry);
+/** Keep the sounds as they are now, for a scene: their ids. */
+function keepSounds() {
+  const out = { break1: keepSound(breakEntryOf(1)), break2: keepSound(breakEntryOf(2)), kit: {}, track: {} };
+  for (const [slot, e] of Object.entries(sampleStore)) { const id = keepSound(e); if (id) out.kit[slot] = id; }
+  for (const [n, e] of Object.entries(trackSamples)) { const id = keepSound(e); if (id) out.track[n] = id; }
+  return out;
+}
+/** Every sound id a scene's sounds use. */
+const soundsUsed = (sounds) => (sounds && typeof sounds === 'object'
+  ? [sounds.break1, sounds.break2, ...Object.values(sounds.kit || {}), ...Object.values(sounds.track || {})].filter((id) => typeof id === 'string')
+  : []);
+
+// Read and decoded ahead (from when a recall's asked for, so they're ready by its bar).
+const soundsAhead = new Map(); // id -> Promise of {name, data, buffer}
+function fetchSound(id) {
+  let p = soundsAhead.get(id);
+  if (!p) {
+    p = id === 'demo'
+      ? renderDemoBreak().then((buffer) => ({ name: 'demo', data: null, buffer }))
+      : loadData(`sound:${id}`).then(async (e) => {
+        if (!(e?.data instanceof ArrayBuffer)) throw new Error('missing');
+        soundIds.set(e.data, id);
+        return { name: String(e.name || 'sound'), data: e.data, buffer: await decodeAudioFile(e.data) };
+      });
+    soundsAhead.set(id, p);
+    p.catch(() => soundsAhead.delete(id));
+  }
+  return p;
+}
+/** What a scene's sounds would change: [kind, key, id or null (empty it)]. */
+function soundChanges(sounds) {
+  const out = [];
+  for (const n of [1, 2]) {
+    const id = sounds[`break${n}`];
+    if (typeof id === 'string' && id !== soundId(breakEntryOf(n))) out.push(['break', n, id]);
+  }
+  const kit = sounds.kit && typeof sounds.kit === 'object' ? sounds.kit : {};
+  for (const slot of new Set([...Object.keys(sampleStore), ...Object.keys(kit)])) {
+    const id = typeof kit[slot] === 'string' ? kit[slot] : null;
+    if (id !== soundId(sampleStore[slot])) out.push(['kit', slot, id]);
+  }
+  const track = sounds.track && typeof sounds.track === 'object' ? sounds.track : {};
+  for (const k of new Set([...Object.keys(trackSamples), ...Object.keys(track)])) {
+    const n = Number(k);
+    if (!(n >= 1 && n <= TRACK_SAMPLES)) continue;
+    const id = typeof track[k] === 'string' ? track[k] : null;
+    if (id !== soundId(trackSamples[n])) out.push(['track', n, id]);
+  }
+  return out;
+}
+function prefetchSounds(sounds) {
+  if (!sounds || typeof sounds !== 'object') return;
+  for (const [, , id] of soundChanges(sounds)) if (id) fetchSound(id).catch(() => {});
+}
+let soundsRecall = 0; // the latest recall (an earlier one's late arrivals don't land)
+/**
+ * A recalled scene's sounds: emptied rows go at once, the others come in as they're read
+ * (straight away if they were read ahead). Each is kept as the one to load next time too.
+ */
+function recallSounds(sounds) {
+  const token = ++soundsRecall;
+  const changes = soundChanges(sounds);
+  const wanted = new Set(changes.map(([, , id]) => id).filter(Boolean));
+  for (const id of soundsAhead.keys()) if (!wanted.has(id)) soundsAhead.delete(id);
+  let trackTouched = false;
+  let kitTouched = false;
+  const done = () => {
+    if (trackTouched) { renderTrackSamples(); buildBreakRows(); }
+    if (kitTouched) { renderDrumGrid(); updateSampleStatus(); }
+  };
+  for (const [kind, key, id] of changes) {
+    if (id) continue;
+    if (kind === 'kit') {
+      delete sampleStore[key];
+      drums?.setSample(key, null);
+      deleteSample(key).catch(() => {});
+    } else if (kind === 'track') {
+      delete trackSamples[key];
+      if (trimTarget === 'sample' && trimSlot() === key) trimTarget = 'break';
+      deleteTrackSample(String(key)).catch(() => {});
+      trackTouched = true;
+    }
+  }
+  const loads = changes.filter(([, , id]) => id).map(([kind, key, id]) => fetchSound(id).then((s) => {
+    soundsAhead.delete(id);
+    if (token !== soundsRecall) return;
+    const entry = { name: s.name, data: s.data };
+    if (kind === 'break') {
+      const name = s.data ? s.name : 'Demo break (synthesized)';
+      if (key === editBreak) {
+        setBreak(s.buffer, name, { keepTrim: true });
+        breakEntry = entry;
+      } else {
+        parked.source = s.buffer;
+        parked.name = name;
+        parked.entry = entry;
+        prepareParked();
+      }
+      renderEditBreak();
+      saveBreak(entry, key === 2 ? 'break2' : 'break').catch(() => {});
+    } else if (kind === 'kit') {
+      sampleStore[key] = entry;
+      drums?.setSample(key, s.buffer);
+      kitTouched = true;
+      saveSample(key, entry).catch(() => {});
+    } else {
+      trackSamples[key] = { ...entry, source: s.buffer };
+      applySampleTrim(key, { quiet: true });
+      trackTouched = true;
+      saveTrackSample(String(key), entry).catch(() => {});
+    }
+  }).catch(() => { /* not kept any more (or unreadable): what was there stays */ }));
+  if (trackTouched || kitTouched) drawSoon('sceneSounds', done);
+  if (loads.length) Promise.all(loads).then(() => { if (token === soundsRecall) done(); });
+}
 /** The oscillators: made while it's on (and gone while it's off, so they cost nothing). */
 function applyImage() {
   renderImgView(); // the rows' pitches may have changed
@@ -7561,12 +7803,13 @@ imgCanvas.addEventListener('drop', (e) => { e.preventDefault(); loadImageFile(e.
 loadImage().then((url) => {
   if (url) {
     const im = new Image();
-    im.onload = () => { imgG.drawImage(im, 0, 0, imgCanvas.width, imgCanvas.height); imgAnalyse(); applyImage(); };
+    im.onload = () => { imgG.drawImage(im, 0, 0, imgCanvas.width, imgCanvas.height); imgAnalyse(); applyImage(); notePicture(url); };
     im.src = url;
   } else {
     drawPattern(imgG, imgCanvas.width, imgCanvas.height, 'stars', 11);
     imgAnalyse();
     applyImage();
+    notePicture(imgCanvas.toDataURL('image/png'));
   }
 });
 
@@ -9070,6 +9313,9 @@ function sceneWithWorlds() {
   const s = sceneSnapshot();
   for (const k of WORLD_OWN) if (k in settings) s[k] = JSON.parse(JSON.stringify(settings[k]));
   s.worlds = JSON.parse(JSON.stringify(worlds));
+  const picture = keepPicture();
+  if (picture) s.picture = picture; // (the Image synth's picture, kept apart: see keepPicture)
+  s.sounds = keepSounds(); // (its breaks and samples, kept apart likewise: see keepSounds)
   return s;
 }
 
@@ -9091,6 +9337,7 @@ function sceneStatus(text) {
 /** Recall a snapshot: on the next bar while playing, otherwise straight away. */
 function applyScene(data, currentId = null, name = '', messages = {}) {
   pendingScene = { data, currentId, name, done: messages.done };
+  prefetchSounds(data?.sounds); // (read and decoded now, ready by the bar)
   if (playing) {
     sceneStatus(messages.later || (name ? `"${name}" comes in on the next bar…` : 'Going back on the next bar…'));
     renderScenes();
@@ -9111,6 +9358,12 @@ function applyPendingScene() {
   // The scene's own worlds (none, if it was saved without any): never the last scene's.
   const sceneWorlds = scene && typeof scene === 'object' && scene.worlds && typeof scene.worlds === 'object' ? scene.worlds : {};
   if (scene && typeof scene === 'object') delete scene.worlds;
+  // …and its picture (a scene saved without one leaves the picture as it is).
+  const scenePicture = scene && typeof scene === 'object' && typeof scene.picture === 'string' ? scene.picture : null;
+  if (scene && typeof scene === 'object') delete scene.picture;
+  // …and its sounds (likewise: a scene saved without them leaves the sounds as they are).
+  const sceneSounds = scene && typeof scene === 'object' && scene.sounds && typeof scene.sounds === 'object' ? scene.sounds : null;
+  if (scene && typeof scene === 'object') delete scene.sounds;
   if (scene && typeof scene === 'object' && scene.s1Engine === undefined) {
     // Saved before the synth modules: its voices become Synth 1–5 (from its own settings, or the defaults').
     const old = { ...structuredClone(DEFAULTS), ...scene };
@@ -9131,10 +9384,12 @@ function applyPendingScene() {
   }
   Object.assign(settings, structuredClone(DEFAULTS), scene, keep);
   takeSceneWorlds(sceneWorlds);
+  if (scenePicture) recallPicture(scenePicture);
   uiEvents.length = 0; // queued display updates refer to the old patterns
   for (const fn of recallHooks) {
     try { fn(); } catch (err) { console.error('scene recall:', err); }
   }
+  if (sceneSounds) recallSounds(sceneSounds);
   try {
     sceneUndo = undo;
     saveData('undo', undo, UNDO_KEY).catch(() => { /* kept for this visit only */ });
@@ -9599,9 +9854,29 @@ $('scene-undo').addEventListener('click', () => {
   if (sceneUndo) applyScene(sceneUndo);
 });
 
-$('scene-export').addEventListener('click', () => {
+$('scene-export').addEventListener('click', async () => {
   if (!scenes.length) { sceneStatus('No scenes to export yet.'); return; }
-  const blob = new Blob([JSON.stringify({ app: 'arp-seq', version: 1, scenes }, null, 1)], { type: 'application/json' });
+  // The scenes' pictures go along (each once), so the file brings them back.
+  const pictures = {};
+  for (const id of new Set(scenes.map((sc) => sc.settings?.picture).filter((id) => typeof id === 'string'))) {
+    const url = await loadData(`picture:${id}`).catch(() => undefined);
+    if (typeof url === 'string') pictures[id] = url;
+  }
+  // …and their sounds (each once, as data URLs).
+  const sounds = {};
+  for (const id of new Set(scenes.flatMap((sc) => soundsUsed(sc.settings?.sounds)))) {
+    if (id === 'demo') continue;
+    const e = await loadData(`sound:${id}`).catch(() => undefined);
+    if (!(e?.data instanceof ArrayBuffer)) continue;
+    const url = await new Promise((resolve) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => resolve(null);
+      r.readAsDataURL(new Blob([e.data]));
+    });
+    if (typeof url === 'string') sounds[id] = { name: String(e.name || 'sound'), url };
+  }
+  const blob = new Blob([JSON.stringify({ app: 'arp-seq', version: 1, scenes, pictures, sounds }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `arp-seq-scenes-${new Date().toISOString().slice(0, 10)}.json`;
@@ -9619,11 +9894,49 @@ $('scene-file').addEventListener('change', async () => {
       (s) => s && typeof s.name === 'string' && s.settings && typeof s.settings === 'object',
     );
     if (!incoming.length) throw new Error('none');
+    // Their pictures: kept under their own fingerprint (worked out again here, so it's always right).
+    const pictureIds = new Map();
+    for (const [id, url] of Object.entries(data?.pictures || {})) {
+      if (typeof url !== 'string' || !url.startsWith('data:image/')) continue;
+      const real = pictureId(url);
+      pictureIds.set(id, real);
+      picturesKept.add(real);
+      saveData(`picture:${real}`, url).catch(() => picturesKept.delete(real));
+    }
+    // Their sounds, likewise.
+    const soundIdsIn = new Map([['demo', 'demo']]);
+    for (const [id, e] of Object.entries(data?.sounds || {})) {
+      if (typeof e?.url !== 'string' || !e.url.startsWith('data:')) continue;
+      try {
+        const bytes = await (await fetch(e.url)).arrayBuffer();
+        const real = keepSound({ name: String(e.name || 'sound'), data: bytes });
+        if (real) soundIdsIn.set(id, real);
+      } catch { /* unreadable: left out */ }
+    }
     const ids = new Set(scenes.map((s) => s.id));
     for (const s of incoming) {
+      const settingsIn = { ...s.settings };
+      if (settingsIn.sounds) {
+        // (a sound not in the file: the scene leaves the sounds as they are)
+        if (soundsUsed(settingsIn.sounds).every((id) => soundIdsIn.has(id))) {
+          const map = (id) => soundIdsIn.get(id);
+          const so = settingsIn.sounds;
+          const each = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, id]) => typeof id === 'string').map(([k, id]) => [k, map(id)]));
+          settingsIn.sounds = {
+            break1: typeof so.break1 === 'string' ? map(so.break1) : null,
+            break2: typeof so.break2 === 'string' ? map(so.break2) : null,
+            kit: each(so.kit),
+            track: each(so.track),
+          };
+        } else delete settingsIn.sounds;
+      }
+      if (typeof settingsIn.picture === 'string') {
+        if (pictureIds.has(settingsIn.picture)) settingsIn.picture = pictureIds.get(settingsIn.picture);
+        else delete settingsIn.picture; // (not in the file: the scene keeps whatever picture is up)
+      }
       scenes.push({
         id: ids.has(s.id) || !s.id ? sceneId() : String(s.id),
-        name: s.name.slice(0, 40), saved: s.saved || new Date().toISOString(), settings: s.settings,
+        name: s.name.slice(0, 40), saved: s.saved || new Date().toISOString(), settings: settingsIn,
       });
     }
     renderScenes();
@@ -9641,6 +9954,17 @@ loadData('scenes', SCENES_KEY).then((list) => {
   renderScenes();
   if (made.length) storeScenes();
 });
+// Tidy up: pictures no scene (nor the undo) keeps any more, once both have loaded.
+Promise.all([loadData('scenes'), loadData('undo')]).then(async ([stored, undo]) => {
+  const used = new Set([...picturesKept, ...[...(Array.isArray(stored) ? stored : []), ...scenes].map((sc) => sc?.settings?.picture), undo?.picture, sceneUndo?.picture].filter(Boolean));
+  for (const key of await listData('picture:')) if (!used.has(key.slice('picture:'.length))) deleteData(key).catch(() => {});
+  // …and sounds.
+  const heard = new Set([...soundsKept, ...[...(Array.isArray(stored) ? stored : []), ...scenes].flatMap((sc) => soundsUsed(sc?.settings?.sounds)), ...soundsUsed(undo?.sounds), ...soundsUsed(sceneUndo?.sounds)]);
+  for (const key of await listData('sound:')) {
+    const id = key.slice('sound:'.length);
+    if (!heard.has(id)) { soundsStored.delete(id); deleteData(key).catch(() => {}); }
+  }
+}).catch(() => {});
 
 // ---------------------------------------------------------------- UI: collapsible windows
 // Each panel folds down to its header (the title, plus its header row of controls

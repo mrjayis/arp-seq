@@ -217,3 +217,32 @@ export function saveData(key, value, legacy) {
   writes[key] = p;
   return p;
 }
+
+/** The keys kept in the scenes' database that start with `prefix` (empty if it can't be read). */
+export async function listData(prefix = '') {
+  try {
+    const db = await dataDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).getAllKeys();
+      tx.oncomplete = () => { db.close(); resolve(req.result.filter((k) => typeof k === 'string' && k.startsWith(prefix))); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch {
+    return [];
+  }
+}
+/** Forget what's kept under `key`. */
+export function deleteData(key) {
+  const p = (writes[key] || Promise.resolve()).catch(() => {}).then(async () => {
+    const db = await dataDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(key);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  });
+  writes[key] = p;
+  return p;
+}
