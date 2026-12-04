@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=380" />
-  <link rel="stylesheet" href="mac.css?v=380" />
+  <link rel="stylesheet" href="styles.css?v=381" />
+  <link rel="stylesheet" href="mac.css?v=381" />
 </head>
 <body>
   <main class="device">
@@ -585,8 +585,10 @@
         <label class="field inline" id="mm-midi-field">MIDI ch <select id="mm-midi-ch"></select></label>
         <label class="field inline" title="The lowest note (the lower pair covers two octaves from here, the upper pair the two above)">Low <select id="mm-low"></select></label>
         <label class="check" title="Keep the pattern going after you let go of the pad"><input id="mm-hold" type="checkbox" /> Hold</label>
+        <button id="mm-b" aria-pressed="false" title="A second point on the pad, B: four more voices in the same harmony, with the same pattern. A press takes the nearer point; with two fingers you play both at once. Hold keeps both going.">Point B: Off</button>
+        <label class="field inline" id="mm-b-target-field" title="The synth point B plays: the same as A, or its own (its mixer channel, sends and solo apply)">B plays on <select id="mm-b-target"></select></label>
       </div>
-      <p class="hint">In the spirit of Laurie Spiegel's Music Mouse (1986): a point on the pad sets four voices, left to right the lower pair, bottom to top the upper pair, all kept to the harmony, so any gesture is in tune. Drag on it (arrow keys move it a note at a time). It plays the synth you choose.</p>
+      <p class="hint">In the spirit of Laurie Spiegel's Music Mouse (1986): a point on the pad sets four voices, left to right the lower pair, bottom to top the upper pair, all kept to the harmony, so any gesture is in tune. Drag on it (arrow keys move it a note at a time). It plays the synth you choose. <b>Point B</b> adds a second point, with four voices of its own: grab either, or play both with two fingers.</p>
       <div class="mm-box"><canvas id="mm-pad" width="720" height="440" aria-label="The pad: drag on it"></canvas><span class="status mm-notes" id="mm-notes"></span></div>
     </section>
 
@@ -1136,6 +1138,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=380"></script>
+  <script type="module" src="src/app.js?v=381"></script>
 </body>
 </html>
