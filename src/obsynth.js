@@ -7,7 +7,7 @@
 // each voice drifts a few cents of its own, as the analog voice cards do.
 // The envelope maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=385';
+import { planEnvelope } from './envplan.js?v=386';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -67,13 +67,14 @@ function drive() {
 /**
  * Start a voice. opts: {out, level, the filter's cutoff (Hz at middle C), res 0..1, poles 2 | 4,
  * track 0..1, brass (envelope amount 0..1), fdecay (s), fsustain 0..1; detune (cents between the
- * saws), swell (s), attack (s, an amp attack overriding the swell's, e.g. a pad's), release (s),
+ * saws), swell (s), attack (s, an amp attack overriding the swell's, e.g. a pad's), decay (s) and
+ * sustainLevel (0..1): the amp's fall from the top to where a held note stays, release (s),
  * spread (0 = pure, no detune or drift); warmth (0..1, older settings: the cutoff when none is given)}. `voices` (a Set) holds every running source so a panic can stop it.
  * Returns {release(t), pressure(p, t), follow(semitones, scale, t, glide)} like the other chord voices.
  */
 export function obVoice(ctx, voices, note, velocity, time, {
   out, level = 1, brass = 0.55, warmth = 0.4, cutoff = null, res = 0.15, poles = 2, track = 0.5, fdecay = null, fsustain = 0.38,
-  detune = 7, swell = 0.14, attack = null, ampAttack = null, release = 0.35, spread = 1, pan = 0,
+  detune = 7, swell = 0.14, attack = null, ampAttack = null, decay = 0.6, sustainLevel = 1, release = 0.35, spread = 1, pan = 0,
 } = {}) {
   const t0 = Math.max(time, ctx.currentTime);
   const vel = Math.max(0, Math.min(1, velocity / 127));
@@ -172,14 +173,15 @@ export function obVoice(ctx, voices, note, velocity, time, {
   sources.push(lfo);
 
   // The envelopes, planned from the start and again whenever a control moves: the filter from
-  // its base swells to the peak and settles to its sustain; the amp swells to full and holds (the
-  // brass sustains); let go, both close over the Release.
+  // its base swells to the peak and settles to its sustain; the amp swells to full and falls over
+  // its Decay to its Sustain (at 100%, it holds: the brass); let go, both close over the Release.
   const top = 0.19 * level * (0.55 + 0.45 * vel); // (with the drive, about as loud as before it)
   let off = null;
   let end = Infinity;
   const plan = (from) => {
     const r = Math.max(0.02, release);
-    planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + aAtk, peak: top, attackShape: 'linear', sustain: top, decayTau: 0.05, off, floor: 0, releaseTau: r / 4 });
+    const held = top * Math.max(0, Math.min(1, sustainLevel));
+    planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + aAtk, peak: top, attackShape: 'linear', sustain: held, decayTau: Math.max(0.005, decay / 3), off, floor: 0, releaseTau: r / 4 });
     each((b) => planEnvelope(b.frequency, from, {
       t0, start: base, attackEnd: t0 + fAtk, peak, attackShape: 'linear', sustain, decayTau: filterDecay / 3, off, floor: base, releaseTau: r / 3,
     }));
@@ -224,6 +226,8 @@ export function obVoice(ctx, voices, note, velocity, time, {
       if (o.ampAttack !== undefined) ampAttack = o.ampAttack;
       if (o.attack !== undefined) attack = o.attack; // a pad's swell
       if (o.release !== undefined) release = o.release;
+      if (o.decay !== undefined) decay = o.decay;
+      if (o.sustainLevel !== undefined) sustainLevel = o.sustainLevel;
       if (o.detune !== undefined) {
         detune = o.detune;
         for (const { o: osc, side, dr } of saws) osc.detune.setTargetAtTime(side * (detune * spread) / 2 + dr, now, 0.02);
