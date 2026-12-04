@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=370';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=370';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=370';
-import { Midi } from './midi.js?v=370';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=370';
+} from './core.js?v=371';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=371';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=371';
+import { Midi } from './midi.js?v=371';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=371';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=370';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=370';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=370';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=370';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=370';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=370';
-import { spreadPans } from './spread.js?v=370';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=370';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=370';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=370';
+} from './percussion.js?v=371';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=371';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=371';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=371';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=371';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=371';
+import { spreadPans } from './spread.js?v=371';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=371';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=371';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=371';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=370';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=370';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=370';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=370';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=370';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=370';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=370';
-import { Invention, parseSubject } from './invention.js?v=370';
-import { ColtraneSolo } from './coltrane.js?v=370';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=370';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=370';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=370';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=371';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=371';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=371';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=371';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=371';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=371';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=371';
+import { Invention, parseSubject } from './invention.js?v=371';
+import { ColtraneSolo } from './coltrane.js?v=371';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=371';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=371';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=371';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=370';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=370';
+} from './breaks.js?v=371';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=371';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=370';
+} from './mono.js?v=371';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -575,12 +575,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=370', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=371', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=370', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=371', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -8973,13 +8973,22 @@ let scenes = readJson(SCENES_KEY, []);
 if (!Array.isArray(scenes)) scenes = [];
 const sceneId = () => Math.random().toString(36).slice(2, 10);
 
-// Where you are among the Worlds (and where they sit): kept apart from scenes, like the worlds themselves.
+// Where you are among the Worlds (and where they sit): not part of a world itself, but saved with
+// a scene, with the scene's own worlds (sceneWithWorlds).
 const WORLD_OWN = ['worldOn', 'worldPos', 'worldDrift', 'worldXY', 'worldPlaces'];
+/** The settings, without this device's or the Worlds' own (what a world captures). */
 function sceneSnapshot() {
   const copy = JSON.parse(JSON.stringify(canonicalSettings()));
   for (const k of DEVICE_KEYS) delete copy[k];
   for (const k of WORLD_OWN) delete copy[k];
   return copy;
+}
+/** A scene as saved: the settings, and its own worlds with where you are among them. */
+function sceneWithWorlds() {
+  const s = sceneSnapshot();
+  for (const k of WORLD_OWN) if (k in settings) s[k] = JSON.parse(JSON.stringify(settings[k]));
+  s.worlds = JSON.parse(JSON.stringify(worlds));
+  return s;
 }
 
 function storeScenes() {
@@ -9013,12 +9022,15 @@ function applyPendingScene() {
   if (!pendingScene) return;
   const { data, currentId, name, done } = pendingScene;
   pendingScene = null;
-  const undo = sceneSnapshot();
+  const undo = sceneWithWorlds();
   const keep = {};
-  for (const k of [...DEVICE_KEYS, ...WORLD_OWN]) if (k in settings) keep[k] = settings[k];
+  for (const k of DEVICE_KEYS) if (k in settings) keep[k] = settings[k];
   if (editBreak === 2) selectEditBreak(1); // the scene's settings are the right way round: edit Break 1 again
   for (const k of Object.keys(settings)) delete settings[k];
   let scene = structuredClone(data);
+  // The scene's own worlds (none, if it was saved without any): never the last scene's.
+  const sceneWorlds = scene && typeof scene === 'object' && scene.worlds && typeof scene.worlds === 'object' ? scene.worlds : {};
+  if (scene && typeof scene === 'object') delete scene.worlds;
   if (scene && typeof scene === 'object' && scene.s1Engine === undefined) {
     // Saved before the synth modules: its voices become Synth 1–5 (from its own settings, or the defaults').
     const old = { ...structuredClone(DEFAULTS), ...scene };
@@ -9038,6 +9050,7 @@ function applyPendingScene() {
     arpSynthsFrom(scene); // …and the arp
   }
   Object.assign(settings, structuredClone(DEFAULTS), scene, keep);
+  takeSceneWorlds(sceneWorlds);
   uiEvents.length = 0; // queued display updates refer to the old patterns
   for (const fn of recallHooks) {
     try { fn(); } catch (err) { console.error('scene recall:', err); }
@@ -9135,6 +9148,21 @@ function worldsBar() {
   }
   rollWorldPicks();
   worldApply(true);
+}
+/** A recalled scene's worlds become the worlds (its settings are in place: where you are among them, or none). */
+function takeSceneWorlds(w) {
+  worlds = {};
+  for (const l of PLANE_LETTERS) if (w[l] && typeof w[l] === 'object') worlds[l] = w[l];
+  settings.worldOn = !!settings.worldOn && worldLetters().length >= 2;
+  settings.worldDrift = !!settings.worldDrift;
+  if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') settings.worldPlaces = {};
+  for (const l of Object.keys(settings.worldPlaces)) if (!worlds[l]) delete settings.worldPlaces[l];
+  if (!settings.worldXY || typeof settings.worldXY !== 'object') settings.worldXY = { x: 0.5, y: 0.5 };
+  worldPicks = {};
+  worldVel = { x: 0, y: 0 };
+  worldDirty = new Set();
+  if (settings.worldOn) rollWorldPicks();
+  storeWorlds();
 }
 /** Move to (x, y) on the plane: the numbers follow at once, the rest on the bar (or now, stopped). */
 function worldMove(x, y, settle = !playing) {
@@ -9397,7 +9425,7 @@ function renderScenes() {
       title, when,
       btn('Recall', 'Switch to this scene: on the next bar while playing, at once when stopped', () => applyScene(scene.settings, scene.id, scene.name)),
       btn('Update', 'Replace this scene with everything as it is now (click twice)', () => {
-        scenes[i] = { ...scene, saved: new Date().toISOString(), settings: sceneSnapshot() };
+        scenes[i] = { ...scene, saved: new Date().toISOString(), settings: sceneWithWorlds() };
         if (storeScenes()) {
           try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
           renderScenes();
@@ -9444,7 +9472,7 @@ function renderScenes() {
 
 $('scene-save').addEventListener('click', () => {
   const name = ($('scene-name').value.trim() || `Scene ${scenes.length + 1}`).slice(0, 40);
-  const scene = { id: sceneId(), name, saved: new Date().toISOString(), settings: sceneSnapshot() };
+  const scene = { id: sceneId(), name, saved: new Date().toISOString(), settings: sceneWithWorlds() };
   scenes.push(scene);
   if (!storeScenes()) { scenes.pop(); return; }
   try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }

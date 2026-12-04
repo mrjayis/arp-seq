@@ -36,7 +36,7 @@ Its own window, **Worlds** (below Scenes, and **Worlds** in the jump bar, with a
 - **The worlds** (beside the plane): each letter goes there, **⟳** recaptures it as things are now, **×** forgets it (both ask first). The strongest world is lit.
 - **Drift**: you wander the plane by yourself, a little each bar, with momentum, turning back at the edges.
 - **The map** (under the plane): every module, and whose version it's playing this bar, lit when it isn't the strongest world's, flashing as it flips. Modules that are the same in every world are dimmed.
-- **Clear** forgets the worlds. They're kept in this browser (apart from scenes); where you are and where they sit are saved with your settings. Worlds from the earlier line (A, B, C) find places on the plane, left to right.
+- **Clear** forgets the worlds. They're kept in this browser, and **saved with each scene**: a scene keeps its own worlds (with their progressions and sounds), where they sit and where you are among them (Possibility and Drift too), and recalling it brings back exactly those, never another scene's. A scene saved without worlds (or before they were saved with scenes) recalls with none; **Undo recall** brings back the worlds you had. Worlds from the earlier line (A, B, C) find places on the plane, left to right.
 
 
 ### Recorder
