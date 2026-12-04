@@ -441,7 +441,7 @@ A shared delay and reverb, with a **send** from each source into each one: **Syn
 - **Confirming:** buttons that erase something (mono **Clear**, **Clear samples**, a scene's **Update** and **Delete**) ask by turning into "Sure? …" for three seconds; click again to go ahead. Scene **Rename** edits the name in place (Enter saves, Esc cancels). There are no pop-up dialogs, because those freeze the page and would stop the music.
 - **Help:** the explanations in each window are hidden to keep things compact. **Help** (top of the page) shows them all, and **Hide help** hides them again. The choice is remembered on this device. Hovering a control still shows its tooltip.
 - **Collapsible windows:** click a window's title (or the triangle; in System 7, the close box) to fold it down to its header, which keeps its On button and main controls where it has them. **Collapse all / Expand all** are in the menu bar, and folded windows stay folded next visit.
-- Settings are saved in `localStorage`
+- Settings are saved in `localStorage`. Scenes, the worlds and the scene undo are kept in IndexedDB instead (far more room: a scene with eight worlds is about 400 KB, and `localStorage` holds about 5 MB in all), moved over from `localStorage` on the first visit after the change. Saving a scene asks the browser to keep this site's storage rather than clear it to make room; **Export…** is still the backup.
 
 ## Layout
 | File | Purpose |

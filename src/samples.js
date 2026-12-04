@@ -1,5 +1,5 @@
-// Your own drum samples, kept in this browser only (IndexedDB). Nothing is
-// uploaded: the files never leave the machine they were loaded on.
+// Kept in this browser only (IndexedDB): your own drum samples, breaks, scores, the picture,
+// and the scenes and worlds (at the end). Nothing is uploaded: it never leaves this machine.
 
 const DB_NAME = 'arp-seq-samples';
 const STORE = 'samples';
@@ -155,4 +155,65 @@ export async function loadImage() {
   } catch {
     return null;
   }
+}
+
+// ---- Scenes, the worlds and the scene undo, in their own database: far more room than
+// localStorage (whose ~5 MB a few scenes with worlds fill), and no writing on the main thread.
+// Each is kept under a key, and moved over from localStorage (`legacy`) the first time it's read.
+// Where IndexedDB isn't available (some private windows), localStorage as before.
+const DATA_DB = 'arp-seq-data';
+const readLegacy = (legacy) => {
+  try { const v = legacy && localStorage.getItem(legacy); return v == null ? undefined : JSON.parse(v); } catch { return undefined; }
+};
+let dataDbOk = null; // whether IndexedDB opens here (null: not tried yet)
+async function dataDb() {
+  if (dataDbOk === false) throw new Error('no IndexedDB');
+  try { const db = await openDb(DATA_DB); dataDbOk = true; return db; } catch (err) { dataDbOk = false; throw err; }
+}
+
+/** The value kept under `key` (undefined if none). */
+export async function loadData(key, legacy) {
+  let value;
+  try {
+    const db = await dataDb();
+    value = await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get(key);
+      tx.oncomplete = () => { db.close(); resolve(req.result); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch {
+    return readLegacy(legacy);
+  }
+  if (value === undefined && legacy) {
+    // The first time here: moved over from localStorage (and taken out of it once it's safe).
+    value = readLegacy(legacy);
+    if (value !== undefined && !writes[key]) { // (not if something newer is already being kept)
+      try { await saveData(key, value); localStorage.removeItem(legacy); } catch { /* still in localStorage: try again next time */ }
+    }
+  }
+  return value;
+}
+
+const writes = {}; // key -> the last write's promise (so a key's writes land in order)
+/** Keep `value` under `key` (copied when it's written). Rejects if it couldn't be kept. */
+export function saveData(key, value, legacy) {
+  const write = async () => {
+    try {
+      const db = await dataDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(value, key);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      });
+    } catch (err) {
+      if (dataDbOk !== false || !legacy) throw err; // (full, or blocked: say so)
+      localStorage.setItem(legacy, JSON.stringify(value)); // no IndexedDB here
+    }
+  };
+  const p = (writes[key] || Promise.resolve()).catch(() => {}).then(write);
+  writes[key] = p;
+  return p;
 }

@@ -8,47 +8,47 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=371';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=371';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=371';
-import { Midi } from './midi.js?v=371';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=371';
+} from './core.js?v=372';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=372';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=372';
+import { Midi } from './midi.js?v=372';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=372';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=371';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=371';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=371';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=371';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=371';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=371';
-import { spreadPans } from './spread.js?v=371';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=371';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=371';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=371';
+} from './percussion.js?v=372';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=372';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=372';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=372';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=372';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=372';
+import { spreadPans } from './spread.js?v=372';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=372';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=372';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=372';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=371';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=371';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=371';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=371';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=371';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=371';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=371';
-import { Invention, parseSubject } from './invention.js?v=371';
-import { ColtraneSolo } from './coltrane.js?v=371';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=371';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=371';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores } from './samples.js?v=371';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=372';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=372';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=372';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=372';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=372';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=372';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf } from './recorder.js?v=372';
+import { Invention, parseSubject } from './invention.js?v=372';
+import { ColtraneSolo } from './coltrane.js?v=372';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=372';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=372';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData } from './samples.js?v=372';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=371';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=371';
+} from './breaks.js?v=372';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=372';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=371';
+} from './mono.js?v=372';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -575,12 +575,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=371', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=372', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=371', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=372', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -8966,11 +8966,17 @@ const SCENES_KEY = 'arp-seq-scenes-v1';
 const UNDO_KEY = 'arp-seq-scene-undo-v1';
 const CURRENT_SCENE_KEY = 'arp-seq-scene-current-v1';
 
-const readJson = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; }
-};
-let scenes = readJson(SCENES_KEY, []);
-if (!Array.isArray(scenes)) scenes = [];
+// Scenes, the worlds and the undo are kept in IndexedDB (loadData / saveData: room for many
+// scenes with worlds, and written off the main thread); they arrive a moment after the page.
+let scenes = [];
+let sceneUndo = null; // the state before the last recall
+let persistAsked = false;
+/** Ask the browser to keep this site's storage (not cleared to make room): once, on a save. */
+function askPersist() {
+  if (persistAsked) return;
+  persistAsked = true;
+  navigator.storage?.persist?.().catch(() => {});
+}
 const sceneId = () => Math.random().toString(36).slice(2, 10);
 
 // Where you are among the Worlds (and where they sit): not part of a world itself, but saved with
@@ -8991,14 +8997,12 @@ function sceneWithWorlds() {
   return s;
 }
 
+/** Keep the scenes: resolves true once kept, false (and says why) if they couldn't be. */
 function storeScenes() {
-  try {
-    localStorage.setItem(SCENES_KEY, JSON.stringify(scenes));
-    return true;
-  } catch {
-    sceneStatus('Couldn\'t save: this browser\'s storage is full or blocked.');
+  return saveData('scenes', scenes, SCENES_KEY).then(() => true, (err) => {
+    sceneStatus(err?.name === 'QuotaExceededError' ? 'Couldn\'t save: this browser\'s storage is full.' : 'Couldn\'t save: this browser\'s storage is blocked.');
     return false;
-  }
+  });
 }
 
 let statusTimer;
@@ -9056,7 +9060,8 @@ function applyPendingScene() {
     try { fn(); } catch (err) { console.error('scene recall:', err); }
   }
   try {
-    localStorage.setItem(UNDO_KEY, JSON.stringify(undo));
+    sceneUndo = undo;
+    saveData('undo', undo, UNDO_KEY).catch(() => { /* kept for this visit only */ });
     if (currentId) localStorage.setItem(CURRENT_SCENE_KEY, currentId);
     else localStorage.removeItem(CURRENT_SCENE_KEY);
   } catch { /* storage blocked: the recall still works */ }
@@ -9074,23 +9079,26 @@ const formatWhen = (iso) => {
 // ---- Worlds: parallel versions of the whole piece (worlds.js), on a plane of possibilities
 // (the 6th dimension): up to eight worlds, each at its place, and you somewhere among them.
 const WORLDS_KEY = 'arp-seq-worlds-v1';
-let worlds = readJson(WORLDS_KEY, {});
-if (!worlds || typeof worlds !== 'object') worlds = {};
+let worlds = {}; // (loaded from IndexedDB a moment after the page: see the end of this section)
+let worldsTouched = false; // changed before they'd loaded (then what's here wins)
 settings.worldOn ??= false;
 settings.worldDrift ??= false;
-// Worlds from the line (A, B, C, and a Possibility along it) find their places on the plane.
-if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') {
-  settings.worldPlaces = {};
-  for (const w of PLANE_LETTERS) if (worlds[w]) settings.worldPlaces[w] = { x: PLANE_HOME[w][0], y: PLANE_HOME[w][1] };
+/** Worlds from the line (A, B, C, and a Possibility along it) find their places on the plane. */
+function placeLineWorlds() {
+  if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') {
+    settings.worldPlaces = {};
+    for (const w of PLANE_LETTERS) if (worlds[w]) settings.worldPlaces[w] = { x: PLANE_HOME[w][0], y: PLANE_HOME[w][1] };
+  }
+  if (!settings.worldXY || typeof settings.worldXY !== 'object') {
+    const list = PLANE_LETTERS.filter((w) => worlds[w]);
+    const p = Math.max(0, Math.min(list.length - 1, settings.worldPos || 0));
+    const a = settings.worldPlaces[list[Math.floor(p)]];
+    const b = settings.worldPlaces[list[Math.min(list.length - 1, Math.floor(p) + 1)]];
+    const u = p - Math.floor(p);
+    settings.worldXY = a && b ? { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u } : { x: 0.5, y: 0.5 };
+  }
 }
-if (!settings.worldXY || typeof settings.worldXY !== 'object') {
-  const list = PLANE_LETTERS.filter((w) => worlds[w]);
-  const p = Math.max(0, Math.min(list.length - 1, settings.worldPos || 0));
-  const a = settings.worldPlaces[list[Math.floor(p)]];
-  const b = settings.worldPlaces[list[Math.min(list.length - 1, Math.floor(p) + 1)]];
-  const u = p - Math.floor(p);
-  settings.worldXY = a && b ? { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u } : { x: 0.5, y: 0.5 };
-}
+placeLineWorlds();
 let worldPicks = {}; // module -> world letter: whose version it plays this bar
 let worldVel = { x: 0, y: 0 }; // Drift's momentum
 let worldDirty = new Set(); // the keys changed since the windows last re-read (they do on the bar, or when you let go)
@@ -9104,7 +9112,10 @@ const worldPlace = (w) => settings.worldPlaces[w] || (settings.worldPlaces[w] = 
 const worldWeights = () => planeWeights(Object.fromEntries(worldLetters().map((w) => [w, worldPlace(w)])), settings.worldXY);
 const worldTop = (ws) => Object.keys(ws).reduce((a, b) => (ws[b] > ws[a] ? b : a), Object.keys(ws)[0]);
 function storeWorlds() {
-  try { localStorage.setItem(WORLDS_KEY, JSON.stringify(worlds)); } catch { worldsStatus('Couldn\'t save the worlds: this browser\'s storage is full or blocked.'); }
+  worldsTouched = true;
+  saveData('worlds', worlds, WORLDS_KEY).catch((err) => {
+    worldsStatus(err?.name === 'QuotaExceededError' ? 'Couldn\'t save the worlds: this browser\'s storage is full.' : 'Couldn\'t save the worlds: this browser\'s storage is blocked.');
+  });
 }
 let worldsTimer = 0;
 function worldsStatus(text) {
@@ -9397,6 +9408,13 @@ $('worlds-drift').addEventListener('change', () => { settings.worldDrift = $('wo
 confirmClick($('worlds-clear'), () => { worlds = {}; settings.worldPlaces = {}; storeWorlds(); settings.worldOn = false; save(); renderWorlds(); }, { ask: 'Forget the worlds?' });
 renderWorlds();
 onRecall(() => { if (!recallKeys) renderWorlds(); });
+loadData('worlds', WORLDS_KEY).then((w) => {
+  if (worldsTouched || !w || typeof w !== 'object') return; // (a recall or a change got here first)
+  worlds = w;
+  placeLineWorlds();
+  if (settings.worldOn && worldLetters().length >= 2) rollWorldPicks();
+  renderWorlds();
+});
 
 function renderScenes() {
   const list = $('scene-list');
@@ -9426,11 +9444,10 @@ function renderScenes() {
       btn('Recall', 'Switch to this scene: on the next bar while playing, at once when stopped', () => applyScene(scene.settings, scene.id, scene.name)),
       btn('Update', 'Replace this scene with everything as it is now (click twice)', () => {
         scenes[i] = { ...scene, saved: new Date().toISOString(), settings: sceneWithWorlds() };
-        if (storeScenes()) {
-          try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
-          renderScenes();
-          sceneStatus(`Updated "${scene.name}".`);
-        }
+        askPersist();
+        try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
+        renderScenes();
+        storeScenes().then((ok) => { if (ok) sceneStatus(`Updated "${scene.name}".`); });
       }, 'Sure? Update'),
       btn('Rename', 'Give this scene a new name', () => {
         // Edit the name in place (Enter saves, Esc cancels): no dialog, so the music keeps going.
@@ -9463,7 +9480,8 @@ function renderScenes() {
       }),
       btn('Delete', 'Delete this scene (click twice)', () => {
         scenes.splice(i, 1);
-        if (storeScenes()) renderScenes();
+        renderScenes();
+        storeScenes();
       }, 'Sure? Delete'),
     );
     list.append(li);
@@ -9474,15 +9492,24 @@ $('scene-save').addEventListener('click', () => {
   const name = ($('scene-name').value.trim() || `Scene ${scenes.length + 1}`).slice(0, 40);
   const scene = { id: sceneId(), name, saved: new Date().toISOString(), settings: sceneWithWorlds() };
   scenes.push(scene);
-  if (!storeScenes()) { scenes.pop(); return; }
+  askPersist();
   try { localStorage.setItem(CURRENT_SCENE_KEY, scene.id); } catch { /* ignore */ }
   $('scene-name').value = '';
   renderScenes();
-  sceneStatus(`Saved "${name}".`);
+  storeScenes().then((ok) => {
+    if (ok) { sceneStatus(`Saved "${name}".`); return; }
+    scenes = scenes.filter((s) => s !== scene); // (not kept: off the list, so it doesn't look saved)
+    renderScenes();
+  });
 });
 $('scene-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('scene-save').click(); });
 
-$('scene-undo').hidden = !localStorage.getItem(UNDO_KEY);
+$('scene-undo').hidden = true;
+loadData('undo', UNDO_KEY).then((u) => {
+  if (sceneUndo || !u || typeof u !== 'object') return;
+  sceneUndo = u;
+  $('scene-undo').hidden = false;
+});
 // Clear all: back to how the app starts, as a recall of the defaults (so it comes in on
 // the next bar while playing, and Undo recall brings everything back).
 confirmClick($('clear-all'), () => {
@@ -9493,8 +9520,7 @@ confirmClick($('clear-all'), () => {
 }, { ask: 'Sure? Clear all' });
 
 $('scene-undo').addEventListener('click', () => {
-  const before = readJson(UNDO_KEY, null);
-  if (before) applyScene(before);
+  if (sceneUndo) applyScene(sceneUndo);
 });
 
 $('scene-export').addEventListener('click', () => {
@@ -9524,15 +9550,21 @@ $('scene-file').addEventListener('change', async () => {
         name: s.name.slice(0, 40), saved: s.saved || new Date().toISOString(), settings: s.settings,
       });
     }
-    if (storeScenes()) {
-      renderScenes();
-      sceneStatus(`Imported ${incoming.length} scene${incoming.length > 1 ? 's' : ''}.`);
-    }
+    renderScenes();
+    askPersist();
+    storeScenes().then((ok) => { if (ok) sceneStatus(`Imported ${incoming.length} scene${incoming.length > 1 ? 's' : ''}.`); });
   } catch {
     sceneStatus('That file has no arp·seq scenes in it.');
   }
 });
 renderScenes();
+loadData('scenes', SCENES_KEY).then((list) => {
+  if (!Array.isArray(list) || !list.length) return;
+  const made = scenes; // (any saved or imported before they'd loaded go after them)
+  scenes = [...list, ...made.filter((s) => !list.some((l) => l.id === s.id))];
+  renderScenes();
+  if (made.length) storeScenes();
+});
 
 // ---------------------------------------------------------------- UI: collapsible windows
 // Each panel folds down to its header (the title, plus its header row of controls
