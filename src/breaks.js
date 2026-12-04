@@ -378,6 +378,23 @@ export class BreakPlayer {
   }
 
   /** Fade out whatever is playing, at `time`. */
+  /**
+   * Stop: everything this channel is playing fades out at `time` (quickly, so it doesn't click),
+   * and anything booked to start after it never sounds.
+   */
+  halt(time = this.ctx.currentTime) {
+    for (const v of this.live || []) {
+      if (v.done) continue;
+      const g = v.gain.gain;
+      if (v.start > time) { g.cancelScheduledValues(time); g.setValueAtTime(0, time); continue; }
+      if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(time); else g.cancelScheduledValues(time);
+      g.setTargetAtTime(0, time, 0.004);
+      try { v.src.stop(time + 0.05); } catch { /* its stop is already set: the fade has silenced it */ }
+    }
+    this.live = [];
+    this.voice = null;
+  }
+
   stop(time) {
     const v = this.voice;
     if (!v) return;
@@ -414,6 +431,10 @@ export class BreakPlayer {
     }
     src.start(t, Math.max(0, Math.min(buf.duration - 0.001, offset)));
     this.voice = { src, gain: g, level: gain, start: t };
+    this.live = (this.live || []).filter((v) => !v.done);
+    this.live.push(this.voice);
+    const v = this.voice;
+    src.onended = () => { v.done = true; };
     if (duration !== null) {
       // Play just this much of the break (in break seconds), then fade out.
       const end = t + Math.max(0.02, duration / rate);
