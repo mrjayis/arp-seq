@@ -8,47 +8,48 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=383';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=383';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=383';
-import { Midi } from './midi.js?v=383';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=383';
+} from './core.js?v=384';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=384';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=384';
+import { Midi } from './midi.js?v=384';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=384';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=383';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=383';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=383';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=383';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=383';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=383';
-import { spreadPans } from './spread.js?v=383';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=383';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=383';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=383';
+} from './percussion.js?v=384';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=384';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=384';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=384';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=384';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=384';
+import { spreadPans } from './spread.js?v=384';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=384';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=384';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=384';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=383';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=383';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=383';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=383';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=383';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=383';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=383';
-import { Invention, parseSubject } from './invention.js?v=383';
-import { ColtraneSolo } from './coltrane.js?v=383';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=383';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=383';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=383';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=384';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=384';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=384';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=384';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=384';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=384';
+import { PROG_RHYTHMS, rhythmize, beatsLabel } from './progrhythm.js?v=384';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=384';
+import { Invention, parseSubject } from './invention.js?v=384';
+import { ColtraneSolo } from './coltrane.js?v=384';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=384';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=384';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=384';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=383';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=383';
+} from './breaks.js?v=384';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=384';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=383';
+} from './mono.js?v=384';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -264,6 +265,7 @@ const settings = {
   chordGateArp: false,
   progOn: false,
   progLength: 4,
+  progRhythm: 'straight', // the changes' rhythm (progrhythm.js): straight on the bar lines, or pushed, laid back, mixed
   progSong: '', // the tune the progression came from (an iReal Pro chart), shown by the slots
   progStyle: '', // that tune's style ("Up Tempo Swing"), for the bass line's Auto style
   progOctave: 3,
@@ -458,6 +460,8 @@ applyEngineSettings();
 onRecall(() => { if (!recallSkips(/^(mode|octaves|latch|length|steps)$/)) applyEngineSettings(); });
 
 // Repair a stored progression (older saves have none, or a different shape).
+/** A chord's length: in quarter beats (a 16th), from a 16th up to MAX_SLOT_BEATS. */
+const okBeats = (b) => typeof b === 'number' && Number.isInteger(b * 4) && b >= 0.25 && b <= MAX_SLOT_BEATS;
 onRecall(repairProgression)();
 function repairProgression() {
   const fallback = defaultProgression();
@@ -467,7 +471,8 @@ function repairProgression() {
     return {
       root: Number.isInteger(s.root) && s.root >= 0 && s.root < 12 ? s.root : def.root,
       type: s.type === 'rest' || CHORDS[s.type] ? s.type : def.type,
-      beats: Number.isInteger(s.beats) && s.beats >= 1 && s.beats <= MAX_SLOT_BEATS ? s.beats : def.beats,
+      beats: okBeats(s.beats) ? s.beats : def.beats,
+      ...(okBeats(s.grid) ? { grid: s.grid } : {}), // its length as written (before the Rhythm moved its changes)
       inv: Number.isInteger(s.inv) && s.inv >= 0 && s.inv < INVERSIONS.length ? s.inv : 0,
       oct: SLOT_OCTAVES.includes(s.oct) ? s.oct : 0,
       ...(s.flat === true ? { flat: true } : {}), // spelled with a flat (from a chart)
@@ -598,12 +603,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=383', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=384', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=383', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=384', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -2800,6 +2805,18 @@ function progVoicings() {
   return progressionVoicings(settings.progression.slice(0, settings.progLength), settings.progOctave, settings.progVoicing);
 }
 
+// ---- Rhythm: the changes moved off the bar lines (progrhythm.js), from the chords' written lengths.
+/** Give the progression a (new) rhythm in the style chosen: from each chord's written length. */
+function applyProgRhythm(style = settings.progRhythm) {
+  const n = settings.progLength;
+  const slots = settings.progression.slice(0, n);
+  const grid = slots.map((s) => (okBeats(s.grid) ? s.grid : s.beats));
+  const out = rhythmize(grid, style);
+  slots.forEach((s, i) => {
+    if (style === 'straight') { s.beats = grid[i]; delete s.grid; } else { s.grid = grid[i]; s.beats = out[i]; }
+  });
+}
+
 function progEdited() {
   progIndex = -1; // pick up the change on the next clock pulse
   renderProgression(); // smooth voicing can change the other slots' inversions
@@ -2830,11 +2847,15 @@ function ensureSlots(n) {
     NOTE_CLASSES.forEach((n, v) => root.add(new Option(n, String(v))));
     for (const [t, { label }] of Object.entries(CHORDS)) type.add(new Option(label, t));
     type.add(new Option('Rest', 'rest'));
-    for (const b of PROGRESSION_BEATS) beats.add(new Option(`${b} beat${b > 1 ? 's' : ''}`, String(b)));
+    for (const b of PROGRESSION_BEATS) beats.add(new Option(beatsLabel(b), String(b)));
     const update = () => {
+      const was = settings.progression[i] || {};
+      const len = Number(beats.value);
       settings.progression[i] = {
-        root: Number(root.value), type: type.value, beats: Number(beats.value), inv: Number(inv.value),
+        root: Number(root.value), type: type.value, beats: len, inv: Number(inv.value),
         oct: Number(oct.value),
+        // Its written length: as it was, unless you've changed its length (then that's what's written).
+        ...(okBeats(was.grid) && len === was.beats ? { grid: was.grid } : len !== was.beats && was.grid !== undefined ? { grid: len } : {}),
       };
       progEdited();
     };
@@ -2875,6 +2896,10 @@ function buildProgression() {
   for (let o = 1; o <= 6; o++) $('prog-octave').add(new Option(`C${o}`, String(o)));
   bindSelect('prog-octave', 'progOctave', null, () => progEdited());
   bindSelect('prog-voicing', 'progVoicing', Object.entries(PROG_VOICINGS), () => progEdited());
+  const renderRhythmBtn = () => { $('prog-rhythm-new').disabled = settings.progRhythm === 'straight'; };
+  bindSelect('prog-rhythm', 'progRhythm', Object.entries(PROG_RHYTHMS), () => { applyProgRhythm(); progEdited(); renderRhythmBtn(); });
+  $('prog-rhythm-new').addEventListener('click', () => { applyProgRhythm(); progEdited(); });
+  onRecall(renderRhythmBtn)();
   bindSelect('prog-mod-every', 'progModEvery',
     MOD_EVERY.map((n) => [String(n), n === 0 ? 'Off' : `every ${n === 1 ? 'round' : `${n} rounds`}`]), () => { renderModBy(); progEdited(); });
   bindSelect('prog-fill', 'progFill', Object.entries(PROG_FILL_STYLES), () => progEdited());
@@ -2894,6 +2919,7 @@ function buildProgression() {
     if (!chords) return;
     chords.forEach(([root, type], i) => { settings.progression[i] = { root, type, beats: 4, inv: 0, oct: 0 }; });
     settings.progLength = chords.length;
+    applyProgRhythm();
     settings.progSong = '';
     settings.progStyle = '';
     notNegative();
@@ -2904,6 +2930,8 @@ function buildProgression() {
   confirmClick($('prog-clear'), () => {
     settings.progression = settings.progression.map(() => ({ root: 0, type: 'rest', beats: 4, inv: 0, oct: 0 }));
     settings.progLength = 4;
+    settings.progRhythm = 'straight';
+    $('prog-rhythm').value = 'straight';
     settings.progSong = '';
     settings.progStyle = '';
     settings.progModEvery = 0;
@@ -2942,7 +2970,7 @@ function renderSlot(i, voicing) {
   el.querySelector('.type').value = slot.type;
   const beatsSel = el.querySelector('.beats');
   if (![...beatsSel.options].some((o) => Number(o.value) === slot.beats)) {
-    beatsSel.add(new Option(`${slot.beats} beats`, String(slot.beats))); // a held chord from a chart
+    beatsSel.add(new Option(beatsLabel(slot.beats), String(slot.beats))); // a held chord from a chart, or a moved change
   }
   beatsSel.value = String(slot.beats);
   el.querySelector('.oct').value = String(slot.oct || 0);
@@ -3099,6 +3127,9 @@ function loadIrealSong(song) {
   settings.progLength = used.length;
   settings.progSong = `${song.title}${song.composer ? ` (${song.composer})` : ''}`;
   settings.progStyle = song.style || '';
+  settings.progRhythm = 'straight'; // a chart plays as written
+  $('prog-rhythm').value = 'straight';
+  $('prog-rhythm-new').disabled = true;
   renderBassRate(); // Auto style may now be bossa
   if (song.bpm > 0 && settings.sync === 'internal') setBpm(song.bpm);
   if (!settings.progOn) { settings.progOn = true; progIndex = -1; }
@@ -3260,6 +3291,7 @@ $('prog-negative').addEventListener('click', () => {
       settings.progression[i] = { root, type, beats: o.beats, inv: 0, oct: 0, ...([1, 3, 8, 10].includes(root) ? { flat: true } : {}) };
     });
     settings.progLength = chords.length;
+    applyProgRhythm(); // in the Rhythm chosen (Straight leaves them on the bar lines)
     settings.progSong = '';
     settings.progStyle = '';
     if (!settings.progOn) { settings.progOn = true; progIndex = -1; } // (renderProgression shows it on)
@@ -9305,7 +9337,7 @@ function frame() {
 // playing, a switch comes in on the next bar line. Section (top bar) switches them all.
 const SECTION_KEYS = {
   seq: ['steps', 'length'],
-  prog: ['progression', 'progLength', 'progSong', 'progStyle', 'progFill', 'progFillEvery', 'progFillLength', 'progFillChance', 'progNegative', 'progNegativeTonic'],
+  prog: ['progression', 'progLength', 'progSong', 'progStyle', 'progFill', 'progFillEvery', 'progFillLength', 'progFillChance', 'progNegative', 'progNegativeTonic', 'progRhythm'],
   chords: ['chordRate', 'chordSteps', 'chordHits', 'chordRotate', 'chordMode', 'chordSyncopate', 'chordTie', 'chordSynths', 'chordKeys'],
   mono: ['monoSeq'],
   // The Arpeggiator: on/off, mode (a solo or invention too), rate, octaves, gate, swing, and the
