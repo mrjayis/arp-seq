@@ -1179,6 +1179,17 @@ body.midi-learn .cc-armed { outline: 3px solid var(--brick) !important; outline-
 .roll-btn.learning { animation: roll-learn 0.6s steps(2) infinite; }
 @keyframes roll-learn { 50% { background: var(--ink); color: var(--plate); } }
 .mpc-pad.roll { font-size: 13px; }
+.pad-banks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 6px; }
+.pad-banks button { min-width: 30px; padding: 3px 6px; font-weight: 600; }
+.pad-banks button[aria-pressed="true"] { background: var(--mod); color: var(--mod-ink); }
+.pad-banks button.waiting { animation: bank-wait 0.8s steps(2) infinite; }
+@keyframes bank-wait { 50% { outline: 2px solid var(--mod); } }
+.pad-banks .bank-name { margin-left: 6px; font-size: 12px; color: var(--ink-3); }
+.pads-setup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12px; }
+.mpc-pad.brk2 { box-shadow: inset 0 -3px 0 var(--mod); }
+.mpc-pad.smp, .mpc-pad.ctl { font-size: 13px; }
+.mpc-pad.ctl { font-weight: 400; }
+.mpc-pad.ctl.held { background: var(--mod); color: var(--mod-ink); }
 .mpc-pad.roll.mod { font-weight: 400; }
 .trow.just-written { outline: 2px solid var(--mod); outline-offset: -2px; }
 
