@@ -7,7 +7,7 @@
 // Notes played legato (overlapping) slide without restarting the envelope, as a soloist wants.
 // The maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=395';
+import { planEnvelope } from './envplan.js?v=396';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
