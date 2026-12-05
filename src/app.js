@@ -8,50 +8,50 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=397';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=397';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=397';
-import { Midi } from './midi.js?v=397';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=397';
+} from './core.js?v=398';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=398';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=398';
+import { Midi } from './midi.js?v=398';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=398';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=397';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=397';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=397';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=397';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=397';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=397';
-import { spreadPans } from './spread.js?v=397';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=397';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=397';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=397';
+} from './percussion.js?v=398';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=398';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=398';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=398';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=398';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=398';
+import { spreadPans } from './spread.js?v=398';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=398';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=398';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=398';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=397';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=397';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=397';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=397';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=397';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=397';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=397';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=397';
-import { Invention, parseSubject } from './invention.js?v=397';
-import { ColtraneSolo } from './coltrane.js?v=397';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=397';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=397';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=397';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=398';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=398';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=398';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=398';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=398';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=398';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=398';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=398';
+import { Invention, parseSubject } from './invention.js?v=398';
+import { ColtraneSolo } from './coltrane.js?v=398';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=398';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=398';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=398';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=397';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=397';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=397';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=397';
+} from './breaks.js?v=398';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=398';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=398';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=398';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=397';
+} from './mono.js?v=398';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -613,12 +613,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=397', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=398', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=397', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=398', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -7166,13 +7166,13 @@ function selectBreakSlot(slot) {
   save();
 }
 
-// ---- Each break slot (section) slices its own way: both breaks' slicing and the samples'.
-const SLICE_KEYS = ['breakSliceMode', 'breakSlices', 'breakSensitivity', 'breakCustom', 'breakOff'];
-const TRACK_SLICE_KEYS = ['mode', 'slices', 'sensitivity'];
+// ---- Each break slot (section) trims and slices its own way: both breaks' and the samples'.
+const SLICE_KEYS = ['breakTrim', 'breakSliceMode', 'breakSlices', 'breakSensitivity', 'breakCustom', 'breakOff'];
+const TRACK_SLICE_KEYS = ['trim', 'mode', 'slices', 'sensitivity'];
 function slicingNow() {
   const pick = (get) => Object.fromEntries(SLICE_KEYS.map((k) => [k, structuredClone(get(k) ?? null)]));
   const tracks = {};
-  for (let n = 1; n <= TRACK_SAMPLES; n++) { const c = slicingOf(n); tracks[n] = Object.fromEntries(TRACK_SLICE_KEYS.map((k) => [k, c[k]])); }
+  for (let n = 1; n <= TRACK_SAMPLES; n++) { const c = slicingOf(n); tracks[n] = Object.fromEntries(TRACK_SLICE_KEYS.map((k) => [k, structuredClone(c[k])])); }
   return { b1: pick(b1Setting), b2: pick(b2Setting), tracks };
 }
 /** Slice as `state` says (a slot's), re-slicing only what changes. */
@@ -7180,12 +7180,15 @@ function applySlicing(state) {
   if (!state || JSON.stringify(state) === JSON.stringify(slicingNow())) return;
   for (const [n, part] of [[1, state.b1], [2, state.b2]]) {
     if (!part) continue;
+    const get = n === 1 ? b1Setting : b2Setting;
+    const trimmed = JSON.stringify(get('breakTrim') ?? null) !== JSON.stringify(part.breakTrim ?? null);
     const same = SLICE_KEYS.every((k) => JSON.stringify((n === 1 ? b1Setting : b2Setting)(k) ?? null) === JSON.stringify(part[k]));
     if (same) continue;
     for (const k of SLICE_KEYS) setBreakSetting(n, k, structuredClone(part[k] ?? DEFAULTS[k]));
     if (n === editBreak) {
       const off = settings.breakOff;
-      computeBreakPoints();
+      if (!settings.breakTrim) settings.breakTrim = { start: 0, end: 1 };
+      if (trimmed) applyBreakTrim(); else computeBreakPoints(); // (a new trim re-slices too)
       settings.breakOff = (off || []).filter((k) => Number.isInteger(k) && k < breakPoints.length); // (its own, not cleared)
       applyBreakFileSettings(settings);
       drawBreak();
@@ -7193,11 +7196,13 @@ function applySlicing(state) {
   }
   for (let n = 1; n <= TRACK_SAMPLES; n++) {
     const t = state.tracks?.[n];
-    if (!t || TRACK_SLICE_KEYS.every((k) => slicingOf(n)[k] === t[k])) continue;
-    settings.trackSlicing[n] = { ...slicingOf(n), ...t };
-    sliceTrackSample(n);
+    if (!t || TRACK_SLICE_KEYS.every((k) => JSON.stringify(slicingOf(n)[k]) === JSON.stringify(t[k]))) continue;
+    const trimmed = JSON.stringify(slicingOf(n).trim) !== JSON.stringify(t.trim);
+    settings.trackSlicing[n] = { ...slicingOf(n), ...t, trim: { start: 0, end: 1, ...(t.trim || {}) } };
+    if (trimmed) applySampleTrim(n, { quiet: true }); else sliceTrackSample(n);
   }
   renderTrackSlicing();
+  renderTrim();
   if (padEls.length) buildPads();
 }
 

@@ -1,14 +1,14 @@
 // The pads' eight banks (A–H, as on an MPC Sample): what each of a bank's 16 pads does, and
 // which bank and pad a MIDI note comes from. Pure, so it's tested on its own
 // (test/padbanks.test.js); the app plays what it says.
-import { ROLL_ROLES } from './liveroll.js?v=397';
+import { ROLL_ROLES } from './liveroll.js?v=398';
 
 /** The banks, in order. `slices` banks play a break's slices from `from` (0-based). */
 export const PAD_BANKS = [
   { id: 'A', label: 'Break 1 · rolls', title: 'Break 1, slices 1–16 (with Roll pads on: 1–8, and the rolls on pads 9–16)', kind: 'main' },
-  { id: 'B', label: 'All rolls', title: 'Every roll rate and modifier, one to a pad: hold them as on the roll pads', kind: 'roles' },
+  { id: 'B', label: 'Break 2 · 1–16', title: 'Break 2, slices 1–16', kind: 'slices', brk: 2, from: 0 },
   { id: 'C', label: 'Break 1 · 17–32', title: 'Break 1, slices 17–32', kind: 'slices', brk: 1, from: 16 },
-  { id: 'D', label: 'Break 2 · 1–16', title: 'Break 2, slices 1–16', kind: 'slices', brk: 2, from: 0 },
+  { id: 'D', label: 'All rolls', title: 'Every roll rate and modifier, one to a pad: hold them as on the roll pads', kind: 'roles' },
   { id: 'E', label: 'Break 2 · 17–32', title: 'Break 2, slices 17–32', kind: 'slices', brk: 2, from: 16 },
   { id: 'F', label: 'Samples', title: 'The samples S1–S8 on pads 1–8 (recorded into the Sample 1 track)', kind: 'samples' },
   { id: 'G', label: 'Control', title: 'Pattern slots A–D (pads 1–4), ● Rec, Undo, Erase (hold) and Play/Stop (pads 5–8)', kind: 'control' },
