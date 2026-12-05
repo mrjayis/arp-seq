@@ -442,6 +442,9 @@
 :root[data-theme="mac"] .roll-btn.held, :root[data-theme="mac"] .mpc-pad.roll.held { background: #000; color: #fff; }
 :root[data-theme="mac"] .mpc-pad.roll.mod { background: var(--dither-light); }
 :root[data-theme="mac"] .mpc-pad.roll.mod.held { background: #000; }
+:root[data-theme="mac"] .pad-banks button[aria-pressed="true"], :root[data-theme="mac"] .mpc-pad.ctl.held { background: #000; color: #fff; }
+:root[data-theme="mac"] .mpc-pad.brk2 { box-shadow: inset -2px -2px 0 #888, inset 0 -4px 0 #000; }
+:root[data-theme="mac"] .pad-banks button.waiting { animation: bank-wait 0.8s steps(2) infinite; }
 :root[data-theme="mac"] #pad-rec[aria-pressed="true"] { background: #000; color: #fff; }
 :root[data-theme="mac"] #arr[aria-pressed="true"] { background: #000; color: #fff; }
 :root[data-theme="mac"] .fx-mute[aria-pressed="true"] { background: #000; color: #fff; }

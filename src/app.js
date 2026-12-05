@@ -8,49 +8,50 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=392';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=392';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=392';
-import { Midi } from './midi.js?v=392';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=392';
+} from './core.js?v=394';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=394';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=394';
+import { Midi } from './midi.js?v=394';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=394';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=392';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=392';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=392';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=392';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=392';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=392';
-import { spreadPans } from './spread.js?v=392';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=392';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=392';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=392';
+} from './percussion.js?v=394';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=394';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=394';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=394';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=394';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=394';
+import { spreadPans } from './spread.js?v=394';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=394';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=394';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=394';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=392';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=392';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=392';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=392';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=392';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=392';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=392';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=392';
-import { Invention, parseSubject } from './invention.js?v=392';
-import { ColtraneSolo } from './coltrane.js?v=392';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=392';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=392';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=392';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=394';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=394';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=394';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=394';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=394';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=394';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=394';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=394';
+import { Invention, parseSubject } from './invention.js?v=394';
+import { ColtraneSolo } from './coltrane.js?v=394';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=394';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=394';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=394';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=392';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=392';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=392';
+} from './breaks.js?v=394';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=394';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=394';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=394';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=392';
+} from './mono.js?v=394';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -167,6 +168,7 @@ const settings = {
   breakOff: [], // slices switched off (shift-click): not played, not picked by Evolve/Randomize
   rollPads: false, // live rolls: pads 9–16 (and learnt MIDI notes) are roll rates and modifiers
   rollNotes: { ...DEFAULT_ROLL_NOTES }, // role -> MIDI note on the Breakbeat's channel (pad 1 = 36)
+  padBankNotes: [...DEFAULT_BANK_NOTES], // each pad bank's pad 1, as a MIDI note (Set up banks)
   breakRollHold: true, // a roll keeps going until the next filled row (Polyend style); off = one step
   stableMode: false, // steadier playback (screen recording, slow devices): bigger buffer, earlier scheduling, lighter display
   audioOut: '', // the audio output device id ('' = the system default); this device only
@@ -337,7 +339,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
-  'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'rollPads', 'rollNotes', 'aftertouch', 'aftertouchDepth', 'midiMap',
+  'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'rollPads', 'rollNotes', 'padBankNotes', 'aftertouch', 'aftertouchDepth', 'midiMap',
   'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'singLatency', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode', 'recBuffer',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
@@ -607,12 +609,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=392', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=394', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=392', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=394', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -2002,12 +2004,21 @@ const MIDI_IN_MODULES = [
   ['midiInBreak', {
     // C1 (36) plays slice 1, C♯1 slice 2, and so on: finger-drum the break.
     // With Roll pads on, notes given a roll role hold that rate or modifier instead.
+    // Each of the pads' eight banks (A–H) plays its own thing; see padbanks.js.
     on(note, vel) {
+      if (bankSetup !== null) { setBankNote(note); return; }
       if (rollLearn) { learnRollNote(note); return; }
       const id = rollRoleOf(note);
-      if (id) rollPress(id); else padHit(note - 36, vel); // records too, when the pads' Rec is on
+      if (id) { rollPress(id); return; }
+      const at = padOfNote(note, bankBases());
+      if (at) padDown(at.bank, at.pad, vel); // records too, when the pads' Rec is on
     },
-    off(note) { const id = rollRoleOf(note); if (id) rollRelease(id); },
+    off(note) {
+      const id = rollRoleOf(note);
+      if (id) { rollRelease(id); return; }
+      const at = padOfNote(note, bankBases());
+      if (at) padUp(at.bank, at.pad);
+    },
   }],
 ];
 
@@ -4371,6 +4382,8 @@ function playBreak2(pattern, idx, step, variation) {
 const trackRolls = []; // per track: a roll carrying on, as breakRoll
 function playExtraTracks(pattern, idx, step) {
   for (let k = 0; k < EXTRA_TRACKS; k++) {
+    // Just recorded from a sample pad that already sounded: not again.
+    if (k === 0 && trackSkip.has(idx)) { trackSkip.delete(idx); trackRolls[0] = null; continue; }
     const column = trackColumn(pattern, k + 2);
     const row = rowThisTime(column[idx]);
     let triggers;
@@ -4413,9 +4426,11 @@ function playExtraTracks(pattern, idx, step) {
 // ---- MPC-style pads: play slices live, and record them into the tracker.
 const breakStepTimes = []; // recent and upcoming steps: {time, idx, dur}
 const padSkip = new Set(); // rows just recorded from a pad (it already sounded): skip once
+const trackSkip = new Set(); // …on the Sample 1 track (a sample pad)
 let padRec = false;
 let padErasing = false;
-let padBank = 0; // 0: slices 1–16, 1: 17–32
+let padBank = 0; // the bank on show (0–7: A–H, padbanks.js)
+let bankSetup = null; // Set up banks: the bank whose pad 1 is awaited
 const padUndo = []; // [{idx, row}] to put back
 const padEls = [];
 
@@ -4468,7 +4483,7 @@ function learnRollNote(note) {
 
 /** A row the live roll records into Track 1 (undoable, as the pads' hits are). */
 function recordRollRow(idx, patch) {
-  padUndo.push({ idx, b2: false, row: { ...settings.breakPattern[idx] } });
+  padUndo.push({ idx, b2: false, track: 0, row: { ...settings.breakPattern[idx] } });
   if (padUndo.length > 128) padUndo.shift();
   writeBreakRow(idx, patch);
   renderPadButtons();
@@ -4579,34 +4594,88 @@ function holdButton(b, id, note = null) {
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, () => rollRelease(id));
 }
 
-/** Play a slice now (a pad, or a note on the Breakbeat's MIDI channel); with Rec on, record it. */
-function padHit(slice, vel = 100) {
-  if (!breakBuffer || slice < 0 || slice >= breakPoints.length) return;
+// ---- The pads' banks (padbanks.js): A–H, as on an MPC Sample, each a layout of 16 pads.
+const bankBases = () => (Array.isArray(settings.padBankNotes) && settings.padBankNotes.length === 8 ? settings.padBankNotes : DEFAULT_BANK_NOTES);
+/** Bank A's roll role on pad p (with Roll pads on), or null. */
+const bankARole = (p) => { const n = noteOfPad(0, p, bankBases()); return n === null ? null : rollRoleOf(n); };
+const actionOf = (bank, pad) => padAction(bank, pad, bankARole);
+
+/** A pad pressed (on screen, a key, or MIDI from that bank): it plays, holds or does its thing. */
+function padDown(bank, pad, vel = 110) {
+  const a = actionOf(bank, pad);
+  if (!a) return;
+  if (a.kind === 'slice') hitSlice(a.brk, a.slice, vel);
+  else if (a.kind === 'role') rollPress(a.id);
+  else if (a.kind === 'sample') hitSample(a.n, vel);
+  else if (a.kind === 'control') padControl(a.id, true);
+}
+function padUp(bank, pad) {
+  const a = actionOf(bank, pad);
+  if (a?.kind === 'role') rollRelease(a.id);
+  else if (a?.kind === 'control') padControl(a.id, false);
+}
+
+/** Play a slice of Break 1 or 2 now; with Rec on, record it into that break's track. */
+function hitSlice(brk, slice, vel = 100) {
+  const b = breakAudio(brk);
+  if (!b.buffer || slice < 0 || slice >= b.points.length) return;
   ensureAudio();
   const t = ctx.currentTime + 0.003;
-  if (breakPlayer && settings.synthOn) {
-    breakPlayer.trigger(t, {
-      offset: breakPoints[slice],
-      duration: (slice + 1 < breakPoints.length ? breakPoints[slice + 1] : breakBuffer.duration) - breakPoints[slice],
-      rate: fitRate(breakBuffer.duration, settings.breakBars, currentBpm(), settings.breakPitch, settings.breakFit),
+  if (b.player && settings.synthOn) {
+    b.player.trigger(t, {
+      offset: b.points[slice],
+      duration: (slice + 1 < b.points.length ? b.points[slice + 1] : b.buffer.duration) - b.points[slice],
+      rate: fitRate(b.buffer.duration, b.bars, currentBpm(), b.pitch, b.fit),
       gain: vel / 127,
     });
   }
-  flashPad(slice);
-  lastB1Slice = slice;
-  if (liveRun) liveRun.slice = slice; // a roll held now repeats this slice
-  if (padRec && playing && settings.breakOn) recordPadHit(slice, vel, t);
+  flashSlice(brk, slice);
+  if (brk === 1) {
+    lastB1Slice = slice;
+    if (liveRun) liveRun.slice = slice; // a roll held now repeats this slice
+  }
+  if (padRec && playing && settings.breakOn) recordPadHit(slice, vel, t, brk === 2);
 }
 
-function recordPadHit(slice, vel, t) {
+/** Play sample S`n` now; with Rec on, record it into the Sample 1 track. */
+function hitSample(n, vel = 100) {
+  if (!trackSamples[n]?.buffer) return;
+  ensureAudio();
+  const t = ctx.currentTime + 0.003;
+  if (settings.synthOn) playTrackSample(n, t, vel / 127);
+  flashWhere((a) => a.kind === 'sample' && a.n === n);
+  if (!(padRec && playing && settings.breakOn)) return;
+  const at = nearestStep(t, breakStepTimes, breakStepTimes[breakStepTimes.length - 1]?.dur || 60 / currentBpm() / 4);
+  if (!at) return;
+  padUndo.push({ idx: at.idx, track: 2, row: { ...settings.breakPattern[at.idx].tracks[0] } });
+  if (padUndo.length > 128) padUndo.shift();
+  writeBreakRow(at.idx, { slice: n - 1, part: null, vol: Math.round((vel / 127) * 100), roll: 0, fx: '', chance: 100 }, { track: 2 });
+  if (at.time > ctx.currentTime) trackSkip.add(at.idx);
+  renderPadButtons();
+}
+
+/** Bank G: the pattern slots, Rec, Undo, Erase (held) and Play/Stop, from the pads. */
+function padControl(id, down) {
+  if (id === 'erase') { if (down) eraseOn(); else eraseOff(); renderControlHeld(id, down); return; }
+  if (!down) return;
+  if (id.startsWith('slot')) selectBreakSlot(id.slice(4));
+  else if (id === 'rec') $('pad-rec').click();
+  else if (id === 'undo') $('pad-undo').click();
+  else if (id === 'play') $('play').click();
+  flashWhere((a) => a.kind === 'control' && a.id === id);
+}
+function renderControlHeld(id, on) {
+  padEls.forEach((el, n) => { const a = actionOf(padBank, n); if (a?.kind === 'control' && a.id === id) el.classList.toggle('held', on); });
+}
+
+function recordPadHit(slice, vel, t, b2 = editBreak === 2) {
   const dur = breakStepTimes[breakStepTimes.length - 1]?.dur || 60 / currentBpm() / 4;
   const at = nearestStep(t, breakStepTimes, dur);
   // Between known steps (just started): the next step to come.
   const idx = at ? at.idx : null;
   if (idx === null) return;
-  // Into the track of the break being edited (Track 1, or the Break 2 track).
-  const b2 = editBreak === 2;
-  padUndo.push({ idx, b2, row: { ...(b2 ? settings.breakPattern[idx].b2 : settings.breakPattern[idx]) } });
+  // Into its break's track (Track 1, or the Break 2 track).
+  padUndo.push({ idx, b2, track: 0, row: { ...(b2 ? settings.breakPattern[idx].b2 : settings.breakPattern[idx]) } });
   if (padUndo.length > 128) padUndo.shift();
   writeBreakRow(idx, { slice, vol: Math.round((vel / 127) * 100), roll: 0, fx: '', chance: 100 }, { b2 });
   // If that step hasn't played yet, the pad already did: skip it this time round.
@@ -4618,21 +4687,23 @@ function eraseRow(idx) {
   const b2 = editBreak === 2;
   const r = b2 ? settings.breakPattern[idx]?.b2 : settings.breakPattern[idx];
   if (!r || (!isFilled(r) && !(r.roll > 0))) return;
-  padUndo.push({ idx, b2, row: { ...r } });
+  padUndo.push({ idx, b2, track: 0, row: { ...r } });
   if (padUndo.length > 128) padUndo.shift();
   writeBreakRow(idx, { slice: null, roll: 0, fx: '', chance: 100, vol: 100, pitch: 0 }, { b2 });
   renderPadButtons();
 }
 
-/** Change a tracker row (or, `b2`, its Break 2 cell) and show it (the pads write here). */
-function writeBreakRow(idx, patch, { b2 = false } = {}) {
-  if (b2) editB2Cell(idx, patch); else editBreakRow(idx, patch);
-  const el = trackView === (b2 ? B2_TRACK : 1) ? breakRowEls[idx] : null; // another track on show: just the data
+/** Change a tracker row (`b2`: its Break 2 cell; `track` 2–4: a sample track's) and show it. */
+function writeBreakRow(idx, patch, { b2 = false, track = 0 } = {}) {
+  if (track) editTrackCell(idx, track, patch);
+  else if (b2) editB2Cell(idx, patch);
+  else editBreakRow(idx, patch);
+  const el = trackView === (track || (b2 ? B2_TRACK : 1)) ? breakRowEls[idx] : null; // another track on show: just the data
   if (el) {
-    const r = b2 ? settings.breakPattern[idx].b2 : settings.breakPattern[idx];
-    const sel = el.querySelector('select');
-    if (sel) sel.value = r.slice === null ? '' : String(r.slice);
+    const row = settings.breakPattern[idx];
+    const r = track ? row.tracks[track - 2] : b2 ? row.b2 : row;
     const sels = el.querySelectorAll('select'); // slice, roll type, FX
+    if (sels[0]) sels[0].value = r.slice === null ? '' : track && r.part !== null && r.part !== undefined ? `${r.slice}.${r.part}` : String(r.slice);
     if (sels[1]) sels[1].value = r.rollType || 'R';
     if (sels[2]) sels[2].value = r.fx || '';
     const nums = el.querySelectorAll('input[type="number"]'); // vol, pitch, chance, roll, roll %, FX %
@@ -4646,8 +4717,7 @@ function writeBreakRow(idx, patch, { b2 = false } = {}) {
   }
 }
 
-function flashPad(slice) {
-  const el = padEls[slice - padBank * 16];
+function flashEl(el) {
   if (!el) return;
   el.classList.remove('hit');
   void el.offsetWidth; // restart the flash
@@ -4655,40 +4725,65 @@ function flashPad(slice) {
   clearTimeout(el.hitTimer);
   el.hitTimer = setTimeout(() => el.classList.remove('hit'), 160);
 }
+/** Flash the pads on show that do what `test` picks. */
+function flashWhere(test) {
+  if ($('pads').hidden) return;
+  padEls.forEach((el, n) => { const a = actionOf(padBank, n); if (a && test(a)) flashEl(el); });
+}
+const flashSlice = (brk, slice) => flashWhere((a) => a.kind === 'slice' && a.brk === brk && a.slice === slice);
 
 function buildPads() {
   const grid = $('pad-grid');
   grid.replaceChildren();
   padEls.length = 0;
   buildRollStrip(); // (first: the roll pads add themselves to its buttons)
-  const count = breakPoints.length;
-  $('pad-bank').hidden = count <= 16;
-  $('pad-bank').textContent = padBank ? 'Bank B (17–32)' : 'Bank A (1–16)';
+  renderBankTabs();
+  const bases = bankBases();
   const order = mpcOrder();
   const els = [];
   for (let n = 0; n < 16; n++) {
-    const slice = padBank * 16 + n;
+    const a = actionOf(padBank, n);
+    const note = noteOfPad(padBank, n, bases);
+    const key = '1234QWERASDFZXCV'[order.indexOf(n)];
     const b = document.createElement('button');
     b.className = 'mpc-pad'; // (not 'pad': Chord Rhythm's window uses that class in Pad mode)
-    b.disabled = slice >= count;
-    b.dataset.slice = slice;
-    b.innerHTML = `<span class="pad-n">${slice + 1}</span><span class="pad-key">${'1234QWERASDFZXCV'[order.indexOf(n)]}</span>`;
-    b.setAttribute('aria-label', `Pad ${n + 1}: slice ${slice + 1}`);
-    b.classList.toggle('off', (settings.breakOff || []).includes(slice));
-    const role = padBank === 0 ? rollRoleOf(36 + n) : null; // with Roll pads on: a roll rate or modifier
-    if (role) {
-      b.disabled = false;
-      b.classList.add('roll', ROLE[role].rate ? 'rate' : 'mod');
-      b.innerHTML = `<span class="pad-n">${ROLE[role].label}</span><span class="pad-key">${'1234QWERASDFZXCV'[order.indexOf(n)]}</span>`;
-      b.setAttribute('aria-label', `Pad ${n + 1}: ${ROLE[role].title || ROLE[role].label}`);
-      holdButton(b, role, 36 + n);
-      rollEls.set(role, [...(rollEls.get(role) || []), b]);
-    } else {
+    let label = '—';
+    let title = `Pad ${n + 1}: nothing on this bank`;
+    if (a?.kind === 'slice') {
+      const brk = breakAudio(a.brk);
+      label = `${a.slice + 1}`;
+      title = `Pad ${n + 1}: Break ${a.brk}, slice ${a.slice + 1}`;
+      b.disabled = !brk.buffer || a.slice >= brk.points.length;
+      b.classList.toggle('off', brk.off.includes(a.slice));
+      if (a.brk === 2) b.classList.add('brk2');
+    } else if (a?.kind === 'role') {
+      label = ROLE[a.id].label;
+      title = `Pad ${n + 1}: ${ROLE[a.id].title || ROLE[a.id].label}`;
+      b.classList.add('roll', ROLE[a.id].rate ? 'rate' : 'mod');
+      rollEls.set(a.id, [...(rollEls.get(a.id) || []), b]);
+    } else if (a?.kind === 'sample') {
+      const smp = trackSamples[a.n];
+      label = `S${a.n}`;
+      title = `Pad ${n + 1}: sample S${a.n}${smp ? ` (${smp.name})` : ' (empty)'}`;
+      b.disabled = !smp?.buffer;
+      b.classList.add('smp');
+    } else if (a?.kind === 'control') {
+      label = CONTROLS.find((c) => c.id === a.id).label;
+      title = `Pad ${n + 1}: ${label}${a.id === 'erase' ? ' (hold)' : ''}`;
+      b.classList.add('ctl');
+    } else b.disabled = true;
+    b.innerHTML = `<span class="pad-n">${label}</span><span class="pad-key">${key}</span>`;
+    b.title = note === null ? title : `${title} · MIDI note ${note}`;
+    b.setAttribute('aria-label', title);
+    if (a?.kind === 'role') holdButton(b, a.id, note);
+    else if (a) {
       b.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        if (rollLearn) { learnRollNote(36 + n); return; } // Learn: this pad's note
-        padHit(slice, 110);
+        if (rollLearn && note !== null) { learnRollNote(note); return; } // Learn: this pad's note
+        b.setPointerCapture?.(e.pointerId);
+        padDown(padBank, n, 110);
       });
+      if (a.kind === 'control') for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, () => padUp(padBank, n));
     }
     els[n] = b;
     padEls[n] = b;
@@ -4696,6 +4791,57 @@ function buildPads() {
   for (const n of order) grid.append(els[n]); // pad 1 bottom-left, 16 top-right
   renderPadButtons();
   renderRollHeld();
+}
+
+/** The bank buttons (A–H) and what Set up banks is waiting for, or which note each bank starts on. */
+function renderBankTabs() {
+  const wrap = $('pad-banks');
+  wrap.replaceChildren();
+  PAD_BANKS.forEach((bank, k) => {
+    const b = document.createElement('button');
+    b.textContent = bank.id;
+    b.title = `Bank ${bank.id}: ${bank.title}`;
+    b.setAttribute('aria-pressed', String(k === padBank));
+    b.classList.toggle('waiting', bankSetup === k);
+    b.addEventListener('click', () => { padBank = k; buildPads(); });
+    wrap.append(b);
+  });
+  const name = document.createElement('span');
+  name.className = 'bank-name';
+  name.textContent = PAD_BANKS[padBank].label;
+  wrap.append(name);
+  const bases = bankBases();
+  $('pad-setup').textContent = bankSetup === null ? 'Set up banks' : 'Done';
+  $('pad-setup').setAttribute('aria-pressed', String(bankSetup !== null));
+  let status;
+  if (bankSetup !== null) status = `Switch your controller to bank ${PAD_BANKS[bankSetup].id} and press its pad 1.`;
+  else {
+    status = PAD_BANKS.map((bank, k) => `${bank.id} ${Number.isInteger(bases[k]) ? rollNoteName(bases[k]) : '—'}`).join(' · ');
+    // Banks whose notes overlap can't be told apart (a controller sending the same notes on every bank).
+    const clash = [];
+    for (let i = 0; i < 8; i++) {
+      for (let j = i + 1; j < 8; j++) {
+        if (Number.isInteger(bases[i]) && Number.isInteger(bases[j]) && Math.abs(bases[i] - bases[j]) < 16) clash.push(`${PAD_BANKS[i].id}/${PAD_BANKS[j].id}`);
+      }
+    }
+    if (clash.length) status += ` · banks ${clash.join(', ')} share notes: the first one plays them`;
+  }
+  $('pad-setup-status').textContent = status;
+}
+
+/** Set up banks: the note just heard is pad 1 of the bank awaited; on to the next. */
+function setBankNote(note) {
+  const k = bankSetup;
+  if (k === null) return;
+  const bases = [...bankBases()];
+  // The roll notes on bank A's pads move with it (any learnt elsewhere stay put).
+  if (k === 0) settings.rollNotes = rebaseNotes(settings.rollNotes || {}, bases[0], note);
+  bases[k] = note;
+  settings.padBankNotes = bases;
+  padBank = k;
+  bankSetup = k + 1 < PAD_BANKS.length ? k + 1 : null;
+  save();
+  buildPads();
 }
 
 function renderPadButtons() {
@@ -4708,7 +4854,7 @@ function renderPadButtons() {
 function openPads(open) {
   $('pads').hidden = !open;
   if (open) buildPads();
-  else { padRec = false; padErasing = false; $('pad-erase').classList.remove('held'); rollReleaseAll(); rollLearn = null; rollLearnArmed = false; }
+  else { padRec = false; padErasing = false; $('pad-erase').classList.remove('held'); rollReleaseAll(); rollLearn = null; rollLearnArmed = false; bankSetup = null; }
   renderPadButtons();
 }
 
@@ -4732,11 +4878,15 @@ $('pad-erase').addEventListener('pointerdown', eraseOn);
 for (const type of ['pointerup', 'pointerleave', 'pointercancel']) $('pad-erase').addEventListener(type, eraseOff);
 $('pad-undo').addEventListener('click', () => {
   const last = padUndo.pop();
-  if (last) writeBreakRow(last.idx, last.row, { b2: !!last.b2 });
+  if (last) writeBreakRow(last.idx, last.row, { b2: !!last.b2, track: last.track || 0 });
   renderPadButtons();
 });
-$('pad-bank').addEventListener('click', () => { padBank = padBank ? 0 : 1; buildPads(); });
-// Keys while the pads are open: MPC layout (1234 / QWER / ASDF / ZXCV), Delete held = Erase.
+$('pad-setup').addEventListener('click', () => {
+  bankSetup = bankSetup === null ? 0 : null;
+  if (bankSetup === 0) padBank = 0;
+  buildPads();
+});
+// Keys while the pads are open: MPC layout (1234 / QWER / ASDF / ZXCV) on the bank on show, Delete held = Erase.
 window.addEventListener('keydown', (e) => {
   if ($('pads').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape') { openPads(false); return; }
@@ -4745,19 +4895,17 @@ window.addEventListener('keydown', (e) => {
   if (k < 0) return;
   e.preventDefault();
   e.stopImmediatePropagation(); // not the main keyboard's notes
-  const n = mpcOrder()[k];
-  const role = padBank === 0 ? rollRoleOf(36 + n) : null;
   if (e.repeat) return;
-  if (rollLearn) learnRollNote(36 + n);
-  else if (role) rollPress(role);
-  else padHit(padBank * 16 + n, 110);
+  const n = mpcOrder()[k];
+  const note = noteOfPad(padBank, n, bankBases());
+  if (rollLearn && note !== null) learnRollNote(note);
+  else padDown(padBank, n, 110);
 }, true);
 window.addEventListener('keyup', (e) => {
   if ($('pads').hidden) return;
   if (e.key === 'Delete' || e.key === 'Backspace') { eraseOff(); return; }
   const k = '1234qwerasdfzxcv'.indexOf(e.key.toLowerCase());
-  const role = k >= 0 && padBank === 0 ? rollRoleOf(36 + mpcOrder()[k]) : null;
-  if (role) rollRelease(role);
+  if (k >= 0) padUp(padBank, mpcOrder()[k]);
 }, true);
 // Losing focus (another window) lets go of everything held: keys up never arrive.
 window.addEventListener('blur', () => rollReleaseAll());
@@ -4766,9 +4914,16 @@ $('roll-learn').addEventListener('click', () => {
   if (rollLearn || rollLearnArmed) { rollLearn = null; rollLearnArmed = false; } else rollLearnArmed = true;
   buildPads();
 });
-$('roll-reset').addEventListener('click', () => { settings.rollNotes = { ...DEFAULT_ROLL_NOTES }; rollLearn = null; rollLearnArmed = false; save(); buildPads(); });
+$('roll-reset').addEventListener('click', () => {
+  // Back on bank A's pads 9–16, wherever bank A starts.
+  settings.rollNotes = rebaseNotes({ ...DEFAULT_ROLL_NOTES }, 36, bankBases()[0] ?? 36);
+  rollLearn = null;
+  rollLearnArmed = false;
+  save();
+  buildPads();
+});
 // The pattern playing a slice lights its pad too.
-function showPadPlaying(slice) { if (!$('pads').hidden && slice !== null && slice !== undefined) flashPad(slice); }
+function showPadPlaying(slice) { if (slice !== null && slice !== undefined) flashSlice(editBreak, slice); }
 
 /**
  * A synthesized demo break so the slicer works before you load your own:
