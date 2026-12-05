@@ -159,3 +159,23 @@ test('A and B: pressing Arr in B goes straight to the Build; no form, no parts',
   const free = new Arranger(seeded(12));
   assert.equal(free.next(ALL).part, null);
 });
+
+test('A, B, C, D: the parts in order, C as A (ending on a Drop), D as B (a Breakdown, then a Build)', () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    const arr = new Arranger(seeded(seed), { phraseSteps: 4 });
+    const parts = [{ id: 'A', steps: 8, kind: 'main' }, { id: 'B', steps: 4, kind: 'break' }, { id: 'C', steps: 8, kind: 'main' }, { id: 'D', steps: 4, kind: 'break' }];
+    arr.setForm({ parts });
+    const steps = Array.from({ length: 24 * 2 }, () => arr.next(ALL));
+    const want = parts.flatMap((p) => Array(p.steps).fill(p.id));
+    steps.forEach((st, i) => assert.equal(st.part, want[i % 24], `step ${i}`));
+    const c = steps.slice(12, 20);
+    assert.equal(c[0].section, 'drop', 'C comes in on a Drop');
+    assert.equal(c[7].section, 'drop', 'C ends on a Drop');
+    assert.ok(c.every((st) => st.section !== 'breakdown'));
+    steps.slice(20, 24).forEach((st, j) => assert.equal(st.section, j < 2 ? 'breakdown' : 'build'));
+  }
+  // A, B, C (no D): back to A after C.
+  const arr = new Arranger(seeded(3), { phraseSteps: 4 });
+  arr.setForm({ parts: [{ id: 'A', steps: 4, kind: 'main' }, { id: 'B', steps: 4, kind: 'break' }, { id: 'C', steps: 4, kind: 'main' }, { id: 'D', steps: 0, kind: 'break' }] });
+  assert.deepEqual(Array.from({ length: 16 }, () => arr.next(ALL).part).join(''), 'AAAABBBBCCCCAAAA');
+});

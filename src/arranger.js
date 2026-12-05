@@ -178,6 +178,10 @@ export function drumPlan(type, steps, rng = Math.random) {
  * With a form (setForm: {aSteps, bSteps}) the song has two parts. Part A is arranged freely for
  * `aSteps` steps (no Breakdowns: B is the Breakdown), its last phrases a Build into a Drop. Then part B for `bSteps` steps opens as a Breakdown
  * and ends with a Build. Then A again, from a Drop, and round. Each step says its `part`.
+ *
+ * Or a longer form (setForm: {parts: [{id, steps, kind}]}): the parts in order, then round again.
+ * A 'main' part (as A) is arranged freely and ends on a Drop; a 'break' part (as B) is a
+ * Breakdown then a Build.
  */
 export class Arranger {
   constructor(rng = Math.random, { phraseSteps = 4 } = {}) {
@@ -187,12 +191,18 @@ export class Arranger {
     this.reset();
   }
 
-  /** Two parts (A for `aSteps` steps, then B for `bSteps`), or null: one part, arranged freely. */
+  /** The song's parts (A for `aSteps` steps, then B for `bSteps`; or `parts`), or null: one part, arranged freely. */
   setForm(form) {
-    const ok = form && form.aSteps > 0 && form.bSteps > 0;
-    if (!ok) { if (this.form) { this.form = null; this.part = null; this.left = 0; } return; }
-    this.form = { aSteps: Math.round(form.aSteps), bSteps: Math.round(form.bSteps) };
+    const parts = form?.parts
+      ? form.parts.filter((p) => p.steps > 0).map((p) => ({ id: p.id, steps: Math.round(p.steps), kind: p.kind === 'break' ? 'break' : 'main' }))
+      : form && form.aSteps > 0 && form.bSteps > 0 ? [{ id: 'A', steps: Math.round(form.aSteps), kind: 'main' }, { id: 'B', steps: Math.round(form.bSteps), kind: 'break' }] : [];
+    if (parts.length < 2) { if (this.form) { this.form = null; this.part = null; this.at = -1; this.left = 0; } return; }
+    const same = this.form && JSON.stringify(this.form.parts) === JSON.stringify(parts);
+    this.form = { parts };
+    if (!same && this.part !== null) this.at = Math.max(0, parts.findIndex((p) => p.id === this.part)); // (changed while playing: carry on from the part playing, if it's still there)
   }
+  /** The kind of the part playing ('main' or 'break'). */
+  get kind() { return this.form?.parts[this.at]?.kind ?? 'main'; }
 
   /** Start again (a new arrangement): from an Intro, or, if `fresh` is false, the next section. */
   reset(fresh = true) {
@@ -200,7 +210,7 @@ export class Arranger {
     this.drums = [];
     this.sections = [];
     this.section = fresh ? null : this.section;
-    if (fresh) { this.playing = null; this.part = null; this.left = 0; }
+    if (fresh) { this.playing = null; this.part = null; this.at = -1; this.left = 0; }
   }
 
   /** Plan `steps` steps of section `type` from what's playing (after anything already planned). */
@@ -218,12 +228,13 @@ export class Arranger {
     // The form: on to the next part when this one's steps are up.
     if (this.form) {
       if (this.left <= 0) {
-        const into = this.part === 'A' ? 'B' : 'A';
         const first = this.part === null;
-        this.part = into;
-        this.left = into === 'A' ? this.form.aSteps : this.form.bSteps;
+        this.at = first ? 0 : (this.at + 1) % this.form.parts.length;
+        const into = this.form.parts[this.at];
+        this.part = into.id;
+        this.left = into.steps;
         this.plan = []; this.drums = []; this.sections = [];
-        if (into === 'B') {
+        if (into.kind === 'break') {
           // A Breakdown (B's chords exposed), then a Build back up.
           const down = Math.ceil(this.left / 2);
           this.queue('breakdown', down, a);
@@ -242,11 +253,11 @@ export class Arranger {
     if (!this.plan.length) {
       let type = this.section ? pick(NEXT[this.section], this.rng) : 'intro';
       let steps = this.phraseSteps;
-      if (this.form && this.part === 'B') type = 'build'; // (Arr pressed during B: straight to the Build)
+      if (this.form && this.kind === 'break') type = 'build'; // (Arr pressed during B: straight to the Build)
       else if (this.form) {
         const left = this.left + 1; // (this step included)
         steps = Math.min(steps, left);
-        // B is the Breakdown, so A has none of its own (a Drop goes on to a Verse or another Drop).
+        // B is the Breakdown, so A has none of its own (a main part after a main part: none either) (a Drop goes on to a Verse or another Drop).
         if (type === 'breakdown') type = this.section === 'drop' ? (this.rng() < 0.6 ? 'verse' : 'drop') : 'verse';
         if (left <= this.phraseSteps && this.section) type = 'drop'; // A ends on a Drop, into B's Breakdown…
         else if (left <= 2 * this.phraseSteps && this.section && this.section !== 'build') {
@@ -254,7 +265,7 @@ export class Arranger {
           steps = Math.min(steps, left - Math.min(this.phraseSteps, left - 1));
         }
       }
-      if (this.form && this.part === 'B') steps = this.left + 1;
+      if (this.form && this.kind === 'break') steps = this.left + 1;
       this.queue(type, steps, a);
     }
     this.section = this.sections.shift();
