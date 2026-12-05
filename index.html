@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=391" />
-  <link rel="stylesheet" href="mac.css?v=391" />
+  <link rel="stylesheet" href="styles.css?v=392" />
+  <link rel="stylesheet" href="mac.css?v=392" />
 </head>
 <body>
   <main class="device">
@@ -783,6 +783,8 @@
         </span>
         <button id="break-demo" title="A synthesized two-bar break">Demo break</button>
         <button id="break-pads" title="MPC-style pads: play the slices live, and record them into the tracker">Pads</button>
+        <label class="field inline" title="The MIDI device and channel that play the break: C1 (note 36) plays slice 1, C♯1 slice 2, and so on; with Roll pads on, notes 44–51 (an MPC's pads 9–16) are live rolls. The same settings as MIDI In and Breakbeat in the Sound &amp; MIDI window.">MIDI in <select id="break-midi-port" aria-label="Breakbeat MIDI input device"></select>
+          Ch <select id="break-midi-ch" aria-label="Breakbeat MIDI channel"></select></label>
         <span class="status" id="break-status"></span>
         <span class="break-gen">
           <button data-gen="order" title="The slices in their original order. On Tracks 2–4: the slices of the sample chosen in Samples.">In order</button>
@@ -871,6 +873,10 @@
           <button id="pad-undo" title="Take back the last recorded hit or erased row">Undo</button>
           <button id="pad-bank" hidden title="Switch between slices 1–16 and 17–32">Bank A</button>
           <button id="pad-close" title="Close the pads (Esc)">Close</button>
+        </div>
+        <div class="pads-midi">
+          <label class="field inline" title="Your pad controller (an MPC Sample: MIDI Port USB, Pad MIDI Out Always) and the channel it sends on. The same settings as MIDI In and Breakbeat in the Sound &amp; MIDI window.">MIDI in <select id="pad-midi-port" aria-label="Pads MIDI input device"></select>
+            Ch <select id="pad-midi-ch" aria-label="Pads MIDI channel"></select></label>
         </div>
         <div id="pad-grid" class="pad-grid"></div>
         <div class="roll-head">
@@ -1150,6 +1156,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=391"></script>
+  <script type="module" src="src/app.js?v=392"></script>
 </body>
 </html>
