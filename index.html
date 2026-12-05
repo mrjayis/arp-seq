@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=394" />
-  <link rel="stylesheet" href="mac.css?v=394" />
+  <link rel="stylesheet" href="styles.css?v=395" />
+  <link rel="stylesheet" href="mac.css?v=395" />
 </head>
 <body>
   <main class="device">
@@ -877,6 +877,13 @@
           <label class="field inline" title="Your pad controller (an MPC Sample: MIDI Port USB, Pad MIDI Out Always) and the channel it sends on. The same settings as MIDI In and Breakbeat in the Sound &amp; MIDI window.">MIDI in <select id="pad-midi-port" aria-label="Pads MIDI input device"></select>
             Ch <select id="pad-midi-ch" aria-label="Pads MIDI channel"></select></label>
         </div>
+        <div class="pads-take">
+          <button id="pad-take" class="rec-go" aria-pressed="false" title="Record a take of the break as you play it: the Breakbeat's own sound (both breaks, sample tracks, pads, live rolls and modifiers) and the chord pads, into the Recorder, where you can trim it, make it a break or download it. With a length, it starts on the next bar line (and starts playback).">● Take</button>
+          <select id="pad-take-bars" aria-label="Take length" title="How long the take is: from the next bar line, exactly that many bars; Free: until you press Stop"><option value="0">Free</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select>
+          <label class="check" title="Play through: a pad plays on past its slice, through the rest of the break, until the next hit (another pad, or a filled row of the pattern), as the pattern's own rows do. Off: each pad plays just its slice."><input id="pad-through" type="checkbox" /> Play through</label>
+          <span class="status" id="pad-take-status" aria-live="polite"></span>
+          <button id="pad-take-show" title="Close the pads and go to the Recorder, where the take is">Recorder ↓</button>
+        </div>
         <div class="pad-banks" id="pad-banks" role="group" aria-label="Pad bank"></div>
         <div class="pads-setup"><button id="pad-setup" aria-pressed="false" title="Set up banks: switch your controller (an MPC Sample's Pad Bank button) to each bank A–H in turn and press its pad 1, so each bank's notes are known">Set up banks</button> <span class="status" id="pad-setup-status"></span></div>
         <div id="pad-grid" class="pad-grid"></div>
@@ -902,6 +909,7 @@
         <button id="rec-go" class="rec-go" aria-pressed="false" title="Start (or stop) recording">● Record</button>
         <label class="field">Source <select id="rec-source">
           <option value="app">This app</option>
+          <option value="break">Breakbeat and chords</option>
           <option value="mic">Microphone / input</option>
           <option value="tab">Another tab or the system</option>
         </select></label>
@@ -1157,6 +1165,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=394"></script>
+  <script type="module" src="src/app.js?v=395"></script>
 </body>
 </html>

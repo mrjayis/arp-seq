@@ -1,7 +1,7 @@
 // The pads' eight banks (A–H, as on an MPC Sample): what each of a bank's 16 pads does, and
 // which bank and pad a MIDI note comes from. Pure, so it's tested on its own
 // (test/padbanks.test.js); the app plays what it says.
-import { ROLL_ROLES } from './liveroll.js?v=394';
+import { ROLL_ROLES } from './liveroll.js?v=395';
 
 /** The banks, in order. `slices` banks play a break's slices from `from` (0-based). */
 export const PAD_BANKS = [
@@ -12,7 +12,7 @@ export const PAD_BANKS = [
   { id: 'E', label: 'Break 2 · 17–32', title: 'Break 2, slices 17–32', kind: 'slices', brk: 2, from: 16 },
   { id: 'F', label: 'Samples', title: 'The samples S1–S8 on pads 1–8 (recorded into the Sample 1 track)', kind: 'samples' },
   { id: 'G', label: 'Control', title: 'Pattern slots A–D (pads 1–4), ● Rec, Undo, Erase (hold) and Play/Stop (pads 5–8)', kind: 'control' },
-  { id: 'H', label: 'Free', title: 'Not used here: keep it for the MPC\'s own sounds', kind: 'none' },
+  { id: 'H', label: 'Chords', title: 'The progression\'s chords, one to a pad (slot 1 on pad 1): hold one to play it on the chords\' synths', kind: 'chords' },
 ];
 
 /** Bank G's pads 1–8. */
@@ -47,7 +47,7 @@ export function noteOfPad(bank, pad, bases = DEFAULT_BANK_NOTES) {
 
 /**
  * What pad `pad` (0–15) of bank `bank` does: {kind: 'slice', brk, slice} | {kind: 'role', id}
- * | {kind: 'sample', n (1–8)} | {kind: 'control', id} | null. `roleOf(pad)` gives bank A's
+ * | {kind: 'sample', n (1–8)} | {kind: 'control', id} | {kind: 'chord', i (progression slot)} | null. `roleOf(pad)` gives bank A's
  * roll role on that pad (with Roll pads on), or null.
  */
 export function padAction(bank, pad, roleOf = () => null) {
@@ -60,6 +60,7 @@ export function padAction(bank, pad, roleOf = () => null) {
   if (b.kind === 'slices') return { kind: 'slice', brk: b.brk, slice: b.from + pad };
   if (b.kind === 'roles') return ROLL_ROLES[pad] ? { kind: 'role', id: ROLL_ROLES[pad].id } : null;
   if (b.kind === 'samples') return pad < 8 ? { kind: 'sample', n: pad + 1 } : null;
+  if (b.kind === 'chords') return { kind: 'chord', i: pad };
   if (b.kind === 'control') return CONTROLS[pad] ? { kind: 'control', id: CONTROLS[pad].id } : null;
   return null;
 }

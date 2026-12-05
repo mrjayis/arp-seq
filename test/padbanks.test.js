@@ -31,7 +31,7 @@ test('what each bank\'s pads do', () => {
   assert.deepEqual(padAction(5, 7), { kind: 'sample', n: 8 });
   assert.equal(padAction(5, 8), null);
   assert.deepEqual(padAction(6, 4), { kind: 'control', id: 'rec' });
-  assert.equal(padAction(7, 0), null);
+  assert.deepEqual(padAction(7, 0), { kind: 'chord', i: 0 });
 });
 
 test('roll notes on bank A move with it', () => {
