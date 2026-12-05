@@ -22,8 +22,9 @@ test('eight banks, each note on one pad of one bank', () => {
 
 test('what each bank\'s pads do', () => {
   assert.deepEqual(padAction(0, 3), { kind: 'slice', brk: 1, slice: 3 });
-  assert.deepEqual(padAction(0, 9, (p) => (p === 9 ? 'r2' : null)), { kind: 'role', id: 'r2' });
-  assert.deepEqual(padAction(3, 0), { kind: 'role', id: 'r1' });
+  assert.deepEqual(padAction(0, 9, (p) => (p === 9 ? 'r2' : null)), { kind: 'role', id: 'r2', brk: 1 });
+  assert.deepEqual(padAction(1, 9, (p) => (p === 9 ? 'r2' : null)), { kind: 'role', id: 'r2', brk: 2 });
+  assert.deepEqual(padAction(3, 0), { kind: 'role', id: 'r1', brk: 1 });
   assert.equal(padAction(3, 15), null);
   assert.deepEqual(padAction(2, 0), { kind: 'slice', brk: 1, slice: 16 });
   assert.deepEqual(padAction(1, 5), { kind: 'slice', brk: 2, slice: 5 });
