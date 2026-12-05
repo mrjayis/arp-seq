@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rhythmize, beatsLabel } from '../src/progrhythm.js';
+import { rhythmize, beatsLabel, fitBars } from '../src/progrhythm.js';
 
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
 const sum = (a) => a.reduce((s, x) => s + x, 0);
@@ -53,4 +53,24 @@ test('straight gives the grid back; two chords a bar give the 3+5 / 5+3 / 2+6 / 
   assert.equal(beatsLabel(0.75), '¾ beats');
   assert.equal(beatsLabel(1), '1 beat');
   assert.equal(beatsLabel(4), '4 beats');
+});
+
+test('fitBars spreads any number of chords over the bars asked for', () => {
+  const sum = (a) => a.reduce((t, b) => t + b, 0);
+  for (const bars of [1, 2, 4, 8, 16]) {
+    for (let n = 1; n <= bars * 4; n++) {
+      for (let k = 0; k < 5; k++) {
+        const lens = fitBars(n, bars);
+        assert.equal(lens.length, n);
+        assert.equal(sum(lens), bars * 4, `${n} chords in ${bars} bars`);
+        assert.ok(lens.every((l) => l >= 1 && Number.isInteger(l)));
+        // …and a rhythm on top keeps the total.
+        for (const style of ['push', 'lazy', 'mixed']) assert.equal(sum(rhythmize(lens, style)), bars * 4);
+      }
+    }
+  }
+  assert.deepEqual(fitBars(8, 8), [4, 4, 4, 4, 4, 4, 4, 4]); // a chord a bar
+  assert.deepEqual(fitBars(4, 8), [8, 8, 8, 8]); // two bars each
+  assert.ok(fitBars(5, 8).every((l) => l === 4 || l === 8)); // whole bars, some of them two
+  assert.equal(sum(fitBars(40, 8)), 40); // more chords than beats: a beat each
 });

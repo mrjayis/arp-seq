@@ -105,6 +105,31 @@ export function rhythmize(grid, style = 'push', rng = Math.random) {
   return out.every((l) => l * 4 >= Math.min(MIN, ...lens)) ? out : lens.map((l) => l / 4);
 }
 
+export const PROG_BARS = [0, 1, 2, 3, 4, 6, 8, 12, 16]; // 0: free (the chords as written)
+
+/**
+ * `n` chords laid out over `bars` bars of 4/4: lengths in beats that add up to bars × 4. Each chord
+ * gets the same whole number of bars, half bars or beats (the largest that fits them all), and the
+ * rest of the loop goes, one unit each, to chords spread evenly over it; where the spread starts
+ * varies (rng), so the longer chords fall in different places. More chords than beats: a beat each
+ * (the loop runs longer than asked).
+ */
+export function fitBars(n, bars, rng = Math.random) {
+  if (n < 1) return [];
+  const total = Math.max(1, bars) * 16; // in 16ths
+  const unit = [16, 8, 4].find((u) => n <= total / u) || 4;
+  const units = Math.max(n, Math.floor(total / unit));
+  const each = Math.floor(units / n);
+  const extra = units - each * n;
+  const lens = new Array(n).fill(each);
+  if (extra) {
+    // The extras spread evenly, from a varying start: 5 chords in 8 bars, 2 1 2 1 2 or 1 2 1 2 2…
+    const from = Math.floor(rng() * n);
+    for (let k = 0; k < extra; k++) lens[(Math.floor((k * n) / extra) + from) % n]++;
+  }
+  return lens.map((l) => (l * unit) / 4);
+}
+
 /** A length in beats, as it reads: 4, 1½, ¾, 2¼… */
 export function beatsLabel(b) {
   const whole = Math.floor(b + 1e-9);
