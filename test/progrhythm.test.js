@@ -5,7 +5,7 @@ import { rhythmize, beatsLabel, fitBars } from '../src/progrhythm.js';
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 
-test('rhythmize keeps the chords, the total and the first downbeat, in 16ths, none shorter than a dotted 8th', () => {
+test('rhythmize keeps the chords, the total and the first downbeat, on whole and half beats only, none shorter than a beat', () => {
   const grids = [[4, 4, 4, 4], [2, 2, 2, 2], [4, 4], [8, 4, 4], [2, 2, 4, 2, 2, 4], [4, 4, 4, 4, 4, 4, 4, 4], [1, 1, 2]];
   for (const style of ['push', 'lazy', 'mixed']) {
     for (const grid of grids) {
@@ -13,8 +13,9 @@ test('rhythmize keeps the chords, the total and the first downbeat, in 16ths, no
         const out = rhythmize(grid, style, seeded(seed));
         assert.equal(out.length, grid.length);
         assert.equal(sum(out), sum(grid));
-        for (const b of out) { assert.ok(Number.isInteger(b * 4)); assert.ok(b >= 0.75 || grid.some((g) => g < 0.75), `${style} ${grid} -> ${out}`); }
-        assert.notDeepEqual(out, grid, `${style} ${grid}: something moves`);
+        for (const b of out) { assert.ok(Number.isInteger(b * 2), `${style} ${grid} -> ${out}: no ¼ or ¾`); assert.ok(b >= 1, `${style} ${grid} -> ${out}`); }
+        // (1 1 2 can't be pushed: an early change would leave a chord under a beat.)
+        if (!(style === 'push' && grid.join() === '1,1,2')) assert.notDeepEqual(out, grid, `${style} ${grid}: something moves`);
       }
     }
   }
