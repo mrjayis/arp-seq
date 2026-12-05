@@ -354,7 +354,8 @@ A second line on every arpeggiated note, using the same sequencer step as the ar
 - **Pads** (MPC style): **Pads** opens a pop-up of 16 pads, with pad 1 bottom-left as on an MPC. Each pad plays its slice the moment you touch it, and lights when the pattern plays it. On a computer, 1234 / QWER / ASDF / ZXCV play the pads of the bank on show, laid out like the grid.
   - **Banks A–H**, as on an MPC Sample (its **Pad Bank** button): each bank is its own layout of 16 pads. The buttons above the grid show a bank; from a MIDI controller, every bank plays at once, by the notes it sends, so switching banks on the controller is all it takes.
     - **A** Break 1 · rolls: slices 1–16 of Break 1 (with **Roll pads** on, 1–8 and the rolls on 9–16).
-    - **B** Break 2, slices 1–16. **C** Break 1, slices 17–32. **E** Break 2, slices 17–32 (Break 2's pads have a stripe along the bottom; they record into the Break 2 track).
+    - **B** Break 2 · rolls: as A, for Break 2: slices 1–16 of Break 2 (with **Roll pads** on, 1–8 and the rolls on 9–16, rolling Break 2 and recording into the Break 2 track). Each break has its own rolls, so one can roll while the other plays on; the Live rolls strip plays Break 2 while bank B is on show.
+    - **C** Break 1, slices 17–32. **E** Break 2, slices 17–32 (Break 2's pads have a stripe along the bottom; they record into the Break 2 track).
     - **D** All rolls: every roll rate and modifier, one to a pad, held as on the roll pads.
     - **F** Samples: S1–S8 on pads 1–8, recorded into the Sample 1 track.
     - **G** Control: pattern slots A–D (pads 1–4), **● Rec**, **Undo**, **Erase** (hold) and **Play/Stop** (pads 5–8).

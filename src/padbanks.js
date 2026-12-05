@@ -1,12 +1,12 @@
 // The pads' eight banks (A–H, as on an MPC Sample): what each of a bank's 16 pads does, and
 // which bank and pad a MIDI note comes from. Pure, so it's tested on its own
 // (test/padbanks.test.js); the app plays what it says.
-import { ROLL_ROLES } from './liveroll.js?v=399';
+import { ROLL_ROLES } from './liveroll.js?v=400';
 
 /** The banks, in order. `slices` banks play a break's slices from `from` (0-based). */
 export const PAD_BANKS = [
-  { id: 'A', label: 'Break 1 · rolls', title: 'Break 1, slices 1–16 (with Roll pads on: 1–8, and the rolls on pads 9–16)', kind: 'main' },
-  { id: 'B', label: 'Break 2 · 1–16', title: 'Break 2, slices 1–16', kind: 'slices', brk: 2, from: 0 },
+  { id: 'A', label: 'Break 1 · rolls', title: 'Break 1, slices 1–16 (with Roll pads on: 1–8, and the rolls on pads 9–16)', kind: 'main', brk: 1 },
+  { id: 'B', label: 'Break 2 · rolls', title: 'Break 2, slices 1–16 (with Roll pads on: 1–8, and the rolls on pads 9–16, rolling Break 2)', kind: 'main', brk: 2 },
   { id: 'C', label: 'Break 1 · 17–32', title: 'Break 1, slices 17–32', kind: 'slices', brk: 1, from: 16 },
   { id: 'D', label: 'All rolls', title: 'Every roll rate and modifier, one to a pad: hold them as on the roll pads', kind: 'roles' },
   { id: 'E', label: 'Break 2 · 17–32', title: 'Break 2, slices 17–32', kind: 'slices', brk: 2, from: 16 },
@@ -47,7 +47,7 @@ export function noteOfPad(bank, pad, bases = DEFAULT_BANK_NOTES) {
 
 /**
  * What pad `pad` (0–15) of bank `bank` does: {kind: 'slice', brk, slice} | {kind: 'role', id}
- * | {kind: 'sample', n (1–8)} | {kind: 'control', id} | {kind: 'chord', i (progression slot)} | null. `roleOf(pad)` gives bank A's
+ * (brk: the break it rolls) | {kind: 'sample', n (1–8)} | {kind: 'control', id} | {kind: 'chord', i (progression slot)} | null. `roleOf(pad)` gives bank A's
  * roll role on that pad (with Roll pads on), or null.
  */
 export function padAction(bank, pad, roleOf = () => null) {
@@ -55,10 +55,10 @@ export function padAction(bank, pad, roleOf = () => null) {
   if (!b || pad < 0 || pad > 15) return null;
   if (b.kind === 'main') {
     const id = roleOf(pad);
-    return id ? { kind: 'role', id } : { kind: 'slice', brk: 1, slice: pad };
+    return id ? { kind: 'role', id, brk: b.brk } : { kind: 'slice', brk: b.brk, slice: pad };
   }
   if (b.kind === 'slices') return { kind: 'slice', brk: b.brk, slice: b.from + pad };
-  if (b.kind === 'roles') return ROLL_ROLES[pad] ? { kind: 'role', id: ROLL_ROLES[pad].id } : null;
+  if (b.kind === 'roles') return ROLL_ROLES[pad] ? { kind: 'role', id: ROLL_ROLES[pad].id, brk: 1 } : null;
   if (b.kind === 'samples') return pad < 8 ? { kind: 'sample', n: pad + 1 } : null;
   if (b.kind === 'chords') return { kind: 'chord', i: pad };
   if (b.kind === 'control') return CONTROLS[pad] ? { kind: 'control', id: CONTROLS[pad].id } : null;
