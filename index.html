@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=396" />
-  <link rel="stylesheet" href="mac.css?v=396" />
+  <link rel="stylesheet" href="styles.css?v=397" />
+  <link rel="stylesheet" href="mac.css?v=397" />
 </head>
 <body>
   <main class="device">
@@ -274,6 +274,7 @@
         <label class="field inline" title="How long the loop is, in bars of 4/4, however many chords it has: the chords are spread over it (5 chords in 8 bars: some get 2 bars, some 1), and the Rhythm moves the changes within it. Changing the number of chords spreads them again. Free: each chord as long as you set it.">Bars <select id="prog-bars"></select></label>
         <span class="status" id="prog-total" aria-live="polite"></span>
         <button id="prog-rec" class="rec-go" aria-pressed="false" title="Record chords into the progression as it loops: each chord you hit (the Pads' bank H, which play the progression's chords, or a chord on a MIDI keyboard on any channel but the Breakbeat's and the drums') goes in on the nearest half beat and lasts until the next change. The loop keeps its length. Starts playback.">● Rec</button>
+        <select id="prog-count" aria-label="Count-in" title="Bars of click before recording starts (from the next bar line). The same for every ● Rec and ● Take."></select>
         <label class="check" title="Start recording from an empty loop (rests), so each chord lasts until the next one you play. Off: a chord replaces the progression only from where you play it to the next change."><input id="prog-rec-empty" type="checkbox" /> From empty</label>
         <span class="status" id="prog-rec-status" aria-live="polite"></span>
         <button id="prog-rhythm-new" title="Another rhythm in the same style (with Bars set: the chords spread over the bars afresh, the longer ones in other places)">New rhythm</button>
@@ -741,6 +742,7 @@
             <button data-break="1">Break 1</button><button data-break="2">Break 2</button>
           </div></div>
         <span class="status" id="break-edit-info"></span>
+        <button id="break-copy12" title="Copy Break 1 to Break 2: its sound, trim, slicing, pitch and fit, and Track 1's pattern into the Break 2 track (of the pattern on show). Edit either afterwards.">Copy 1 → 2</button>
         <label class="field inline">Slicing <select id="break-mode" title="Equal slices, or slices that start on the detected hits"></select></label>
         <label class="field inline">Slices <select id="break-slices"></select></label>
         <button id="break-points-reset" hidden title="Put the slice points back where the slicing puts them">Reset slices</button>
@@ -787,6 +789,7 @@
         <button id="break-demo" title="A synthesized two-bar break">Demo break</button>
         <button id="break-pads" title="MPC-style pads: play the slices live, and record them into the tracker">Pads</button>
         <button id="break-rec" class="rec-go" aria-pressed="false" title="Record your playing into the tracker as it loops: each slice hit from the MIDI pads (or the on-screen pads) goes on the step it's played on, replacing only that step; live rolls and their modifiers are written as roll rows. Starts the break and playback. The same as ● Rec in the pads.">● Rec</button>
+        <select id="break-count" aria-label="Count-in" title="Bars of click before recording starts (from the next bar line). The same for every ● Rec and ● Take."></select>
         <label class="field inline" title="The MIDI device and channel that play the break: C1 (note 36) plays slice 1, C♯1 slice 2, and so on; with Roll pads on, notes 44–51 (an MPC's pads 9–16) are live rolls. The same settings as MIDI In and Breakbeat in the Sound &amp; MIDI window.">MIDI in <select id="break-midi-port" aria-label="Breakbeat MIDI input device"></select>
           Ch <select id="break-midi-ch" aria-label="Breakbeat MIDI channel"></select></label>
         <span class="status" id="break-status"></span>
@@ -883,6 +886,7 @@
         </div>
         <div class="pads-take">
           <button id="pad-take" class="rec-go" aria-pressed="false" title="Record a take of the break as you play it: the Breakbeat's own sound (both breaks, sample tracks, pads, live rolls and modifiers) and the chord pads, into the Recorder, where you can trim it, make it a break or download it. With a length, it starts on the next bar line (and starts playback).">● Take</button>
+          <select id="pad-count" aria-label="Count-in" title="Bars of click before ● Rec or ● Take starts (from the next bar line). The same for every ● Rec."></select>
           <select id="pad-take-bars" aria-label="Take length" title="How long the take is: from the next bar line, exactly that many bars; Free: until you press Stop"><option value="0">Free</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select>
           <label class="check" title="Play through: a pad plays on past its slice, through the rest of the break, until the next hit (another pad, or a filled row of the pattern), as the pattern's own rows do. Off: each pad plays just its slice."><input id="pad-through" type="checkbox" /> Play through</label>
           <span class="status" id="pad-take-status" aria-live="polite"></span>
@@ -1169,6 +1173,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=396"></script>
+  <script type="module" src="src/app.js?v=397"></script>
 </body>
 </html>

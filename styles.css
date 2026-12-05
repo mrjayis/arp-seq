@@ -424,6 +424,7 @@ input[type="range"]::-moz-range-thumb {
 .slots button.pending { animation: section-wait 0.5s steps(2) infinite; }
 @keyframes section-wait { 50% { box-shadow: inset 0 0 0 2px var(--mod); } }
 /* ---------- recorder ---------- */
+.rec-go.counting { animation: bank-wait 0.5s steps(2) infinite; }
 .rec-go[aria-pressed="true"] { background: #d64533; border-color: #d64533; color: #fff; }
 .rec-meter { width: 120px; height: 8px; border: 1.5px solid var(--line); border-radius: 2px; overflow: hidden; }
 #rec-meter-fill { height: 100%; width: 0; background: linear-gradient(to right, #2fae5b 0 70%, #e0b030 70% 90%, #d64533 90%); background-size: 120px 100%; }

@@ -8,50 +8,50 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=396';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=396';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=396';
-import { Midi } from './midi.js?v=396';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=396';
+} from './core.js?v=397';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=397';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=397';
+import { Midi } from './midi.js?v=397';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=397';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=396';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=396';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=396';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=396';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=396';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=396';
-import { spreadPans } from './spread.js?v=396';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=396';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=396';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=396';
+} from './percussion.js?v=397';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=397';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=397';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=397';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=397';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=397';
+import { spreadPans } from './spread.js?v=397';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=397';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=397';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=397';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=396';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=396';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=396';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=396';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=396';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=396';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=396';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=396';
-import { Invention, parseSubject } from './invention.js?v=396';
-import { ColtraneSolo } from './coltrane.js?v=396';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=396';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=396';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=396';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=397';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=397';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=397';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=397';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=397';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=397';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=397';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=397';
+import { Invention, parseSubject } from './invention.js?v=397';
+import { ColtraneSolo } from './coltrane.js?v=397';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=397';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=397';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=397';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=396';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=396';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=396';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=396';
+} from './breaks.js?v=397';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=397';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=397';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=397';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=396';
+} from './mono.js?v=397';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -166,6 +166,7 @@ const settings = {
   singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 's2', click: true }, // Sing a line's choices
   monoKbOctave: 2, // the mono panel's little keyboard starts at C of this octave
   breakOff: [], // slices switched off (shift-click): not played, not picked by Evolve/Randomize
+  recCountIn: 1, // bars of click before ● Rec (tracker, progression) and ● Take begin
   padThrough: false, // pads play on past their slice until the next hit (as the pattern's rows do)
   padTakeBars: 4, // the pads' ● Take: how long (0: until Stop)
   rollPads: false, // live rolls: pads 9–16 (and learnt MIDI notes) are roll rates and modifiers
@@ -312,6 +313,7 @@ const settings = {
   songAll: true, // the song moves every module through the sections (off: only drums and break)
   breakEvolve: 0, // 0–100: per-bar variation of the break pattern
   trackLevels: {}, // the breakbeat sample track's levels, % per slot (1–8)
+  breakSlotSlicing: {}, // the other break slots' slicing: {A: {b1, b2, tracks}, …} (each section slices its own way)
   breakSlotEvolve: {}, // the other break slots' Evolve and volume settings: {A: {evolve, rolls, reverse, level, track1}, …}
   breakCustom: null, // slice points moved by hand: {key (what they were made for), points (fractions)}
   breakEvolveRolls: 'fast', // Evolve's rolls: 'fast' (32nds in the step), 'sixteenths' or 'eighths' (a stutter in 16ths or 8ths)
@@ -341,7 +343,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
-  'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'rollPads', 'rollNotes', 'padBankNotes', 'padThrough', 'padTakeBars', 'aftertouch', 'aftertouchDepth', 'midiMap',
+  'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'rollPads', 'rollNotes', 'padBankNotes', 'padThrough', 'padTakeBars', 'recCountIn', 'aftertouch', 'aftertouchDepth', 'midiMap',
   'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'singLatency', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode', 'recBuffer',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
@@ -611,12 +613,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=396', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=397', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=396', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=397', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1592,6 +1594,7 @@ const pulseAtTime = (t) => (lastPulse ? lastPulse.pulse + (t - lastPulse.time) /
 
 function onPulse(time, pulse, pulseDuration) {
   lastPulse = { pulse, time, dur: pulseDuration };
+  if (recArm) countInPulse(time, pulse);
   // A recalled scene takes over on a bar's downbeat, before anything on it is scheduled.
   if (pendingScene && pulse % (PPQN * 4) === 0) applyPendingScene();
   if (pendingSections.size && pulse % (PPQN * 4) === 0) applyPendingSections();
@@ -4700,6 +4703,51 @@ function hitChord(i, vel = 110) {
 // ---- Recording the progression live: each chord hit (a chord pad, or a chord on a MIDI keyboard)
 // goes in on the nearest half beat of the loop, as the loop plays: it starts a chord there that
 // lasts until the next change (overwriting only from that point). The loop's length stays.
+// ---- Count-in: ● Rec (tracker or progression) waits for the next bar line, clicks for the bars
+// set in Count-in, then starts recording on the downbeat after.
+let recArm = null; // {what: 'pads'|'prog', start, beatsLeft (null: waiting for a bar line), shown}
+function armRec(what, start) {
+  const bars = Number(settings.recCountIn) || 0;
+  ensureAudio();
+  if (!bars) { start(); return; }
+  recArm = { what, start, beatsLeft: null, shown: bars * 4 };
+  if (!playing && settings.sync === 'internal') setPlaying(true);
+  renderRecButtons();
+}
+function cancelArm() { recArm = null; renderRecButtons(); }
+function countInPulse(time, pulse) {
+  if (pulse % PPQN) return;
+  const arm = recArm;
+  if (arm.beatsLeft === null) {
+    if (pulse % (PPQN * 4)) return;
+    arm.beatsLeft = (Number(settings.recCountIn) || 1) * 4;
+  }
+  if (arm.beatsLeft > 0) {
+    const left = arm.beatsLeft;
+    playClick(time, left % 4 === 0);
+    arm.beatsLeft -= 1;
+    setTimeout(() => { if (recArm === arm) { arm.shown = left; renderRecButtons(); } }, Math.max(0, (time - ctx.currentTime) * 1000));
+    return;
+  }
+  // The downbeat: recording from here.
+  recArm = null;
+  arm.start();
+  renderRecButtons();
+}
+/** The Rec buttons: counting in, recording, or ready. */
+function renderRecButtons() {
+  const counting = (what) => recArm?.what === what;
+  const countText = () => `Count-in ${recArm.beatsLeft === null ? '…' : recArm.shown}`;
+  for (const id of ['pad-rec', 'break-rec']) {
+    const b = $(id);
+    b.classList.toggle('counting', counting('pads'));
+    b.setAttribute('aria-pressed', String(padRec || counting('pads')));
+    b.textContent = counting('pads') ? countText() : padRec ? (id === 'break-rec' ? '■ Stop rec' : '● Rec') : '● Rec';
+  }
+  $('prog-rec').classList.toggle('counting', counting('prog'));
+  if (counting('prog')) { $('prog-rec').setAttribute('aria-pressed', 'true'); $('prog-rec').textContent = countText(); } else renderProgRec();
+}
+
 let progRec = null; // {snapshot, voicings, beats, bounds: [{at (beats), slot}], placed}
 const progRecHeld = new Set();
 let progRecGroup = null; // notes arriving together: {t, notes, timer}
@@ -4979,9 +5027,7 @@ function setBankNote(note) {
 }
 
 function renderPadButtons() {
-  $('pad-rec').setAttribute('aria-pressed', String(padRec));
-  $('break-rec').setAttribute('aria-pressed', String(padRec));
-  $('break-rec').textContent = padRec ? '■ Stop rec' : '● Rec';
+  if (!recArm) renderRecButtons();
   $('pad-undo').disabled = !padUndo.length;
   $('pad-undo').textContent = padUndo.length ? `Undo (${padUndo.length})` : 'Undo';
   $('pads').classList.toggle('recording', padRec);
@@ -4997,17 +5043,34 @@ function openPads(open) {
 $('break-pads').addEventListener('click', () => openPads(true));
 $('pad-close').addEventListener('click', () => openPads(false));
 $('pads').addEventListener('pointerdown', (e) => { if (e.target === $('pads')) openPads(false); }); // tap outside
-$('prog-rec').addEventListener('click', () => { if (progRec) stopProgRec(); else startProgRec(); });
-for (const id of ['pad-rec', 'break-rec']) $(id).addEventListener('click', () => {
-  padRec = !padRec;
-  if (padRec) {
-    // Recording needs the break running: start it (and the transport) if needed.
-    ensureAudio();
-    if (!settings.breakOn) { settings.breakOn = true; renderBreakPanel(); save(); }
-    if (!playing && settings.sync === 'internal') setPlaying(true);
-  }
-  renderPadButtons();
+$('prog-rec').addEventListener('click', () => {
+  if (recArm?.what === 'prog') cancelArm();
+  else if (progRec) stopProgRec();
+  else armRec('prog', startProgRec);
 });
+for (const id of ['pad-rec', 'break-rec']) $(id).addEventListener('click', () => {
+  if (recArm?.what === 'pads') { cancelArm(); return; }
+  if (padRec) { padRec = false; renderPadButtons(); return; }
+  // Recording needs the break running: start it (and the transport) if needed.
+  ensureAudio();
+  if (!settings.breakOn) { settings.breakOn = true; renderBreakPanel(); save(); }
+  armRec('pads', () => {
+    padRec = true;
+    if (!playing && settings.sync === 'internal') setPlaying(true);
+    renderPadButtons();
+  });
+});
+// Count-in: one setting, a menu beside each Rec.
+const COUNT_SELECTS = ['pad-count', 'break-count', 'prog-count'];
+for (const id of COUNT_SELECTS) {
+  $(id).innerHTML = '<option value="0">No count-in</option><option value="1">Count-in 1 bar</option><option value="2">Count-in 2 bars</option><option value="4">Count-in 4 bars</option>';
+  $(id).value = String(settings.recCountIn ?? 1);
+  $(id).addEventListener('change', () => {
+    settings.recCountIn = Number($(id).value);
+    for (const other of COUNT_SELECTS) $(other).value = String(settings.recCountIn);
+    save();
+  });
+}
 // Erase: held (pointer, or the Delete/Backspace key) wipes rows as the playhead passes.
 const eraseOn = (e) => { e?.preventDefault?.(); padErasing = true; $('pad-erase').classList.add('held'); };
 const eraseOff = () => { padErasing = false; $('pad-erase').classList.remove('held'); renderPadButtons(); };
@@ -5632,7 +5695,7 @@ async function startRecording({ sing = null, kind: as = null, bars: forBars = nu
   const track = source.stream?.getAudioTracks()[0];
   const late = kind === 'app' ? 0 : (track?.getSettings?.().latency || 0) + (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
   if (kind === 'app' && !sing && settings.recBuffer !== false) { printing = true; applyLookahead(); }
-  rec = { kind, bars, source, node, mute, blocks: [], late, peak: 0, began: ctx.currentTime, start: null, end: null, sing, countIn: sing ? Math.max(0, Math.min(4, Math.round(sing.countIn ?? 1))) : 0, click: !!sing?.click };
+  rec = { kind, bars, source, node, mute, blocks: [], late, peak: 0, began: ctx.currentTime, start: null, end: null, sing, countIn: sing ? Math.max(0, Math.min(4, Math.round(sing.countIn ?? 1))) : kind === 'break' ? settings.recCountIn || 0 : 0, click: !!sing?.click };
   rec.countBars = rec.countIn;
   node.port.onmessage = (e) => {
     if (!rec) return;
@@ -5645,11 +5708,11 @@ async function startRecording({ sing = null, kind: as = null, bars: forBars = nu
   goBtn.setAttribute('aria-pressed', 'true');
   goBtn.textContent = '■ Stop';
   if (!sing) { $('pad-take').setAttribute('aria-pressed', 'true'); $('pad-take').textContent = '■ Stop take'; }
-  if (bars) {
+  if (bars || rec.countIn) {
     rec.armed = true;
     if (!playing && settings.sync === 'internal') setPlaying(true);
     if (sing) singStatus(sing.calibrate ? 'Count-in… then clap on every click for two bars.' : rec.countIn ? `Count-in from the next bar line, then sing ${bars} bar${bars > 1 ? 's' : ''}.` : `Sing ${bars} bar${bars > 1 ? 's' : ''} from the next bar line.`);
-    else recStatus(`Recording ${bars} bar${bars > 1 ? 's' : ''} from the next bar line…`);
+    else recStatus(`${rec.countIn ? `Count-in (${rec.countIn} bar${rec.countIn > 1 ? 's' : ''}), then recording` : 'Recording'} ${bars ? `${bars} bar${bars > 1 ? 's' : ''}` : 'until Stop'} from the next bar line…`);
   } else {
     rec.start = ctx.currentTime;
     recStatus('Recording… press Stop when done.');
@@ -5661,7 +5724,7 @@ async function startRecording({ sing = null, kind: as = null, bars: forBars = nu
 function recPulse(time, pulse, pulseDuration) {
   if (!rec) return;
   // Singing: a click on every beat of the count-in (even with Click off), and through the take with it on.
-  const counting = rec.sing && rec.armed;
+  const counting = (rec.sing || rec.countBars > 0) && rec.armed;
   if (pulse % PPQN === 0 && (counting || (rec.click && rec.clickEnd && time < rec.clickEnd - 1e-3))) playClick(time, pulse % (PPQN * 4) === 0);
   if (!rec.armed || pulse % (PPQN * 4)) return;
   if (rec.countIn > 0) {
@@ -5673,9 +5736,9 @@ function recPulse(time, pulse, pulseDuration) {
   rec.countFrom = null;
   rec.armed = false;
   rec.start = time + rec.late;
-  rec.end = rec.start + rec.bars * PPQN * 4 * pulseDuration;
+  rec.end = rec.bars ? rec.start + rec.bars * PPQN * 4 * pulseDuration : null; // (Free, after a count-in: until Stop)
   rec.secPerBeat = PPQN * pulseDuration;
-  rec.clickEnd = time + rec.bars * PPQN * 4 * pulseDuration;
+  rec.clickEnd = rec.bars ? time + rec.bars * PPQN * 4 * pulseDuration : null;
   // Singing arrives late by its Timing (or, calibrating, by up to most of a beat): keep listening that long after.
   if (rec.sing) rec.end += rec.sing.calibrate ? 0.9 * rec.secPerBeat : Math.max(0, settings.singLatency || 0) / 1000;
 }
@@ -6953,6 +7016,31 @@ function renderEditBreak() {
   if (!isSampleTrack()) trackView = editBreak === 2 ? B2_TRACK : 1;
   buildBreakRows();
 }
+/** Copy Break 1 to Break 2: its sound, trim, slicing and settings, and Track 1's pattern into the Break 2 track. */
+function copyBreak1To2() {
+  const one = editBreak === 1 ? { source: breakSource, name: breakName, entry: breakEntry } : { source: parked.source, name: parked.name, entry: parked.entry };
+  if (!one.source) return;
+  const b2Used = breakAudio(2).buffer || settings.breakPattern.some((r) => isFilled(r.b2));
+  if (b2Used && !confirm('Copy Break 1 to Break 2? Break 2\'s sound, slicing and its track in this pattern are replaced.')) return;
+  for (const k of BREAK_SET_KEYS) setBreakSetting(2, k, structuredClone(b1Setting(k)));
+  if (editBreak === 2) {
+    setBreak(one.source, one.name, { keepTrim: true });
+    breakEntry = one.entry;
+  } else {
+    parked.source = one.source;
+    parked.name = one.name;
+    parked.entry = one.entry;
+    if (!parked.player && ctx) parked.player = new BreakPlayer(ctx, buses.break);
+    prepareParked();
+  }
+  if (one.entry) saveBreak(one.entry, 'break2').catch(() => {});
+  // Track 1's rows, into the Break 2 track (the sample tracks stay).
+  const keys = Object.keys(emptyCell());
+  for (const row of settings.breakPattern) row.b2 = Object.fromEntries(keys.map((k) => [k, structuredClone(row[k] ?? emptyCell()[k])]));
+  renderEditBreak();
+  save();
+}
+$('break-copy12').addEventListener('click', copyBreak1To2);
 $('break-edit').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   selectEditBreak(Number(b.dataset.break));
   save();
@@ -7061,14 +7149,56 @@ function selectBreakSlot(slot) {
   breakStutter = null;
   break2Stutter = null;
   settings.breakSlots[settings.breakSlot] = structuredClone(settings.breakPattern);
+  if (!settings.breakSlotSlicing || typeof settings.breakSlotSlicing !== 'object') settings.breakSlotSlicing = {};
+  settings.breakSlotSlicing[settings.breakSlot] = slicingNow();
   const next = settings.breakSlots[slot] ? structuredClone(settings.breakSlots[slot]) : structuredClone(settings.breakPattern);
   delete settings.breakSlots[slot];
   settings.breakSlot = slot;
   settings.breakPattern = resizePattern(next, settings.breakSteps);
   settings.breakPatternAuto = false;
+  // Its slicing (a new slot keeps the current one: a copy).
+  if (!settings.breakSlotSlicing || typeof settings.breakSlotSlicing !== 'object') settings.breakSlotSlicing = {};
+  const cut = settings.breakSlotSlicing[slot];
+  delete settings.breakSlotSlicing[slot];
+  applySlicing(cut);
   drawSoon('breakRows', buildBreakRows);
   renderSlotButtons();
   save();
+}
+
+// ---- Each break slot (section) slices its own way: both breaks' slicing and the samples'.
+const SLICE_KEYS = ['breakSliceMode', 'breakSlices', 'breakSensitivity', 'breakCustom', 'breakOff'];
+const TRACK_SLICE_KEYS = ['mode', 'slices', 'sensitivity'];
+function slicingNow() {
+  const pick = (get) => Object.fromEntries(SLICE_KEYS.map((k) => [k, structuredClone(get(k) ?? null)]));
+  const tracks = {};
+  for (let n = 1; n <= TRACK_SAMPLES; n++) { const c = slicingOf(n); tracks[n] = Object.fromEntries(TRACK_SLICE_KEYS.map((k) => [k, c[k]])); }
+  return { b1: pick(b1Setting), b2: pick(b2Setting), tracks };
+}
+/** Slice as `state` says (a slot's), re-slicing only what changes. */
+function applySlicing(state) {
+  if (!state || JSON.stringify(state) === JSON.stringify(slicingNow())) return;
+  for (const [n, part] of [[1, state.b1], [2, state.b2]]) {
+    if (!part) continue;
+    const same = SLICE_KEYS.every((k) => JSON.stringify((n === 1 ? b1Setting : b2Setting)(k) ?? null) === JSON.stringify(part[k]));
+    if (same) continue;
+    for (const k of SLICE_KEYS) setBreakSetting(n, k, structuredClone(part[k] ?? DEFAULTS[k]));
+    if (n === editBreak) {
+      const off = settings.breakOff;
+      computeBreakPoints();
+      settings.breakOff = (off || []).filter((k) => Number.isInteger(k) && k < breakPoints.length); // (its own, not cleared)
+      applyBreakFileSettings(settings);
+      drawBreak();
+    } else prepareParked();
+  }
+  for (let n = 1; n <= TRACK_SAMPLES; n++) {
+    const t = state.tracks?.[n];
+    if (!t || TRACK_SLICE_KEYS.every((k) => slicingOf(n)[k] === t[k])) continue;
+    settings.trackSlicing[n] = { ...slicingOf(n), ...t };
+    sliceTrackSample(n);
+  }
+  renderTrackSlicing();
+  if (padEls.length) buildPads();
 }
 
 function copySlot(kind, to) {
@@ -7079,6 +7209,8 @@ function copySlot(kind, to) {
   } else {
     if (to === settings.breakSlot) return;
     settings.breakSlots[to] = structuredClone(settings.breakPattern);
+    if (!settings.breakSlotSlicing || typeof settings.breakSlotSlicing !== 'object') settings.breakSlotSlicing = {};
+    settings.breakSlotSlicing[to] = slicingNow();
     if (!settings.breakSlotEvolve || typeof settings.breakSlotEvolve !== 'object') settings.breakSlotEvolve = {};
     settings.breakSlotEvolve[to] = breakVariationNow();
   }
