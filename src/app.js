@@ -8,50 +8,50 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=394';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=394';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=394';
-import { Midi } from './midi.js?v=394';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=394';
+} from './core.js?v=395';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=395';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=395';
+import { Midi } from './midi.js?v=395';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=395';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=394';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=394';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=394';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=394';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=394';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=394';
-import { spreadPans } from './spread.js?v=394';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=394';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=394';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=394';
+} from './percussion.js?v=395';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=395';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR } from './fill.js?v=395';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=395';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=395';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=395';
+import { spreadPans } from './spread.js?v=395';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=395';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=395';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=395';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=394';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=394';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=394';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=394';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=394';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=394';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=394';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=394';
-import { Invention, parseSubject } from './invention.js?v=394';
-import { ColtraneSolo } from './coltrane.js?v=394';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=394';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=394';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=394';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=395';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=395';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=395';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=395';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=395';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=395';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=395';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=395';
+import { Invention, parseSubject } from './invention.js?v=395';
+import { ColtraneSolo } from './coltrane.js?v=395';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=395';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=395';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=395';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=394';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=394';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=394';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=394';
+} from './breaks.js?v=395';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=395';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=395';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=395';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=394';
+} from './mono.js?v=395';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -166,6 +166,8 @@ const settings = {
   singOpts: { bars: 2, grid: 0.25, snap: 'key', octave: 0, voice: 's2', click: true }, // Sing a line's choices
   monoKbOctave: 2, // the mono panel's little keyboard starts at C of this octave
   breakOff: [], // slices switched off (shift-click): not played, not picked by Evolve/Randomize
+  padThrough: false, // pads play on past their slice until the next hit (as the pattern's rows do)
+  padTakeBars: 4, // the pads' ● Take: how long (0: until Stop)
   rollPads: false, // live rolls: pads 9–16 (and learnt MIDI notes) are roll rates and modifiers
   rollNotes: { ...DEFAULT_ROLL_NOTES }, // role -> MIDI note on the Breakbeat's channel (pad 1 = 36)
   padBankNotes: [...DEFAULT_BANK_NOTES], // each pad bank's pad 1, as a MIDI note (Set up banks)
@@ -339,7 +341,7 @@ Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, d
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'collapsed', 'showHelp', 'midiIn', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
-  'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'rollPads', 'rollNotes', 'padBankNotes', 'aftertouch', 'aftertouchDepth', 'midiMap',
+  'keysVelSens', 'midiInChord', 'midiInMono', ...SYNTHS.map((m) => `midiInSyn${m}`), 'midiInDrums', 'midiInBreak', 'rollPads', 'rollNotes', 'padBankNotes', 'padThrough', 'padTakeBars', 'aftertouch', 'aftertouchDepth', 'midiMap',
   'sync', 'baseOctave', 'chordRoot', 'monoKbOctave', 'breakStepsOpen', 'breakTrimOpen', 'sendsOpen', 'breakLibLast', 'breakLibSettings', 'tonnetzGen', 'singOpts', 'singLatency', 'imgBrush', 'imgSize', 'imgView', 'trackSlicing', 'audioOut', 'outputMode', 'stableMode', 'recBuffer',
 ];
 // Live scene recall: each part of the page registers how to re-read its settings,
@@ -609,12 +611,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=394', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=395', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=394', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=395', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -4608,10 +4610,12 @@ function padDown(bank, pad, vel = 110) {
   else if (a.kind === 'role') rollPress(a.id);
   else if (a.kind === 'sample') hitSample(a.n, vel);
   else if (a.kind === 'control') padControl(a.id, true);
+  else if (a.kind === 'chord') hitChord(a.i, vel);
 }
 function padUp(bank, pad) {
   const a = actionOf(bank, pad);
   if (a?.kind === 'role') rollRelease(a.id);
+  else if (a?.kind === 'chord' && !settings.padThrough && padChord?.i === a.i) releasePadChord();
   else if (a?.kind === 'control') padControl(a.id, false);
 }
 
@@ -4624,7 +4628,8 @@ function hitSlice(brk, slice, vel = 100) {
   if (b.player && settings.synthOn) {
     b.player.trigger(t, {
       offset: b.points[slice],
-      duration: (slice + 1 < b.points.length ? b.points[slice + 1] : b.buffer.duration) - b.points[slice],
+      // Play through: on past the slice, until the next hit (pad or pattern) on that break's channel.
+      duration: settings.padThrough ? null : (slice + 1 < b.points.length ? b.points[slice + 1] : b.buffer.duration) - b.points[slice],
       rate: fitRate(b.buffer.duration, b.bars, currentBpm(), b.pitch, b.fit),
       gain: vel / 127,
     });
@@ -4652,6 +4657,37 @@ function hitSample(n, vel = 100) {
   writeBreakRow(at.idx, { slice: n - 1, part: null, vol: Math.round((vel / 127) * 100), roll: 0, fx: '', chance: 100 }, { track: 2 });
   if (at.time > ctx.currentTime) trackSkip.add(at.idx);
   renderPadButtons();
+}
+
+// ---- Bank H: the progression's chords on the pads, one at a time (a new one lets the last go).
+let padChord = null; // {i, voices}: the chord a pad is holding
+/** The progression slot `i` as a pad plays it, or null (past the end, or a rest). */
+function padChordOf(i) {
+  const slot = settings.progression[i];
+  if (!slot || i >= settings.progLength || slot.type === 'rest') return null;
+  return { slot, notes: progVoicings()[i]?.notes || [] };
+}
+function hitChord(i, vel = 110) {
+  const c = padChordOf(i);
+  if (!c?.notes.length) return;
+  ensureAudio();
+  const t = ctx.currentTime + 0.005;
+  releasePadChord(t);
+  flashWhere((a) => a.kind === 'chord' && a.i === i);
+  if (!settings.synthOn || !synth || !chordsAudible()) return;
+  const notes = chordVoicing(progressionChord(c.notes), { octave: settings.chordOctave });
+  const root = tuningKeyFor(notes.map((n) => n.note));
+  const level = settings.chordLevel / 100;
+  const voices = [];
+  for (const { note, velocity } of notes) {
+    for (const m of chordSynsHeard()) voices.push(synHold(m, tuned(note, root), Math.round((velocity * vel) / 127), t, { level }));
+  }
+  padChord = { i, voices };
+}
+function releasePadChord(time = ctx?.currentTime ?? 0) {
+  if (!padChord) return;
+  for (const v of padChord.voices) v?.release?.(time);
+  padChord = null;
 }
 
 /** Bank G: the pattern slots, Rec, Undo, Erase (held) and Play/Stop, from the pads. */
@@ -4771,6 +4807,12 @@ function buildPads() {
       label = CONTROLS.find((c) => c.id === a.id).label;
       title = `Pad ${n + 1}: ${label}${a.id === 'erase' ? ' (hold)' : ''}`;
       b.classList.add('ctl');
+    } else if (a?.kind === 'chord') {
+      const c = padChordOf(a.i);
+      label = c ? slotName(c.slot) : '—';
+      title = c ? `Pad ${n + 1}: chord ${a.i + 1} of the progression, ${label}` : `Pad ${n + 1}: no chord ${a.i + 1} in the progression`;
+      b.disabled = !c;
+      b.classList.add('chd');
     } else b.disabled = true;
     b.innerHTML = `<span class="pad-n">${label}</span><span class="pad-key">${key}</span>`;
     b.title = note === null ? title : `${title} · MIDI note ${note}`;
@@ -4783,7 +4825,7 @@ function buildPads() {
         b.setPointerCapture?.(e.pointerId);
         padDown(padBank, n, 110);
       });
-      if (a.kind === 'control') for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, () => padUp(padBank, n));
+      if (a.kind === 'control' || a.kind === 'chord') for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, () => padUp(padBank, n));
     }
     els[n] = b;
     padEls[n] = b;
@@ -4854,7 +4896,7 @@ function renderPadButtons() {
 function openPads(open) {
   $('pads').hidden = !open;
   if (open) buildPads();
-  else { padRec = false; padErasing = false; $('pad-erase').classList.remove('held'); rollReleaseAll(); rollLearn = null; rollLearnArmed = false; bankSetup = null; }
+  else { padRec = false; padErasing = false; $('pad-erase').classList.remove('held'); rollReleaseAll(); rollLearn = null; rollLearnArmed = false; bankSetup = null; releasePadChord(); }
   renderPadButtons();
 }
 
@@ -4908,7 +4950,7 @@ window.addEventListener('keyup', (e) => {
   if (k >= 0) padUp(padBank, mpcOrder()[k]);
 }, true);
 // Losing focus (another window) lets go of everything held: keys up never arrive.
-window.addEventListener('blur', () => rollReleaseAll());
+window.addEventListener('blur', () => { rollReleaseAll(); if (!settings.padThrough) releasePadChord(); });
 $('roll-pads').addEventListener('click', () => { settings.rollPads = !settings.rollPads; rollReleaseAll(); save(); buildPads(); });
 $('roll-learn').addEventListener('click', () => {
   if (rollLearn || rollLearnArmed) { rollLearn = null; rollLearnArmed = false; } else rollLearnArmed = true;
@@ -4922,6 +4964,17 @@ $('roll-reset').addEventListener('click', () => {
   save();
   buildPads();
 });
+// ● Take: the break's sound (pads, live rolls and all) recorded into the Recorder's take.
+$('pad-through').checked = !!settings.padThrough;
+$('pad-through').addEventListener('change', () => { settings.padThrough = $('pad-through').checked; save(); });
+$('pad-take-bars').value = String(settings.padTakeBars ?? 4);
+$('pad-take-bars').addEventListener('change', () => { settings.padTakeBars = Number($('pad-take-bars').value); save(); });
+$('pad-take').addEventListener('click', () => {
+  if (rec && !rec.sing) { finishRecording(); return; }
+  if (rec) return; // singing
+  startRecording({ kind: 'break', bars: Number($('pad-take-bars').value) || 0 });
+});
+$('pad-take-show').addEventListener('click', () => { openPads(false); $('rec-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 // The pattern playing a slice lights its pad too.
 function showPadPlaying(slice) { if (slice !== null && slice !== undefined) flashSlice(editBreak, slice); }
 
@@ -5381,8 +5434,10 @@ let take = null; // {chans, sampleRate, name, bars} — the last finished take
 const REC_MAX_SECONDS = 10 * 60; // (a whole song: about 230 MB of memory while it's recorded)
 
 function recStatus(text, error = false) {
-  $('rec-status').textContent = text;
-  $('rec-status').classList.toggle('error', error);
+  for (const id of ['rec-status', 'pad-take-status']) { // (the pads show it too: a ● Take)
+    $(id).textContent = text;
+    $(id).classList.toggle('error', error);
+  }
 }
 
 /** The microphone (or chosen input), as cleanly as the browser allows. */
@@ -5420,6 +5475,14 @@ function micProblem(e) {
 }
 
 async function recSourceNode(kind, { echo = false } = {}) {
+  if (kind === 'break') {
+    // The breakbeat, after its Level (both breaks, the sample tracks, the pads and live rolls), and
+    // the chords' synths (the chord pads).
+    const tap = ctx.createGain();
+    const from = [faders.break, ...chordSynsHome().map((m) => faders[`s${m}`])].filter(Boolean);
+    for (const f of from) f.connect(tap);
+    return { node: tap, stop: () => { for (const f of from) { try { f.disconnect(tap); } catch { /* gone */ } } } };
+  }
   if (kind === 'app') {
     // Everything the app plays: the mix (after its compressor), or every separate pair.
     const tap = ctx.createGain();
@@ -5447,12 +5510,12 @@ async function recSourceNode(kind, { echo = false } = {}) {
  * Start a take. `sing`: a sung line (see Sing a line): from the microphone with echo cancelling,
  * after a bar's count-in, with a click on every beat, analysed into notes at the end.
  */
-async function startRecording({ sing = null } = {}) {
+async function startRecording({ sing = null, kind: as = null, bars: forBars = null } = {}) {
   ensureAudio();
   if (!ctx.audioWorklet) { (sing ? singStatus : recStatus)('Recording needs a browser with AudioWorklet (Chrome, Edge, Safari, Firefox).', true); return; }
   recWorkletReady ??= ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([RECORDER_WORKLET], { type: 'text/javascript' })));
-  const kind = sing ? 'mic' : $('rec-source').value;
-  const bars = sing ? sing.bars : Number($('rec-length').value) || 0;
+  const kind = sing ? 'mic' : as || $('rec-source').value;
+  const bars = sing ? sing.bars : forBars ?? (Number($('rec-length').value) || 0);
   let source;
   try {
     // The microphone (or sharing) first, straight from the tap: browsers are stricter when it's asked later.
@@ -5486,6 +5549,7 @@ async function startRecording({ sing = null } = {}) {
   const goBtn = sing ? $('sing-go') : $('rec-go');
   goBtn.setAttribute('aria-pressed', 'true');
   goBtn.textContent = '■ Stop';
+  if (!sing) { $('pad-take').setAttribute('aria-pressed', 'true'); $('pad-take').textContent = '■ Stop take'; }
   if (bars) {
     rec.armed = true;
     if (!playing && settings.sync === 'internal') setPlaying(true);
@@ -5571,6 +5635,8 @@ function finishRecording(cancel = false) {
   if (r.kind === 'mic') setAudioSession('playback'); // back to a playback session (survives the screen locking)
   $('rec-go').setAttribute('aria-pressed', 'false');
   $('rec-go').textContent = '● Record';
+  $('pad-take').setAttribute('aria-pressed', 'false');
+  $('pad-take').textContent = '● Take';
   $('sing-go').setAttribute('aria-pressed', 'false');
   $('sing-go').textContent = '● Sing';
   $('rec-meter-fill').style.width = '0';
@@ -5585,7 +5651,7 @@ function finishRecording(cancel = false) {
   }
   if (!chans[0].length || peakOf(chans) < 1e-4) { recStatus('That take was silent.', true); return; }
   const stamp = new Date().toTimeString().slice(0, 8).replace(/:/g, '');
-  take = { chans, sampleRate: sr, trim: { start: 0, end: 1 }, barSec: 240 / currentBpm(), bars: r.end ? r.bars : 0, name: `Recording ${stamp}${r.end ? ` (${r.bars} bar${r.bars > 1 ? 's' : ''})` : ''}.wav` };
+  take = { chans, sampleRate: sr, trim: { start: 0, end: 1 }, barSec: 240 / currentBpm(), bars: r.end ? r.bars : 0, name: `${r.kind === 'break' ? 'Break take' : 'Recording'} ${stamp}${r.end ? ` (${r.bars} bar${r.bars > 1 ? 's' : ''})` : ''}.wav` };
   $('rec-take').hidden = false;
   drawTake();
   recStatus(`${take.name}: ${(chans[0].length / sr).toFixed(2)} s.`);
