@@ -427,7 +427,8 @@ export function chordTie(n, pps, slots, isHit) {
   return { role: 'none' };
 }
 export const PROG_VOICINGS = { set: 'As set', smooth: 'Smooth (inversions)', nearest: 'Nearest tones' };
-export const PROGRESSION_BEATS = [1, 2, 3, 4, 6, 8];
+// A chord's length menu: every whole and half beat to 2 bars, then 2½, 3 and 4 bars.
+export const PROGRESSION_BEATS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 10, 12, 16];
 
 /** Which slot is playing at clock `pulse`, for slots of {beats}. Loops forever. */
 export function progressionAt(pulse, slots) {

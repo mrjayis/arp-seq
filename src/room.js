@@ -4,7 +4,7 @@
 // each sound reaches it (more the further away the sound is), and how much distance darkens a
 // sound (air: most outdoors). Cloud: each sound from a point (0) to a diffuse cloud round you (1).
 
-import { fillImpulse } from './fx.js?v=389';
+import { fillImpulse } from './fx.js?v=390';
 
 /** The rooms along the way, 0 … 1. */
 export const ROOMS = [
