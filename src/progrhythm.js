@@ -1,6 +1,6 @@
 // The progression's rhythm: the same chords, the same loop length, with the changes moved off
 // the bar line, as a band would play them. A change can come early (a push: the next chord
-// anticipated by a 16th, an 8th, a dotted 8th, a quarter or a dotted quarter) or late (laid back:
+// anticipated by an 8th, a quarter or a dotted quarter) or late (laid back:
 // the last chord held over into the bar, the new one coming in after it). With two chords to a bar
 // that gives splits like 3 + 5 or 5 + 3 eighths, 2 + 6 or 6 + 2; with a chord to a bar, a push
 // across the bar line. Pure, so it's tested on its own (test/progrhythm.test.js).
@@ -12,18 +12,19 @@
 //   differently from the rest (the variation at the end of a phrase);
 // - the change at the middle of the loop usually stays on its bar line (an anchor), so it doesn't
 //   all lurch;
-// - no chord gets shorter than a dotted 8th, and a short chord isn't squeezed by both neighbours.
+// - every length is a whole number of beats or a half (on the 8th-note grid: no ¼ or ¾ beats);
+// - no chord gets shorter than a beat, and a short chord isn't squeezed by both neighbours.
 
 export const PROG_RHYTHMS = { straight: 'Straight', push: 'Push (early)', lazy: 'Lay back (late)', mixed: 'Mixed' };
 
-// Moves, in 16ths (negative: early), with how likely each is.
+// Moves, in 16ths (negative: early), with how likely each is: all on the 8th-note grid.
 const MOVES = {
-  push: [[-2, 5], [-4, 3], [-3, 2], [-6, 2], [-1, 1]],
-  lazy: [[2, 4], [4, 3], [6, 3], [3, 2], [10, 1]],
+  push: [[-2, 5], [-4, 3], [-6, 2]],
+  lazy: [[2, 4], [4, 3], [6, 3], [10, 1]],
 };
 MOVES.mixed = [...MOVES.push, ...MOVES.lazy.map(([m, w]) => [m, w * 0.8])];
 
-const MIN = 3; // 16ths: the shortest a chord gets (a dotted 8th)
+const MIN = 4; // 16ths: the shortest a chord gets (a beat)
 
 function pick(list, rng) {
   const total = list.reduce((s, [, w]) => s + w, 0);
@@ -68,7 +69,7 @@ export function rhythmize(grid, style = 'push', rng = Math.random) {
     if (!byPlace.has(place)) byPlace.set(place, rng() < density ? (rng() < 0.8 ? main : pick(moves, rng)) : 0);
     off[j] = byPlace.get(place);
   }
-  // Keep every chord at least MIN long: shrink a move that would squeeze one (toward 0, by 16ths).
+  // Keep every chord at least MIN long: shrink a move that would squeeze one (toward 0, by 8ths).
   const fits = (j, o) => {
     const before = starts[j] + o - (starts[j - 1] + off[j - 1]); // the chord before it
     const after = (j + 1 < n ? starts[j + 1] + off[j + 1] : total) - (starts[j] + o); // and this one
@@ -79,7 +80,7 @@ export function rhythmize(grid, style = 'push', rng = Math.random) {
       let changed = false;
       for (let j = 1; j < n; j++) {
         let o = off[j];
-        while (o !== 0 && !fits(j, o)) o -= Math.sign(o);
+        while (o !== 0 && !fits(j, o)) o -= 2 * Math.sign(o); // by 8ths, staying on the grid
         if (o !== off[j]) { off[j] = o; changed = true; }
       }
       if (!changed) return;

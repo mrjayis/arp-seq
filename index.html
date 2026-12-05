@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=388" />
-  <link rel="stylesheet" href="mac.css?v=388" />
+  <link rel="stylesheet" href="styles.css?v=389" />
+  <link rel="stylesheet" href="mac.css?v=389" />
 </head>
 <body>
   <main class="device">
@@ -270,7 +270,7 @@
         <select id="prog-fill-length" aria-label="Fill length" title="How many of the last chords the fill replaces"></select>
         <label class="field inline slider" title="The chance a fill round fills">Chance <output id="prog-fill-chance-val"></output><input id="prog-fill-chance" type="range" min="0" max="100" step="5" /></label>
         <span class="status" id="prog-key" aria-live="polite"></span>
-        <label class="field inline" title="When the chords change: Straight, on the bar lines (as written); Push, some changes come early (the next chord anticipated by a 16th, an 8th, a dotted 8th, a quarter or a dotted quarter); Lay back, some come late (the last chord held over into the bar); Mixed, both. The loop's first chord stays on beat 1, the groove repeats in each half of the loop, and the change into the last chord moves most. The chords and the loop's length stay as they are; Straight puts them back.">Rhythm <select id="prog-rhythm"></select></label>
+        <label class="field inline" title="When the chords change: Straight, on the bar lines (as written); Push, some changes come early (the next chord anticipated by an 8th, a quarter or a dotted quarter; every length a whole or half beat); Lay back, some come late (the last chord held over into the bar); Mixed, both. The loop's first chord stays on beat 1, the groove repeats in each half of the loop, and the change into the last chord moves most. The chords and the loop's length stay as they are; Straight puts them back.">Rhythm <select id="prog-rhythm"></select></label>
         <label class="field inline" title="How long the loop is, in bars of 4/4, however many chords it has: the chords are spread over it (5 chords in 8 bars: some get 2 bars, some 1), and the Rhythm moves the changes within it. Changing the number of chords spreads them again. Free: each chord as long as you set it.">Bars <select id="prog-bars"></select></label>
         <span class="status" id="prog-total" aria-live="polite"></span>
         <button id="prog-rhythm-new" title="Another rhythm in the same style (with Bars set: the chords spread over the bars afresh, the longer ones in other places)">New rhythm</button>
@@ -1143,6 +1143,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=388"></script>
+  <script type="module" src="src/app.js?v=389"></script>
 </body>
 </html>
