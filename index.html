@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=390" />
-  <link rel="stylesheet" href="mac.css?v=390" />
+  <link rel="stylesheet" href="styles.css?v=391" />
+  <link rel="stylesheet" href="mac.css?v=391" />
 </head>
 <body>
   <main class="device">
@@ -873,7 +873,14 @@
           <button id="pad-close" title="Close the pads (Esc)">Close</button>
         </div>
         <div id="pad-grid" class="pad-grid"></div>
-        <p class="pads-tip">Keys: 1234 / QWER / ASDF / ZXCV · hold Delete to erase</p>
+        <div class="roll-head">
+          <b title="Hold a rate and the break repeats the slice where it began, in time; hold modifiers with it to turn the roll (or on their own, to turn the pattern). Let go and the pattern carries on. With ● Rec on, it's written into the tracker. Plays Track 1 (Break 1).">Live rolls</b>
+          <button id="roll-pads" aria-pressed="false" title="Roll pads: pads 9–12 become the roll rates (8ths, 16ths, 16th triplets, 32nds) and 13–16 Reverse, Pitch down, Pitch up and Volume down, on screen, on the keys (QWER, 1234) and from MIDI pads on the Breakbeat's channel (notes 44–51). Learn puts any role on any pad or note.">Roll pads</button>
+          <button id="roll-learn" aria-pressed="false" title="Learn: press Learn, then a role below, then the pad (MIDI, on the Breakbeat's channel, or on screen) that should play it">Learn</button>
+          <button id="roll-reset" title="Put the roll roles back on their usual pads (9–16)">Default pads</button>
+        </div>
+        <div id="roll-strip" class="roll-strip"></div>
+        <p class="pads-tip">Keys: 1234 / QWER / ASDF / ZXCV · hold Delete to erase · hold a roll (and modifiers) to roll</p>
       </div>
     </div>
 
@@ -1143,6 +1150,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=390"></script>
+  <script type="module" src="src/app.js?v=391"></script>
 </body>
 </html>
