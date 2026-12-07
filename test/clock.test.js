@@ -89,3 +89,18 @@ test('dotted quarter and dotted 16th rates land on the pulse grid', () => {
   assert.deepEqual(steps, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); // 96 / 9 → 11 steps in a bar
   assert.ok(Math.abs(pulseToStep(36, 36 * pd, pd, RATES['1/4D'], 0).duration - 0.75) < 1e-9); // 1.5 beats at 120 BPM
 });
+
+test('metricStep: 3:2 plays three steps in the time of two, placed between pulses exactly', async () => {
+  const { metricStep } = await import('../src/clock.js');
+  const st = { v: 0 };
+  const dur = 0.01; // a pulse
+  const steps = [];
+  for (let p = 0; p < 24; p++) { const s = metricStep(st, p, p * dur, dur, 6, 1.5); if (s) steps.push(s); }
+  assert.equal(steps.length, 6); // a beat (24 pulses) holds 4 plain 16ths, 6 at 3:2
+  steps.forEach((s, i) => assert.ok(Math.abs(s.time - i * 0.04) < 1e-9, `step ${i} at ${s.time}`));
+  assert.ok(Math.abs(steps[0].duration - 0.04) < 1e-12);
+  const slow = { v: 0 };
+  let n = 0;
+  for (let p = 0; p < 24; p++) if (metricStep(slow, p, p * dur, dur, 6, 2 / 3)) n++;
+  assert.equal(n, 3); // 2:3: dotted 16ths
+});
