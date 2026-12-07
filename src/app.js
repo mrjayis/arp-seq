@@ -8,50 +8,50 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=408';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=408';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=408';
-import { Midi } from './midi.js?v=408';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=408';
+} from './core.js?v=409';
+import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=409';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=409';
+import { Midi } from './midi.js?v=409';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=409';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=408';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=408';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=408';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=408';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=408';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=408';
-import { spreadPans } from './spread.js?v=408';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=408';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=408';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=408';
+} from './percussion.js?v=409';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=409';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=409';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=409';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=409';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=409';
+import { spreadPans } from './spread.js?v=409';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=409';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=409';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=409';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=408';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=408';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=408';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=408';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=408';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=408';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=408';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=408';
-import { Invention, parseSubject } from './invention.js?v=408';
-import { ColtraneSolo } from './coltrane.js?v=408';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=408';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=408';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=408';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=409';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=409';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=409';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=409';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=409';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=409';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=409';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=409';
+import { Invention, parseSubject } from './invention.js?v=409';
+import { ColtraneSolo } from './coltrane.js?v=409';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=409';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=409';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=409';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=408';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=408';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=408';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=408';
+} from './breaks.js?v=409';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=409';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=409';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=409';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=408';
+} from './mono.js?v=409';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -449,8 +449,10 @@ function setBreakSetting(n, k, v) {
   else { if (!settings.break2 || typeof settings.break2 !== 'object') settings.break2 = {}; settings.break2[k] = v; }
 }
 
+let undoWatch = null; // set once the windows' undo is built: notices each change (see undoScopes)
 function save(now = false) {
   clearTimeout(saveTimer);
+  undoWatch?.();
   const write = () => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(canonicalSettings())); } catch { /* ignore */ }
   };
@@ -615,12 +617,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=408', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=409', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=408', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=409', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -10493,6 +10495,128 @@ for (const m of Object.keys(SECTION_KEYS)) {
 }
 sectionButtons($('section-all'), 'Every module: section', (s) => requestSections(SECTION_ALL, s));
 $('section-all').after(copyMenu(SECTION_ALL, 'Copy every module\'s section'));
+
+// ---------------------------------------------------------------- Undo / Redo
+// Each window keeps its own history of changes (per section: each section undoes on its own).
+// A change is noticed when it's saved; one gesture (a slider drag, a burst of edits) is one step.
+// A recalled scene clears the histories it changes; Worlds' moves aren't steps to undo.
+const UNDO_MAX = 60;
+const keysLike = (re, not = [], plus = []) => () => [...Object.keys(settings).filter((k) => re.test(k) && !not.includes(k)), ...plus];
+const UNDO_KEYS = {
+  prog: () => [...SECTION_KEYS.prog, 'progOn', 'progOctave', 'progModEvery', 'progModBy', 'progModAll', 'progVoicing'],
+  chords: keysLike(/^chord/, ['chordMidiCh', 'chordRoot'], ['padAttack', 'padRelease', 'padGlide']),
+  mono: keysLike(/^mono/, ['monoKbOctave', 'monoMidiCh', 'monoArmed']),
+  osc2: keysLike(/^osc2/, ['osc2MidiCh'], ['line2Synth']),
+};
+const undoScopes = [];
+let undoTimer = 0;
+let undoLast = []; // the windows in the order they were last changed (Ctrl+Z undoes the latest)
+let redoLast = []; // …and last undone (Ctrl+Shift+Z)
+function undoScope(name, label, keys, context, place) {
+  const sc = { name, label, keys, context, hist: {} };
+  sc.json = () => JSON.stringify(sc.keys().map((k) => [k, settings[k] ?? null]));
+  sc.now = () => (sc.hist[sc.context()] ||= { undo: [], redo: [], last: sc.json() });
+  const pair = document.createElement('span');
+  pair.className = 'undo-pair';
+  for (const [dir, text, tip] of [['undo', 'Undo', `Undo the last change to the ${label} (Ctrl+Z / ⌘Z, after a change here)`], ['redo', 'Redo', `Redo what was undone in the ${label} (Ctrl+Shift+Z / ⌘⇧Z)`]]) {
+    const b = document.createElement('button');
+    b.className = `undo-${dir}`;
+    b.textContent = text;
+    b.title = tip;
+    b.disabled = true;
+    b.addEventListener('click', () => undoStep(sc, dir === 'redo'));
+    sc[dir] = b;
+    pair.append(b);
+  }
+  place(pair);
+  undoScopes.push(sc);
+  return sc;
+}
+const afterEl = (el) => (pair) => el?.after(pair);
+for (const m of Object.keys(SECTION_KEYS)) {
+  undoScope(m, SECTION_NAMES[m], UNDO_KEYS[m] || (() => SECTION_KEYS[m]), () => settings.sectionSlot[m], afterEl($(`section-${m}`).closest('.section-field')));
+}
+undoScope('drum', 'percussion', keysLike(/^drum/, ['drumSlot', 'drumSlots', 'drumMidiCh', 'drumTapMode', 'drumCondPick'], ['drumKitStore', 'drumMix', 'sampleLevels', 'sampleTunes']),
+  () => settings.drumSlot, afterEl($('drum-slots').closest('.field')));
+undoScope('break', 'breakbeat', keysLike(/^break/, ['breakSlot', 'breakSlots', 'breakSlotSlicing', 'breakSlotEvolve', 'breakStepsOpen', 'breakTrimOpen', 'breakLibLast', 'breakLibSettings'], ['break2', 'trackLevels']),
+  () => settings.breakSlot, afterEl($('break-slots').closest('.field')));
+undoScope('song', 'song', keysLike(/^(song|arr)/, ['songOn']), () => '', afterEl($('song-clear')));
+undoScope('fx', 'effects', keysLike(/^(delay|reverb|harm)/, ['delayMuted', 'reverbMuted', 'harmMuted']), () => '',
+  (pair) => { pair.classList.add('undo-head'); document.querySelector('.panel.fx h2')?.after(pair); });
+
+function renderUndo() {
+  for (const sc of undoScopes) {
+    const h = sc.now();
+    sc.undo.disabled = !h.undo.length;
+    sc.redo.disabled = !h.redo.length;
+  }
+}
+/** Notice what changed since the last look: each changed window gets a step to undo. */
+function undoNotice() {
+  clearTimeout(undoTimer);
+  for (const sc of undoScopes) {
+    const h = sc.now();
+    const j = sc.json();
+    if (j === h.last) continue;
+    h.undo.push(h.last);
+    if (h.undo.length > UNDO_MAX) h.undo.shift();
+    h.redo.length = 0;
+    h.last = j;
+    undoLast = [...undoLast.filter((n) => n !== sc.name), sc.name];
+  }
+  renderUndo();
+}
+/** Something other than an edit changed the settings: take things as they are now (`clear`: forget the histories that changed). */
+function undoRebase(clear = false) {
+  if (!undoScopes.length) return;
+  clearTimeout(undoTimer);
+  for (const sc of undoScopes) {
+    const h = sc.now();
+    const j = sc.json();
+    if (j === h.last) continue;
+    if (clear) sc.hist = {};
+    sc.now().last = j;
+  }
+  renderUndo();
+}
+function undoStep(sc, redo = false) {
+  undoNotice(); // a change still settling is a step of its own first
+  const h = sc.now();
+  const from = redo ? h.redo : h.undo;
+  if (!from.length) return;
+  (redo ? h.undo : h.redo).push(h.last);
+  const want = from.pop();
+  const changed = new Set();
+  for (const [k, v] of JSON.parse(want)) {
+    if (JSON.stringify(settings[k] ?? null) === JSON.stringify(v)) continue;
+    settings[k] = v === null && DEFAULTS[k] === undefined ? undefined : v;
+    changed.add(k);
+  }
+  recallKeys = changed;
+  for (const fn of recallHooks) { try { fn(); } catch (err) { console.error('undo:', err); } }
+  recallKeys = null;
+  if (ctx) { applyFaders(); SYNTHS.forEach(liveUpdate); applyPans(); }
+  h.last = sc.json();
+  undoRebase(); // (a window re-reading may tidy its settings: not a step)
+  if (redo) undoLast = [...undoLast.filter((n) => n !== sc.name), sc.name];
+  else redoLast = [...redoLast.filter((n) => n !== sc.name), sc.name];
+  renderSections();
+  save();
+  renderUndo();
+}
+undoWatch = () => { clearTimeout(undoTimer); undoTimer = setTimeout(undoNotice, 450); };
+renderUndo();
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || !(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== 'z') return;
+  if (e.target.closest?.('input[type="text"], input[type="number"], input[type="search"], textarea, [contenteditable]')) return;
+  undoNotice();
+  const byName = (n) => undoScopes.find((sc) => sc.name === n);
+  const list = e.shiftKey ? redoLast : undoLast;
+  const name = [...list].reverse().find((n) => { const h = byName(n)?.now(); return h && (e.shiftKey ? h.redo : h.undo).length; });
+  if (!name) return;
+  e.preventDefault();
+  undoStep(byName(name), e.shiftKey);
+});
 onRecall(() => { if (recallSkips(/^section/)) return; sectionsOk(); pendingSections.clear(); });
 onRecall(renderSections);
 renderSections();
@@ -10619,6 +10743,7 @@ function applyPendingScene() {
     if (currentId) localStorage.setItem(CURRENT_SCENE_KEY, currentId);
     else localStorage.removeItem(CURRENT_SCENE_KEY);
   } catch { /* storage blocked: the recall still works */ }
+  undoRebase(true); // a recall isn't undone step by step (Undo recall brings it all back)
   save(true);
   $('scene-undo').hidden = false;
   renderScenes();
@@ -10700,6 +10825,7 @@ function worldApply(full) {
     recallKeys = null;
     save();
   }
+  undoRebase(); // Worlds moved things: not a change to undo
   renderWorlds();
 }
 const rollWorldPicks = () => { worldPicks = rollPlanePicks(WORLD_GROUPS, worldWeights()); };
