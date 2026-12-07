@@ -1404,6 +1404,7 @@ label.ctl-amp, label.ctl-filter, label.ctl-fenv { --mod: var(--role); }
   font-size: 10px; font-weight: 700; letter-spacing: .02em; line-height: 15px; color: #fff; background: var(--role);
 }
 .ctl-group:not(:has(> :not([hidden]))) { display: none; }
+.ctl-group.ctl-whole { flex: 1 1 0; min-width: 0; } /* a whole Filter row: beside its name, wrapping inside */
 .syn-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--ink-3); margin: 2px 0 4px; }
 .syn-legend span::before {
   content: ''; display: inline-block; width: 14px; height: 9px; margin-right: 4px; border-radius: 3px; vertical-align: 0;
