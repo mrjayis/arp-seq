@@ -12,7 +12,7 @@ export const prodigyDefaults = {
   prodDecay: 500, prodSustain: 75, prodRelease: 60, prodGlide: 0,
 };
 
-import { planEnvelope } from './envplan.js?v=411';
+import { planEnvelope } from './envplan.js?v=412';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 const clampHz = (f) => Math.min(18000, Math.max(20, f));
