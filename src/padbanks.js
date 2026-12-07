@@ -1,7 +1,7 @@
 // The pads' eight banks (A–H, as on an MPC Sample): what each of a bank's 16 pads does, and
 // which bank and pad a MIDI note comes from. Pure, so it's tested on its own
 // (test/padbanks.test.js); the app plays what it says.
-import { ROLL_ROLES } from './liveroll.js?v=406';
+import { ROLL_ROLES } from './liveroll.js?v=407';
 
 /** The banks, in order. `slices` banks play a break's slices from `from` (0-based). */
 export const PAD_BANKS = [

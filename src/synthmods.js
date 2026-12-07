@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=406';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=406';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=406';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=407';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=407';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=407';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -116,8 +116,8 @@ export const SYN_ROWS = [
       { k: 'ObAttack', label: 'Attack', kind: 'log', min: 2, max: 3000, fmt: 'ms', title: 'How quickly each note\'s loudness rises: short for a stab, long for a slow swell in (the filter has its own Attack, in the Filter row)' },
       { k: 'ObDecay', label: 'Decay', kind: 'log', min: 20, max: 8000, fmt: 'ms', title: 'How long each note\'s loudness takes to fall from the top of its Attack to the Sustain' },
       { k: 'ObSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How loud a held note stays: 100% holds (the brass), lower lets it fall away over the Decay, 0 a note that dies out while held' },
-      { k: 'ObDetune', label: 'Detune', kind: 'range', min: 0, max: 25, fmt: 'ct', title: 'The two sawtooths\' detuning, the thickness (Just tuning turns it off)' },
       { k: 'ObRelease', label: 'Release', kind: 'log', min: 10, max: 3000, fmt: 'ms', title: 'How long each note fades (and the filter closes) after its gate' },
+      { k: 'ObDetune', label: 'Detune', kind: 'range', min: 0, max: 25, fmt: 'ct', title: 'The two sawtooths\' detuning, the thickness (Just tuning turns it off)' },
       { k: 'ObPan', label: 'Voice pan', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'The OB-8\'s pan knob on each of its eight voices: the voices are taken in turn, each panned to its own place from hard left to hard right, so a chord spreads across the stereo field and a line moves about in it. 0 puts every voice in the middle, 100% the full spread.' },
     ],
   },
