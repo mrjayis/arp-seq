@@ -1384,7 +1384,7 @@ input.fader[type="range"]::-moz-range-thumb { width: 32px; height: 18px; border-
 .drum-name.arr-out { text-decoration: line-through; opacity: 0.5; }
 
 /* Colour coding: the loudness envelope green, the filter blue, the filter's envelope violet
-   (each slider's cap, and a mark before its name). */
+   (each slider's cap, and a box round each run of them). */
 .ctl-amp { --role: #2f9e5f; }
 .ctl-filter { --role: #2d6fd1; }
 .ctl-fenv { --role: #9a4fd0; }
@@ -1392,13 +1392,23 @@ input.fader[type="range"]::-moz-range-thumb { width: 32px; height: 18px; border-
 :root[data-theme="dark"] .ctl-filter { --role: #5b97f0; }
 :root[data-theme="dark"] .ctl-fenv { --role: #b680ea; }
 label.ctl-amp, label.ctl-filter, label.ctl-fenv { --mod: var(--role); }
-label.ctl-amp::before, label.ctl-filter::before, label.ctl-fenv::before,
-.row-label.ctl-amp::before, .row-label.ctl-filter::before, .row-label.ctl-fenv::before {
-  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--role); vertical-align: 1px;
-}
 .row-label.ctl-amp, .row-label.ctl-filter, .row-label.ctl-fenv { color: var(--role); }
+/* A run of one kind of control, boxed in its colour with its name on the frame. */
+.ctl-group {
+  position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px;
+  padding: 14px 10px 7px; margin-top: 6px; border: 1.5px solid var(--role); border-radius: 8px;
+  background: color-mix(in srgb, var(--role) 9%, transparent);
+}
+.ctl-group::before {
+  content: attr(data-cap); position: absolute; top: -8px; left: 8px; padding: 0 5px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: .02em; line-height: 15px; color: #fff; background: var(--role);
+}
+.ctl-group:not(:has(> :not([hidden]))) { display: none; }
 .syn-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--ink-3); margin: 2px 0 4px; }
-.syn-legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--role); vertical-align: 0; }
+.syn-legend span::before {
+  content: ''; display: inline-block; width: 14px; height: 9px; margin-right: 4px; border-radius: 3px; vertical-align: 0;
+  border: 1.5px solid var(--role); background: color-mix(in srgb, var(--role) 25%, transparent);
+}
 .goto-synths { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .goto-synths:empty { display: none; }
 .goto-synth { font-size: 11px; padding: 2px 6px; }
