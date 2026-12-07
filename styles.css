@@ -1382,3 +1382,21 @@ input.fader[type="range"]::-moz-range-thumb { width: 32px; height: 18px; border-
 
 /* Arr: a drum voice sitting out (its layer isn't in this section) */
 .drum-name.arr-out { text-decoration: line-through; opacity: 0.5; }
+
+/* Colour coding: the loudness envelope green, the filter blue, the filter's envelope violet
+   (each slider's cap, and a mark before its name). */
+.ctl-amp { --role: #2f9e5f; }
+.ctl-filter { --role: #2d6fd1; }
+.ctl-fenv { --role: #9a4fd0; }
+:root[data-theme="dark"] .ctl-amp { --role: #4cc283; }
+:root[data-theme="dark"] .ctl-filter { --role: #5b97f0; }
+:root[data-theme="dark"] .ctl-fenv { --role: #b680ea; }
+label.ctl-amp, label.ctl-filter, label.ctl-fenv { --mod: var(--role); }
+label.ctl-amp::before, label.ctl-filter::before, label.ctl-fenv::before,
+.row-label.ctl-amp::before, .row-label.ctl-filter::before, .row-label.ctl-fenv::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--role); vertical-align: 1px;
+}
+.row-label.ctl-amp, .row-label.ctl-filter, .row-label.ctl-fenv { color: var(--role); }
+.syn-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--ink-3); margin: 2px 0 4px; }
+.syn-legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--role); vertical-align: 0; }
+

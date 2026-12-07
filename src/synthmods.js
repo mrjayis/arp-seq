@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=402';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=402';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=402';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=403';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=403';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=403';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -27,6 +27,21 @@ export const POLY_ENGINES = new Set(['analog', 'ob', 'ep', 'fmpad']);
 export const ENGINE_GROUP = { west: 'west', analog: 'analog', ob: 'ob', ep: 'fm', fmpad: 'fm', bass: 'bass', prodigy: 'prodigy', ms20: 'ms20' };
 
 export const synKey = (m, k) => `s${m}${k}`;
+
+/**
+ * What each control shapes, for colour coding: 'amp' (the loudness envelope), 'filter' (the
+ * filter itself) or 'fenv' (the filter's envelope). Others: none.
+ */
+export const CONTROL_ROLE = {
+  ...Object.fromEntries(['Attack', 'Release', 'AAttack', 'ADecay', 'ASustain', 'ARelease', 'FmDecay', 'ObAttack', 'ObDecay', 'ObSustain', 'ObRelease', 'BassDecay',
+    'ProdDecay', 'ProdSustain', 'ProdRelease', 'MsAttack', 'MsDecay', 'MsSustain', 'MsRelease'].map((k) => [k, 'amp'])),
+  ...Object.fromEntries(['Cutoff', 'Res', 'Lpg', 'ACutoff', 'ARes', 'ObPoles', 'ObCutoff', 'ObRes', 'ObTrack', 'ProdCutoff', 'ProdEmphasis',
+    'MsFilter', 'MsHp', 'MsHpPeak', 'MsLp', 'MsLpPeak', 'MsDrive'].map((k) => [k, 'filter'])),
+  ...Object.fromEntries(['AEnv', 'AFAttack', 'AFDecay', 'AFSustain', 'AFRelease', 'ObBrass', 'ObSwell', 'ObFDecay', 'ObFSustain',
+    'ProdContour', 'ProdAttack', 'ProdFDecay', 'ProdFSustain', 'MsEnv'].map((k) => [k, 'fenv'])),
+};
+/** A row's colour, when all of it is one thing (its label shows it). */
+export const ROW_ROLE = { 'west-env': 'amp', 'analog-amp': 'amp', 'analog-fenv': 'fenv', 'ob-filter': 'filter', 'prod-filter': 'filter', 'prod-amp': 'amp', 'ms-filter': 'filter', 'ms-eg': 'amp' };
 
 const WAVES = [['sawtooth', 'Saw'], ['square', 'Square'], ['triangle', 'Triangle'], ['spike', 'Spike'], ['sine', 'Sine']];
 const LPG = [['combo', 'Combo'], ['lp', 'LP'], ['vca', 'VCA']];
