@@ -1,7 +1,7 @@
 // Clock sources. Both emit 24-PPQN pulses via onPulse(time, pulseIndex, pulseDuration),
 // where `time` is in the same domain as getTime() (AudioContext seconds in the app).
 
-import { PPQN } from './core.js?v=412';
+import { PPQN } from './core.js?v=414';
 
 /** Look-ahead scheduler driven by an internal tempo. */
 export class InternalClock {
@@ -139,3 +139,24 @@ export function pulseToStep(pulse, time, pulseDuration, pulsesPerStep, swing = 0
   const delay = stepNumber % 2 === 1 ? swing * 0.5 * duration : 0;
   return { time: time + delay, duration, stepNumber, delay };
 }
+
+/**
+ * Metric modulation: a step clock running `ratio` times as fast as the beat (3/2: triplets
+ * against the bar, 2/3: dotted). `state.v` is the virtual pulse it has reached; each call moves
+ * it on by one real pulse. Returns the step that falls in this pulse (placed between pulses
+ * exactly), or null. `realStep`: the step the plain clock is on (for song position).
+ */
+export function metricStep(state, pulse, time, pulseDuration, pulsesPerStep, ratio, swing = 0) {
+  const v0 = state.v;
+  const v1 = v0 + ratio;
+  state.v = v1;
+  const k = Math.ceil(v0 / pulsesPerStep - 1e-9);
+  const at = k * pulsesPerStep;
+  if (at >= v1 - 1e-9) return null;
+  const duration = (pulsesPerStep * pulseDuration) / ratio;
+  const delay = k % 2 === 1 ? swing * 0.5 * duration : 0;
+  return { time: time + ((at - v0) / ratio) * pulseDuration + delay, duration, stepNumber: k, delay, realStep: Math.floor(pulse / pulsesPerStep) };
+}
+
+/** The metric modulation ratios: a menu value → how much faster the steps run. */
+export const METRIC_RATIOS = { '3:2': 3 / 2, '2:3': 2 / 3, '4:3': 4 / 3, '3:4': 3 / 4, '5:4': 5 / 4, '2:1': 2, '1:2': 1 / 2 };

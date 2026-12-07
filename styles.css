@@ -1418,3 +1418,7 @@ label.ctl-amp, label.ctl-filter, label.ctl-fenv { --mod: var(--role); }
 .undo-pair { display: inline-flex; gap: 4px; align-items: center; align-self: center; }
 .undo-pair.undo-head { margin: 0 0 8px; }
 .undo-pair button { padding-inline: 8px; }
+
+/* Metric modulation: a button and its ratio */
+.metric-mod { display: inline-flex; gap: 4px; align-items: center; align-self: center; }
+.metric-mod .metric-btn.pending { animation: section-wait 0.5s steps(2) infinite; }

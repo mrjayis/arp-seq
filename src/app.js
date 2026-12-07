@@ -8,50 +8,50 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=412';
-import { InternalClock, ExternalClock, pulseToStep } from './clock.js?v=412';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=412';
-import { Midi } from './midi.js?v=412';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=412';
+} from './core.js?v=414';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=414';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=414';
+import { Midi } from './midi.js?v=414';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=414';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=412';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=412';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=412';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=412';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=412';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=412';
-import { spreadPans } from './spread.js?v=412';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=412';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=412';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=412';
+} from './percussion.js?v=414';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=414';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=414';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=414';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=414';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=414';
+import { spreadPans } from './spread.js?v=414';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=414';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=414';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=414';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=412';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=412';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=412';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=412';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=412';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=412';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=412';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=412';
-import { Invention, parseSubject } from './invention.js?v=412';
-import { ColtraneSolo } from './coltrane.js?v=412';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=412';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=412';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=412';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=414';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=414';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=414';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=414';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=414';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=414';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=414';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=414';
+import { Invention, parseSubject } from './invention.js?v=414';
+import { ColtraneSolo } from './coltrane.js?v=414';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=414';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=414';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=414';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=412';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=412';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=412';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=412';
+} from './breaks.js?v=414';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=414';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=414';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=414';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=412';
+} from './mono.js?v=414';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -324,6 +324,9 @@ const settings = {
   breakOn: false,
   breakSlices: 16,
   breakSteps: 32,
+  arpMetric: '3:2', // Metric modulation's ratio (Arpeggiator, Percussion, Breakbeat): see METRIC_RATIOS
+  drumMetric: '3:2',
+  breakMetric: '3:2',
   breakBars: 2, // how long the loaded break is
   breakFit: true, // stretch the break to the tempo
   breakPitch: 0,
@@ -618,12 +621,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=412', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=414', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=412', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=414', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1618,7 +1621,8 @@ function onPulse(time, pulse, pulseDuration) {
   const swing = settings.swing / 100;
   // Arp first, so a chord that follows the sequencer uses the same step as the
   // arp note sounding with it.
-  const step = pulseToStep(pulse, time, pulseDuration, RATES[settings.rate], swing);
+  for (const m of Object.values(metric)) metricPulse(m, pulse);
+  const step = metricOr(metric.arp, pulse, time, pulseDuration, RATES[settings.rate], swing);
   // Gate arp: arp steps only play while the chord rhythm is on a hit. Rests don't
   // advance the arp or the sequencer.
   const gated = settings.chordGateArp
@@ -1650,11 +1654,63 @@ function onPulse(time, pulse, pulseDuration) {
     retuneMono(time);
     retuneArp(time);
   }
-  if (settings.drumOn || settings.breakOn) {
-    const dstep = pulseToStep(pulse, time, pulseDuration, RATES['1/16'], swing);
-    if (dstep && settings.drumOn) playDrums(dstep);
-    if (dstep && settings.breakOn) playBreakStep(human(dstep));
+  // (each its own clock under Metric modulation: always moved on, so it keeps its place)
+  const dstep = metricOr(metric.drum, pulse, time, pulseDuration, RATES['1/16'], swing);
+  const bstep = metricOr(metric.break, pulse, time, pulseDuration, RATES['1/16'], swing);
+  if (dstep && settings.drumOn) playDrums(dstep);
+  if (bstep && settings.breakOn) playBreakStep(human(bstep));
+}
+
+// ---- Metric modulation (Arpeggiator, Percussion, Breakbeat): a cheeky shift of the module's
+// steps against the beat by a ratio (3:2 triplets, 2:3 dotted…). It comes in on the next beat,
+// and switched off it slips back onto the grid where it would have been, on a beat.
+const metric = Object.fromEntries(['arp', 'drum', 'break'].map((k) => [k, { key: `${k}Metric`, on: false, want: false, v: 0 }]));
+function metricPulse(m, pulse) {
+  if (pulse === 0) m.v = 0;
+  if (m.want !== m.on && pulse % PPQN === 0) {
+    m.on = m.want;
+    m.v = pulse;
+    requestAnimationFrame(renderMetric);
   }
+}
+const metricRatio = (m) => METRIC_RATIOS[settings[m.key]] || 1.5;
+const METRIC_NAMES = { '3:2': '3:2 triplet', '2:3': '2:3 dotted', '4:3': '4:3', '3:4': '3:4', '5:4': '5:4 quintuplet', '2:1': '2:1 double', '1:2': '1:2 half' };
+function renderMetric() {
+  for (const m of Object.values(metric)) {
+    if (!m.btn) continue;
+    m.btn.setAttribute('aria-pressed', String(m.want));
+    m.btn.classList.toggle('pending', m.want !== m.on);
+    m.sel.value = settings[m.key] in METRIC_RATIOS ? settings[m.key] : '3:2';
+  }
+}
+function metricControl(k, anchor, name) {
+  const m = metric[k];
+  const wrap = document.createElement('span');
+  wrap.className = 'metric-mod';
+  m.btn = document.createElement('button');
+  m.btn.className = 'metric-btn';
+  m.btn.textContent = 'Metric';
+  m.btn.title = `Metric modulation: the ${name}'s steps run against the beat by the ratio beside it (3:2 plays three steps in the time of two: triplets; 2:3 dotted). It comes in on the next beat; press again and it slips back onto the beat, where it would have been. The other parts keep the tempo.`;
+  m.sel = document.createElement('select');
+  m.sel.setAttribute('aria-label', `${name} metric modulation ratio`);
+  for (const [v, l] of Object.entries(METRIC_NAMES)) m.sel.add(new Option(l, v));
+  m.btn.addEventListener('click', () => {
+    m.want = !m.want;
+    if (!playing) m.on = m.want; // stopped: straight away (it starts with the bar)
+    renderMetric();
+  });
+  m.sel.addEventListener('change', () => { settings[m.key] = m.sel.value; save(); });
+  wrap.append(m.btn, m.sel);
+  anchor?.after(wrap);
+}
+metricControl('arp', $('rate').closest('label'), 'arpeggiator');
+metricControl('drum', $('drum-on'), 'percussion');
+metricControl('break', $('break-on'), 'breakbeat');
+onRecall(renderMetric);
+renderMetric();
+function metricOr(m, pulse, time, pulseDuration, pps, swing) {
+  if (!m.on) return pulseToStep(pulse, time, pulseDuration, pps, swing);
+  return metricStep(m, pulse, time, pulseDuration, pps, metricRatio(m), swing);
 }
 
 // Percussion: one-bar 16th-note pattern, locked to the clock and swing.
@@ -1683,8 +1739,8 @@ function playDrums(step) {
     uiEvents.push({ kind: 'song', time: step.time, bar: Math.floor(step.stepNumber / DRUM_STEPS) });
   }
   const voices = kitVoices();
-  const data = drumSlotData(songSlot(step.stepNumber) || settings.drumSlot);
-  const variation = drumSlotVariation(songSlot(step.stepNumber) || settings.drumSlot);
+  const data = drumSlotData(songSlot(step.realStep ?? step.stepNumber) || settings.drumSlot);
+  const variation = drumSlotVariation(songSlot(step.realStep ?? step.stepNumber) || settings.drumSlot);
   const played = evolvedDrumRows(step.stepNumber, data.rows, data.conds, modAmount('drumEvolve', variation.evolve, 100));
   // Once a bar (and on the first step): tell the grid how this bar differs from what's on screen.
   if (step.stepNumber % DRUM_STEPS === 0 || !drumOverlayShown) {
@@ -4316,11 +4372,11 @@ function playBreakStep(step) {
   breakStepTimes.push({ time: step.time, idx, dur: step.duration });
   if (breakStepTimes.length > 12) breakStepTimes.shift();
   // Pads: Erase held wipes each row as the playhead reaches it.
-  if (padErasing && !songSlot(step.stepNumber)) eraseRow(idx);
-  const pattern = breakPatternFor(songSlot(step.stepNumber) || settings.breakSlot);
+  if (padErasing && !songSlot(step.realStep ?? step.stepNumber)) eraseRow(idx);
+  const pattern = breakPatternFor(songSlot(step.realStep ?? step.stepNumber) || settings.breakSlot);
   const b1 = breakAudio(1); // Track 1 plays Break 1, whichever break is being edited
   const off = b1.off;
-  const variation = breakSlotVariation(songSlot(step.stepNumber) || settings.breakSlot);
+  const variation = breakSlotVariation(songSlot(step.realStep ?? step.stepNumber) || settings.breakSlot);
   breakVolumesAt(variation, step.time);
   const evolved = evolveBreakRow(pattern[idx], modAmount('breakEvolve', variation.evolve, 100) / 100,
     barRng(runSeed, Math.floor(step.stepNumber / settings.breakSteps), idx + 101),
@@ -4597,7 +4653,7 @@ function liveRollStep(brk, step, idx, triggers) {
   const rate = l.roll.rate();
   const mods = l.roll.mods;
   const record = (patch) => recordRollRow(idx, patch, brk);
-  const rec = padRec && playing && settings.breakOn && !songSlot(step.stepNumber);
+  const rec = padRec && playing && settings.breakOn && !songSlot(step.realStep ?? step.stepNumber);
   const here = brk === 2 ? settings.breakPattern[idx]?.b2 : settings.breakPattern[idx];
   if (!rate) {
     if (l.run) {
