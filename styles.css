@@ -424,6 +424,10 @@ input[type="range"]::-moz-range-thumb {
 .slots button.pending { animation: section-wait 0.5s steps(2) infinite; }
 @keyframes section-wait { 50% { box-shadow: inset 0 0 0 2px var(--mod); } }
 /* ---------- recorder ---------- */
+.tap-pads { display: inline-flex; gap: 6px; align-items: stretch; touch-action: none; }
+.tap-pad { min-height: 44px; padding: 6px 12px; }
+.tap-pad.big { min-width: 120px; font-weight: 600; }
+.tap-pad.hit { background: var(--mod); color: var(--mod-ink); }
 .rec-go.counting { animation: bank-wait 0.5s steps(2) infinite; }
 .rec-go[aria-pressed="true"] { background: #d64533; border-color: #d64533; color: #fff; }
 .rec-meter { width: 120px; height: 8px; border: 1.5px solid var(--line); border-radius: 2px; overflow: hidden; }

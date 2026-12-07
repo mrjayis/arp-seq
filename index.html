@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=401" />
-  <link rel="stylesheet" href="mac.css?v=401" />
+  <link rel="stylesheet" href="styles.css?v=402" />
+  <link rel="stylesheet" href="mac.css?v=402" />
 </head>
 <body>
   <main class="device">
@@ -278,6 +278,12 @@
         <button id="prog-rec" class="rec-go" aria-pressed="false" title="Record chords into the progression as it loops: each chord you hit (the Pads' bank H, which play the progression's chords, or a chord on a MIDI keyboard on any channel but the Breakbeat's and the drums') goes in on the nearest half beat and lasts until the next change. The loop keeps its length. Starts playback.">● Rec</button>
         <select id="prog-count" aria-label="Count-in" title="Bars of click before recording starts (from the next bar line). The same for every ● Rec and ● Take."></select>
         <label class="check" title="Start recording from an empty loop (rests), so each chord lasts until the next one you play. Off: a chord replaces the progression only from where you play it to the next change."><input id="prog-rec-empty" type="checkbox" /> From empty</label>
+        <button id="prog-tap" class="rec-go" aria-pressed="false" title="Tap rhythm: record when the chords change, keeping them in order. From an empty loop (after the Count-in), each tap of Next chord puts the progression's next chord on the nearest half beat, lasting until the next tap. Same chord strikes the last one again; Rest leaves a gap. A key on a MIDI keyboard, or the Pads' bank G (pads 9–12), taps too. The loop keeps its length.">● Tap rhythm</button>
+        <span class="tap-pads" role="group" aria-label="Tap the rhythm">
+          <button id="tap-next" class="tap-pad big" disabled title="Tap: the next chord of the progression, here">Next chord</button>
+          <button id="tap-again" class="tap-pad" disabled title="Tap: the last chord again, here (a new slot)">Same chord</button>
+          <button id="tap-rest" class="tap-pad" disabled title="Tap: a rest from here">Rest</button>
+        </span>
         <span class="status" id="prog-rec-status" aria-live="polite"></span>
         <button id="prog-rhythm-new" title="Another rhythm in the same style (with Bars set: the chords spread over the bars afresh, the longer ones in other places)">New rhythm</button>
         <label class="field inline">Voicing <select id="prog-voicing" title="As set: each chord in the inversion you choose. Smooth: each chord after the first takes the inversion closest to the one before, so the voices barely move."></select></label>
@@ -1175,6 +1181,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=401"></script>
+  <script type="module" src="src/app.js?v=402"></script>
 </body>
 </html>
