@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=409" />
-  <link rel="stylesheet" href="mac.css?v=409" />
+  <link rel="stylesheet" href="styles.css?v=410" />
+  <link rel="stylesheet" href="mac.css?v=410" />
 </head>
 <body>
   <main class="device">
@@ -287,6 +287,7 @@
         <span class="status" id="prog-rec-status" aria-live="polite"></span>
         <button id="prog-rhythm-new" title="Another rhythm in the same style (with Bars set: the chords spread over the bars afresh, the longer ones in other places)">New rhythm</button>
         <label class="field inline">Voicing <select id="prog-voicing" title="As set: each chord in the inversion you choose. Smooth: each chord after the first takes the inversion closest to the one before, so the voices barely move."></select></label>
+        <label class="check" title="A chord played again straight after itself (the same chord in the next slot, or Same chord when tapping a rhythm) moves to its next inversion each time, so the harmony keeps moving"><input id="prog-revoice" type="checkbox" /> Re-voice repeats</label>
         <label class="field inline">Preset
           <select id="prog-preset"><option value="">Load…</option></select>
         </label>
@@ -1181,6 +1182,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=409"></script>
+  <script type="module" src="src/app.js?v=410"></script>
 </body>
 </html>
