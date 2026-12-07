@@ -543,7 +543,35 @@ export function nearestVoicing(prev, pitchClasses, low, high) {
  * `inv` is then which chord tone is in the bass.
  * @returns {{notes: number[], inv: number}[]}
  */
-export function progressionVoicings(slots, octave, mode = 'set') {
+export function progressionVoicings(slots, octave, mode = 'set', revoice = false) {
+  const out = baseVoicings(slots, octave, mode);
+  return revoice ? revoiceRepeats(slots, out) : out;
+}
+
+/**
+ * A chord played again straight after itself (the same root, type and register) moves to its next
+ * inversion each time, so a held harmony keeps moving; kept near the first of the run's register.
+ */
+export function revoiceRepeats(slots, voicings) {
+  let run = 0;
+  let first = null;
+  const mean = (ns) => ns.reduce((a, b) => a + b, 0) / ns.length;
+  return voicings.map((v, i) => {
+    const s = slots[i];
+    const p = slots[i - 1];
+    const same = first && v.notes.length > 1 && p && s.root === p.root && s.type === p.type && (s.oct || 0) === (p.oct || 0) && !CHORDS[s.type]?.fixed;
+    if (!same) { run = 0; first = v.notes.length ? v : null; return v; }
+    run++;
+    const size = first.notes.length;
+    const k = run % size;
+    let notes = invertChord(first.notes, k);
+    // Down an octave when that sits nearer the first chord (the run doesn't climb).
+    if (Math.abs(mean(notes) - 12 - mean(first.notes)) < Math.abs(mean(notes) - mean(first.notes)) && notes[0] >= 12) notes = notes.map((n) => n - 12);
+    return { notes, inv: (first.inv + k) % size };
+  });
+}
+
+function baseVoicings(slots, octave, mode) {
   // Voice leading runs in the progression's own register; each slot's register
   // shift (`oct`) is applied afterwards, so the chord moves by exactly that much.
   const lift = (notes, slot) => {

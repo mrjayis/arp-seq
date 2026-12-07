@@ -537,3 +537,17 @@ test('polychords: a major triad in 2nd inversion over a 7th chord\'s root and 7t
     assert.equal(v[0] % 12, 7);
   }
 });
+
+test('progressionVoicings: a chord played again straight after itself takes its next inversion', async () => {
+  const { progressionVoicings } = await import('../src/core.js');
+  const C = { root: 0, type: 'maj', beats: 4, inv: 0 };
+  const F = { root: 5, type: 'maj', beats: 4, inv: 0 };
+  const slots = [C, { ...C }, { ...C }, { ...C }, F];
+  const plain = progressionVoicings(slots, 3, 'set');
+  assert.deepEqual(plain[1].notes, plain[0].notes);
+  const v = progressionVoicings(slots, 3, 'set', true);
+  assert.deepEqual(v.map((x) => x.inv), [0, 1, 2, 0, 0]);
+  assert.deepEqual(v[3].notes, v[0].notes); // round to the first voicing again
+  for (const x of v.slice(1, 3)) assert.ok(Math.abs(x.notes[0] - v[0].notes[0]) <= 12, 'stays near');
+  assert.deepEqual(v[4].notes, plain[4].notes); // a different chord is left alone
+});
