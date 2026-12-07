@@ -461,7 +461,7 @@ A shared delay and reverb, with a **send** from each source into each one: **Syn
 - MIDI in, with a channel filter or omni
 - Built-in synth (wave, cutoff, volume) and/or MIDI out on any channel, timestamped for tight timing
 - Cutoff sliders are logarithmic (60 Hz – 12 kHz), so each octave gets the same slider travel and the low end has more room
-- **Looks:** **System 7** (the default), or the modular faceplate in **Light**, **Dark** or **Auto** (Auto follows your system setting). The theme is applied before the page draws, so there's no flash.
+- **Looks:** the modular faceplate in **Dark** (the default), **Light** or **Auto**, or **System 7** (Auto follows your system setting). The theme is applied before the page draws, so there's no flash.
   - **System 7** is a black-and-white classic-Mac homage: a menu bar, pinstriped windows with close boxes, rounded buttons that invert, pop-up menus, X checkboxes, dithered scroll-bar sliders and dither patterns instead of color.
   - It uses a locally installed "Chicago" font if you have one (Chrome and Firefox; Safari only exposes system fonts). Otherwise titles fall back to Pixelify Sans. Small text uses the CC BY Geneva 9 recreation; see `fonts/README.md` for credits.
 - **Sticky bar:** Play/Stop, Tempo and Tap stay at the top while you scroll, next to a jump chip for every window. A chip opens its window if folded and scrolls to it; a dot marks modules that are switched on.
