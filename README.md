@@ -106,6 +106,7 @@ String sections together into a song (the **Song** window).
 - **Octaves:** 1–4 · **Gate:** 5–100% · **Swing:** 0–75% (delays off-beat steps)
 - **Latch:** keeps notes after you let go; a new chord replaces them. The sustain pedal (CC64) also toggles latch.
 - **Tempo:** 20–300 BPM, with tap tempo
+- **Metric mod…** (beside Tap): a metric modulation of the whole piece. Pick a ratio and on the next bar line the tempo changes by it, a note value becoming the new beat: **3:2** (the quarter-note triplet becomes the beat: 120 → 180), **2:3** (the dotted quarter: 120 → 80), **4:3** (the dotted 8th), **3:4** (the half-note triplet), **5:4**, **4:5**, **2:1** double time or **1:2** half time. Each choice shows the tempo it goes to, and they can be stacked (3:2 then 3:2 again). The menu blinks until the bar line; while stopped it changes at once. **Back** returns to the tempo before, a modulation at a time, also on the bar line (pressed while one is waiting, it calls it off). Everything follows the new tempo together; for one part against the others, use a module's own **Metric** button.
 
 ### Mono synth (101-style)
 - **Little keyboard:** two octaves under the steps for writing the sequence directly. Tap a key and it goes in at the cursor, with no need to arm Write. Legato, Rest, Tie and Back work with it as usual. **−** and **+** move it by an octave (C0 to C8). While the sequence plays, the key of the note now sounding is marked.
