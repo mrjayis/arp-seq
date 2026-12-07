@@ -1,7 +1,7 @@
 // The pads' eight banks (A–H, as on an MPC Sample): what each of a bank's 16 pads does, and
 // which bank and pad a MIDI note comes from. Pure, so it's tested on its own
 // (test/padbanks.test.js); the app plays what it says.
-import { ROLL_ROLES } from './liveroll.js?v=401';
+import { ROLL_ROLES } from './liveroll.js?v=402';
 
 /** The banks, in order. `slices` banks play a break's slices from `from` (0-based). */
 export const PAD_BANKS = [
@@ -11,14 +11,16 @@ export const PAD_BANKS = [
   { id: 'D', label: 'All rolls', title: 'Every roll rate and modifier, one to a pad: hold them as on the roll pads', kind: 'roles' },
   { id: 'E', label: 'Break 2 · 17–32', title: 'Break 2, slices 17–32', kind: 'slices', brk: 2, from: 16 },
   { id: 'F', label: 'Samples', title: 'The samples S1–S8 on pads 1–8 (recorded into the Sample 1 track)', kind: 'samples' },
-  { id: 'G', label: 'Control', title: 'Pattern slots A–D (pads 1–4), ● Rec, Undo, Erase (hold) and Play/Stop (pads 5–8)', kind: 'control' },
+  { id: 'G', label: 'Control', title: 'Pattern slots A–D (pads 1–4), ● Rec, Undo, Erase (hold) and Play/Stop (pads 5–8), and tapping the progression\'s rhythm (pads 9–12: Next chord, Same chord, Rest, ● Tap rhythm)', kind: 'control' },
   { id: 'H', label: 'Chords', title: 'The progression\'s chords, one to a pad (slot 1 on pad 1): hold one to play it on the chords\' synths', kind: 'chords' },
 ];
 
-/** Bank G's pads 1–8. */
+/** Bank G's pads 1–12. */
 export const CONTROLS = [
   { id: 'slotA', label: 'Slot A' }, { id: 'slotB', label: 'Slot B' }, { id: 'slotC', label: 'Slot C' }, { id: 'slotD', label: 'Slot D' },
   { id: 'rec', label: '● Rec' }, { id: 'undo', label: 'Undo' }, { id: 'erase', label: 'Erase' }, { id: 'play', label: 'Play/Stop' },
+  // Pads 9–12: tapping the progression's rhythm (Tap rhythm).
+  { id: 'tapNext', label: 'Next chord' }, { id: 'tapAgain', label: 'Same chord' }, { id: 'tapRest', label: 'Rest' }, { id: 'tapRec', label: '● Tap rhythm' },
 ];
 
 /**
