@@ -1413,3 +1413,8 @@ label.ctl-amp, label.ctl-filter, label.ctl-fenv { --mod: var(--role); }
 .goto-synths { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .goto-synths:empty { display: none; }
 .goto-synth { font-size: 11px; padding: 2px 6px; }
+
+/* Undo / Redo beside each window's sections */
+.undo-pair { display: inline-flex; gap: 4px; align-items: center; align-self: center; }
+.undo-pair.undo-head { margin: 0 0 8px; }
+.undo-pair button { padding-inline: 8px; }
