@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=426" />
-  <link rel="stylesheet" href="mac.css?v=426" />
+  <link rel="stylesheet" href="styles.css?v=428" />
+  <link rel="stylesheet" href="mac.css?v=428" />
 </head>
 <body>
   <main class="device">
@@ -303,6 +303,8 @@
         </label>
         <button id="prog-clear" title="Empty the progression: every chord a rest, 4 chords long (keys you hold still play)">Clear</button>
         <button id="prog-negative" aria-pressed="false" title="Negative harmony: every note of every chord mirrored across the axis between the key's tonic and its 5th (in C: C↔G, E↔E♭, B↔A♭…). Major turns minor, G7 becomes Fm6. Press again to turn it back.">Negative</button>
+        <label class="field inline" title="Where Negative mirrors. Tonic–5th: across the key's tonic and 5th (in C, between E and E♭), the usual way. Tonic: around the tonic itself (C↔C, E↔A♭, G↔F), plain inversion. Each chord's own: across each chord's root and 5th: a triad keeps its root and turns into its parallel (C↔Cm, G↔Gm), a 7th chord follows the mirror (A7↔Am6, Cmaj7↔A♭maj7). Local key: a secondary dominant mirrors around the chord it resolves to, and the ii before it goes with it (Em7 A7 → Dm around D), so it still pulls where it's going; the rest around the key.">Axis <select id="prog-neg-axis"></select></label>
+        <label class="check" title="Mirror the chords as voiced, in pitch: the top note becomes the bass and the voicing turns upside down, as a real mirror does (the chord's inversion and register are set to match). Off, only the notes' names are mirrored and each chord is written in root position."><input type="checkbox" id="prog-neg-voicing" /> Mirror the voicing</label>
         <button id="tonnetz-btn" aria-pressed="false" title="Make a progression by walking the Tonnetz: each chord a move or two from the last (P, L and R moves keep two notes and move one by a step)">Tonnetz…</button>
         <button id="ireal-btn" aria-pressed="false" title="Load a tune's changes from iReal Pro: an exported playlist or an irealb:// link">iReal Pro…</button>
         <span class="status prog-song" id="prog-song"></span>
@@ -1192,7 +1194,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=426"></script>
+  <script type="module" src="src/app.js?v=428"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
