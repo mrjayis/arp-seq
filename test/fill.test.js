@@ -302,3 +302,14 @@ test('negative harmony axes: tonic–5th, tonic, each chord\'s own, local key; a
   assert.equal(after[0] % 12, (7 - Math.max(...before) % 12 + 12) % 12, 'the old top note (G) mirrors to the new bass (C)');
   assert.ok(Math.abs(after[0] - Math.min(...before)) <= 7, 'in the same register');
 });
+
+test('the negative fill uses Negative\'s axis (and voicing), with the whole progression as context', () => {
+  const S = (root, type) => ({ root, type, beats: 4, inv: 0 });
+  const slots = [S(0, 'maj7'), S(4, 'min7'), S(9, 'dom7'), S(2, 'min7'), S(7, 'dom7')];
+  const fill = (o) => fillRound(slots, 3, { style: 'negative', every: 4, length: 3, chance: 100, tonic: 0, ...o }, () => () => 0.5).slots.slice(2).map((c) => `${c.root}${c.type}`).join(' ');
+  assert.equal(fill({}), '3min6 7min7 5min6'); // tonic–5th: E♭m6 Gm7 Fm6
+  assert.equal(fill({ axis: 'local' }), '7min6 7min7 5min6'); // A7 → Dm around D: Gm6
+  assert.equal(fill({ axis: 'tonic' }), '8min6 0min7 10min6');
+  const v = fillRound(slots, 3, { style: 'negative', every: 4, length: 3, chance: 100, tonic: 0, voicing: true }, () => () => 0.5).slots[2];
+  assert.equal(v.inv, 3); // E♭m6 with C in the bass: the mirrored voicing
+});

@@ -9,7 +9,7 @@
 //    iv–♭VII7, V/V–V, ♭III–♭II; or one chord: V7, ♭II7, ♭VII7, vii°7, iv.
 // Pure (seeded by an rng), unit-tested.
 
-import { CHORDS, slotNotes } from './core.js?v=428';
+import { CHORDS, slotNotes } from './core.js?v=430';
 
 export const PROG_FILL_STYLES = { off: 'Off', tonnetz: 'Tonnetz', turnaround: 'Turnaround', negative: 'Negative harmony', mix: 'Mix' };
 export const PROG_FILL_EVERY = [1, 2, 4, 8];
@@ -156,7 +156,7 @@ export function turnaroundFill(to, k, rng = Math.random) {
  * the `chance` 0–100 comes up). `rngFor(round)` gives that round's seeded rng. Returns
  * {slots, filled: Set of indexes} (the slots unchanged, filled empty, on other rounds).
  */
-export function fillRound(slots, round, { style = 'off', every = 4, length = 2, chance = 100, tonic = null } = {}, rngFor) {
+export function fillRound(slots, round, { style = 'off', every = 4, length = 2, chance = 100, tonic = null, axis = 'tonic5', voicing = false, octave = 3 } = {}, rngFor) {
   const none = { slots, filled: new Set() };
   if (style === 'off' || !slots.length || (round + 1) % Math.max(1, every) !== 0) return none;
   const rng = rngFor(round);
@@ -171,14 +171,14 @@ export function fillRound(slots, round, { style = 'off', every = 4, length = 2, 
   const kinds = tonic === null ? ['tonnetz', 'turnaround'] : ['tonnetz', 'turnaround', 'negative'];
   const kind = style === 'mix' ? kinds[Math.min(kinds.length - 1, Math.floor(rng() * kinds.length))] : style;
   const chords = (kind === 'tonnetz' ? tonnetzFill(from, to, k, replaced, rng) : null)
-    || (kind === 'negative' && tonic !== null ? negativeFill(replaced, tonic) : null)
+    || (kind === 'negative' && tonic !== null ? negativeSlice(slots, at, tonic, { axis, voicing, octave }) : null)
     || turnaroundFill(to, k, rng);
   if (!chords) return none;
   const out = slots.map((s) => s);
   const filled = new Set();
   chords.forEach((c, j) => {
     const i = at + j;
-    out[i] = { ...slots[i], root: c.root, type: c.type, inv: 0, flat: FLAT_NAMES.has(c.root) }; // D♭ E♭ A♭ B♭, but F♯
+    out[i] = { ...slots[i], root: c.root, type: c.type, inv: c.inv || 0, ...(Number.isInteger(c.oct) ? { oct: c.oct } : {}), flat: FLAT_NAMES.has(c.root) }; // D♭ E♭ A♭ B♭, but F♯
     filled.add(i);
   });
   return { slots: out, filled };
@@ -440,6 +440,17 @@ export function negativeProgression(slots, tonic, { axis = 'tonic5', voicing = f
     out.oct = Math.max(-2, Math.min(2, Math.round((bass - low) / 12)));
     return out;
   });
+}
+
+/**
+ * The negative-harmony fill on Negative's axis (and voicing): the chords from `at` on, mirrored
+ * with the whole progression as their context (Local key looks at where each chord resolves,
+ * round the loop to the first chord), rests left as they are.
+ */
+function negativeSlice(slots, at, tonic, opts) {
+  const part = negativeProgression(slots, tonic, opts).slice(at);
+  if (part.every((c) => !c || c.type === 'rest')) return null;
+  return part.map((c) => (c && c.type !== 'rest' ? c : { root: 0, type: 'rest' }));
 }
 
 /** The negative-harmony fill: the chords it replaces, mirrored. */
