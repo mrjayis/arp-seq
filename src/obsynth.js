@@ -7,7 +7,7 @@
 // each voice drifts a few cents of its own, as the analog voice cards do.
 // The envelope maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=428';
+import { planEnvelope } from './envplan.js?v=430';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
