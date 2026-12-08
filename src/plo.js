@@ -100,11 +100,36 @@ export function describeHand(hand) {
 }
 
 /**
- * Intervals from the most consonant to the most dissonant (semitones from the note played):
- * unison, octaves, fifths and fourths, then thirds and sixths, then seconds and sevenths, then
- * the minor 2nd, the major 7th and the tritone.
+ * How consonant an offset really is. A step's offset is added to whatever the arp plays, which is
+ * any tone of the chord, so an interval is only as consonant as where it lands: +4 from the root of
+ * a major chord is its 3rd, but from a minor chord's root it rubs against the minor 3rd, and from a
+ * major chord's 3rd it's a ♯5. So each offset is scored over every tone of the common chords
+ * (major, minor, 7th, major 7th, minor 7th, sus4): 1 when it lands on a chord tone, ½ on a tension a
+ * whole step from the chord's tones (a 9th, an 11th), 0 a half step from one (a clash).
  */
-export const CONSONANCE = [0, 12, 7, -5, -12, 5, 19, 4, -8, 3, -9, 9, 16, -3, 8, 15, -4, 2, -10, 10, -2, 14, 11, -1, 1, -11, 13, 6, -6, 18];
+const CHORD_SHAPES = [[0, 4, 7], [0, 3, 7], [0, 4, 7, 10], [0, 4, 7, 11], [0, 3, 7, 10], [0, 5, 7]];
+export function offsetConsonance(offset) {
+  let sum = 0;
+  let n = 0;
+  for (const chord of CHORD_SHAPES) {
+    for (const tone of chord) {
+      const pc = (((tone + offset) % 12) + 12) % 12;
+      n++;
+      if (chord.includes(pc)) sum += 1;
+      else if (!chord.some((t) => [1, 11].includes((((pc - t) % 12) + 12) % 12))) sum += 0.5;
+    }
+  }
+  return sum / n;
+}
+/**
+ * The offsets from −12 to +24, most consonant first by that score: octaves (always a chord tone),
+ * then fifths and fourths, minor thirds and sixths, whole steps and minor 7ths, major thirds and
+ * sixths, then the tritone, and last the half steps and major 7ths. Ties go to the smaller move.
+ */
+export const CONSONANCE = Array.from({ length: 37 }, (_, i) => i - 12)
+  .map((o) => [o, offsetConsonance(o)])
+  .sort((a, b) => b[1] - a[1] || Math.abs(a[0]) - Math.abs(b[0]) || b[0] - a[0])
+  .map(([o]) => o);
 const WINDOW = 7;
 
 /** The tier's name for a strength. */
@@ -113,8 +138,8 @@ export const tierOf = (s) => (s >= 0.9 ? 'premium' : s >= 0.7 ? 'strong' : s >= 
 /**
  * The sequencer's steps for a hand: four steps, one a card (high to low). Each card's rank picks
  * an interval from a window of the consonance ladder that the hand's strength sets: a premium hand
- * draws from octaves, fifths and fourths (and starts on the note itself), a trash hand from
- * minor 2nds, major 7ths and tritones. A pair plays the same interval twice. Higher cards are
+ * draws from octaves and fifths (and starts on the note itself), a trash hand from half steps and
+ * major 7ths. A pair plays the same interval twice. Higher cards are
  * louder; in a weak hand a card of a suit alone in it sits out (a rest).
  */
 export function handSteps(hand, strength = handStrength(hand)) {
