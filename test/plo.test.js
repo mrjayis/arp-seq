@@ -41,3 +41,12 @@ test('handSteps: the better the hand, the more consonant the steps', () => {
   assert.ok(hi / nh > lo / nl + 0.3, `${hi / nh} vs ${lo / nl}`);
   assert.equal(good[0].offset === good[1].offset, true, 'a pair plays the same interval twice');
 });
+
+test('consonance is measured where an offset lands on the chord: octaves first, +4 well down', async () => {
+  const { CONSONANCE, offsetConsonance } = await import('../src/plo.js');
+  assert.deepEqual(CONSONANCE.slice(0, 4).sort((a, b) => a - b), [-12, 0, 12, 24]);
+  assert.ok(offsetConsonance(4) < offsetConsonance(7));
+  assert.ok(offsetConsonance(4) < offsetConsonance(3), 'a major 3rd rubs more often than a minor 3rd');
+  assert.ok(CONSONANCE.indexOf(4) > CONSONANCE.indexOf(2));
+  assert.ok(CONSONANCE.indexOf(1) > CONSONANCE.indexOf(6), 'half steps last');
+});
