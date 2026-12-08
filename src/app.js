@@ -8,50 +8,51 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=418';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=418';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=418';
-import { Midi } from './midi.js?v=418';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=418';
+} from './core.js?v=420';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=420';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=420';
+import { Midi } from './midi.js?v=420';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=420';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=418';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=418';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=418';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=418';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=418';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=418';
-import { spreadPans } from './spread.js?v=418';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=418';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=418';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=418';
+} from './percussion.js?v=420';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=420';
+import { renderMarkdown } from './markdown.js?v=420';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=420';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=420';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=420';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=420';
+import { spreadPans } from './spread.js?v=420';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=420';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=420';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=420';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=418';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=418';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=418';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=418';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=418';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=418';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=418';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=418';
-import { Invention, parseSubject } from './invention.js?v=418';
-import { ColtraneSolo } from './coltrane.js?v=418';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=418';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=418';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=418';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=420';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=420';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=420';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=420';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=420';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=420';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=420';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=420';
+import { Invention, parseSubject } from './invention.js?v=420';
+import { ColtraneSolo } from './coltrane.js?v=420';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=420';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=420';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=420';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=418';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=418';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=418';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=418';
+} from './breaks.js?v=420';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=420';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=420';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=420';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=418';
+} from './mono.js?v=420';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -625,12 +626,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=418', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=420', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=418', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=420', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -12716,3 +12717,87 @@ buildKeyboard();
 renderLearn(); // mark mapped controls built during boot (the sequencer steps)
 renderSynthUsers();
 requestAnimationFrame(frame);
+
+// ---------------------------------------------------------------- Read me
+// The manual (README.md) on the page: contents down the side, and Find.
+let readmeHtml = null;
+async function openReadme(at = null) {
+  const dlg = $('readme');
+  if (!dlg.open) dlg.showModal();
+  if (readmeHtml === null) {
+    try {
+      const res = await fetch('README.md', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      const { html, headings } = renderMarkdown(await res.text());
+      readmeHtml = html;
+      $('readme-toc').replaceChildren(...headings.filter((h) => h.level > 1 && h.level < 4).map((h) => {
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = h.text;
+        a.className = `toc-${h.level}`;
+        a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(h.id)?.scrollIntoView({ block: 'start' }); });
+        return a;
+      }));
+    } catch {
+      $('readme-body').textContent = 'The manual couldn\'t be loaded just now.';
+      return;
+    }
+    $('readme-body').innerHTML = readmeHtml;
+  }
+  if (at) document.getElementById(at)?.scrollIntoView({ block: 'start' });
+  $('readme-find').focus();
+}
+let readmeMarks = [];
+let readmeAt = -1;
+let readmeTimer = 0;
+function readmeFind() {
+  if (readmeHtml === null) return;
+  const q = $('readme-find').value.trim().toLowerCase();
+  const body = $('readme-body');
+  body.innerHTML = readmeHtml;
+  readmeMarks = [];
+  readmeAt = -1;
+  if (q.length < 2) { $('readme-count').textContent = ''; return; }
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = node.nodeValue;
+    const low = text.toLowerCase();
+    let i = low.indexOf(q);
+    if (i < 0) continue;
+    const frag = document.createDocumentFragment();
+    let from = 0;
+    while (i >= 0) {
+      frag.append(text.slice(from, i));
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(i, i + q.length);
+      frag.append(mark);
+      readmeMarks.push(mark);
+      from = i + q.length;
+      i = low.indexOf(q, from);
+    }
+    frag.append(text.slice(from));
+    node.replaceWith(frag);
+  }
+  readmeNext();
+}
+function readmeNext(back = false) {
+  if (!readmeMarks.length) { $('readme-count').textContent = $('readme-find').value.trim().length > 1 ? 'Not found' : ''; return; }
+  readmeMarks[readmeAt]?.classList.remove('here');
+  readmeAt = (readmeAt + (back ? -1 : 1) + readmeMarks.length) % readmeMarks.length;
+  const m = readmeMarks[readmeAt];
+  m.classList.add('here');
+  m.scrollIntoView({ block: 'center' });
+  $('readme-count').textContent = `${readmeAt + 1} of ${readmeMarks.length}`;
+}
+$('readme-open').addEventListener('click', () => openReadme());
+$('readme-close').addEventListener('click', () => $('readme').close());
+$('readme').addEventListener('click', (e) => { if (e.target === $('readme')) $('readme').close(); }); // (outside it)
+$('readme-find').addEventListener('input', () => { clearTimeout(readmeTimer); readmeTimer = setTimeout(readmeFind, 200); });
+$('readme-find').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  clearTimeout(readmeTimer);
+  if (readmeAt < 0) readmeFind(); else readmeNext(e.shiftKey);
+});
