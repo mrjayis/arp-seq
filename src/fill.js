@@ -9,7 +9,7 @@
 //    iv–♭VII7, V/V–V, ♭III–♭II; or one chord: V7, ♭II7, ♭VII7, vii°7, iv.
 // Pure (seeded by an rng), unit-tested.
 
-import { CHORDS } from './core.js?v=426';
+import { CHORDS, slotNotes } from './core.js?v=428';
 
 export const PROG_FILL_STYLES = { off: 'Off', tonnetz: 'Tonnetz', turnaround: 'Turnaround', negative: 'Negative harmony', mix: 'Mix' };
 export const PROG_FILL_EVERY = [1, 2, 4, 8];
@@ -363,17 +363,83 @@ export function nameChord(set, rootHint = null) {
  * when no chord has its root there, the plainest name for the notes (Cmaj7 → A♭maj7).
  */
 export function negativeChord(chord, tonic) {
+  return mirrorChord(chord, 2 * tonic + 7);
+}
+
+/** A chord mirrored across the axis whose two notes add up to `sum` (each note n → sum − n). */
+export function mirrorChord(chord, sum) {
   if (!chord || chord.type === 'rest' || !CHORDS[chord.type]) return chord;
   const iv = CHORDS[chord.type].intervals;
-  const set = new Set(iv.map((i) => negativePc(chord.root + i, tonic)));
+  const flip = (n) => pc(sum - n);
+  const set = new Set(iv.map((i) => flip(chord.root + i)));
   const fifth = iv.find((i) => i === 7) ?? iv.find((i) => i === 6 || i === 8);
-  const hint = fifth === undefined ? null : negativePc(chord.root + fifth, tonic);
+  const hint = fifth === undefined ? null : flip(chord.root + fifth);
   // The usual name at that root, else (an unusual one there) the plainest name anywhere.
   const named = nameChord(set, hint);
   const plain = hint !== null && named.root !== hint ? named : nameChord(set);
   const out = hint !== null && named.root !== hint ? named : NAME_ORDER.indexOf(named.type) <= NAME_ORDER.indexOf(plain.type) + 2 ? named : plain;
   // A major 6th is written as its relative minor 7th (E♭6 = Cm7), the more usual name.
   return out.type === 'maj6' ? { root: pc(out.root + 9), type: 'min7' } : out;
+}
+
+/**
+ * Where negative harmony mirrors: the axis for each chord, as the sum its notes and their mirrors
+ * make (n → sum − n).
+ * - tonic5: across the key's tonic and 5th (in C, between E and E♭: C ↔ G), the usual one.
+ * - tonic: around the tonic itself (C ↔ C, E ↔ A♭, G ↔ F): plain inversion, harsher.
+ * - own: across each chord's own root and 5th: a triad turns into its parallel (C ↔ Cm), a 7th
+ *   chord follows the mirror (A7 ↔ Am6, Cmaj7 ↔ A♭maj7).
+ * - local: across the key each chord is heading for. A secondary dominant (a 7th chord a 5th above
+ *   the next chord) mirrors around the chord it resolves to, and the ii before it goes with it
+ *   (Em7 A7 → Dm: around D), so it still pulls where it's going; everything else around the key.
+ */
+export const NEGATIVE_AXES = { tonic5: 'Tonic–5th', tonic: 'Tonic', own: 'Each chord\'s own', local: 'Local key' };
+const isDominant = (c) => { const iv = CHORDS[c?.type]?.intervals || []; return iv.includes(4) && iv.includes(10); };
+const isPre = (c) => { const iv = CHORDS[c?.type]?.intervals || []; return iv.includes(3) && !iv.includes(11); };
+export function negativeAxes(slots, tonic, axis = 'tonic5') {
+  const n = slots.length;
+  const next = (i) => { for (let k = 1; k < n; k++) { const s = slots[(i + k) % n]; if (s && s.type !== 'rest') return s; } return null; };
+  const local = slots.map(() => tonic);
+  if (axis === 'local') {
+    // Dominants first (one resolving to another takes its target), then the ii's before them.
+    slots.forEach((s, i) => { const t = next(i); if (s?.type !== 'rest' && isDominant(s) && t && pc(s.root + 5) === t.root) local[i] = t.root; });
+    slots.forEach((s, i) => {
+      const t = next(i);
+      const j = t ? slots.indexOf(t) : -1;
+      if (s?.type !== 'rest' && isPre(s) && t && isDominant(t) && pc(s.root + 5) === t.root && local[j] !== tonic) local[i] = local[j];
+    });
+  }
+  return slots.map((s, i) => (axis === 'tonic' ? 2 * tonic : axis === 'own' ? 2 * (s?.root ?? 0) + 7 : 2 * local[i] + 7));
+}
+
+/**
+ * The progression in negative harmony, around `axis` (see negativeAxes). `voicing`: mirror the
+ * chords as voiced, in pitch, not just their notes' names: the top note becomes the bass (the
+ * mirrored chord's inversion and register are set so its lowest note is the mirror of the original's
+ * highest), as a real mirror turns a voicing upside down. `octave`: the progression's.
+ */
+export function negativeProgression(slots, tonic, { axis = 'tonic5', voicing = false, octave = 3 } = {}) {
+  const sums = negativeAxes(slots, tonic, axis);
+  return slots.map((s, i) => {
+    if (!s || s.type === 'rest' || !CHORDS[s.type]) return s;
+    const n = mirrorChord(s, sums[i]);
+    const out = { ...s, root: n.root, type: n.type, inv: 0, oct: s.oct || 0 };
+    if (!voicing || CHORDS[n.type]?.fixed) return out;
+    const notes = slotNotes(s, octave);
+    if (!notes.length) return out;
+    // Mirror in pitch around the axis nearest the chord, so it stays in its register.
+    const mean = notes.reduce((a, b) => a + b, 0) / notes.length;
+    const k = Math.round((2 * mean - sums[i]) / 12);
+    const mirrored = notes.map((x) => sums[i] + 12 * k - x);
+    const bass = Math.min(...mirrored);
+    const iv = CHORDS[n.type].intervals;
+    const inv = iv.findIndex((x) => pc(n.root + x) === pc(bass));
+    out.inv = Math.max(0, inv);
+    out.oct = 0;
+    const low = Math.min(...slotNotes(out, octave));
+    out.oct = Math.max(-2, Math.min(2, Math.round((bass - low) / 12)));
+    return out;
+  });
 }
 
 /** The negative-harmony fill: the chords it replaces, mirrored. */

@@ -282,3 +282,23 @@ test('Tonnetz Polychords colour: major chords as triads over their 7th, minor as
     assert.deepEqual(chordScale(type).tones, [0, 4, 10]);
   }
 });
+
+test('negative harmony axes: tonic–5th, tonic, each chord\'s own, local key; and mirroring the voicing', async () => {
+  const { negativeProgression } = await import('../src/fill.js');
+  const { slotNotes } = await import('../src/core.js');
+  const S = (root, type) => ({ root, type, beats: 4, inv: 0 });
+  const prog = [S(0, 'maj7'), S(4, 'min7'), S(9, 'dom7'), S(2, 'min7'), S(7, 'dom7')]; // Cmaj7 Em7 A7 Dm7 G7
+  const names = (axis, o = {}) => negativeProgression(prog, 0, { axis, ...o }).map((c) => `${c.root}${c.type}`).join(' ');
+  assert.equal(names('tonic5'), '8maj7 5min7 3min6 7min7 5min6'); // A♭maj7 Fm7 E♭m6 Gm7 Fm6
+  assert.equal(names('tonic'), '1maj7 10min7 8min6 0min7 10min6'); // around C itself
+  // Each chord's own: the roots stay, major ↔ minor.
+  negativeProgression([S(0, 'maj'), S(7, 'maj'), S(9, 'min')], 0, { axis: 'own' }).forEach((c, i) => assert.equal(c.root, [0, 7, 9][i]));
+  // Local key: A7 → Dm mirrors around D (Gm6, iv6 of D), and Em7 before it goes with it (Am7).
+  assert.equal(names('local'), '8maj7 9min7 7min6 7min7 5min6');
+  // Mirror the voicing: the chord as voiced, upside down in pitch (the top note becomes the bass).
+  const v = negativeProgression([S(9, 'dom7')], 0, { voicing: true, octave: 3 })[0];
+  const before = slotNotes(S(9, 'dom7'), 3); // A C♯ E G
+  const after = slotNotes(v, 3);
+  assert.equal(after[0] % 12, (7 - Math.max(...before) % 12 + 12) % 12, 'the old top note (G) mirrors to the new bass (C)');
+  assert.ok(Math.abs(after[0] - Math.min(...before)) <= 7, 'in the same register');
+});
