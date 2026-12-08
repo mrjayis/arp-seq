@@ -202,3 +202,31 @@ export function seedValue(v, row, amt = 0.3, rng = Math.random) {
   }
   return v;
 }
+
+/**
+ * Chords blend: the progression made chord by chord from the worlds, by their pull. Each slot has
+ * its own fixed point in 0–1 (spread evenly round the progression), and takes the chord of the
+ * world whose share of the pull covers it (in letter order). So moving towards a world brings its
+ * chords in one at a time, steadily, the same ones each time you pass the same place. The length
+ * is the strongest world's; a slot a world doesn't have is the strongest world's.
+ * `progs`: {letter: {slots, length}}. Returns {slots, length}.
+ */
+export function morphProgression(progs, ws) {
+  const letters = PLANE_LETTERS.filter((w) => progs[w] && (ws[w] || 0) > 1e-3);
+  if (!letters.length) return null;
+  const top = letters.reduce((a, b) => (ws[b] > ws[a] ? b : a));
+  const sum = letters.reduce((s, w) => s + ws[w], 0);
+  const length = progs[top].length;
+  const slots = structuredClone(progs[top].slots);
+  for (let k = 0; k < length; k++) {
+    const u = (0.5 + k * 0.6180339887) % 1;
+    let acc = 0;
+    let pick = top;
+    for (const w of letters) {
+      acc += ws[w] / sum;
+      if (u <= acc + 1e-9) { pick = w; break; }
+    }
+    if (progs[pick].slots[k] && k < progs[pick].length) slots[k] = structuredClone(progs[pick].slots[k]);
+  }
+  return { slots, length };
+}
