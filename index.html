@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=422" />
-  <link rel="stylesheet" href="mac.css?v=422" />
+  <link rel="stylesheet" href="styles.css?v=425" />
+  <link rel="stylesheet" href="mac.css?v=425" />
 </head>
 <body>
   <main class="device">
@@ -216,6 +216,12 @@
         <h2>Sequencer</h2>
         <div class="len" role="radiogroup" aria-label="Sequencer length" id="length"></div>
         <button id="seq-reset" title="Reset all steps">Reset steps</button>
+      </div>
+      <div class="row plo-row">
+        <span class="row-label" title="Pot-Limit Omaha starting hands: four cards dealt at random set the sequencer's four steps. The better the hand, the more consonant the steps.">PLO</span>
+        <button id="plo-deal" title="Deal a PLO starting hand: four cards, one a step (high to low). A premium hand (AAKK double-suited, a suited rundown) plays octaves, fifths and fourths from the note itself; a trash hand minor 2nds, major 7ths and tritones, with rests for its lonely suits. Higher cards are louder; a pair plays the same interval twice.">Deal</button>
+        <label class="field inline" title="Deal a new hand by itself on the bar line, every so many bars, while playing">Deal every <select id="plo-every"></select></label>
+        <span class="plo-hand" id="plo-hand"></span>
       </div>
       <p class="hint">Each arpeggiated note takes the next step: its pitch is shifted by the step's
         semitones and its volume scaled by the step's level. A step switched <b>Off</b> strikes nothing,
@@ -1186,7 +1192,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=422"></script>
+  <script type="module" src="src/app.js?v=425"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
