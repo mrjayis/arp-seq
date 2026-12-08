@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=420" />
-  <link rel="stylesheet" href="mac.css?v=420" />
+  <link rel="stylesheet" href="styles.css?v=422" />
+  <link rel="stylesheet" href="mac.css?v=422" />
 </head>
 <body>
   <main class="device">
@@ -130,6 +130,7 @@
             <div class="row">
               <button id="worlds-on" aria-pressed="false" title="Possibility on: where you are on the plane shapes everything that differs between the worlds. Off: things stay as they are now.">Possibility</button>
               <label class="field inline" title="Drift: you wander the plane by yourself, slowly, a little each bar, glancing off the edges"><input type="checkbox" id="worlds-drift" /> Drift</label>
+              <label class="field inline" title="Chords blend: instead of the whole progression coming from one world each bar, it's made chord by chord: as you move towards a world, its chords come in one at a time (each chord changes over at its own point), so the harmony turns gradually from one world's into the other's. Where you stay, the chords stay."><input type="checkbox" id="worlds-chords" /> Chords blend</label>
               <button id="worlds-clear" title="Forget every world (click twice)">Clear</button>
             </div>
             <label class="field slider" title="Where you are, left to right (for MIDI Learn: map a knob to it)">X <output id="worlds-x-val"></output><input id="worlds-x" type="range" min="0" max="100" step="1" /></label>
@@ -1185,7 +1186,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=420"></script>
+  <script type="module" src="src/app.js?v=422"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

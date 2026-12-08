@@ -8,51 +8,51 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=420';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=420';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=420';
-import { Midi } from './midi.js?v=420';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=420';
+} from './core.js?v=422';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=422';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=422';
+import { Midi } from './midi.js?v=422';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=422';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=420';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=420';
-import { renderMarkdown } from './markdown.js?v=420';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=420';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=420';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=420';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=420';
-import { spreadPans } from './spread.js?v=420';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue } from './worlds.js?v=420';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=420';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=420';
+} from './percussion.js?v=422';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=422';
+import { renderMarkdown } from './markdown.js?v=422';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord } from './fill.js?v=422';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=422';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=422';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=422';
+import { spreadPans } from './spread.js?v=422';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=422';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=422';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=422';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=420';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=420';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=420';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=420';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=420';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=420';
-import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=420';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=420';
-import { Invention, parseSubject } from './invention.js?v=420';
-import { ColtraneSolo } from './coltrane.js?v=420';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=420';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=420';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=420';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=422';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=422';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=422';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=422';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=422';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=422';
+import { PROG_RHYTHMS, PROG_BARS, rhythmize, fitBars, beatsLabel } from './progrhythm.js?v=422';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=422';
+import { Invention, parseSubject } from './invention.js?v=422';
+import { ColtraneSolo } from './coltrane.js?v=422';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=422';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=422';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=422';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=420';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=420';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=420';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=420';
+} from './breaks.js?v=422';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=422';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=422';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=422';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=420';
+} from './mono.js?v=422';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -626,12 +626,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=420', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=422', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=420', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=422', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -10854,7 +10854,7 @@ const sceneId = () => Math.random().toString(36).slice(2, 10);
 
 // Where you are among the Worlds (and where they sit): not part of a world itself, but saved with
 // a scene, with the scene's own worlds (sceneWithWorlds).
-const WORLD_OWN = ['worldOn', 'worldPos', 'worldDrift', 'worldXY', 'worldPlaces'];
+const WORLD_OWN = ['worldOn', 'worldPos', 'worldDrift', 'worldXY', 'worldPlaces', 'worldChordBlend'];
 /** The settings, without this device's or the Worlds' own (what a world captures). */
 function sceneSnapshot() {
   const copy = JSON.parse(JSON.stringify(canonicalSettings()));
@@ -10969,6 +10969,7 @@ let worlds = {}; // (loaded from IndexedDB a moment after the page: see the end 
 let worldsTouched = false; // changed before they'd loaded (then what's here wins)
 settings.worldOn ??= false;
 settings.worldDrift ??= false;
+settings.worldChordBlend ??= false;
 /** Worlds from the line (A, B, C, and a Possibility along it) find their places on the plane. */
 function placeLineWorlds() {
   if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') {
@@ -10986,6 +10987,7 @@ function placeLineWorlds() {
 }
 placeLineWorlds();
 let worldPicks = {}; // module -> world letter: whose version it plays this bar
+let worldMorph = null; // Chords blend: the progression made from the worlds, this bar ({slots, length})
 let worldVel = { x: 0, y: 0 }; // Drift's momentum
 let worldDirty = new Set(); // the keys changed since the windows last re-read (they do on the bar, or when you let go)
 /** The module (Section) a setting belongs to: chosen bar by bar between worlds. */
@@ -11018,6 +11020,15 @@ function worldSnapshot() {
 function worldApply(full) {
   if (!settings.worldOn || worldLetters().length < 2) { renderWorlds(); return; }
   const b = blendPlane(worlds, worldWeights(), worldGroupOf, worldPicks);
+  // Chords blend: the progression chord by chord from the worlds (worked out on the bar, or when you let go).
+  if (settings.worldChordBlend) {
+    if (full) {
+      const progs = {};
+      for (const w of worldLetters()) if (Array.isArray(worlds[w].progression)) progs[w] = { slots: worlds[w].progression, length: worlds[w].progLength ?? worlds[w].progression.length };
+      worldMorph = Object.keys(progs).length >= 2 ? morphProgression(progs, worldWeights()) : null;
+    }
+    if (worldMorph) { b.progression = worldMorph.slots; b.progLength = worldMorph.length; }
+  } else worldMorph = null;
   for (const [k, v] of Object.entries(b)) {
     if (JSON.stringify(settings[k]) === JSON.stringify(v)) continue;
     settings[k] = structuredClone(v);
@@ -11053,6 +11064,7 @@ function takeSceneWorlds(w) {
   for (const l of PLANE_LETTERS) if (w[l] && typeof w[l] === 'object') worlds[l] = w[l];
   settings.worldOn = !!settings.worldOn && worldLetters().length >= 2;
   settings.worldDrift = !!settings.worldDrift;
+  worldMorph = null;
   if (!settings.worldPlaces || typeof settings.worldPlaces !== 'object') settings.worldPlaces = {};
   for (const l of Object.keys(settings.worldPlaces)) if (!worlds[l]) delete settings.worldPlaces[l];
   if (!settings.worldXY || typeof settings.worldXY !== 'object') settings.worldXY = { x: 0.5, y: 0.5 };
@@ -11178,6 +11190,7 @@ function renderWorlds() {
   $('worlds-on').setAttribute('aria-pressed', String(!!settings.worldOn));
   $('worlds-on').disabled = letters.length < 2;
   $('worlds-drift').checked = !!settings.worldDrift;
+  $('worlds-chords').checked = !!settings.worldChordBlend;
   $('worlds-capture').disabled = !nextLetter();
   $('worlds-seed').disabled = !nextLetter();
   for (const ax of ['x', 'y']) {
@@ -11292,6 +11305,11 @@ for (const ax of ['x', 'y']) {
   $(`worlds-${ax}`).addEventListener('change', () => { if (!playing) worldApply(true); save(); });
 }
 $('worlds-drift').addEventListener('change', () => { settings.worldDrift = $('worlds-drift').checked; save(); });
+$('worlds-chords').addEventListener('change', () => {
+  settings.worldChordBlend = $('worlds-chords').checked;
+  save();
+  if (!playing) worldApply(true); // (playing: from the next bar)
+});
 confirmClick($('worlds-clear'), () => { worlds = {}; settings.worldPlaces = {}; storeWorlds(); settings.worldOn = false; save(); renderWorlds(); }, { ask: 'Forget the worlds?' });
 renderWorlds();
 onRecall(() => { if (!recallKeys) renderWorlds(); });

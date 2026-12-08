@@ -76,3 +76,20 @@ test('Worlds: speeds (chorus, PWM, vibrato, LFO rates) glide; note rates and a t
   assert.equal(blendValue('chordRate', '1/16', '1/8', 0.4, 1), '1/8');
   assert.equal(glides('sampleRate', 44100, 48000), false);
 });
+
+test('morphProgression: moving towards a world brings its chords in one at a time', async () => {
+  const { morphProgression } = await import('../src/worlds.js');
+  const slot = (root) => ({ root, type: 'maj', beats: 4 });
+  const progs = { A: { slots: [0, 0, 0, 0, 0, 0, 0, 0].map(slot), length: 8 }, B: { slots: [7, 7, 7, 7, 7, 7, 7, 7].map(slot), length: 8 } };
+  const fromB = (t) => morphProgression(progs, { A: 1 - t, B: t }).slots.filter((s) => s.root === 7).length;
+  const counts = [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1].map(fromB);
+  assert.equal(counts[0], 0);
+  assert.equal(counts[counts.length - 1], 8);
+  for (let i = 1; i < counts.length; i++) assert.ok(counts[i] >= counts[i - 1], `steady: ${counts}`);
+  assert.ok(counts.slice(1, -1).some((c) => c > 0 && c < 8), 'a mix on the way');
+  // A chord that's come over stays as you go further (each slot changes once).
+  const at = (t) => morphProgression(progs, { A: 1 - t, B: t }).slots.map((s) => s.root);
+  const a = at(0.4); const b = at(0.6);
+  a.forEach((r, k) => { if (r === 7) assert.equal(b[k], 7); });
+  assert.equal(morphProgression(progs, { A: 0.7, B: 0.3 }).length, 8);
+});
