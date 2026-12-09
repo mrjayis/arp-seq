@@ -313,3 +313,33 @@ test('the negative fill uses Negative\'s axis (and voicing), with the whole prog
   const v = fillRound(slots, 3, { style: 'negative', every: 4, length: 3, chance: 100, tonic: 0, voicing: true }, () => () => 0.5).slots[2];
   assert.equal(v.inv, 3); // E♭m6 with C in the bass: the mirrored voicing
 });
+
+import { parsimonyNeighbours, parsimonyWalk, parsimonyMove, PARSIMONY_GRAPHS } from '../src/fill.js';
+const cname = (c) => `${c.root}${{ maj: '', min: 'm', aug: '+', dom7: '7', min7: 'm7', hdim7: 'ø', dim7: '°7' }[c.type] ?? c.type}`;
+test('Cube Dance: P, L and the augmented doorway; an augmented triad touches three majors and three minors', () => {
+  assert.equal(parsimonyNeighbours({ root: 0, type: 'maj' }, 'cube').map((x) => cname(x.chord)).sort().join(' '), '0+ 0m 4m'); // C: Cm, Em, C+
+  const aug = parsimonyNeighbours({ root: 0, type: 'aug' }, 'cube').map((x) => cname(x.chord)).sort();
+  assert.equal(aug.join(' '), '0 1m 4 5m 8 9m'); // C E A♭, C♯m Fm Am
+});
+test('Power Towers: 7ths a half step apart, the dim7s joining them', () => {
+  assert.equal(parsimonyNeighbours({ root: 0, type: 'dom7' }, 'towers').map((x) => cname(x.chord)).sort().join(' '), '0m7 1°7 9m7');
+  assert.equal(parsimonyNeighbours({ root: 1, type: 'dim7' }, 'towers').length, 8); // 4 dom7s down, 4 ø up
+  assert.equal(parsimonyNeighbours({ root: 11, type: 'hdim7' }, 'towers').map((x) => cname(x.chord)).sort().join(' '), '11m7 11°7 2m7');
+});
+test('Cube Dance and Power Towers walks move a half step at a time, cross rings, and loop back', () => {
+  for (const graph of ['cube', 'towers']) {
+    for (let seed = 1; seed <= 20; seed++) {
+      const rng = seeded(seed);
+      for (const n of [4, 6, 8]) {
+        const p = parsimonyWalk({ graph, length: n, rng });
+        assert.equal(p.length, n);
+        for (let i = 1; i < n; i++) assert.ok(parsimonyMove(p[i - 1], p[i]), `${graph} ${p.map(cname)}`);
+        assert.ok(p.every((c) => PARSIMONY_GRAPHS[graph].types.includes(c.type)));
+        if (n >= 6) assert.ok(p.some((c) => PARSIMONY_GRAPHS[graph].doors.includes(c.type)), `${graph} crosses: ${p.map(cname)}`);
+        if (n % 2 === 0) assert.ok(parsimonyMove(p[n - 1], p[0]), `${graph} loops: ${p.map(cname)}`);
+      }
+    }
+  }
+  const t = tonnetzProgression({ walk: 'towers', start: { root: 9, minor: true }, length: 4, rng: seeded(3) });
+  assert.equal(cname(t[0]), '9m7');
+});

@@ -9,7 +9,7 @@
 //    iv–♭VII7, V/V–V, ♭III–♭II; or one chord: V7, ♭II7, ♭VII7, vii°7, iv.
 // Pure (seeded by an rng), unit-tested.
 
-import { CHORDS, slotNotes } from './core.js?v=430';
+import { CHORDS, slotNotes } from './core.js?v=431';
 
 export const PROG_FILL_STYLES = { off: 'Off', tonnetz: 'Tonnetz', turnaround: 'Turnaround', negative: 'Negative harmony', mix: 'Mix' };
 export const PROG_FILL_EVERY = [1, 2, 4, 8];
@@ -192,6 +192,8 @@ export const TONNETZ_WALKS = {
   hexatonic: 'Hexatonic: P and L in turn',
   octatonic: 'Octatonic: P and R in turn',
   fifths: 'Fifths: L and R in turn',
+  cube: 'Cube Dance: half steps, through augmented chords',
+  towers: 'Power Towers: 7ths, through diminished 7ths',
 };
 
 /**
@@ -271,6 +273,12 @@ function brightWalk({ start, n, walk, close, rng }) {
 
 export function tonnetzProgression({ start = { root: 0, minor: false }, length = 4, walk = 'smooth', close = true, sevenths = false, colour = sevenths ? 'sevenths' : 'triads', bright = false, rng = Math.random } = {}) {
   const n = Math.max(1, Math.round(length));
+  if (PARSIMONY_GRAPHS[walk]) {
+    const path = parsimonyWalk({ start, length: n, graph: walk, close, rng });
+    // Cube Dance in a colour: major and minor chords take it, the augmented ones stay augmented (maj7♯5 among 7ths and up).
+    if (walk === 'towers' || colour === 'triads') return path;
+    return path.map((c) => (c.type === 'aug' ? { root: c.root, type: 'maj7s5' } : { root: c.root, type: colourType(c.type === 'min', colour, rng) }));
+  }
   const out = (path) => path.map((t) => ({ root: t.root, type: colourType(t.minor, colour, rng) }));
   if (bright) return out(brightWalk({ start, n, walk, close, rng }));
   const cycles = { hexatonic: ['P', 'L'], octatonic: ['P', 'R'], fifths: ['L', 'R'] };
@@ -321,6 +329,104 @@ export function tonnetzProgression({ start = { root: 0, minor: false }, length =
   return out(best.path);
 }
 
+
+// ---- Parsimonious graphs (Douthett & Steinbach, 1998): chords joined when one note moves a
+// half step and the rest stay. Cube Dance: the 24 major and minor triads, in four hexatonic
+// rings (P and L: C Cm A♭ A♭m E Em), and the 4 augmented triads between the rings (C+ is a
+// half step from C, E and A♭, and from C♯m, Fm and Am). Power Towers: the dominant 7ths, minor
+// 7ths and half-diminished 7ths, joined through the 3 diminished 7ths (C7 ↔ C♯°7 ↔ C♯ø).
+
+export const PARSIMONY_GRAPHS = {
+  cube: { types: ['maj', 'min', 'aug'], doors: ['aug'] },
+  towers: { types: ['dom7', 'min7', 'hdim7', 'dim7'], doors: ['dim7'] },
+};
+const setKey = (s) => [...s].sort((a, b) => a - b).join(',');
+
+/** The chord in `types` with exactly the notes of `set`, preferring the roots in `prefer` (for aug and dim7, which have several). */
+function chordIn(set, types, prefer = []) {
+  const roots = [...new Set([...prefer.filter((r) => set.has(r)), ...set])];
+  for (const type of types) for (const root of roots) if (sameSet(pcsOf(root, type), set)) return { root, type };
+  return null;
+}
+
+/** The chords of a graph a half step from `chord`: [{chord, from, to}] (the note that moved, from → to). */
+export function parsimonyNeighbours(chord, graph = 'cube') {
+  const { types } = PARSIMONY_GRAPHS[graph];
+  const set = pcsOf(chord.root, chord.type);
+  const out = [];
+  const seen = new Set([setKey(set)]);
+  for (const n of [...set].sort((a, b) => a - b)) {
+    for (const d of [-1, 1]) {
+      const to = pc(n + d);
+      if (set.has(to)) continue;
+      const next = new Set([...set].filter((x) => x !== n));
+      next.add(to);
+      const k = setKey(next);
+      if (seen.has(k)) continue;
+      const c = chordIn(next, types, [chord.root, to]);
+      if (c) { seen.add(k); out.push({ chord: c, from: n, to }); }
+    }
+  }
+  return out;
+}
+
+/** The move from chord a to b, if it's one half step ({from, to}), else null. */
+export function parsimonyMove(a, b) {
+  const A = pcsOf(a.root, a.type);
+  const B = pcsOf(b.root, b.type);
+  if (A.size !== B.size) return null;
+  const gone = [...A].filter((x) => !B.has(x));
+  const come = [...B].filter((x) => !A.has(x));
+  if (gone.length !== 1 || come.length !== 1) return null;
+  const d = pc(come[0] - gone[0]);
+  return d === 1 || d === 11 ? { from: gone[0], to: come[0] } : null;
+}
+
+/**
+ * `length` chords walking Cube Dance or Power Towers from `start` ({root, minor}: a triad, or a
+ * dom7 / min7 for the towers), every chord a half step from the last. The augmented (or
+ * diminished 7th) chords are doorways, taken now and then, so the walk passes through one into
+ * another ring (C → C+ → Fm); never straight back, and not to a chord just played. With `close`,
+ * the last chord is a half step from the first (or as near as it gets). Returns [{root, type}].
+ */
+export function parsimonyWalk({ start = { root: 0, minor: false }, length = 4, graph = 'cube', close = true, rng = Math.random } = {}) {
+  const n = Math.max(1, Math.round(length));
+  const { doors } = PARSIMONY_GRAPHS[graph];
+  const s0 = { root: pc(start.root), type: graph === 'towers' ? (start.minor ? 'min7' : 'dom7') : (start.minor ? 'min' : 'maj') };
+  const k = (c) => setKey(pcsOf(c.root, c.type));
+  const near = (a, b) => !!parsimonyMove(a, b);
+  const twoAway = (a, b) => parsimonyNeighbours(a, graph).some((x) => near(x.chord, b));
+  let best = null;
+  for (let tries = 0; tries < 400; tries++) {
+    const path = [s0];
+    for (let i = 1; i < n; i++) {
+      const from = path[i - 1];
+      const recent = new Set(path.slice(-3).map(k));
+      let pool = parsimonyNeighbours(from, graph).filter((x) => !recent.has(k(x.chord)));
+      if (close && i === n - 1 && n > 2) {
+        const ends = pool.filter((x) => near(x.chord, s0));
+        if (ends.length) pool = ends;
+      }
+      if (!pool.length) pool = parsimonyNeighbours(from, graph);
+      // A doorway now and then (they're passing chords): a third as likely as a ring chord.
+      const w = pool.map((x) => ({ x, w: doors.includes(x.chord.type) ? 1 : 3 }));
+      path.push(weighted(w, rng).x.chord);
+    }
+    const back = n > 1 ? (near(path[n - 1], s0) ? 1 : twoAway(path[n - 1], s0) ? 2 : 0) : 1;
+    const distinct = new Set(path.map(k)).size;
+    const crosses = path.some((c) => doors.includes(c.type)) ? 1 : 0;
+    const want = n >= 4 ? 1 : 0;
+    const score = (close ? (back === 1 ? 20 : back === 2 ? 10 : 0) : 20) + distinct + Math.min(crosses, want);
+    if (score >= 20 + n + want) { best = { path, score }; break; }
+    if (!best || score > best.score) best = { path, score };
+  }
+  // A diminished 7th named as the leading-tone chord of the one it goes to (C♯°7 → Dm7), where it is one.
+  return best.path.map((c, i) => {
+    const next = best.path[(i + 1) % n];
+    if (c.type === 'dim7' && next && pcsOf(c.root, c.type).has(pc(next.root - 1))) return { root: pc(next.root - 1), type: 'dim7' };
+    return { ...c };
+  });
+}
 
 // ---- Negative harmony: every note mirrored across the axis between the key's tonic and its
 // fifth (in C: C ↔ G, D ↔ F, E ↔ E♭, A ↔ B♭, B ↔ A♭, F♯ ↔ C♯). Major turns minor and back,
