@@ -75,3 +75,28 @@ test('fitBars spreads any number of chords over the bars asked for', () => {
   assert.ok(fitBars(5, 8).every((l) => l === 4 || l === 8)); // whole bars, some of them two
   assert.equal(sum(fitBars(40, 8)), 40); // more chords than beats: a beat each
 });
+
+import { chordRepeats } from '../src/progrhythm.js';
+test('chord repeats: restrikes within each chord, on the 8th grid, no part under a beat, the total kept', () => {
+  const seeded = (seed = 7) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const amount of ['some', 'lots']) {
+    let split = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const lens = [4, 4, 2, 1, 8, 3.5, 1.5];
+      const out = chordRepeats(lens, amount, seeded(seed));
+      assert.equal(out.length, lens.length);
+      out.forEach((parts, i) => {
+        assert.equal(parts.reduce((a, b) => a + b, 0), lens[i]);
+        if (parts.length > 1) {
+          split++;
+          assert.ok(lens[i] >= 2);
+          for (const p of parts) { assert.ok(p >= 1); assert.equal((p * 2) % 1, 0); }
+        }
+        if (amount === 'some') assert.ok(parts.length <= 2);
+      });
+      assert.deepEqual(out[3], [1]); // a beat-long chord never repeats
+    }
+    assert.ok(split > 20, `${amount}: ${split}`);
+  }
+  assert.deepEqual(chordRepeats([4, 4], 'off'), [[4], [4]]);
+});
