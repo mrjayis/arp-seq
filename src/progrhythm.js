@@ -106,6 +106,46 @@ export function rhythmize(grid, style = 'push', rng = Math.random) {
   return out.every((l) => l * 4 >= Math.min(MIN, ...lens)) ? out : lens.map((l) => l / 4);
 }
 
+// ---- Chord repeats: a chord struck again within its length (the same chord, a new attack, as a
+// comping player restrikes it), in the rhythm's own places.
+
+export const PROG_REPEATS = { off: 'None', some: 'Some', lots: 'Lots' };
+
+/**
+ * Where each chord is struck again: for chords `lens` beats long, each chord's parts (beats),
+ * adding to its length ([4] → [2, 2], [3, 1], [2½, 1½]…). Only chords two beats or longer repeat,
+ * every part at least a beat and on the 8th-note grid; the longer the chord, the likelier. One
+ * place is the loop's favourite (half way, the last beat, the and of 3…) and most repeats use it,
+ * so the restrikes make a groove. Lots: more of them, and a long chord may be struck three times.
+ */
+export function chordRepeats(lens, amount = 'some', rng = Math.random) {
+  const chance = { some: 0.35, lots: 0.7 }[amount] || 0;
+  // Where the repeat comes, in 16ths from the chord's start, with how likely each place is.
+  const places = (L) => [[L / 2, 3], [L - 4, 2], [L - 6, 2], [6, 1], [10, 1]]
+    .filter(([at]) => at % 2 === 0 && at >= 4 && L - at >= 4);
+  const favourite = pick([['half', 3], ['last', 2], ['and', 2]], rng);
+  const at = (L) => {
+    const fav = { half: L / 2, last: L - 4, and: L - 6 }[favourite];
+    const ok = places(L);
+    if (ok.some(([p]) => p === fav) && rng() < 0.7) return fav;
+    return ok.length ? pick(ok, rng) : null;
+  };
+  return lens.map((b) => {
+    const L = Math.round(b * 4);
+    if (!chance || L < 8 || rng() >= chance * (L >= 16 ? 1.3 : 1)) return [b];
+    const split = at(L);
+    if (split === null) return [b];
+    const parts = [split, L - split];
+    // Lots: the longer part of a long chord may be struck again too.
+    if (amount === 'lots' && L >= 16 && rng() < 0.35) {
+      const k = parts[0] >= parts[1] ? 0 : 1;
+      const again = at(parts[k]);
+      if (again !== null) parts.splice(k, 1, again, parts[k] - again);
+    }
+    return parts.map((l) => l / 4);
+  });
+}
+
 export const PROG_BARS = [0, 1, 2, 3, 4, 6, 8, 12, 16]; // 0: free (the chords as written)
 
 /**
