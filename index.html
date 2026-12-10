@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=431" />
-  <link rel="stylesheet" href="mac.css?v=431" />
+  <link rel="stylesheet" href="styles.css?v=432" />
+  <link rel="stylesheet" href="mac.css?v=432" />
 </head>
 <body>
   <main class="device">
@@ -222,6 +222,15 @@
         <button id="plo-deal" title="Deal a PLO starting hand: four cards, one a step (high to low). A premium hand (AAKK double-suited, a suited rundown) plays octaves, fifths and fourths from the note itself; a trash hand minor 2nds, major 7ths and tritones, with rests for its lonely suits. Higher cards are louder; a pair plays the same interval twice.">Deal</button>
         <label class="field inline" title="Deal a new hand by itself on the bar line, every so many bars, while playing">Deal every <select id="plo-every"></select></label>
         <span class="plo-hand" id="plo-hand"></span>
+      </div>
+      <div class="row reich-row">
+        <span class="row-label" title="Music as a gradual process, after Steve Reich: a cycle of pulses, each a note or a rest, gates the arp's notes and changes one pulse at a time, every few bars. The notes group into a pattern that suggests a downbeat, and as notes come and go the downbeat seems to move, though nothing else has.">Process</span>
+        <select id="reich-process" aria-label="Process" title="Build up: from one note, a rest becomes a note every few bars until the whole pattern is there (as in Reich's Drumming). Build up and strip: then back down a note at a time, and up again. Phase: the pattern plays with a copy of itself that slips a pulse later every few bars (Clapping Music), the two heard as one line, loud where both play. Each new note is chosen to move the downbeat where one can."></select>
+        <label class="field inline" title="The pattern it builds toward (or phases), in pulses: one pulse is one arp step at the Rate. 12 pulses fill a bar at 1/8T, 16 at 1/16, 8 at 1/8 (other rates run across the bar line).">Pattern <select id="reich-pattern"></select></label>
+        <label class="field inline" title="How many bars between changes: slow enough to hear each one happen">Every <select id="reich-every"></select></label>
+        <button id="reich-restart" title="Start the process again from the beginning (Play does too); a Random pattern is dealt anew">Restart</button>
+        <span class="reich-strip" id="reich-strip" aria-label="The pattern now: notes, rests and the downbeat it suggests"></span>
+        <span class="status" id="reich-status" aria-live="polite"></span>
       </div>
       <p class="hint">Each arpeggiated note takes the next step: its pitch is shifted by the step's
         semitones and its volume scaled by the step's level. A step switched <b>Off</b> strikes nothing,
@@ -1194,7 +1203,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=431"></script>
+  <script type="module" src="src/app.js?v=432"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

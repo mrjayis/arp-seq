@@ -1464,3 +1464,13 @@ dialog.readme[open] { display: flex; flex-direction: column; }
 .plo-rate { font-size: 12px; color: var(--ink-2); margin-left: 4px; }
 .plo-premium, .plo-strong { color: #2f9e5f; }
 .plo-trash { color: #d1384a; }
+
+/* Process (Reich): the pattern as a strip of pulses; ▼ marks the downbeat it suggests. */
+.reich-strip { display: inline-flex; gap: 3px; align-items: flex-end; align-self: center; padding: 15px 2px 3px; }
+.reich-cell { position: relative; width: 14px; height: 18px; border: 1px solid var(--line); border-radius: 3px; background: var(--field); }
+.reich-cell.on { background: var(--mod); border-color: var(--mod); }
+.reich-cell.soft { opacity: 0.55; }
+.reich-cell.ghost { border-style: dashed; border-color: var(--ink-3); }
+.reich-cell.changed { box-shadow: 0 0 0 2px var(--ink-2); }
+.reich-cell.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+.reich-cell.db::before { content: '▼'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--ink); }
