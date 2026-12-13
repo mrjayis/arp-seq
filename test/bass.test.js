@@ -108,3 +108,24 @@ test('Rate: walking in 8ths, triplets and dotted values; roots pulsing; bossa ke
   // bossa ignores the Rate
   assert.deepEqual(bassLine({ chord, beats: 4, style: 'bossa', prev: 45, unit: 0.25 }).map((e) => e.beat), [0, 1.5]);
 });
+
+test('following inversions: each style starts on the chord\'s bass note and leads into the next one', () => {
+  const C_E = { root: 0, type: 'maj', bass: 4 };
+  const rng = () => 0.3;
+  assert.equal(bassLine({ chord: C_E, beats: 4, style: 'roots', rng })[0].note % 12, 4);
+  const two = bassLine({ chord: C_E, beats: 4, style: 'two', rng });
+  assert.deepEqual(two.map((e) => e.note % 12), [4, 7]); // E then G
+  const CG = bassLine({ chord: { root: 0, type: 'maj', bass: 7 }, beats: 4, style: 'two', rng });
+  assert.deepEqual(CG.map((e) => e.note % 12), [7, 0]); // G then C (the fifth's already in the bass)
+  assert.equal(bassLine({ chord: C_E, beats: 4, style: 'bossa', rng })[0].note % 12, 4);
+  for (let seed = 1; seed < 30; seed++) {
+    let x = seed;
+    const r = () => ((x = (x * 16807) % 2147483647) / 2147483647);
+    const walk = bassLine({ chord: C_E, next: { root: 9, type: 'min', bass: 0 }, beats: 4, style: 'walk', rng: r });
+    assert.equal(walk[0].note % 12, 4);
+    const last = walk[walk.length - 1].note % 12;
+    assert.ok([11, 1, 7].includes(last), `leads into C (Am/C's bass): ${last}`); // a half step either side, or its fifth
+  }
+  // Without a bass: the root, as before.
+  assert.equal(bassLine({ chord: { root: 0, type: 'maj' }, beats: 4, style: 'roots', rng })[0].note % 12, 0);
+});

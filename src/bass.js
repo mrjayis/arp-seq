@@ -2,7 +2,7 @@
 // a walking line in quarter notes, a two-feel, a bossa pattern, or just roots. Each
 // chord's line is planned when it starts, knowing the chord that comes next.
 
-import { CHORDS } from './core.js?v=433';
+import { CHORDS } from './core.js?v=434';
 
 export const BASS_STYLES = {
   auto: 'Auto (from the song)', walk: 'Walking', two: 'Two-feel', bossa: 'Bossa', roots: 'Roots',
@@ -67,8 +67,10 @@ const pick = (items, rng) => items[Math.min(items.length - 1, Math.floor(rng() *
 
 /**
  * One chord's bass line: [{beat, note, len}] (beats from the chord's start; MIDI notes
- * in lo..hi, written register). `chord` and `next` are {root (pitch class), type};
- * `prev` is the last note played (or null), so the line carries on from it.
+ * in lo..hi, written register). `chord` and `next` are {root (pitch class), type, bass?};
+ * `prev` is the last note played (or null), so the line carries on from it. `bass`: the pitch
+ * class in the chord's bass, for an inversion (C/E: 4): the line starts on it instead of the root,
+ * and leads into the next chord's.
  */
 /** Note values for the bass line's Rate (in beats); 'auto' leaves each style its own. */
 export const BASS_RATES = {
@@ -81,12 +83,15 @@ export function bassLine({ chord, next = null, beats, prev = null, style = 'walk
   // styles jump back towards the middle of the range when they've drifted, so a run of
   // chords moving one way doesn't climb (or sink) out of the bass's sweet spot.
   const mid = lo + 10;
-  let root = place(chord.root, prev ?? mid, lo, hi);
+  const low = Number.isInteger(chord.bass) ? chord.bass : chord.root; // the inversion's bass note, else the root
+  let root = place(low, prev ?? mid, lo, hi);
   if (style !== 'walk') {
     if (root > mid + 7 && root - 12 >= lo) root -= 12;
     if (root < mid - 7 && root + 12 <= hi) root += 12;
   }
-  const fifth = place((chord.root + fifthOf(chord.type)) % 12, root, lo, hi);
+  // The other note of the two-feel and bossa: the fifth, or the root when the fifth is in the bass (C/G: G, C).
+  const fifthPc = (chord.root + fifthOf(chord.type)) % 12;
+  const fifth = place(fifthPc === low ? chord.root : fifthPc, root, lo, hi);
   const out = [];
   const EPS = 1e-6;
   if (style === 'roots') {
@@ -119,7 +124,8 @@ export function bassLine({ chord, next = null, beats, prev = null, style = 'walk
   const { tones, scale } = chordScale(chord.type);
   const inScale = (n) => scale.includes((((n - chord.root) % 12) + 12) % 12);
   const isTone = (n) => tones.includes((((n - chord.root) % 12) + 12) % 12);
-  const target = next && next.type !== 'rest' ? next : chord;
+  const nextChord = next && next.type !== 'rest' ? next : chord;
+  const target = { ...nextChord, root: Number.isInteger(nextChord.bass) ? nextChord.bass : nextChord.root }; // (where it leads: the next bass note)
   const lineFrom = [root];
   // Where the next chord's root will be: near where this line will end up.
   // Where the line heads: the next root, near here but leaning back towards the middle.
