@@ -212,3 +212,27 @@ test('every phrase ends on a tone that rests: root, 3rd, 5th or 6th (never a 7th
   assert.deepEqual(restTones({ root: 0, type: 'hdim7' }).map(([p]) => p).sort((a, b) => a - b), [0, 3, 6]);
   assert.deepEqual(restTones({ root: 0, type: 'alt' }).map(([p]) => p).sort((a, b) => a - b), [0, 4]);
 });
+
+import { rhythmCell, cellNotes, RHYTHM_CELLS } from '../src/coltrane.js';
+test('solo rhythm cells: mixed values, a beat or two each, calmer low in the build and busier at the peak', () => {
+  for (const c of RHYTHM_CELLS) {
+    const beats = c.d.reduce((s, x) => s + Math.abs(x), 0);
+    assert.ok(Math.abs(beats - Math.round(beats)) < 1e-9 && Math.round(beats) >= 1 && Math.round(beats) <= 2);
+  }
+  let x = 5;
+  const rng = () => ((x = (x * 16807) % 2147483647) / 2147483647);
+  const notesPerBeat = (intensity) => {
+    let notes = 0, beats = 0;
+    for (let i = 0; i < 2000; i++) { const c = rhythmCell({ mix: 1, intensity, rng }); notes += cellNotes(c).length; beats += c.beats; }
+    return notes / beats;
+  };
+  assert.ok(notesPerBeat(1) > notesPerBeat(0) + 0.8, `${notesPerBeat(0)} → ${notesPerBeat(1)}`);
+  // Kinds: more than a handful of different cells come up.
+  const kinds = new Set(Array.from({ length: 300 }, () => rhythmCell({ mix: 1, rng }).d.join()));
+  assert.ok(kinds.size >= 8);
+  // mix 0: one note a step at the Rate.
+  assert.deepEqual(rhythmCell({ mix: 0, plain: 1 / 2, rng }).d, [0.5, 0.5]);
+  // No 2-beat cell with a beat left.
+  for (let i = 0; i < 200; i++) assert.equal(rhythmCell({ mix: 1, room: 1, rng }).beats, 1);
+  assert.deepEqual(cellNotes({ d: [-0.5, 0.5] }), [{ at: 0.5, len: 0.5 }]);
+});

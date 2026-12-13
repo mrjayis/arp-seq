@@ -21,8 +21,8 @@
 //    dense, higher and more chromatic, with brief side-slips a half step "outside" that
 //    resolve straight back in.
 
-import { chordScale } from './bass.js?v=434';
-import { CHORDS } from './core.js?v=434';
+import { chordScale } from './bass.js?v=435';
+import { CHORDS } from './core.js?v=435';
 
 const PENT = [0, 2, 4, 7, 9]; // major pentatonic: 1 2 3 5 6
 
@@ -413,4 +413,60 @@ export class ColtraneSolo {
     this.last = this.queue.shift();
     return this.last;
   }
+}
+
+// ---- Rhythm: the line's notes in mixed values instead of one per arp step. Each beat (or two)
+// takes a rhythm cell, as a player phrases: quarters, 8ths, triplets, 16ths, dotted figures,
+// sextuplet runs, a held half note, an entry on the "and". Calmer cells while the solo is low in
+// its build, busier ones (triplets, 16ths, sextuplets) at its peak.
+
+/**
+ * Cells, as note values in beats (a negative value is a rest), with how likely each is
+ * [low in the build, at its peak]. Each adds up to 1 or 2 beats.
+ */
+export const RHYTHM_CELLS = [
+  { d: [1 / 2, 1 / 2], w: [3, 1] }, // 8ths
+  { d: [1], w: [3, 0.4] }, // a quarter
+  { d: [3 / 4, 1 / 4], w: [1, 1] }, // dotted 8th and a 16th
+  { d: [1 / 3, 1 / 3, 1 / 3], w: [1, 3] }, // triplet 8ths
+  { d: [2 / 3, 1 / 3], w: [1, 1] }, // triplet quarter and 8th (the swing pair)
+  { d: [1 / 4, 1 / 4, 1 / 4, 1 / 4], w: [0.4, 3] }, // 16ths
+  { d: [1 / 2, 1 / 4, 1 / 4], w: [1, 2] }, // an 8th and two 16ths
+  { d: [1 / 4, 1 / 4, 1 / 2], w: [1, 2] }, // two 16ths and an 8th
+  { d: Array(6).fill(1 / 6), w: [0, 1.5] }, // a sextuplet run
+  { d: [-1 / 2, 1 / 2], w: [1.2, 0.5] }, // in on the and
+  { d: [3 / 2, 1 / 2], w: [2, 0.4] }, // a dotted quarter and an 8th (2 beats)
+  { d: [2], w: [0.8, 0.2] }, // a half note, held (2 beats)
+];
+
+/**
+ * The next rhythm cell: {d (beats, negative = rest), beats}. `mix` 0..1: how often a cell other
+ * than one note per step (`plain`, the Rate's value in beats) is chosen; `intensity` 0..1 leans
+ * the choice from calm to busy. `room`: beats left before a phrase or chord matters (a 2-beat cell
+ * needs 2).
+ */
+export function rhythmCell({ mix = 0.5, intensity = 0.5, plain = 1 / 2, room = Infinity, rng = Math.random } = {}) {
+  const beatOf = (d) => Math.round(d.reduce((s, x) => s + Math.abs(x), 0) * 1e6) / 1e6;
+  if (rng() >= mix) {
+    const n = Math.max(1, Math.round(1 / plain));
+    return { d: Array(n).fill(1 / n), beats: 1 };
+  }
+  const cands = RHYTHM_CELLS.filter((c) => beatOf(c.d) <= Math.max(1, room) + 1e-9)
+    .map((c) => ({ c, w: c.w[0] * (1 - intensity) + c.w[1] * intensity }))
+    .filter((x) => x.w > 0);
+  let r = rng() * cands.reduce((s, x) => s + x.w, 0);
+  for (const { c, w } of cands) { r -= w; if (r <= 0) return { d: c.d, beats: beatOf(c.d) }; }
+  const c = cands[cands.length - 1].c;
+  return { d: c.d, beats: beatOf(c.d) };
+}
+
+/** A cell's notes: [{at, len}] in beats from its start (rests left out). */
+export function cellNotes(cell) {
+  const out = [];
+  let at = 0;
+  for (const x of cell.d) {
+    if (x > 0) out.push({ at, len: x });
+    at += Math.abs(x);
+  }
+  return out;
 }
