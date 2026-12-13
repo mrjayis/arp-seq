@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=438" />
-  <link rel="stylesheet" href="mac.css?v=438" />
+  <link rel="stylesheet" href="styles.css?v=439" />
+  <link rel="stylesheet" href="mac.css?v=439" />
 </head>
 <body>
   <main class="device">
@@ -398,6 +398,8 @@
           <input id="chord-keys" type="checkbox" /> Keys play the chords</label>
         <label class="check rhythm-only" title="Rhythm mode, playing live: pressing a key strikes the chord you're holding at once, instead of waiting for the next hit; the rhythm then carries on. (A pad always takes up your keys at once.)">
           <input id="chord-strike" type="checkbox" /> Strike as you play</label>
+        <label class="check rhythm-only" title="Each time the rhythm strikes the same chord again, it plays the next inversion, up through them and back down (root position, 1st, 2nd, 1st, root…), kept in the same register, so repeated hits move instead of hammering one voicing. A new chord starts in its own voicing again.">
+          <input id="chord-revoice" type="checkbox" /> Re-voice repeats</label>
         <label class="check" title="Shift and scale the chord by the sequencer step the arp is on. A pad slides to each step (see Glide).">
           <input id="chord-follow" type="checkbox" /> Follow sequencer</label>
         <label class="field">MIDI Out Ch
@@ -1227,7 +1229,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=438"></script>
+  <script type="module" src="src/app.js?v=439"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
