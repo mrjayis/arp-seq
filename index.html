@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=435" />
-  <link rel="stylesheet" href="mac.css?v=435" />
+  <link rel="stylesheet" href="styles.css?v=436" />
+  <link rel="stylesheet" href="mac.css?v=436" />
 </head>
 <body>
   <main class="device">
@@ -441,7 +441,17 @@
         <label class="field inline">MIDI Out Ch <select id="mono-midi-ch"><option value="-1">Off</option></select></label>
         <label class="field inline" title="Sequence: the steps below. Coltrane solo: a solo line over the chords, as in the Arpeggiator's Coltrane solo mode, played by this synth at its Rate (Legato glides it, Transpose moves it). The sequence is kept.">Play <select id="mono-source"></select></label>
         <span class="status" id="mono-bach-hint" hidden></span>
-        <span class="status" id="mono-solo-hint" hidden>Soloing: Space, Bebop and Build are in the Arpeggiator's Solo row.</span>
+      </div>
+      <div class="row" id="mono-solo-row" hidden>
+        <span class="row-label" title="The Mono Synth's own soloist: a second line over the chords, independent of the arp's, with its own settings">Solo</span>
+        <label class="field slider" title="Breath between phrases: none gives one unbroken line (sheets of sound at fast rates)">Space <output id="mono-solo-space-val"></output>
+          <input id="mono-solo-space" type="range" min="0" max="100" value="20" /></label>
+        <label class="field slider" title="Bebop language around the pentatonics: enclosures into each chord change, bebop-scale and chromatic runs. 0 is pure pentatonic.">Bebop <output id="mono-solo-bebop-val"></output>
+          <input id="mono-solo-bebop" type="range" min="0" max="100" value="50" /></label>
+        <label class="field slider" title="Mix the note values: how often a beat leaves one note a step for a rhythm of its own: quarters, 8ths, triplets, 16ths, dotted figures, sextuplet runs, a held half note, an entry on the and. Calmer values early in the build, busier ones at its peak. 0: one note every step, at the Mono's Rate.">Rhythm <output id="mono-solo-rhythm-val"></output>
+          <input id="mono-solo-rhythm" type="range" min="0" max="100" value="60" /></label>
+        <label class="field" title="The solo builds over this many choruses: from sparse, lower and inside to dense, higher and more chromatic, with side-slips outside at the peak. Then it starts again.">Build <select id="mono-solo-build"></select></label>
+        <span class="status hint">The Mono Synth's own Coltrane solo, at its Rate: the same language as the Arpeggiator's (pentatonic cells, bebop enclosures and runs, motifs, a build over choruses), its own line and settings. Legato glides it; Transpose moves it.</span>
       </div>
       <p class="hint">Arm <b>Write</b> and play notes on the Keyboard (on screen, computer keys or MIDI): each one fills the next
         step. <b>Rest</b> adds silence, <b>Tie</b> holds the previous note, and with <b>Legato</b> on, the next notes slide in
@@ -1208,7 +1218,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=435"></script>
+  <script type="module" src="src/app.js?v=436"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
