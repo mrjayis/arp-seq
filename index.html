@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=437" />
-  <link rel="stylesheet" href="mac.css?v=437" />
+  <link rel="stylesheet" href="styles.css?v=438" />
+  <link rel="stylesheet" href="mac.css?v=438" />
 </head>
 <body>
   <main class="device">
@@ -376,6 +376,15 @@
         <div class="field pattern-field">Pattern
           <div id="chord-pattern" class="euclid" role="img"></div>
         </div>
+      </div>
+      <div class="row reich-row rhythm-only">
+        <span class="row-label" title="Music as a gradual process, after Steve Reich: a cycle of pulses, each a chord hit or a rest, takes the Euclidean pattern's place and changes one pulse at a time, every few bars. The hits group into a pattern that suggests a downbeat, and as hits come and go the downbeat seems to move.">Process</span>
+        <select id="chord-reich-process" aria-label="Process" title="Off: the Euclidean pattern (Steps, Hits, Rotate). Build up: from one hit, a rest becomes a hit every few bars until the whole pattern is there (as in Reich's Drumming). Build up and strip: then back down a hit at a time, and up again. Phase: the pattern plays with a copy of itself that slips a pulse later every few bars (Clapping Music), the two as one rhythm, loud where both hit. Each new hit is chosen to move the downbeat where one can."></select>
+        <label class="field inline" title="The pattern it builds toward (or phases), in pulses: one pulse is one step at the chord Rate. 12 pulses fill a bar at 1/8T, 16 at 1/16, 8 at 1/8 (other rates run across the bar line).">Pattern <select id="chord-reich-pattern"></select></label>
+        <label class="field inline" title="How many bars between changes">Every <select id="chord-reich-every"></select></label>
+        <button id="chord-reich-restart" title="Start the process again from the beginning (Play does too); a Random pattern is dealt anew">Restart</button>
+        <span class="reich-strip" id="chord-reich-strip" aria-label="The pattern now: hits, rests and the downbeat it suggests"></span>
+        <span class="status" id="chord-reich-status" aria-live="polite"></span>
       </div>
       <div class="row">
         <label class="field">Octave <select id="chord-octave"></select></label>
@@ -1218,7 +1227,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=437"></script>
+  <script type="module" src="src/app.js?v=438"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
