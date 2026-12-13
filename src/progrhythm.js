@@ -176,5 +176,5 @@ export function beatsLabel(b) {
   const whole = Math.floor(b + 1e-9);
   const frac = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((b - whole) * 4) / 4] || '';
   const text = `${whole || (frac ? '' : '0')}${frac}`;
-  return `${text} beat${b === 1 ? '' : 's'}`;
+  return `${text} beat${b <= 1 && b > 0 ? '' : 's'}`; // (¾ beat, 1 beat, 1½ beats)
 }

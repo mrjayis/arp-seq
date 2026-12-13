@@ -51,7 +51,7 @@ test('straight gives the grid back; two chords a bar give the 3+5 / 5+3 / 2+6 / 
   }
   for (const split of ['3+5', '2+6', '5+3']) assert.ok(seen.has(split), `${[...seen]}`);
   assert.equal(beatsLabel(1.5), '1½ beats');
-  assert.equal(beatsLabel(0.75), '¾ beats');
+  assert.equal(beatsLabel(0.75), '¾ beat');
   assert.equal(beatsLabel(1), '1 beat');
   assert.equal(beatsLabel(4), '4 beats');
 });
