@@ -1,5 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=436';
+import { planEnvelope } from './envplan.js?v=437';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -857,12 +857,18 @@ export class Synth {
    *   It decays on its own (shorter up the keyboard) and is damped at release.
    * kind 'pad': three detuned pairs (1:1, 2:1 an octave up, 1:3 shimmer) whose index
    *   swells in with the attack, with a gentle delayed vibrato. Holds until released.
-   * opts: {level, out, bright 0..1, bell 0..1 (EP tine), decay s (EP), attack s, release s}
+   * kind 'organ': the 90s house organ. Organ harmonics (1, 2, 3, 4, 6 and 8 times the note,
+   *   the upper ones with Brightness) with a touch of 1:1 FM for its hollow buzz; a "bite" at the
+   *   start (the 2nd and 3rd harmonics and the level jump and settle within a fifth of a second, the
+   *   punchy stab of a house piano-organ riff) and a key click. Holds until released, let go quickly.
+   * opts: {level, out, bright 0..1, bell 0..1 (EP tine), decay s (EP), attack s, release s,
+   *   bite 0..1, click 0..1 (organ)}
    * Returns {release(t), follow(semitones, scale, t, glide)} like padVoice.
    */
   fmVoice(note, velocity, time, {
     kind = 'ep', level = 1, out = this.master, bright = 0.5, bell = 0.5, decay = 2.5, spread = 1,
-    attack = kind === 'pad' ? 0.6 : 0.002, release = kind === 'pad' ? 1.5 : 0.25,
+    attack = kind === 'pad' ? 0.6 : 0.002, release = kind === 'pad' ? 1.5 : kind === 'organ' ? 0.07 : 0.25,
+    bite = 0.6, click = 0.5,
   } = {}) {
     const ctx = this.ctx;
     const t0 = Math.max(time, ctx.currentTime);
@@ -919,6 +925,30 @@ export class Synth {
       tine.index.gain.setTargetAtTime(0, t0, 0.012 + 0.02 * (1 - bright));
       tine.out.gain.setValueAtTime(0.55, t0);
       tine.out.gain.setTargetAtTime(0, t0, ring / 8);
+    } else if (kind === 'organ') {
+      peak = Math.pow(vel, 0.7) * 0.4 * level; // (an organ barely follows velocity)
+      // The harmonics: [ratio, level, bite boost]. The 2nd and 3rd jump at the attack and settle.
+      const bites = (0.09 + 0.06 * bite) * Math.pow(2, -(note - 60) / 36); // quicker up the keys
+      const partials = [[1, 1, 0], [2, 0.75, 1.1], [3, 0.5, 0.9], [4, 0.32 * (0.4 + bright), 0.3], [6, 0.16 * bright, 0], [8, 0.12 * bright, 0]];
+      for (const [r, g, b] of partials) {
+        if (!g || f * r > nyq) continue;
+        const o = osc(f * r, spread * (r % 2 ? 1.5 : -1.5)); // (a hair apart: the drawbars' slight beat)
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime((g + b * bite) * 0.36, t0);
+        gain.gain.setTargetAtTime(g * 0.36, t0 + 0.004, bites);
+        o.connect(gain).connect(amp);
+      }
+      // A little 1:1 FM on the fundamental: the hollow, buzzy edge (more with Brightness).
+      const buzz = pair(1, 1, 0.25);
+      buzz.index.gain.setValueAtTime((0.35 + 0.9 * bright) * buzz.modHz, t0);
+      // The key click: a high, quickly gone partial pair at the very start.
+      if (click > 0) {
+        const k = pair(Math.min(16, nyq / f), 7, 0.5 * click, 0);
+        k.index.gain.setValueAtTime(2.5 * k.modHz, t0);
+        k.index.gain.setTargetAtTime(0, t0, 0.004);
+        k.out.gain.setValueAtTime(0.5 * click, t0);
+        k.out.gain.setTargetAtTime(0, t0, 0.005);
+      }
     } else {
       peak = Math.pow(vel, 1.5) * 0.22 * level;
       const pairs = [
@@ -948,6 +978,9 @@ export class Synth {
     const plan = (from) => {
       if (kind === 'ep') {
         planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + 0.002, peak, attackShape: 'linear', sustain: 0, decayTau: ring / 3, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
+      } else if (kind === 'organ') {
+        // Straight in, a bite that settles to the held level, and let go fast.
+        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + 0.003, peak, attackShape: 'linear', sustain: peak * (1 - 0.35 * bite), decayTau: 0.12, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
       } else {
         planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + swell, peak, attackShape: 'linear', sustain: peak, decayTau: 0.1, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
       }

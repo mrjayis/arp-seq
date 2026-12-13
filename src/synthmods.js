@@ -5,26 +5,26 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=436';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=436';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=436';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=437';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=437';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=437';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
-  west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)', ms20: 'MS-20 (lead)',
+  west: 'West-coast', analog: 'Analog poly', ob: 'OB Brass', ep: 'FM E.Piano', fmpad: 'FM Pad', organ: '90s House organ', bass: 'Upright bass', prodigy: 'Prodigy (Moog-style)', ms20: 'MS-20 (lead)',
 };
 /**
  * Each engine's trim (dB), so they all play about as loud at the same Level: measured at their
  * starting settings (an arp-style line, and a held chord for the chord engines) and brought to
  * about −18 dB. Without it, the Upright bass came out some 13 dB louder than the West-coast.
  */
-export const ENGINE_TRIM_DB = { west: 7, analog: -2, ob: 2.5, ep: -1, fmpad: -2.5, bass: -5.5, prodigy: -0.5, ms20: 2 };
+export const ENGINE_TRIM_DB = { west: 7, analog: -2, ob: 2.5, ep: -1, fmpad: -2.5, organ: 0, bass: -5.5, prodigy: -0.5, ms20: 2 };
 export const engineTrim = (engine) => Math.pow(10, (ENGINE_TRIM_DB[engine] ?? 0) / 20);
 
 /** Engines that hold a chord: a pad and live MIDI hold their notes on them. */
-export const POLY_ENGINES = new Set(['analog', 'ob', 'ep', 'fmpad']);
+export const POLY_ENGINES = new Set(['analog', 'ob', 'ep', 'fmpad', 'organ']);
 /** Which control group each engine shows. */
-export const ENGINE_GROUP = { west: 'west', analog: 'analog', ob: 'ob', ep: 'fm', fmpad: 'fm', bass: 'bass', prodigy: 'prodigy', ms20: 'ms20' };
+export const ENGINE_GROUP = { west: 'west', analog: 'analog', ob: 'ob', ep: 'fm', fmpad: 'fm', organ: 'fm', bass: 'bass', prodigy: 'prodigy', ms20: 'ms20' };
 
 export const synKey = (m, k) => `s${m}${k}`;
 
@@ -109,6 +109,8 @@ export const SYN_ROWS = [
       { k: 'FmBright', label: 'Brightness', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Modulation index: how much the modulators colour the sound (DX7 operator levels)' },
       { k: 'FmBell', label: 'Tine', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['ep'], title: 'The 14:1 tine operator: the metallic "ding" at the start of each note' },
       { k: 'FmDecay', label: 'Decay', kind: 'log', min: 200, max: 10000, fmt: 'ms', only: ['ep'], title: 'How long a middle-C note rings (lower notes ring longer, higher shorter)' },
+      { k: 'OrgBite', label: 'Bite', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['organ'], title: 'The punch at the start of each note: the 2nd and 3rd harmonics and the level jump, then settle within a fifth of a second (the stab of a house organ riff). 0: a plain, steady organ.' },
+      { k: 'OrgClick', label: 'Click', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['organ'], title: 'The key click at the very start of each note' },
     ],
   },
   {
@@ -285,6 +287,8 @@ export function synthFromOld(o, m) {
   out[synKey(m, 'FmBright')] = get('fmBright');
   out[synKey(m, 'FmBell')] = get('fmBell');
   out[synKey(m, 'FmDecay')] = get('fmDecay');
+  out[synKey(m, 'OrgBite')] = 60;
+  out[synKey(m, 'OrgClick')] = 50;
   for (const [k, from] of Object.entries(OB_FROM(m))) out[synKey(m, k)] = get(from);
   out[synKey(m, 'BassTone')] = get('bassTone');
   out[synKey(m, 'BassDecay')] = get('bassDecay');
