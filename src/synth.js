@@ -1,5 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=442';
+import { planEnvelope } from './envplan.js?v=443';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -862,13 +862,14 @@ export class Synth {
    *   start (the 2nd and 3rd harmonics and the level jump and settle within a fifth of a second, the
    *   punchy stab of a house piano-organ riff) and a key click. Holds until released, let go quickly.
    * opts: {level, out, bright 0..1, bell 0..1 (EP tine), decay s (EP), attack s, release s,
-   *   bite 0..1, click 0..1 (organ)}
+   *   bite 0..1, click 0..1, orgDecay s (to the sustain level), orgSustain 0..1 (organ: its
+   *   ADSR is attack, orgDecay, orgSustain and release)}
    * Returns {release(t), follow(semitones, scale, t, glide)} like padVoice.
    */
   fmVoice(note, velocity, time, {
     kind = 'ep', level = 1, out = this.master, bright = 0.5, bell = 0.5, decay = 2.5, spread = 1,
     attack = kind === 'pad' ? 0.6 : 0.002, release = kind === 'pad' ? 1.5 : kind === 'organ' ? 0.07 : 0.25,
-    bite = 0.6, click = 0.5,
+    bite = 0.6, click = 0.5, orgDecay = 0.36, orgSustain = 1,
   } = {}) {
     const ctx = this.ctx;
     const t0 = Math.max(time, ctx.currentTime);
@@ -979,8 +980,9 @@ export class Synth {
       if (kind === 'ep') {
         planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + 0.002, peak, attackShape: 'linear', sustain: 0, decayTau: ring / 3, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
       } else if (kind === 'organ') {
-        // Straight in, a bite that settles to the held level, and let go fast.
-        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + 0.003, peak, attackShape: 'linear', sustain: peak * (1 - 0.35 * bite), decayTau: 0.12, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
+        // Its ADSR: in over the Attack, down over the Decay to the Sustain (lower still by the
+        // Bite: the punch settles), held, and let go over the Release.
+        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + Math.max(0.001, attack), peak, attackShape: 'linear', sustain: peak * orgSustain * (1 - 0.35 * bite), decayTau: Math.max(0.005, orgDecay / 3), off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
       } else {
         planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: t0 + swell, peak, attackShape: 'linear', sustain: peak, decayTau: 0.1, off, floor: 0, releaseTau: Math.max(0.01, release / 4) });
       }
@@ -1012,8 +1014,10 @@ export class Synth {
         if (now >= end) return;
         if (o.bright !== undefined) handle.setBright(o.bright, now);
         if (o.decay !== undefined) ring = ringOf(o.decay);
-        if (o.attack !== undefined) swell = Math.max(0.05, o.attack);
+        if (o.attack !== undefined) { swell = Math.max(0.05, o.attack); attack = o.attack; }
         if (o.release !== undefined) release = o.release;
+        if (o.orgDecay !== undefined) orgDecay = o.orgDecay;
+        if (o.orgSustain !== undefined) orgSustain = o.orgSustain;
         plan(now);
       },
       /** Aftertouch 0..1: deeper modulation (brighter, more bell) and a little louder. */

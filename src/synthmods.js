@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=442';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=442';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=442';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=443';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=443';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=443';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -33,7 +33,7 @@ export const synKey = (m, k) => `s${m}${k}`;
  * filter itself) or 'fenv' (the filter's envelope). Others: none.
  */
 export const CONTROL_ROLE = {
-  ...Object.fromEntries(['Attack', 'Release', 'AAttack', 'ADecay', 'ASustain', 'ARelease', 'FmDecay', 'ObAttack', 'ObDecay', 'ObSustain', 'ObRelease', 'BassDecay',
+  ...Object.fromEntries(['Attack', 'Release', 'AAttack', 'ADecay', 'ASustain', 'ARelease', 'FmDecay', 'ObAttack', 'ObDecay', 'ObSustain', 'ObRelease', 'BassDecay', 'OrgAttack', 'OrgDecay', 'OrgSustain', 'OrgRelease',
     'ProdDecay', 'ProdSustain', 'ProdRelease', 'MsAttack', 'MsDecay', 'MsSustain', 'MsRelease'].map((k) => [k, 'amp'])),
   ...Object.fromEntries(['Cutoff', 'Res', 'Lpg', 'ACutoff', 'ARes', 'ObPoles', 'ObCutoff', 'ObRes', 'ObTrack', 'ProdCutoff', 'ProdEmphasis',
     'MsFilter', 'MsHp', 'MsHpPeak', 'MsLp', 'MsLpPeak', 'MsDrive'].map((k) => [k, 'filter'])),
@@ -111,6 +111,10 @@ export const SYN_ROWS = [
       { k: 'FmDecay', label: 'Decay', kind: 'log', min: 200, max: 10000, fmt: 'ms', only: ['ep'], title: 'How long a middle-C note rings (lower notes ring longer, higher shorter)' },
       { k: 'OrgBite', label: 'Bite', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['organ'], title: 'The punch at the start of each note: the 2nd and 3rd harmonics and the level jump, then settle within a fifth of a second (the stab of a house organ riff). 0: a plain, steady organ.' },
       { k: 'OrgClick', label: 'Click', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['organ'], title: 'The key click at the very start of each note' },
+      { k: 'OrgAttack', label: 'Attack', kind: 'log', min: 1, max: 3000, fmt: 'ms', only: ['organ'], title: 'How quickly each note comes in: straight in (a few ms) for stabs, slower for a swell' },
+      { k: 'OrgDecay', label: 'Decay', kind: 'log', min: 20, max: 8000, fmt: 'ms', only: ['organ'], title: 'How long the note takes to fall from the top of its Attack to the Sustain' },
+      { k: 'OrgSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['organ'], title: 'How loud a held note stays (with Bite, a little lower still: the punch settles). 100%: an organ\'s steady hold; 0: a note that dies away while held, a plucky stab' },
+      { k: 'OrgRelease', label: 'Release', kind: 'log', min: 10, max: 5000, fmt: 'ms', only: ['organ'], title: 'How long each note fades after it\'s let go: short keeps stabs tight, long lets them ring into the space' },
     ],
   },
   {
@@ -289,6 +293,8 @@ export function synthFromOld(o, m) {
   out[synKey(m, 'FmDecay')] = get('fmDecay');
   out[synKey(m, 'OrgBite')] = 60;
   out[synKey(m, 'OrgClick')] = 50;
+  // Its ADSR, as it first sounded: straight in, a quick settle, held, let go fast.
+  Object.assign(out, { [synKey(m, 'OrgAttack')]: 3, [synKey(m, 'OrgDecay')]: 360, [synKey(m, 'OrgSustain')]: 100, [synKey(m, 'OrgRelease')]: 70 });
   for (const [k, from] of Object.entries(OB_FROM(m))) out[synKey(m, k)] = get(from);
   out[synKey(m, 'BassTone')] = get('bassTone');
   out[synKey(m, 'BassDecay')] = get('bassDecay');
