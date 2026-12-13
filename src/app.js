@@ -8,53 +8,53 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=435';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=435';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=435';
-import { Midi } from './midi.js?v=435';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=435';
+} from './core.js?v=436';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=436';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=436';
+import { Midi } from './midi.js?v=436';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=436';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=435';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=435';
-import { renderMarkdown } from './markdown.js?v=435';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=435';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=435';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=435';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=435';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=435';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=435';
-import { spreadPans } from './spread.js?v=435';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=435';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=435';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=435';
+} from './percussion.js?v=436';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=436';
+import { renderMarkdown } from './markdown.js?v=436';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=436';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=436';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=436';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=436';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=436';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=436';
+import { spreadPans } from './spread.js?v=436';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=436';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=436';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=436';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=435';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=435';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=435';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=435';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=435';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=435';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=435';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=435';
-import { Invention, parseSubject } from './invention.js?v=435';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=435';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=435';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=435';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=435';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=436';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=436';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=436';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=436';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=436';
+import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=436';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=436';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=436';
+import { Invention, parseSubject } from './invention.js?v=436';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=436';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=436';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=436';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=436';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder,
-} from './breaks.js?v=435';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=435';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=435';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=435';
+} from './breaks.js?v=436';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=436';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=436';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=436';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=435';
+} from './mono.js?v=436';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -639,12 +639,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=435', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=436', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=435', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=436', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -1098,13 +1098,17 @@ function heldChord(notes) {
  * What the solo needs to know at clock `pulse`: the next chord and how many steps are
  * left before it (for enclosures), and where it is in its build (intensity).
  */
-function soloContext(pulse, rateKey = settings.rate) {
+function soloContext(pulse, rateKey = settings.rate, mono = false) {
   const rate = RATES[rateKey] || RATES['1/16'];
+  // The Mono Synth's soloist has its own Space, Bebop and Build.
+  const o = mono
+    ? { space: settings.monoSoloSpace, bebop: settings.monoSoloBebop, build: settings.monoSoloBuild }
+    : { space: settings.soloSpace, bebop: settings.soloBebop, build: settings.soloBuild };
   const ctx = {
-    space: settings.soloSpace / 100, bebop: settings.soloBebop / 100, stepsPerBeat: PPQN / rate,
+    space: o.space / 100, bebop: o.bebop / 100, stepsPerBeat: PPQN / rate,
     next: null, stepsLeft: Infinity, intensity: 0.5,
   };
-  const build = Number(settings.soloBuild) || 0; // choruses to build over (0: steady)
+  const build = Number(o.build) || 0; // choruses to build over (0: steady)
   const at = progSlotAt(pulse);
   ctx.downbeat = pulse % (PPQN * 2) === 0; // beats 1 and 3
   if (at) {
@@ -1117,7 +1121,7 @@ function soloContext(pulse, rateKey = settings.rate) {
     const choruses = at ? at.progress : pulse / (PPQN * 4 * 8);
     ctx.intensity = 0.1 + 0.9 * ((choruses % build) / build);
   }
-  soloIntensity = ctx.intensity;
+  if (!mono) soloIntensity = ctx.intensity;
   return ctx;
 }
 let soloIntensity = 0.5;
@@ -1940,6 +1944,7 @@ function setPlaying(on, { fromClock = false } = {}) {
       solo.reset();
       soloCell = null;
       monoSolo.reset();
+      monoSoloCell = null;
       invention.reset();
       resetProgression();
       reichRestart(); // (from the start of its process)
@@ -2507,8 +2512,8 @@ bindSelect('mode', 'mode', [...MODES.map((m) => [m, MODE_LABELS[m]]), ['coltrane
 });
 /** The Solo settings (Space, Bebop, Build) show while the arp or the Mono Synth is soloing. */
 function renderSoloRow() {
-  $('solo-row').hidden = settings.mode !== 'coltrane' && settings.monoSource !== 'solo';
-  $('mono-solo-hint').hidden = settings.monoSource !== 'solo';
+  $('solo-row').hidden = settings.mode !== 'coltrane';
+  $('mono-solo-row').hidden = settings.monoSource !== 'solo';
   const arpBach = settings.mode === 'bach';
   const monoBach = settings.monoSource === 'bach';
   $('bach-row').hidden = !arpBach && !monoBach; // (its Subject box serves either)
@@ -8071,10 +8076,9 @@ function inventionPulse(time, pulse, pulseDuration) {
 // The Mono Synth's own soloist (Play: Coltrane solo): a second line, independent of the arp's.
 const monoSolo = new ColtraneSolo();
 
-/** Mono Synth, Play = Coltrane solo: the next note of its line, at the Mono's Rate and sound. */
+/** Mono Synth, Play = Coltrane solo: its line at the Mono's Rate and sound, in mixed note values (Rhythm). */
+let monoSoloCell = null; // as soloCell, for the Mono's line
 function playMonoSolo(step, pulse) {
-  const t = step.time;
-  const note = monoSolo.next(currentChord(), soloContext(pulse, settings.monoRate));
   const release = (at) => {
     if (!monoGateOpen) return;
     if (monoSynth && settings.synthOn) monoSynth.noteOff(at);
@@ -8082,24 +8086,47 @@ function playMonoSolo(step, pulse) {
     monoMidiNote = null;
     monoGateOpen = false;
   };
-  if (note === null) { release(t); return; } // a breath
-  const n = Math.max(0, Math.min(127, note + settings.monoTranspose));
-  // With Legato on, the line slides from note to note (the 101's glide); otherwise each is struck.
-  const legato = settings.monoLegato && monoGateOpen;
-  if (!legato && monoGateOpen) release(t);
-  if (monoSynth && settings.synthOn) monoSynth.noteOn(tuned(n), t, { legato });
-  monoRoot = chordRoot();
-  if (settings.monoMidiCh >= 0) {
-    midi.noteOn(n, 100, toPerfMs(t), settings.monoMidiCh);
-    if (legato && monoMidiNote !== null) midi.noteOff(monoMidiNote, toPerfMs(t + 0.002), settings.monoMidiCh);
+  const spb = PPQN / (RATES[settings.monoRate] || RATES['1/16']); // steps a beat
+  const k = step.stepNumber;
+  // The notes starting in this step: one, or a rhythm cell's (see soloRhythmStep).
+  let here = [{ at: 0, len: 1 }];
+  let base = step.time;
+  if (settings.monoSoloRhythm > 0 && Number.isInteger(spb)) {
+    if (!monoSoloCell || k < monoSoloCell.start || k >= monoSoloCell.start + monoSoloCell.steps) {
+      const sc = soloContext(pulse, settings.monoRate, true);
+      const room = Number.isFinite(sc.stepsLeft) ? sc.stepsLeft / spb : Infinity;
+      const cell = k % spb === 0
+        ? rhythmCell({ mix: settings.monoSoloRhythm / 100, intensity: sc.intensity, plain: 1 / spb, room })
+        : { d: [1 / spb], beats: 1 / spb };
+      monoSoloCell = { start: k, steps: cell.beats * spb, notes: cellNotes(cell).map((n) => ({ at: n.at * spb, len: n.len * spb })) };
+    }
+    const pos = k - monoSoloCell.start;
+    here = monoSoloCell.notes.filter((n) => n.at >= pos - 1e-9 && n.at < pos + 1 - 1e-9).map((n) => ({ at: n.at - pos, len: n.len }));
+    base = step.time - (step.delay || 0);
   }
-  monoMidiNote = n;
-  monoGateOpen = true;
-  // The gate; a phrase's last note is held on for about a beat. With Legato the note
-  // stays open until the next one slides in (or the breath).
-  const beat = step.duration * (PPQN / (RATES[settings.monoRate] || RATES['1/16']));
-  const hold = monoSolo.ended ? Math.max(beat * 0.9, step.duration) : step.duration * Math.min(settings.monoGate / 100, 0.98);
-  if (!settings.monoLegato || monoSolo.ended) release(t + hold);
+  for (const n of here) {
+    const t = base + n.at * step.duration;
+    const note = monoSolo.next(currentChord(), soloContext(pulse, settings.monoRate, true));
+    if (note === null) { release(t); continue; } // a breath
+    const m = Math.max(0, Math.min(127, note + settings.monoTranspose));
+    // With Legato on, the line slides from note to note (the 101's glide); otherwise each is struck.
+    const legato = settings.monoLegato && monoGateOpen;
+    if (!legato && monoGateOpen) release(t);
+    if (monoSynth && settings.synthOn) monoSynth.noteOn(tuned(m), t, { legato });
+    monoRoot = chordRoot();
+    if (settings.monoMidiCh >= 0) {
+      midi.noteOn(m, 100, toPerfMs(t), settings.monoMidiCh);
+      if (legato && monoMidiNote !== null) midi.noteOff(monoMidiNote, toPerfMs(t + 0.002), settings.monoMidiCh);
+    }
+    monoMidiNote = m;
+    monoGateOpen = true;
+    // The gate (longer values held out); a phrase's last note is held on for about a beat. With
+    // Legato the note stays open until the next one slides in (or the breath).
+    const beat = step.duration * spb;
+    const len = n.len * step.duration;
+    const hold = monoSolo.ended ? Math.max(beat * 0.9, len) : len * Math.min((n.len >= spb ? Math.max(settings.monoGate, 85) : settings.monoGate) / 100, 0.98);
+    if (!settings.monoLegato || monoSolo.ended) release(t + hold);
+  }
 }
 
 function playMonoStep(step, pulse = 0) {
@@ -8284,7 +8311,7 @@ function renderMonoPanel() {
   $('mono-panel').classList.toggle('armed', settings.monoArmed);
 }
 
-for (const [k, v] of Object.entries({ monoOn: false, monoArmed: false, monoLegato: false, monoSource: 'seq', monoRate: '1/16', monoGate: 70, monoTranspose: 0, monoKeys: false, monoMidiCh: -1 })) {
+for (const [k, v] of Object.entries({ monoOn: false, monoArmed: false, monoLegato: false, monoSource: 'seq', monoRate: '1/16', monoGate: 70, monoSoloSpace: settings.soloSpace ?? 20, monoSoloBebop: settings.soloBebop ?? 50, monoSoloRhythm: 60, monoSoloBuild: settings.soloBuild ?? '2', monoTranspose: 0, monoKeys: false, monoMidiCh: -1 })) {
   DEFAULTS[k] ??= v;
   if (settings[k] === undefined) settings[k] = v;
 }
@@ -8332,8 +8359,13 @@ $('mono-demo').addEventListener('click', () => {
 });
 
 bindSelect('mono-rate', 'monoRate', Object.keys(RATES).map((r) => [r, r]));
+bindRange('mono-solo-space', 'monoSoloSpace', (v) => (v ? `${v}%` : 'none'));
+bindRange('mono-solo-bebop', 'monoSoloBebop', (v) => (v ? `${v}%` : 'pure pentatonic'));
+bindRange('mono-solo-rhythm', 'monoSoloRhythm', (v) => (v ? `${v}%` : 'one a step'), () => { monoSoloCell = null; });
+bindSelect('mono-solo-build', 'monoSoloBuild', [['0', 'Steady'], ['1', 'Over 1 chorus'], ['2', 'Over 2 choruses'], ['4', 'Over 4 choruses']]);
 bindSelect('mono-source', 'monoSource', [['seq', 'Sequence'], ['solo', 'Coltrane solo'], ['bach', 'Bach invention']], () => {
   monoSolo.reset();
+  monoSoloCell = null;
   invention.reset();
   renderSoloRow();
   if (settings.monoSource !== 'seq') showMonoStep(-1);
