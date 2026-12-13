@@ -366,6 +366,27 @@ export function chordVoicing(held, { octave = 0, step = null } = {}) {
 }
 
 /**
+ * A chord struck again (the `k`th time in a row, 0 the first): voiced in another inversion, up
+ * through them and back down (root position, 1st, 2nd…, then down again), so repeated hits move
+ * instead of hammering one voicing. Each inversion is kept in the original's register (its notes'
+ * average within a tritone of the original's). `notes`: [{note, velocity}], low to high.
+ */
+export function revoiceStrike(notes, k) {
+  const n = notes.length;
+  if (n < 2 || !k) return notes;
+  const period = 2 * (n - 1);
+  const pos = k % period;
+  const inv = pos < n ? pos : period - pos; // up, then back down
+  if (!inv) return notes;
+  const moved = notes.map((x, i) => ({ ...x, note: x.note + (i < inv ? 12 : 0) }));
+  const mean = (xs) => xs.reduce((s, x) => s + x.note, 0) / xs.length;
+  const drop = mean(moved) - mean(notes) > 6 ? -12 : 0;
+  return moved.map((x) => ({ ...x, note: x.note + drop }))
+    .filter((x) => x.note >= 0 && x.note <= 127)
+    .sort((a, b) => a.note - b.note);
+}
+
+/**
  * Where a Euclidean pattern running at `pulsesPerStep` is at clock `pulse`, and
  * whether that position is a hit. Used to gate the arp with the chord rhythm.
  */

@@ -551,3 +551,17 @@ test('progressionVoicings: a chord played again straight after itself takes its 
   for (const x of v.slice(1, 3)) assert.ok(Math.abs(x.notes[0] - v[0].notes[0]) <= 12, 'stays near');
   assert.deepEqual(v[4].notes, plain[4].notes); // a different chord is left alone
 });
+
+import { revoiceStrike } from '../src/core.js';
+test('re-voicing a repeated strike: up through the inversions and back, in the same register', () => {
+  const C = [60, 64, 67].map((note) => ({ note, velocity: 100 }));
+  const seq = [0, 1, 2, 3, 4, 5].map((k) => revoiceStrike(C, k).map((x) => x.note).join(' '));
+  assert.deepEqual(seq, ['60 64 67', '64 67 72', '55 60 64', '64 67 72', '60 64 67', '64 67 72']);
+  for (let k = 0; k < 8; k++) {
+    const v = revoiceStrike(C, k);
+    const mean = v.reduce((s, x) => s + x.note, 0) / v.length;
+    assert.ok(Math.abs(mean - 191 / 3) <= 6);
+    assert.deepEqual(v.map((x) => x.note % 12).sort(), [0, 4, 7].sort()); // the same chord
+  }
+  assert.deepEqual(revoiceStrike([{ note: 60, velocity: 90 }], 3), [{ note: 60, velocity: 90 }]);
+});
