@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=447';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=447';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=447';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=448';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=448';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=448';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -123,7 +123,14 @@ export const SYN_ROWS = [
       { k: 'OrgSustain', label: 'Sustain', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['organ'], title: 'How loud a held note stays (with Bite, a little lower still: the punch settles). 100%: an organ\'s steady hold; 0: a note that dies away while held, a plucky stab' },
       { k: 'OrgRelease', label: 'Release', kind: 'log', min: 10, max: 5000, fmt: 'ms', only: ['organ'], title: 'How long each note fades after it\'s let go: short keeps stabs tight, long lets them ring into the space' },
     ],
+  },  {
+    id: 'fm-at', group: 'fm', label: 'Aftertouch', only: ['fmpad'], title: 'Polyphonic aftertouch: pressing into a held key moves that note alone (on this synth\'s MIDI channel, or the Arp channel\'s keys for the arp and chords); a keyboard sending only channel pressure moves every held note', controls: [
+      { k: 'FmAtBright', label: 'Brightness', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['fmpad'], title: 'How much pressing in deepens the note\'s modulation (up to 4 times as much at 100%): glassier and brighter as you lean in' },
+      { k: 'FmAtVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['fmpad'], title: 'How much vibrato pressing in adds to the note, on top of its own (up to 40 cents)' },
+      { k: 'FmAtLevel', label: 'Level', kind: 'range', min: 0, max: 100, fmt: 'pct', only: ['fmpad'], title: 'How much louder pressing in makes the note (at 100%, twice as loud, +6 dB, pressed right in): with Velocity low, aftertouch is the dynamics' },
+    ],
   },
+
   {
     id: 'ob', group: 'ob', label: 'OB', controls: [
       { k: 'ObAttack', label: 'Attack', kind: 'log', min: 2, max: 3000, fmt: 'ms', title: 'How quickly each note\'s loudness rises: short for a stab, long for a slow swell in (the filter has its own Attack, in the Filter row)' },
@@ -306,6 +313,7 @@ export function synthFromOld(o, m) {
   out[synKey(m, 'FmBright')] = get('fmBright');
   out[synKey(m, 'FmBell')] = get('fmBell');
   out[synKey(m, 'FmDecay')] = get('fmDecay');
+  Object.assign(out, { [synKey(m, 'FmAtBright')]: 50, [synKey(m, 'FmAtVib')]: 0, [synKey(m, 'FmAtLevel')]: 30 }); // the FM Pad's aftertouch, as it first answered
   out[synKey(m, 'OrgBite')] = 60;
   out[synKey(m, 'OrgClick')] = 50;
   // Its ADSR, as it first sounded: straight in, a quick settle, held, let go fast.
