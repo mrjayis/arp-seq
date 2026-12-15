@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=445';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=445';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=445';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=446';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=446';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=446';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -103,7 +103,14 @@ export const SYN_ROWS = [
       { k: 'APwm', label: 'Depth', kind: 'range', min: 0, max: 100, fmt: 'pct' },
       { k: 'APwmRate', label: 'Rate', kind: 'range', min: 0.05, max: 8, step: 0.05, fmt: 'hz2' },
     ],
+  },  {
+    id: 'analog-at', group: 'analog', label: 'Aftertouch', title: 'Polyphonic aftertouch: pressing into a held key moves that note alone (on this synth\'s MIDI channel, or the Arp channel\'s keys for the arp and chords); a keyboard sending only channel pressure moves every held note', controls: [
+      { k: 'AAtFilter', label: 'Filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in opens the note\'s filter (up to 2 octaves): brighter as you lean in' },
+      { k: 'AAtVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much vibrato pressing in adds to the note (up to 40 cents)' },
+      { k: 'AAtLevel', label: 'Level', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much louder pressing in makes the note (at 100%, twice as loud, +6 dB, pressed right in): with Velocity low, aftertouch is the dynamics' },
+    ],
   },
+
   {
     id: 'fm', group: 'fm', label: 'FM', controls: [
       { k: 'FmBright', label: 'Brightness', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Modulation index: how much the modulators colour the sound (DX7 operator levels)' },
@@ -293,6 +300,7 @@ export function synthFromOld(o, m) {
   for (const [k, from] of Object.entries(ANALOG_FROM)) out[synKey(m, k)] = get(from);
   // The Analog poly's envelopes, as it always sounded: a quick pluck that settles (a fresh synth's too).
   Object.assign(out, Object.fromEntries(Object.entries(ANALOG_ENV).map(([k, v]) => [synKey(m, k), v])));
+  Object.assign(out, { [synKey(m, 'AAtFilter')]: 100, [synKey(m, 'AAtVib')]: 0, [synKey(m, 'AAtLevel')]: 35 }); // aftertouch, as it first answered
   Object.assign(out, Object.fromEntries(Object.entries(ms20Defaults).map(([k, v]) => [synKey(m, k), v]))); // the MS-20 lead
   out[synKey(m, 'VelSens')] = 30; // played live: velocity matters a little (aftertouch, more)
   out[synKey(m, 'FmBright')] = get('fmBright');
