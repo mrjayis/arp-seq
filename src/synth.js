@@ -1,5 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=445';
+import { planEnvelope } from './envplan.js?v=446';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -254,6 +254,15 @@ export class Synth {
     for (const src of sources) if (src.detune) bend.connect(src.detune);
     bend.start(t0);
     sources.push(bend);
+    // Aftertouch vibrato (this key's own): silent until pressed in.
+    const atLfo = ctx.createOscillator();
+    atLfo.frequency.value = 5.5;
+    const atVib = ctx.createGain();
+    atVib.gain.value = 0;
+    atLfo.connect(atVib);
+    for (const src of sources) if (src.detune) atVib.connect(src.detune);
+    atLfo.start(t0);
+    sources.push(atLfo);
     const handle = { end: Infinity };
     /** Write the envelopes from `from` on, as the settings are now. */
     const plan = (from) => {
@@ -272,6 +281,15 @@ export class Synth {
     };
     plan(t0);
     let pressCents = 0;
+    let pressNow = 0; // this key's aftertouch, 0..1
+    /** The key's pressure by the Aftertouch amounts (adsr.at: filter in 2-octave units, vibrato, level). */
+    const applyPress = (at, tau) => {
+      const { filter: af = 1, vib = 0, level: al = 0.35 } = adsr.at || {};
+      pressCents = pressNow * af * 2400;
+      filter.detune.setTargetAtTime(pressCents, at, tau);
+      press.gain.setTargetAtTime(1 + pressNow * al, at, tau);
+      atVib.gain.setTargetAtTime(pressNow * vib * 40, at, tau);
+    };
     return Object.assign(handle, {
       /** Let go at `t`: the amp and filter release from there. */
       release: (t) => { if (off !== null) return; off = Math.max(t, t0); plan(ctx.currentTime); },
@@ -293,18 +311,16 @@ export class Synth {
             if (!part.pulse && l.wave !== part.osc.type && l.wave !== 'spike') part.osc.type = l.wave; // (a PWM pulse keeps its shape)
           });
         }
-        if (o.adsr) adsr = o.adsr;
+        if (o.adsr) { adsr = o.adsr; if (pressNow) applyPress(now, 0.02); }
         e = shape(adsr); // (with the new cutoff too)
         plan(now);
       },
       /** The cutoff (and resonance) turned while it sounds: the whole envelope moves with it. */
       setFilter: (hz, q, t) => handle.update({ cutoff: hz, resonance: q }, t),
-      /** Aftertouch 0..1: opens the filter (up to `octaves`) and lifts the level a little. */
-      pressure: (p, t, octaves = 2) => {
-        const at = Math.max(t, ctx.currentTime);
-        pressCents = p * octaves * 1200;
-        filter.detune.setTargetAtTime(pressCents, at, 0.02);
-        press.gain.setTargetAtTime(1 + p * 0.35, at, 0.02);
+      /** Poly aftertouch 0..1 on this note's key: its filter opens, it gains vibrato and gets louder (adsr.at). */
+      pressure: (p, t) => {
+        pressNow = Math.max(0, Math.min(1, p));
+        applyPress(Math.max(t, ctx.currentTime), 0.02);
       },
       follow: (semitones, scale, t, glide = 0.03) => {
         if (off !== null) return;
