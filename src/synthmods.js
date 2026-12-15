@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=448';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=448';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=448';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=449';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=449';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=449';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -53,6 +53,11 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
  * `only`: shown just for these engines (within the group).
  */
 export const SYN_ROWS = [
+  {
+    id: 'poly-oct', group: 'all', label: 'Octave', only: ['analog', 'ob', 'ep', 'fmpad', 'organ'], title: 'Move everything this synth plays up or down by octaves', controls: [
+      { k: 'PolyOct', label: 'Octave', kind: 'select', options: [['-2', '−2'], ['-1', '−1'], ['0', '0'], ['1', '+1'], ['2', '+2']], only: ['analog', 'ob', 'ep', 'fmpad', 'organ'], title: 'The octave switch: every note this synth plays (the arp, the chords, Pad mode, live MIDI) moves by this many octaves' },
+    ],
+  },
   {
     id: 'west', group: 'west', label: '', controls: [
       { k: 'Wave', label: 'Wave', kind: 'select', options: WAVES },
@@ -314,6 +319,7 @@ export function synthFromOld(o, m) {
   out[synKey(m, 'FmBell')] = get('fmBell');
   out[synKey(m, 'FmDecay')] = get('fmDecay');
   Object.assign(out, { [synKey(m, 'FmAtBright')]: 50, [synKey(m, 'FmAtVib')]: 0, [synKey(m, 'FmAtLevel')]: 30 }); // the FM Pad's aftertouch, as it first answered
+  out[synKey(m, 'PolyOct')] = '0'; // the octave switch: as played
   out[synKey(m, 'OrgBite')] = 60;
   out[synKey(m, 'OrgClick')] = 50;
   // Its ADSR, as it first sounded: straight in, a quick settle, held, let go fast.
