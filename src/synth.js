@@ -1,5 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=447';
+import { planEnvelope } from './envplan.js?v=448';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -879,13 +879,14 @@ export class Synth {
    *   punchy stab of a house piano-organ riff) and a key click. Holds until released, let go quickly.
    * opts: {level, out, bright 0..1, bell 0..1 (EP tine), decay s (EP), attack s, release s,
    *   bite 0..1, click 0..1, orgDecay s (to the sustain level), orgSustain 0..1 (organ: its
-   *   ADSR is attack, orgDecay, orgSustain and release)}
+   *   ADSR is attack, orgDecay, orgSustain and release), at (the aftertouch amounts)}
    * Returns {release(t), follow(semitones, scale, t, glide)} like padVoice.
    */
   fmVoice(note, velocity, time, {
     kind = 'ep', level = 1, out = this.master, bright = 0.5, bell = 0.5, decay = 2.5, spread = 1,
     attack = kind === 'pad' ? 0.6 : 0.002, release = kind === 'pad' ? 1.5 : kind === 'organ' ? 0.07 : 0.25,
     bite = 0.6, click = 0.5, orgDecay = 0.36, orgSustain = 1,
+    at = null, // poly aftertouch amounts {bright 0..1 (up to 3× the modulation), vib 0..1 (up to 40 cents), level 0..1 (up to +6 dB)}
   } = {}) {
     const ctx = this.ctx;
     const t0 = Math.max(time, ctx.currentTime);
@@ -902,6 +903,14 @@ export class Synth {
     const bend = ctx.createConstantSource(); // follow: cents added to every oscillator
     bend.offset.value = 0;
     const sources = [bend];
+    // Aftertouch vibrato (this key's own), silent until pressed in.
+    const atLfo = ctx.createOscillator();
+    atLfo.frequency.value = 5;
+    const atVib = ctx.createGain();
+    atVib.gain.value = 0;
+    atLfo.connect(atVib);
+    sources.push(atLfo);
+    const atOf = () => ({ bright: 0.5, vib: 0, level: 0.3, ...(at || {}) });
     const osc = (hz, detune = 0) => {
       const o = ctx.createOscillator();
       o.frequency.value = Math.min(nyq, hz);
@@ -1009,6 +1018,7 @@ export class Synth {
     };
     plan(t0);
     // Every source is a voice, so panic stops them all (modulators and LFO included).
+    for (const o of sources) if (o.detune && o !== atLfo) atVib.connect(o.detune);
     for (const src of sources) {
       src.start(t0);
       const voice = { osc: src, amp };
@@ -1034,20 +1044,23 @@ export class Synth {
         if (o.release !== undefined) release = o.release;
         if (o.orgDecay !== undefined) orgDecay = o.orgDecay;
         if (o.orgSustain !== undefined) orgSustain = o.orgSustain;
+        if (o.at !== undefined) { at = o.at; if (pressNow) handle.pressure(pressNow, now); }
         plan(now);
       },
-      /** Aftertouch 0..1: deeper modulation (brighter, more bell) and a little louder. */
+      /** Poly aftertouch 0..1 on this note's key: deeper modulation (brighter, more bell), vibrato and louder, by `at`. */
       pressure: (p, t) => {
-        const at = Math.max(t, ctx.currentTime);
-        pressNow = p;
-        for (const g of brights) g.gain.setTargetAtTime((1 + p * 1.5) * brightScale, at, 0.02);
-        press.gain.setTargetAtTime(1 + p * 0.3, at, 0.02);
+        const when = Math.max(t, ctx.currentTime);
+        pressNow = Math.max(0, Math.min(1, p));
+        const a = atOf();
+        for (const g of brights) g.gain.setTargetAtTime((1 + pressNow * a.bright * 3) * brightScale, when, 0.02);
+        press.gain.setTargetAtTime(1 + pressNow * a.level, when, 0.02);
+        atVib.gain.setTargetAtTime(pressNow * a.vib * 40, when, 0.02);
       },
       /** Brightness turned while held: modulation depth scaled from where the note started. */
       setBright: (b, t) => {
         const at = Math.max(t, ctx.currentTime);
         brightScale = (0.4 + 1.6 * b) / (0.4 + 1.6 * bright);
-        for (const g of brights) g.gain.setTargetAtTime((1 + pressNow * 1.5) * brightScale, at, 0.02);
+        for (const g of brights) g.gain.setTargetAtTime((1 + pressNow * atOf().bright * 3) * brightScale, at, 0.02);
       },
       follow: (semitones, scale, t, glide = 0.03) => {
         if (released) return;
