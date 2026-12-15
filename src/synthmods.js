@@ -5,9 +5,9 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=444';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=444';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=444';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=445';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=445';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=445';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -140,6 +140,13 @@ export const SYN_ROWS = [
     ],
   },
   {
+    id: 'ob-at', group: 'ob', label: 'Aftertouch', title: 'Polyphonic aftertouch: pressing into a held key moves that note alone (on this synth\'s MIDI channel, or the Arp channel\'s keys for the arp and chords); a keyboard sending only channel pressure moves every held note', controls: [
+      { k: 'ObAtFilter', label: 'Filter', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How far pressing in opens the note\'s filter (up to 2 octaves): the brass brightens as you lean in' },
+      { k: 'ObAtVib', label: 'Vibrato', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much vibrato pressing in adds to the note, on top of its own (up to 40 cents)' },
+      { k: 'ObAtLevel', label: 'Level', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'How much louder pressing in makes the note (at 100%, twice as loud, +6 dB, pressed right in): with Velocity low, aftertouch is the dynamics' },
+    ],
+  },
+  {
     id: 'bass', group: 'bass', label: 'Bass', controls: [
       { k: 'BassTone', label: 'Tone', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Dark and thumpy (left) to bright and twangy (right). Aftertouch brightens it too.' },
       { k: 'BassDecay', label: 'Decay', kind: 'log', min: 300, max: 6000, fmt: 'ms', title: 'How long a low E rings when left alone (higher notes ring a little shorter)' },
@@ -254,7 +261,7 @@ const OB_FROM = (m) => {
     ObBrass: `${p}Brass`, ObSwell: `${p}Swell`, ObAttack: (o) => obAttackFrom(o[`${p}Swell`] ?? FALLBACK[`${p}Swell`] ?? 140), ObDetune: `${p}Detune`, ObRelease: m <= 2 ? `${p}Release` : () => 350,
     // The filter: the older Warmth as a Cutoff; the rest as the sound was (2-pole, half tracking).
     ObCutoff: (o) => cutoffFromWarmth((o[`${p}Warmth`] ?? FALLBACK[`${p}Warmth`] ?? 40) / 100),
-    ObRes: () => 15, ObPoles: () => 2, ObTrack: () => 50, ObPan: () => 70, ObDecay: () => 600, ObSustain: () => 100,
+    ObRes: () => 15, ObPoles: () => 2, ObTrack: () => 50, ObPan: () => 70, ObDecay: () => 600, ObSustain: () => 100, ObAtFilter: () => 75, ObAtVib: () => 0, ObAtLevel: () => 25,
     ObFDecay: (o) => Math.round(350 + (o[`${p}Swell`] ?? FALLBACK[`${p}Swell`] ?? 140) * 2.5), ObFSustain: () => 38,
   };
 };
