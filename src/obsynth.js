@@ -7,7 +7,7 @@
 // each voice drifts a few cents of its own, as the analog voice cards do.
 // The envelope maths is pure (unit-tested); the voice is Web Audio.
 
-import { planEnvelope } from './envplan.js?v=444';
+import { planEnvelope } from './envplan.js?v=445';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -69,12 +69,14 @@ function drive() {
  * track 0..1, brass (envelope amount 0..1), fdecay (s), fsustain 0..1; detune (cents between the
  * saws), swell (s), attack (s, an amp attack overriding the swell's, e.g. a pad's), decay (s) and
  * sustainLevel (0..1): the amp's fall from the top to where a held note stays, release (s),
- * spread (0 = pure, no detune or drift); warmth (0..1, older settings: the cutoff when none is given)}. `voices` (a Set) holds every running source so a panic can stop it.
+ * spread (0 = pure, no detune or drift); atFilter, atVib, atLevel (0..1, poly aftertouch: how far pressing in
+ * opens the filter (up to 2 octaves), adds vibrato (up to 40 cents) and lifts the level (up to +6 dB)); warmth (0..1, older settings: the cutoff when none is given)}. `voices` (a Set) holds every running source so a panic can stop it.
  * Returns {release(t), pressure(p, t), follow(semitones, scale, t, glide)} like the other chord voices.
  */
 export function obVoice(ctx, voices, note, velocity, time, {
   out, level = 1, brass = 0.55, warmth = 0.4, cutoff = null, res = 0.15, poles = 2, track = 0.5, fdecay = null, fsustain = 0.38,
   detune = 7, swell = 0.14, attack = null, ampAttack = null, decay = 0.6, sustainLevel = 1, release = 0.35, spread = 1, pan = 0,
+  atFilter = 0.75, atVib = 0, atLevel = 0.25,
 } = {}) {
   const t0 = Math.max(time, ctx.currentTime);
   const vel = Math.max(0, Math.min(1, velocity / 127));
@@ -169,7 +171,10 @@ export function obVoice(ctx, voices, note, velocity, time, {
   vib.gain.setValueAtTime(0, t0);
   vib.gain.setTargetAtTime(6 * spread, t0 + filterAttack + 0.5, 0.6);
   lfo.connect(vib);
-  for (const o of sources) if (o.detune) vib.connect(o.detune);
+  const atVibGain = ctx.createGain(); // aftertouch: vibrato pressed in (this key's own)
+  atVibGain.gain.value = 0;
+  lfo.connect(atVibGain);
+  for (const o of sources) if (o.detune) { vib.connect(o.detune); atVibGain.connect(o.detune); }
   sources.push(lfo);
 
   // The envelopes, planned from the start and again whenever a control moves: the filter from
@@ -200,7 +205,15 @@ export function obVoice(ctx, voices, note, velocity, time, {
   }
   let released = false;
   let pressCents = 0;
+  let pressNow = 0; // this key's aftertouch, 0..1
   let followCents = 0;
+  /** This key's pressure, by the Aftertouch row's amounts. */
+  const applyPress = (at, tau) => {
+    pressCents = pressNow * atFilter * 2400;
+    filterDetune(at, tau);
+    press.gain.setTargetAtTime(1 + pressNow * atLevel, at, tau);
+    atVibGain.gain.setTargetAtTime(pressNow * atVib * 40, at, tau);
+  };
   const filterDetune = (at, tau) => each((b) => b.detune.setTargetAtTime(pressCents + followCents, at, tau));
   const handle = {
     get end() { return end; },
@@ -223,6 +236,10 @@ export function obVoice(ctx, voices, note, velocity, time, {
       }
       if (o.swell !== undefined) swell = o.swell;
       if (o.fdecay !== undefined) fdecay = o.fdecay;
+      if (o.atFilter !== undefined || o.atVib !== undefined || o.atLevel !== undefined) {
+        ({ atFilter = atFilter, atVib = atVib, atLevel = atLevel } = o);
+        if (pressNow) applyPress(now, 0.03);
+      }
       if (o.ampAttack !== undefined) ampAttack = o.ampAttack;
       if (o.attack !== undefined) attack = o.attack; // a pad's swell
       if (o.release !== undefined) release = o.release;
@@ -243,12 +260,10 @@ export function obVoice(ctx, voices, note, velocity, time, {
       off = Math.max(t, t0);
       plan(ctx.currentTime);
     },
-    /** Aftertouch 0..1: the filter opens up to an octave and a half, and a little louder. */
+    /** Poly aftertouch 0..1 on this note's key: its filter opens, it gains vibrato and gets louder (the Aftertouch row). */
     pressure: (p, t) => {
-      const at = Math.max(t, ctx.currentTime);
-      pressCents = p * 1800;
-      filterDetune(at, 0.03);
-      press.gain.setTargetAtTime(1 + p * 0.25, at, 0.03);
+      pressNow = Math.max(0, Math.min(1, p));
+      applyPress(Math.max(t, ctx.currentTime), 0.03);
     },
     follow: (semitones, scale, t, glide = 0.03) => {
       if (released) return;
