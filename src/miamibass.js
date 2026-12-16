@@ -4,8 +4,8 @@
 // stabs; a zappy 16th-note synth line on the hook; 125–135 BPM, minor and modal, one or two chords
 // riding for bars. Generated fresh each time: key, tempo, chords, beats and form.
 
-import { KITS } from './percussion.js?v=460';
-import { pick, KEY_NAMES, progression, drumSlot } from './nustyle.js?v=460';
+import { KITS } from './percussion.js?v=464';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=464';
 
 const KEYS = [0, 2, 3, 5, 7, 10]; // C, D, E♭, F, G, B♭ minor: deep for the sub
 const TEMPOS = [125, 126, 128, 130, 132, 135];
@@ -90,12 +90,20 @@ export function miamiBassSong(rng = Math.random) {
     arpOn: false, arpLevel: 75, arpSynths: [1], mode: 'updown', rate: '1/16', octaves: 2, gate: 45,
     osc2On: true, osc2Mode: 'line', osc2BassStyle: 'bossa', osc2BassRate: 'auto', osc2BassInv: false, osc2Level: 100, osc2Transpose: -12, line2Synth: 2,
     monoOn: false, breakOn: false, scoreOn: false, imgOn: false, mmOn: false,
-    reverbSendArp: 15, delaySendArp: 30, reverbSendChords: 20, delaySendChords: 15, reverbSendDrums: 8, reverbSendBass: 0, delaySendBass: 0, delayTime: '1/8D',
+    // The effects: the beat thrown into the delay every 2 bars in the intro and every 4 in the verse,
+    // the stabs on the hook, a swell through the break; the sub always dry.
+    ...fxSection({ drums: [25, 10], s4: [20, 15] }, { auto: 'breathe', depth: 60, throwEvery: 2, throwWho: 'drums' }),
+    delayPingPong: true, reverbSize: 1800, reverbCharacter: 'bright', fxArr: false,
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
   };
 
   const sections = {
+    effects: {
+      B: fxSection({ drums: [0, 8], s4: [15, 15] }, { throwEvery: 4, throwWho: 'drums' }),
+      C: fxSection({ s1: [30, 15], s4: [15, 20], drums: [0, 8] }, { throwEvery: 4, throwWho: 'chords' }),
+      D: fxSection({ drums: [20, 15], s4: [0, 25], s1: [30, 20] }, { auto: 'swell', depth: 90 }),
+    },
     prog: {
       B: { progression: progression(verse, tonic), progLength: 4, progBars: 4 },
       C: { progression: progression(hook, tonic), progLength: 4, progBars: 4 },

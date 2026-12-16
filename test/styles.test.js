@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { nuMetalSong } from '../src/nustyle.js';
+import { sadeSong } from '../src/sade.js';
+import { miamiBassSong } from '../src/miamibass.js';
+import { kraftwerkSong } from '../src/kraftwerk.js';
+
+const seeded = (seed = 7) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const SOURCES = ['Syn1', 'Syn2', 'Syn3', 'Syn4', 'Syn5', 'Drums', 'Break', 'Bass', 'Image'];
+const FX_KEYS = [...['delay', 'reverb'].flatMap((fx) => SOURCES.map((s) => `${fx}Send${s}`)), 'delayTime', 'delayFeedback', 'delayTone', 'reverbTone', 'fxAuto', 'fxDepth', 'fxThrow', 'fxThrowWho'];
+const MOVES = ['off', 'swell', 'wash', 'dry', 'breathe'];
+
+for (const [name, make] of Object.entries({ nuMetalSong, sadeSong, miamiBassSong, kraftwerkSong })) {
+  test(`${name}: every effects section sets the mixer's own sends and a valid automation`, () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const song = make(seeded(seed));
+      // No send names the mixer doesn't read (the Arp's and Chords' from before the synth modules).
+      assert.ok(!Object.keys(song.top).some((k) => /^(delay|reverb)Send(Arp|Chords)$/.test(k)));
+      const all = [song.top, ...['B', 'C', 'D'].map((s) => song.sections.effects[s])];
+      for (const fx of all) {
+        for (const k of FX_KEYS) assert.ok(k in fx, `${k} missing`);
+        assert.ok(MOVES.includes(fx.fxAuto));
+        assert.ok([0, 1, 2, 4, 8].includes(fx.fxThrow));
+        for (const s of SOURCES) for (const f of ['delay', 'reverb']) assert.ok(fx[`${f}Send${s}`] >= 0 && fx[`${f}Send${s}`] <= 100);
+      }
+      // The bass stays dry.
+      for (const fx of all) assert.equal(fx.delaySendBass, 0);
+    }
+  });
+}
+
+test('kraftwerkSong: one or two chords, held for bars, and the bass synth dry', () => {
+  for (let seed = 1; seed < 40; seed++) {
+    const song = kraftwerkSong(seeded(seed));
+    for (const prog of [song.top, ...Object.values(song.sections.prog)]) {
+      const slots = prog.progression.slice(0, prog.progLength);
+      assert.ok(slots.length <= 2);
+      assert.ok(slots.every((s) => s.beats >= 8));
+    }
+    for (const fx of [song.top, ...Object.values(song.sections.effects)]) assert.equal(fx.delaySendSyn2, 0);
+  }
+});

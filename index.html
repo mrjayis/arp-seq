@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=460" />
-  <link rel="stylesheet" href="mac.css?v=460" />
+  <link rel="stylesheet" href="styles.css?v=464" />
+  <link rel="stylesheet" href="mac.css?v=464" />
 </head>
 <body>
   <main class="device">
@@ -1062,6 +1062,14 @@
     <section class="panel fx" aria-label="Effects">
       <h2>Effects</h2>
       <p class="hint">A shared delay, reverb and harmonizer. Each sound source has its own <b>send</b> into each one.</p>
+      <div class="row fx-auto-row">
+        <span class="row-label" id="fx-auto-label" title="The effects (every delay and reverb send, the delay's time, feedback and tone, and this automation) have Sections A–D like the other modules, so they change with the song">Automation</span>
+        <label class="field">Move <select id="fx-auto" title="What the effects do through each section (the song's run of it, Arr's phrase, or 8 bars round). Only sends already up move, so a dry bass stays dry. Swell: wetter and wetter, the echoes longer and brighter, to the section's end (a build). Wash: wet all through (a breakdown). Dry: tight, the sends down. Breathe: the sends rise and fall every 4 bars."></select></label>
+        <label class="field slider" title="How far the Move goes">Depth <output id="fx-depth-val"></output><input id="fx-depth" type="range" min="0" max="100" /></label>
+        <label class="field">Throw <select id="fx-throw" title="A delay throw: on the last beat of every so many bars (counted from the section's start), the delay send jumps up and the feedback rises, so that beat echoes off into the next bar"></select></label>
+        <label class="field">on <select id="fx-throw-who" title="Whose delay send the throw kicks up"></select></label>
+        <label class="check" title="Arr drives the effects by its section: an Intro breathes, a Build swells to the drop, a Drop comes in dry, a Breakdown washes out, and Verses, Grooves and Drops throw the arp into the delay at the end of the phrase (round your Depth)"><input id="fx-arr" type="checkbox" /> Arr drives it</label>
+      </div>
       <div class="row">
         <span class="row-label">Delay</span>
         <button id="delay-mute" class="fx-mute" aria-pressed="false" title="Mute the delay's output (the sends keep feeding it, so unmuting brings its echoes straight back)">Mute</button>
@@ -1252,7 +1260,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=460"></script>
+  <script type="module" src="src/app.js?v=464"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

@@ -4,8 +4,8 @@
 // breathy sax-like lead improvising over the changes; 84–100 BPM, a little swing. Generated fresh
 // each time: the key, the tempo, the progressions, the beats and the form.
 
-import { KITS } from './percussion.js?v=460';
-import { pick, KEY_NAMES, progression, drumSlot } from './nustyle.js?v=460';
+import { KITS } from './percussion.js?v=464';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=464';
 
 const KEYS = [1, 4, 5, 6, 9, 10]; // C♯, E, F, F♯, A, B♭ minor
 const TEMPOS = [84, 87, 90, 92, 94, 96, 98, 100];
@@ -72,6 +72,7 @@ export function sadeSong(rng = Math.random) {
   // The sounds: Synth 1 a Rhodes-style FM piano (soft tine, a wide chorus), Synth 2 a round upright
   // bass, Synth 3 a soft FM pad, Synth 4 an OB brass pad kept low (unused but quiet), Synth 5 the
   // MS-20 played soft and breathy (no drive, a slow attack, glide and vibrato): the sax.
+  const FX = (o = {}) => ({ delayTime: '1/4D', delayFeedback: 30, delayTone: 3500, reverbTone: 6000, ...o });
   const synths = {
     s1Engine: 'ep', s1Level: 78, s1PolyOct: 0, s1FmBright: 32, s1FmBell: 30, s1FmDecay: 4500, s1ChorusMix: 70, s1ChorusRate: 0.5, s1ChorusDepth: 55,
     s2Engine: 'bass', s2Level: 95, s2BassTone: 30, s2BassDecay: 3000, s2ChorusMix: 0,
@@ -96,13 +97,19 @@ export function sadeSong(rng = Math.random) {
     soloSpace: 45, soloBebop: 15, soloRhythm: 45, soloBuild: '0', reichProcess: 'off',
     osc2On: false, osc2Mode: 'line', osc2BassStyle: 'two', osc2BassRate: 'auto', osc2BassInv: false, osc2Level: 85, line2Synth: 2,
     monoOn: false, breakOn: false, scoreOn: false, imgOn: false, mmOn: false,
-    reverbSendArp: 40, delaySendArp: 25, reverbSendChords: 40, delaySendChords: 8, reverbSendDrums: 18, reverbSendBass: 8, delayTime: '1/4D',
-    reverbSize: 2800, reverbCharacter: 'dark',
+    // The effects: a dark, long room; the sax echoing in dotted quarters, the pads breathing.
+    ...fxSection({ s1: [10, 35], s3: [0, 45], s5: [25, 40], drums: [0, 18] }, FX({ auto: 'breathe', depth: 40 })),
+    delayPingPong: true, reverbSize: 2800, reverbCharacter: 'dark', fxArr: false,
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
   };
 
   const sections = {
+    effects: {
+      B: fxSection({ s1: [8, 30], s3: [0, 40], s5: [20, 40], drums: [0, 15], s2: [0, 6] }, FX()),
+      C: fxSection({ s1: [10, 35], s3: [0, 45], s5: [25, 45], drums: [0, 18], s2: [0, 6] }, FX({ auto: 'breathe', depth: 50, throwEvery: 4, throwWho: 'lead' })),
+      D: fxSection({ s1: [15, 40], s3: [0, 50], s5: [30, 45], drums: [5, 22] }, FX({ auto: 'swell', depth: 60, throwEvery: 8, throwWho: 'lead' })),
+    },
     prog: {
       B: { progression: progression(verse, tonic), progLength: 4, progBars: 4 },
       C: { progression: progression(chorus, tonic), progLength: 4, progBars: 4 },
