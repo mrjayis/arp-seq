@@ -1476,7 +1476,15 @@ dialog.readme[open] { display: flex; flex-direction: column; }
 .reich-cell.db::before { content: '▼'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--ink); }
 
 /* The Linkin Park button: impossible to miss. */
-.lp-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin-bottom: 8px; width: 100%; flex-basis: 100%; }
+.lp-wrap { display: block; margin-bottom: 6px; width: 100%; flex-basis: 100%; }
+/* The style buttons fold away: a one-line header (what's playing beside it), the buttons when open. */
+.lp-summary { cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 2px 0; font-size: 13px; list-style: none; user-select: none; }
+.lp-summary::-webkit-details-marker { display: none; }
+.lp-summary::before { content: '▸'; display: inline-block; width: 1em; transition: transform 0.15s; opacity: 0.7; }
+.lp-wrap[open] > .lp-summary::before { transform: rotate(90deg); }
+.lp-summary-label { font-weight: 700; letter-spacing: 0.04em; }
+.lp-summary .lp-now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lp-wrap[open] > .lp-row { margin: 6px 0 2px; }
 button.linkin-park, .dock button.linkin-park {
   min-width: 420px; width: 100%;
   font: 900 30px/1 'Jost', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;

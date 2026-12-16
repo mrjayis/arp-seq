@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=467" />
-  <link rel="stylesheet" href="mac.css?v=467" />
+  <link rel="stylesheet" href="styles.css?v=468" />
+  <link rel="stylesheet" href="mac.css?v=468" />
 </head>
 <body>
   <main class="device">
@@ -57,7 +57,8 @@
     </div>
 
     <nav class="dock" aria-label="Transport and window shortcuts">
-      <div class="lp-wrap">
+      <details class="lp-wrap" id="lp-zone">
+        <summary class="lp-summary" title="The style buttons: a new song in a band's style every press (click to show or hide)"><span class="lp-summary-label">🎸 Style songs</span> <span id="lp-now" class="lp-now" aria-live="polite"></span></summary>
         <div class="lp-row">
         <button id="linkin-park" class="linkin-park" title="A new song in the style of Linkin Park every press: a dark piano motif over a hip-hop beat in the verse, chugging power chords, a screaming MS-20 lead and a rock beat in the chorus, a half-time breakdown. Original each time, in a minor key at 94–110 BPM; it plays straight away. (Undo recall, in Scenes, brings back what you had.)">🤘 LINKIN PARK 🤘</button>
           <button id="sade" class="sade" title="A new song in the style of Sade every press: smooth soul and quiet storm. Minor 9th vamps and major 7ths on a Rhodes-style piano, a soft pad, a round bass, a laid-back Linn beat with a shaker, and a breathy sax-like lead improvising through the chorus. Original each time, in a minor key at 84–100 BPM; it plays straight away.">🌹 SADE 🌹</button>
@@ -65,8 +66,7 @@
           <button id="kraftwerk" class="kraftwerk" title="A new track in the style of Kraftwerk every press: 70s–80s German electronic robot-pop. Dead-straight sequenced timing, a pulsing 8th-note bass, a plucky 16th-note sequence, a string-machine pad, a clean glassy melody on the chorus, and an electronic kit with claps, claves and metallic toms. Key, tempo, chords, sequences and form are new each time. Starts playing at once.">🤖 Kraftwerk</button>
           <button id="lp-back" class="lp-back" hidden title="Back to everything as it was before you first pressed Linkin Park, Sade, 2 Live Crew or Kraftwerk (on the next bar if it's playing)">↩ Back</button>
         </div>
-        <span id="lp-now" class="lp-now" aria-live="polite"></span>
-      </div>
+      </details>
       <div class="dock-transport">
         <button id="play" class="play" aria-pressed="false" title="Play / Stop (Space)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Play</span></button>
         <label class="field inline">Tempo
@@ -1260,7 +1260,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=467"></script>
+  <script type="module" src="src/app.js?v=468"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
