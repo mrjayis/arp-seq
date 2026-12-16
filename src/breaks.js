@@ -2,7 +2,7 @@
 // and re-sequenced tracker style. Pure pattern/timing helpers (unit-tested)
 // plus a small player.
 
-export const SLICE_COUNTS = [8, 16, 32];
+export const SLICE_COUNTS = [4, 8, 16, 32];
 export const BREAK_STEPS = [16, 32, 48, 64, 96, 128]; // 16ths: up to 8 bars of pattern
 export const BREAK_BARS = Array.from({ length: 16 }, (_, i) => i + 1); // how long the loaded break is
 // The FX column: a throw into one of the Effects (the step's hits go to it at the row's FX %,
