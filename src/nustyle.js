@@ -4,14 +4,14 @@
 // a half-time breakdown for the bridge; minor keys, 94–110 BPM). Everything is generated fresh
 // from these ingredients: the key, the tempo, the progressions, the beats, the motif and the form.
 
-import { parsePattern, KITS } from './percussion.js?v=453';
-import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=453';
+import { parsePattern, KITS } from './percussion.js?v=454';
+import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=454';
 
-const pick = (rng, list) => list[Math.floor(rng() * list.length)];
+export const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 
 // Minor keys that sit well for down-tuned riffs (D, E♭, E, F♯, A, B), and the tempos.
 const KEYS = [2, 3, 4, 6, 9, 11];
-const KEY_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+export const KEY_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const TEMPOS = [94, 96, 100, 102, 105, 108, 110];
 
 // Progressions in natural minor, as [degree (semitones above the tonic), quality].
@@ -67,13 +67,13 @@ const WORDS_A = ['Hollow', 'Static', 'Fractured', 'Silent', 'Shattered', 'Broken
 const WORDS_B = ['Signal', 'Machine', 'Ashes', 'Pressure', 'Reflection', 'Wires', 'Gravity', 'Noise', 'Promise', 'Shadows', 'Memory', 'Voices'];
 
 /** A progression of 4 one-bar chords in the key (filling every slot, as the app keeps them). */
-function progression(prog, tonic) {
+export function progression(prog, tonic) {
   const slots = prog.map(([deg, type]) => ({ root: (tonic + deg) % 12, type, beats: 4 }));
   return Array.from({ length: MAX_PROGRESSION }, (_, i) => ({ ...slots[i % slots.length] }));
 }
 
 /** The piano motif's sequencer steps (the chord's notes, an octave up and the fifth now and then). */
-function motifSteps(rng) {
+export function motifSteps(rng) {
   const offsets = [0, 12, 0, 7, 12, 0, -12, 7];
   const steps = Array.from({ length: MAX_SEQ_LENGTH }, (_, i) => ({
     offset: i === 0 ? 0 : pick(rng, offsets), volume: i % 2 === 0 ? 100 : 70 + Math.round(rng() * 20), on: true,
@@ -81,7 +81,7 @@ function motifSteps(rng) {
   return steps;
 }
 
-const drumSlot = (preset, voices) => ({ preset: 'custom', rows: parsePattern(preset, voices), conds: {}, lens: {}, evolve: 0, fill: 0 });
+export const drumSlot = (preset, voices) => ({ preset: 'custom', rows: parsePattern(preset, voices), conds: {}, lens: {}, evolve: 0, fill: 0 });
 
 /**
  * A new song: {name, summary, top (settings for the whole piece and section A), sections

@@ -1502,3 +1502,18 @@ button.lp-back, .dock button.lp-back {
 }
 button.lp-back:hover { background: #3a1410 !important; }
 button.lp-back[hidden] { display: none; }
+
+/* The Sade button: smooth, warm, gold, and just as hard to miss. */
+button.sade, .dock button.sade {
+  flex: 1; font: italic 600 30px/1 Georgia, 'Times New Roman', serif; letter-spacing: 0.22em; padding: 14px 28px; cursor: pointer;
+  color: #fff8e8 !important;
+  background: linear-gradient(100deg, #5a2a0a 0%, #a8641e 25%, #e8b860 50%, #a8641e 75%, #5a2a0a 100%) !important;
+  background-size: 200% 100% !important; border: 3px solid #f0c878 !important; border-radius: 10px;
+  text-shadow: 0 0 12px rgba(255, 220, 150, 0.9), 0 2px 0 rgba(60, 20, 0, 0.9);
+  box-shadow: 0 0 18px rgba(240, 190, 110, 0.7), inset 0 0 14px rgba(40, 10, 0, 0.5);
+  animation: sade-glow 3.2s ease-in-out infinite, lp-sweep 7s linear infinite;
+}
+button.sade:hover { filter: brightness(1.15); transform: scale(1.01); }
+button.sade:active { transform: scale(0.98); }
+@keyframes sade-glow { 0%, 100% { box-shadow: 0 0 12px rgba(240, 190, 110, 0.5), inset 0 0 14px rgba(40, 10, 0, 0.5); } 50% { box-shadow: 0 0 30px rgba(255, 210, 130, 0.95), inset 0 0 14px rgba(40, 10, 0, 0.5); } }
+@media (prefers-reduced-motion: reduce) { button.sade { animation: none; } }
