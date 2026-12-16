@@ -1532,6 +1532,20 @@ button.live-crew:hover { filter: brightness(1.15); transform: scale(1.01); }
 button.live-crew:active { transform: scale(0.98); }
 @keyframes crew-thump { 0%, 100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.6), inset 0 0 12px rgba(40, 0, 40, 0.5); } 10% { box-shadow: 0 0 36px rgba(255, 40, 200, 1), inset 0 0 12px rgba(40, 0, 40, 0.5); } }
 @media (prefers-reduced-motion: reduce) { button.live-crew { animation: none; } }
-/* Three style buttons in a row: they share it, Linkin Park no wider than the others. */
+/* The Kraftwerk button: constructivist red and black, a robot's monospace, lights stepping in time. */
+button.kraftwerk, .dock button.kraftwerk {
+  flex: 1; font: 700 28px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase; padding: 14px 24px; cursor: pointer;
+  color: #fff !important;
+  background: linear-gradient(90deg, #d40000 0 50%, #111 50% 100%) !important;
+  background-size: 200% 100% !important; border: 3px solid #fff !important; border-radius: 2px;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow: 4px 4px 0 #d40000, inset 0 0 0 2px #000;
+  animation: kw-step 2s steps(4, end) infinite;
+}
+button.kraftwerk:hover { filter: brightness(1.15); }
+button.kraftwerk:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #d40000; }
+@keyframes kw-step { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { button.kraftwerk { animation: none; } }
+/* The style buttons in a row: they share it, Linkin Park no wider than the others. */
 .lp-row button.linkin-park { min-width: 0; }
-.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew { flex: 1 1 0; font-size: 22px; letter-spacing: 0.06em; padding: 16px 8px; white-space: nowrap; }
+.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk { flex: 1 1 0; font-size: 20px; letter-spacing: 0.05em; padding: 16px 8px; white-space: nowrap; }
