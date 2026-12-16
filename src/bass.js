@@ -2,7 +2,7 @@
 // a walking line in quarter notes, a two-feel, a bossa pattern, or just roots. Each
 // chord's line is planned when it starts, knowing the chord that comes next.
 
-import { CHORDS } from './core.js?v=451';
+import { CHORDS } from './core.js?v=452';
 
 export const BASS_STYLES = {
   auto: 'Auto (from the song)', walk: 'Walking', two: 'Two-feel', bossa: 'Bossa', roots: 'Roots',
@@ -29,6 +29,7 @@ const SCALES = {
   dom7b9: [0, 1, 4, 5, 7, 8, 10], dom7s9: [0, 1, 3, 4, 6, 8, 10], alt: [0, 1, 3, 4, 6, 8, 10],
   dom7b5: [0, 2, 4, 6, 8, 10], aug7: [0, 2, 4, 6, 8, 10], aug: [0, 2, 4, 6, 8, 10],
   hdim7: [0, 1, 3, 5, 6, 8, 10], dim: [0, 2, 3, 5, 6, 8, 9, 11], dim7: [0, 2, 3, 5, 6, 8, 9, 11],
+  pow5: [0, 2, 3, 5, 7, 8, 10], // (no 3rd: the bass walks it in natural minor, the rock key)
   dom11: MIXO, maj9s11: [0, 2, 4, 6, 7, 9, 11], q4min: DORIAN, q5min: DORIAN, q4maj: IONIAN, q5maj: IONIAN, q4: MIXO,
   // the jazz tensions: half-whole diminished for ♭9 with 13, Lydian dominant for ♯11, altered for ♭13…
   dom13b9s11: [0, 1, 3, 4, 6, 7, 9, 10], dom7b9s11: [0, 1, 3, 4, 6, 7, 9, 10], dom13b9: [0, 1, 3, 4, 6, 7, 9, 10],
