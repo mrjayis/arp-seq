@@ -12,7 +12,7 @@ export const prodigyDefaults = {
   prodDecay: 500, prodSustain: 75, prodRelease: 60, prodGlide: 0,
 };
 
-import { planEnvelope } from './envplan.js?v=450';
+import { planEnvelope } from './envplan.js?v=451';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 const clampHz = (f) => Math.min(18000, Math.max(20, f));
@@ -47,11 +47,18 @@ export class ProdigyVoice {
     this.p = (name) => this.osc.parameters.get(name);
   }
 
+  /** Pitch bend (a frequency ratio): the note sounding moves at once, and the next ones start bent. */
+  bend(ratio, t) {
+    this.bendRatio = ratio;
+    if (this.baseFreq) this.p('freq').setTargetAtTime(this.baseFreq * ratio, Math.max(t, this.ctx.currentTime), 0.004);
+  }
+
   /** Play `note` (MIDI, may be fractional) at `time` for `gate` seconds. `s`: the prod* settings. */
   play(note, velocity, time, gate, s, level = 1) {
     const ctx = this.ctx;
     const t = Math.max(time, ctx.currentTime);
-    const freq = mtof(note);
+    this.baseFreq = mtof(note);
+    const freq = this.baseFreq * (this.bendRatio ?? 1); // with the pitch bend held
     const vel = velocity / 127;
     const legato = t < this.heldUntil && s.prodGlide > 0;
     const off = t + Math.max(0.02, gate);

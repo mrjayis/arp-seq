@@ -2,7 +2,7 @@
 // into a 24 dB resonant low-pass, with ADSR, LFO and portamento, played by its
 // own step sequencer. Sequencer logic is pure and unit-tested.
 
-import { pulseCurve, SAW_RAMP } from './synth.js?v=450';
+import { pulseCurve, SAW_RAMP } from './synth.js?v=451';
 
 export const MAX_MONO_STEPS = 64;
 export const SUB_MODES = { sq1: '−1 oct square', sq2: '−2 oct square', pl2: '−2 oct pulse' };
@@ -203,6 +203,11 @@ export class MonoSynth {
     this.lfo.connect(this.lfoFilter);
     this.lfo.connect(this.lfoPwm);
     for (const o of [this.saw, this.pulseSaw, this.sub]) this.lfoPitch.connect(o.detune);
+    // Pitch bend: cents on every oscillator (see bend()).
+    this.bendSrc = ctx.createConstantSource();
+    this.bendSrc.offset.value = 0;
+    this.bendSrc.start();
+    for (const o of [this.saw, this.pulseSaw, this.sub]) this.bendSrc.connect(o.detune);
     this.lfoFilter.connect(this.f1.frequency);
     this.lfoFilter.connect(this.f2.frequency);
     this.lfoPwm.connect(this.threshold.offset);
@@ -245,6 +250,9 @@ export class MonoSynth {
   }
 
   /** Aftertouch 0..1: opens both filters by up to `octaves`, on top of everything else. */
+  /** Pitch bend, in cents. */
+  bend(cents, t) { this.bendSrc.offset.setTargetAtTime(cents, Math.max(t, this.ctx.currentTime), 0.004); }
+
   pressure(p, t, octaves = 2) {
     for (const flt of [this.f1, this.f2]) flt.detune.setTargetAtTime(p * octaves * 1200, t, 0.02);
   }
