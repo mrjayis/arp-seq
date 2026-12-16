@@ -1547,5 +1547,10 @@ button.kraftwerk:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 
 @keyframes kw-step { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { button.kraftwerk { animation: none; } }
 /* The style buttons in a row: they share it, Linkin Park no wider than the others. */
-.lp-row button.linkin-park { min-width: 0; }
-.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk { flex: 1 1 0; font-size: 20px; letter-spacing: 0.05em; padding: 16px 8px; white-space: nowrap; }
+.lp-row { flex-wrap: wrap; }
+/* The style buttons share the row evenly, none squeezed below its label: out of room, they wrap onto a second line. */
+.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk {
+  flex: 1 1 0; min-width: max-content; width: auto;
+  font-size: clamp(15px, 1.6vw, 20px); letter-spacing: 0.05em; padding: 14px 12px; white-space: nowrap;
+}
+.lp-row > button.lp-back { flex: 0 0 auto; }
