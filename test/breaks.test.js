@@ -299,3 +299,14 @@ test('a Tracks 2–4 cell can name a slice of its sample', () => {
   assert.equal(r.tracks[2].part, 31); // held to 32 slices
   assert.equal(migrateRow({ tracks: [{ slice: 0 }] }).tracks[0].part, null); // the whole sample
 });
+
+test('removeSliceMarker: the deleted marker\'s slice joins the one before; later slices move down', async () => {
+  const { removeSliceMarker, removeSliceOff } = await import('../src/breaks.js');
+  const rows = [{ slice: 0, b2: { slice: 3 } }, { slice: 2, b2: { slice: 2 } }, { slice: 3, b2: { slice: null } }, { slice: null }];
+  assert.deepEqual(removeSliceMarker(rows, 2, 1).map((r) => r.slice), [0, 1, 2, null]);
+  assert.deepEqual(removeSliceMarker(rows, 2, 1).map((r) => r.b2?.slice), [3, 2, null, undefined]); // Break 2's untouched
+  assert.deepEqual(removeSliceMarker(rows, 2, 2).map((r) => r.b2?.slice), [2, 1, null, undefined]);
+  assert.deepEqual(removeSliceMarker(rows, 2, 2).map((r) => r.slice), [0, 2, 3, null]); // Break 1's untouched
+  assert.deepEqual(removeSliceOff([1, 2, 5], 2), [1, 4]);
+  assert.deepEqual(removeSliceOff([3], 2), [2]);
+});
