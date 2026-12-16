@@ -498,3 +498,22 @@ export function mpcOrder() {
   for (let row = 3; row >= 0; row--) for (let col = 0; col < 4; col++) out.push(row * 4 + col);
   return out;
 }
+
+/**
+ * Slice `k`'s start marker deleted (it joins the slice before it): the pattern's slice numbers
+ * on that break's track (Break 1's `slice`, or Break 2's `b2.slice`) renumbered to match, slice
+ * k becoming k − 1 and every later one moving down one. Returns new rows.
+ */
+export function removeSliceMarker(rows, k, brk = 1) {
+  const fix = (s) => (s === null || s === undefined || s < k ? s : s - 1);
+  return (rows || []).map((r) => {
+    if (!r) return r;
+    if (brk === 2) return r.b2 ? { ...r, b2: { ...r.b2, slice: fix(r.b2.slice) } } : r;
+    return { ...r, slice: fix(r.slice) };
+  });
+}
+
+/** The switched-off slices, renumbered as removeSliceMarker does (the joined slice keeps the earlier one's state). */
+export function removeSliceOff(off, k) {
+  return [...new Set((off || []).filter((s) => s !== k).map((s) => (s > k ? s - 1 : s)))].sort((a, b) => a - b);
+}
