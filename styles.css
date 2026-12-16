@@ -1517,3 +1517,21 @@ button.sade:hover { filter: brightness(1.15); transform: scale(1.01); }
 button.sade:active { transform: scale(0.98); }
 @keyframes sade-glow { 0%, 100% { box-shadow: 0 0 12px rgba(240, 190, 110, 0.5), inset 0 0 14px rgba(40, 10, 0, 0.5); } 50% { box-shadow: 0 0 30px rgba(255, 210, 130, 0.95), inset 0 0 14px rgba(40, 10, 0, 0.5); } }
 @media (prefers-reduced-motion: reduce) { button.sade { animation: none; } }
+
+/* The 2 Live Crew button: Miami neon, pink and cyan. */
+button.live-crew, .dock button.live-crew {
+  flex: 1; font: italic 900 28px/1 'Jost', system-ui, sans-serif; letter-spacing: 0.1em; padding: 14px 24px; cursor: pointer;
+  color: #fff !important;
+  background: linear-gradient(100deg, #ff1f8e 0%, #ff4fd8 25%, #00e5ff 50%, #ff4fd8 75%, #ff1f8e 100%) !important;
+  background-size: 200% 100% !important; border: 3px solid #00f0ff !important; border-radius: 10px;
+  text-shadow: 0 0 8px #ff00aa, 0 0 2px #000, 0 2px 0 #300030;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.7), inset 0 0 12px rgba(40, 0, 40, 0.5);
+  animation: crew-thump 0.94s ease-in-out infinite, lp-sweep 2.5s linear infinite;
+}
+button.live-crew:hover { filter: brightness(1.15); transform: scale(1.01); }
+button.live-crew:active { transform: scale(0.98); }
+@keyframes crew-thump { 0%, 100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.6), inset 0 0 12px rgba(40, 0, 40, 0.5); } 10% { box-shadow: 0 0 36px rgba(255, 40, 200, 1), inset 0 0 12px rgba(40, 0, 40, 0.5); } }
+@media (prefers-reduced-motion: reduce) { button.live-crew { animation: none; } }
+/* Three style buttons in a row: they share it, Linkin Park no wider than the others. */
+.lp-row button.linkin-park { min-width: 0; }
+.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew { flex: 1 1 0; font-size: 22px; letter-spacing: 0.06em; padding: 16px 8px; white-space: nowrap; }
