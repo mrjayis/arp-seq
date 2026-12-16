@@ -45,7 +45,17 @@ Beside Sade, in Miami neon. Each press writes a new, original, instrumental trac
 - **The bass:** the Prodigy (Synth 2) as a sliding sub boom, a triangle with a square an octave up, the filter low, a long decay and glide, in the bossa (3-3-2) bounce an octave down (Arp line 2's bass line).
 - **On top:** short brassy stabs on OB Brass (Synth 4), a few off-beat hits in the verse and more on the hook, and a zappy 16th-note West-coast line (Synth 1, the arp) on the hook.
 - **The chords:** one or two minor chords riding for bars in the verse, a little more movement on the hook.
-- **↩ Back** returns to your settings from before your first press of any of the three.
+- **↩ Back** returns to your settings from before your first press of any of the style buttons.
+
+### 🤖 Kraftwerk button
+Beside 2 Live Crew, in constructivist red and black. Each press writes a new, original, instrumental track in the style of Kraftwerk's 70s–80s electronic robot-pop, and plays it from the top:
+- **The form:** Intro, Verse, Chorus and Bridge in sections A–D, as a Song.
+- **The key and tempo:** major or minor at 110–132 BPM, dead straight: no swing, no humanize.
+- **The beat:** the 808 kit, the kick steady on every beat, claps on 2 and 4, claves, and metallic toms; only claves and hats in the intro, kick and claves in the bridge.
+- **The bass:** the Prodigy (Synth 2), two saws with a squelchy filter, pulsing the root in 8ths an octave down (16ths on the chorus).
+- **The sequence:** a plucky West-coast square (Synth 1, the arp) in 16ths, playing a new sequencer pattern of chord notes, octaves and fifths.
+- **The strings:** an analog string machine (Synth 3: a saw and a pulse with slow PWM, a slow attack, wide chorus) holding the chords.
+- **The melody:** the MS-20 (Synth 5), clean and glassy, takes a slower line on the chorus.
 
 ### Scenes
 - **Save scene** stores everything as it is now under a name: all the sounds, the arp sequence, mono sequence, progression, drum and break patterns in every slot, the song chain, mixer levels and effects. **Recall** brings it all back. A scene also keeps the **Image synth's picture** as it was when saved, and recalling it puts that picture back (a moment after the rest; **Undo** in the Image window brings the last picture back). A picture several scenes use is kept once, and **Export…** takes the scenes' pictures along. Scenes saved before scenes kept pictures leave the picture as it is. Likewise a scene keeps its **sounds**: Break 1 and Break 2, the **Your samples** rows and the Breakbeat's samples **S1–S8**, as they were when saved. Recalling it loads them back (a moment after the rest: they're read and decoded as soon as the recall is asked for, so while playing they're usually ready by the bar), with the scene's trims and slicing, and rows that were empty in the scene are emptied. Each sound is kept once however many scenes use it, in this browser's database (IndexedDB), and **Export…** takes them along (the file grows with them). Scenes saved before scenes kept sounds leave the sounds as they are. **Update** overwrites a scene with the current state, **Export** saves just that scene to a file (with its picture and sounds; **Import…** brings it back, here or in another browser), and **Rename** and **Delete** do what they say. There are no duplicates: saving a scene that's exactly like one already there under the same name adds no copy, importing a file again adds only the scenes that aren't here yet, and exact copies (same name, same everything) left from before are removed when the page loads (the status says how many). The scene you last saved or recalled is outlined.
