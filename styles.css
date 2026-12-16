@@ -1474,3 +1474,22 @@ dialog.readme[open] { display: flex; flex-direction: column; }
 .reich-cell.changed { box-shadow: 0 0 0 2px var(--ink-2); }
 .reich-cell.now { outline: 2px solid var(--ink); outline-offset: 1px; }
 .reich-cell.db::before { content: '▼'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--ink); }
+
+/* The Linkin Park button: impossible to miss. */
+.lp-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin-bottom: 8px; width: 100%; flex-basis: 100%; }
+button.linkin-park, .dock button.linkin-park {
+  min-width: 420px; width: 100%;
+  font: 900 30px/1 'Jost', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 14px 28px; width: 100%; cursor: pointer; color: #fff !important;
+  background: linear-gradient(100deg, #9e0000 0%, #e01000 25%, #ff5a00 50%, #e01000 75%, #9e0000 100%) !important;
+  background-size: 200% 100% !important; border: 3px solid #ff3b1f !important; border-radius: 10px;
+  text-shadow: 0 0 10px #ff6a00, 0 2px 0 #000;
+  box-shadow: 0 0 18px rgba(255, 50, 0, 0.75), inset 0 0 14px rgba(0, 0, 0, 0.6);
+  animation: lp-pulse 1.6s ease-in-out infinite, lp-sweep 4s linear infinite;
+}
+.linkin-park:hover { filter: brightness(1.2); transform: scale(1.01); }
+.linkin-park:active { transform: scale(0.98); }
+.lp-now { font-size: 12px; text-align: center; min-height: 1em; opacity: 0.85; }
+@keyframes lp-pulse { 0%, 100% { box-shadow: 0 0 14px rgba(255, 50, 0, 0.6), inset 0 0 14px rgba(0, 0, 0, 0.6); } 50% { box-shadow: 0 0 34px rgba(255, 80, 0, 1), inset 0 0 14px rgba(0, 0, 0, 0.6); } }
+@keyframes lp-sweep { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { .linkin-park { animation: none; } }

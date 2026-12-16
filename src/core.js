@@ -293,6 +293,7 @@ export const CHORDS = {
   q4: { label: '4ths (quartal)', suffix: ' 4ths', intervals: [0, 5, 10, 15, 20] }, // C F B♭ E♭ A♭: pure stacked 4ths
   q5maj: { label: '6/9 in 5ths', suffix: '6/9 (5ths)', intervals: [0, 7, 14, 21, 28] }, // C G D A E
   q5min: { label: 'm11 in 5ths', suffix: 'm11 (5ths)', intervals: [3, 10, 17, 24, 31], minor: true }, // over C: E♭ B♭ F C G
+  pow5: { label: '5 (power chord)', suffix: '5', intervals: [0, 7, 12] }, // C G C: the rock power chord, no 3rd
   // Jazz tensions: extended and altered dominants (the 5th left out where it would only thicken them), and relatives.
   dom13b9s11: { label: '13(♭9♯11)', suffix: '13(♭9♯11)', intervals: [0, 4, 7, 10, 13, 18, 21] }, // C E G B♭ D♭ F♯ A
   dom7b9s11: { label: '7(♭9♯11)', suffix: '7(♭9♯11)', intervals: [0, 4, 10, 13, 18] },
