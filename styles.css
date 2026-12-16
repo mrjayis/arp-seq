@@ -1493,3 +1493,12 @@ button.linkin-park, .dock button.linkin-park {
 @keyframes lp-pulse { 0%, 100% { box-shadow: 0 0 14px rgba(255, 50, 0, 0.6), inset 0 0 14px rgba(0, 0, 0, 0.6); } 50% { box-shadow: 0 0 34px rgba(255, 80, 0, 1), inset 0 0 14px rgba(0, 0, 0, 0.6); } }
 @keyframes lp-sweep { from { background-position: 0% 0; } to { background-position: 200% 0; } }
 @media (prefers-reduced-motion: reduce) { .linkin-park { animation: none; } }
+
+.lp-row { display: flex; gap: 10px; align-items: stretch; }
+.lp-row .linkin-park { flex: 1; }
+button.lp-back, .dock button.lp-back {
+  font: 800 20px/1 'Jost', system-ui, sans-serif; letter-spacing: 0.06em; padding: 0 22px; border-radius: 10px;
+  color: #fff !important; background: #222 !important; border: 3px solid #ff3b1f !important; cursor: pointer;
+}
+button.lp-back:hover { background: #3a1410 !important; }
+button.lp-back[hidden] { display: none; }
