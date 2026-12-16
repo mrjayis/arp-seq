@@ -5,9 +5,9 @@
 // 110–132 BPM, simple chords riding for bars. Generated fresh each time: key, tempo, chords,
 // sequences, beats and form.
 
-import { KITS } from './percussion.js?v=465';
-import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=465';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=465';
+import { KITS } from './percussion.js?v=466';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=466';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=466';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10];
 const TEMPOS = [108, 112, 116, 120, 124, 128];
@@ -28,6 +28,22 @@ const PAIRS = [
   [0, 'min', 'min'], // one chord all song
 ];
 const TYPE_NAME = { min: 'm', maj: '' };
+
+// …or a few chords in the key, each still held for bars: i–v, i–♭VII, ♭VI–i–♭III and so on.
+// [roman numerals, [[semitones from the tonic, type], …]].
+const PROGS = [
+  ['i–v', [[0, 'min'], [7, 'min']]],
+  ['i–♭VII', [[0, 'min'], [10, 'maj']]],
+  ['i–iv', [[0, 'min'], [5, 'min']]],
+  ['♭VI–i–♭III', [[8, 'maj'], [0, 'min'], [3, 'maj']]],
+  ['i–♭III–♭VII', [[0, 'min'], [3, 'maj'], [10, 'maj']]],
+  ['♭VI–♭VII–i', [[8, 'maj'], [10, 'maj'], [0, 'min']]],
+  ['i–♭VI–♭III–♭VII', [[0, 'min'], [8, 'maj'], [3, 'maj'], [10, 'maj']]],
+  ['i–♭VII–♭VI–v', [[0, 'min'], [10, 'maj'], [8, 'maj'], [7, 'min']]],
+  ['i–v–♭VI–♭VII', [[0, 'min'], [7, 'min'], [8, 'maj'], [10, 'maj']]],
+  ['I–vi', [[0, 'maj'], [9, 'min']]],
+  ['I–IV', [[0, 'maj'], [5, 'maj']]],
+];
 
 // Ostinatos for the step sequencer: wide leaps, octaves, tritones, a minor ninth; odd lengths
 // against the 16ths so the accent shifts each bar. null is a rest.
@@ -88,20 +104,38 @@ function held(chords, tonic) {
 export function kraftwerkSong(rng = Math.random) {
   const tonic = pick(rng, KEYS);
   const bpm = pick(rng, TEMPOS);
-  const [step, type2, type1] = pick(rng, PAIRS);
   const form = pick(rng, FORMS);
   let name = `${pick(rng, WORDS_A)} ${pick(rng, WORDS_B)}`;
   if (name.split(' ')[0] === name.split(' ')[1]) name = `${name.split(' ')[0]} Program`;
   const voices = KITS['808'].voices;
 
-  // The chords: the verse rides the first alone (or swaps every 4 bars), the chorus swaps every
-  // 2 bars, the bridge sits on the second. One-chord songs stay put throughout.
-  const one = step === 0;
-  const verse = one || rng() < 0.5 ? [[0, type1, 32]] : [[0, type1, 16], [step, type2, 16]];
-  const chorus = one ? [[0, type1, 32]] : [[0, type1, 8], [step, type2, 8]];
-  const bridge = one ? [[0, type1, 32]] : [[step, type2, 32]];
+  // The chords, half the time a pair a third, tritone or half step apart (or one chord), half the
+  // time a few in the key. A pair: the verse rides the first alone (or swaps every 4 bars), the
+  // chorus swaps every 2 bars, the bridge sits on the second. In the key: the verse holds each
+  // chord 4 bars (2 when there are 3 or 4), the chorus 2 bars each from the second chord round,
+  // the bridge sits on one that isn't the tonic. One-chord songs stay put throughout.
   const chordName = (deg, type) => `${KEY_NAMES[(tonic + deg) % 12]}${TYPE_NAME[type]}`;
-  const harmony = one ? chordName(0, type1) : `${chordName(0, type1)} – ${chordName(step, type2)}`;
+  let verse;
+  let chorus;
+  let bridge;
+  let harmony;
+  if (rng() < 0.5) {
+    const [step, type2, type1] = pick(rng, PAIRS);
+    const one = step === 0;
+    verse = one || rng() < 0.5 ? [[0, type1, 32]] : [[0, type1, 16], [step, type2, 16]];
+    chorus = one ? [[0, type1, 32]] : [[0, type1, 8], [step, type2, 8]];
+    bridge = one ? [[0, type1, 32]] : [[step, type2, 32]];
+    harmony = one ? chordName(0, type1) : `${chordName(0, type1)} – ${chordName(step, type2)}`;
+  } else {
+    const [roman, chords] = pick(rng, PROGS);
+    const each = chords.length > 2 ? 8 : 16;
+    verse = chords.map(([d, t]) => [d, t, each]);
+    chorus = [...chords.slice(1), chords[0]].map(([d, t]) => [d, t, 8]);
+    const away = chords.filter(([d]) => d !== 0);
+    const [bd, bt] = pick(rng, away);
+    bridge = [[bd, bt, 32]];
+    harmony = `${chords.map(([d, t]) => chordName(d, t)).join(' – ')} (${roman})`;
+  }
 
   // The ostinatos: the Prodigy's bass figure, the MS-20's melody on the chorus.
   const bassFig = figureSteps(pick(rng, BASS_FIGURES));

@@ -29,12 +29,12 @@ for (const [name, make] of Object.entries({ nuMetalSong, sadeSong, miamiBassSong
   });
 }
 
-test('kraftwerkSong: one or two chords, held for bars, and the bass synth dry', () => {
+test('kraftwerkSong: one to four chords, held for bars, and the bass synth dry', () => {
   for (let seed = 1; seed < 40; seed++) {
     const song = kraftwerkSong(seeded(seed));
     for (const prog of [song.top, ...Object.values(song.sections.prog)]) {
       const slots = prog.progression.slice(0, prog.progLength);
-      assert.ok(slots.length <= 2);
+      assert.ok(slots.length >= 1 && slots.length <= 4);
       assert.ok(slots.every((s) => s.beats >= 8));
     }
     for (const fx of [song.top, ...Object.values(song.sections.effects)]) assert.equal(fx.delaySendSyn2, 0);
