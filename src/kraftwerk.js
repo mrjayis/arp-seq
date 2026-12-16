@@ -5,9 +5,9 @@
 // 110–132 BPM, simple chords riding for bars. Generated fresh each time: key, tempo, chords,
 // sequences, beats and form.
 
-import { KITS } from './percussion.js?v=464';
-import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=464';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=464';
+import { KITS } from './percussion.js?v=465';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=465';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=465';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10];
 const TEMPOS = [108, 112, 116, 120, 124, 128];
@@ -148,7 +148,7 @@ export function kraftwerkSong(rng = Math.random) {
     // The effects: the claves echoing in the intro, the stabs thrown into the delay every 4 bars, the
     // melody breathing in and out of the echo, the bridge washed out with the drums thrown every 2 bars.
     ...fxSection({ drums: [20, 15] }, FX({ auto: 'breathe', depth: 50 })),
-    delayPingPong: true, reverbSize: 2000, reverbCharacter: 'bright', fxArr: false,
+    delayPingPong: true, reverbSize: pick(rng, [4500, 5000, 5500, 6000]), reverbPre: 40, reverbCharacter: 'bright', fxArr: false,
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
   };
