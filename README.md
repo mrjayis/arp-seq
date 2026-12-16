@@ -19,6 +19,8 @@ held notes ──► ARPEGGIATOR ──► note ──► SEQUENCER step n ─�
 ```
 Whatever plays notes (the arpeggiator's two lines, the chord rhythm, the Score player, the Harmony mouse, the Image synth's notes, sung lines, MIDI in on the chords' channel) picks a **synth module** to play on, **Synth 1–5**. Each synth has the same engines and its own mixer channel and sends (see Synth modules).
 
+The style buttons live in the **🎸 Style songs** strip at the top, folded away until you click it (the song playing shows beside it).
+
 ### 🤘 Linkin Park button
 The big red button at the top. Each press writes a new, original song in the style of Linkin Park's early-2000s nu-metal and rap-rock, and plays it straight away from the top:
 - **The form:** a Song in four sections: **A** an intro, **B** a verse, **C** a chorus and **D** a half-time bridge, in one of a few layouts (e.g. Intro 4 · Verse 8 · Chorus 8 · Verse 8 · Chorus 8 · Bridge 4 · Chorus 8).
@@ -220,6 +222,7 @@ Five synths, each in its own window, each able to play any engine. They don't pl
 - **Legato:** notes that overlap (a long arp Gate, a held key while you play the next, a slurred Score part) slide to the next pitch without restarting the EG, as a soloist plays; detached notes restart it.
 
 ### Arr (automatic arranger)
+- **🎚 Arrangement** (in the transport row): Arr's controls (Arr, Cancel, how often, the song form, Synths) and the Section for every module fold away under this header. Closed, it says what Arr is doing and the section you're on (**Arr Build −2 · Section B**); click it to open. It stays as you left it on this device.
 - **Arr** (next to Tap): arranges the track for you, in phrases, as a producer would lay it out, rather than muting parts at random. It works with the modules that are switched on (Arpeggiator, Chord Rhythm, Mono Synth, Percussion, Breakbeat, Image Synth, Harmony Mouse, and the Score Player with your sung lines; the Mouse and the Score Player play through other synths, so while they're out they skip their notes but keep their place), each with a role: **rhythm** (Percussion, Breakbeat), **bass** (Mono Synth), **harmony** (Chord Rhythm), **lead** (Arpeggiator, Mouse, Score) and **texture** (Image).
   - It changes on the bar line every **1 / 2 / 4 / 8 bars** (the menu beside it); four of those steps make a phrase, and each phrase is a section: **Intro** (one part, then a part added each step), **Verse** (the beat, bass and harmony, with a lead or texture, now and then swapped for another midway), **Groove** (the beat and bass, maybe a lead), **Build** (from thin to everything, a part a step, sometimes with the beat out for a breath on the last step), **Drop** (everything in at once; a lead may sit out a step) and **Breakdown** (the beat and bass out, the harmony and leads carrying on, sometimes a beat back in to end).
   - The sections follow like a song: it starts with an Intro; a Verse goes on to a Build, another Verse, a Breakdown or a Groove; a Build always leads into a Drop; a Drop to a Verse, a Breakdown or another Drop; a Breakdown usually back into a Build. Within a phrase the parts change a step at a time (a part in, out, or one swapped for another); the big moves (a Drop, a Breakdown) land all at once on the phrase line.
