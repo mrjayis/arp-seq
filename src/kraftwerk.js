@@ -5,95 +5,121 @@
 // 110–132 BPM, simple chords riding for bars. Generated fresh each time: key, tempo, chords,
 // sequences, beats and form.
 
-import { KITS } from './percussion.js?v=456';
-import { pick, KEY_NAMES, progression, drumSlot } from './nustyle.js?v=456';
-import { MAX_SEQ_LENGTH } from './core.js?v=456';
+import { KITS } from './percussion.js?v=460';
+import { pick, KEY_NAMES, drumSlot } from './nustyle.js?v=460';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=460';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10];
-const TEMPOS = [110, 114, 118, 120, 124, 128, 132];
+const TEMPOS = [108, 112, 116, 120, 124, 128];
 
-// [chords, mode]: minor and major, few chords, each riding a bar.
-const VERSE_PROGS = [
-  [[[0, 'min'], [0, 'min'], [8, 'maj'], [10, 'maj']], 'minor'],
-  [[[0, 'maj'], [5, 'maj'], [0, 'maj'], [7, 'maj']], 'major'],
-  [[[0, 'min'], [3, 'maj'], [10, 'maj'], [5, 'min']], 'minor'],
-  [[[0, 'min'], [0, 'min'], [0, 'min'], [10, 'maj']], 'minor'],
+// The harmony: one or two chords a song, held for bars, moving by an unexpected step (a third, a
+// tritone, a half step) instead of round a key: C minor to A minor, C minor to E minor...
+// [second chord (semitones from the first), its type, the first chord's type].
+const PAIRS = [
+  [9, 'min', 'min'], // Cm – Am
+  [4, 'min', 'min'], // Cm – Em
+  [8, 'min', 'min'], // Cm – A♭m
+  [6, 'min', 'min'], // Cm – F♯m
+  [3, 'min', 'min'], // Cm – E♭m
+  [1, 'maj', 'min'], // Cm – D♭
+  [8, 'maj', 'maj'], // C – A♭
+  [4, 'maj', 'maj'], // C – E
+  [11, 'min', 'min'], // Cm – Bm
+  [0, 'min', 'min'], // one chord all song
 ];
-const CHORUS_PROGS = {
-  minor: [
-    [[8, 'maj'], [10, 'maj'], [0, 'min'], [0, 'min']],
-    [[3, 'maj'], [10, 'maj'], [8, 'maj'], [10, 'maj']],
-    [[5, 'min'], [0, 'min'], [8, 'maj'], [7, 'maj']],
-  ],
-  major: [
-    [[5, 'maj'], [7, 'maj'], [0, 'maj'], [0, 'maj']],
-    [[9, 'min'], [5, 'maj'], [0, 'maj'], [7, 'maj']],
-    [[0, 'maj'], [4, 'min'], [5, 'maj'], [7, 'maj']],
-  ],
-};
-const BRIDGE_PROGS = {
-  minor: [[[5, 'min'], [5, 'min'], [0, 'min'], [0, 'min']], [[10, 'maj'], [10, 'maj'], [8, 'maj'], [8, 'maj']]],
-  major: [[[5, 'maj'], [5, 'maj'], [0, 'maj'], [0, 'maj']], [[2, 'min'], [2, 'min'], [7, 'maj'], [7, 'maj']]],
-};
+const TYPE_NAME = { min: 'm', maj: '' };
 
-// 808 beats (16ths): the steady kick on every beat, the clap on 2 and 4, the claves and the toms.
+// Ostinatos for the step sequencer: wide leaps, octaves, tritones, a minor ninth; odd lengths
+// against the 16ths so the accent shifts each bar. null is a rest.
+const BASS_FIGURES = [
+  [0, 12, null, 0, 6], [0, -12, 12, 0, 7, 10], [0, 12, 0, 13, null], [0, 0, 12, -5, null, 7], [0, 12, 7, 12, 3], [0, null, 12, 0, 18, 12],
+];
+const LEAD_FIGURES = [
+  [0, 7, 12, 19, 12, 7], [0, 12, 10, 7, null, 3], [12, 7, 0, 12, 19, null], [0, 3, 7, 12, 15, 12], [24, 12, 19, 7, 12, null],
+];
+
+// 808 beats (16ths): spare. The kick on the beat, a clap on 2 and 4, the claves and metal toms as
+// the only colour; nothing busy.
 const INTRO_BEATS = [
-  { cl808: 'X..X..X...X..X..', ch808: '..x...x...x...x.' },
-  { bd808: 'X...X...X...X...', cl808: '..X...X...X...X.' },
+  { bd808: 'X...X...X...X...' },
+  { cl808: 'X..X..X...X..X..' },
+  { bd808: 'X...X...X...X...', ch808: '..x...x...x...x.' },
 ];
 const VERSE_BEATS = [
-  { bd808: 'X...X...X...X...', cp808: '....X.......X...', ch808: 'x.x.x.x.x.x.x.x.', cl808: 'X..X..X...X..X..' },
-  { bd808: 'X...X...X...X...', sd808: '....X.......X...', cp808: '....X.......X...', ch808: 'xxxxxxxxxxxxxxxx', mc808: '..........X.X...' },
-  { bd808: 'X...X...X.X.X...', cp808: '....X.......X...', ch808: '..x...x...x...x.', cl808: 'X.....X.....X...', hc808: '.......X.......X' },
+  { bd808: 'X...X...X...X...', cp808: '....X.......X...' },
+  { bd808: 'X...X...X...X...', cp808: '....X.......X...', ch808: '..x...x...x...x.' },
+  { bd808: 'X.......X.......', sd808: '....X.......X...', cl808: 'X..X..X...X..X..' },
 ];
 const CHORUS_BEATS = [
-  { bd808: 'X...X...X...X...', sd808: '....X.......X...', cp808: '....X.......X...', ch808: 'xxxxxxxxxxxxxxxx', oh808: '..x...x...x...x.', cl808: 'X..X..X...X..X..' },
-  { bd808: 'X...X...X...X...', cp808: '....X.......X...', ch808: 'x.xxx.xxx.xxx.xx', lc808: '............X...', mc808: '.............X..', hc808: '..............XX' },
+  { bd808: 'X...X...X...X...', cp808: '....X.......X...', ch808: 'x.x.x.x.x.x.x.x.', cl808: '...X.....X......' },
+  { bd808: 'X...X...X...X...', sd808: '....X.......X...', cp808: '....X.......X...', ch808: '..x...x...x...x.', mc808: '..........X.X...', hc808: '..............X.' },
 ];
 const BRIDGE_BEATS = [
   { bd808: 'X...X...X...X...', cl808: 'X..X..X...X..X..' },
-  { bd808: 'X.......X.......', cl808: '..X...X...X...X.', mc808: 'X.....X.....X...', hc808: '...X.....X.....X' },
+  { cl808: 'X.....X.....X...', mc808: '...X.......X....', hc808: '.......X.......X' },
 ];
 
+// Long sections, the parts entering one at a time.
 const FORMS = [
-  [['A', 4], ['B', 8], ['C', 8], ['B', 8], ['C', 8], ['D', 8], ['C', 8]],
-  [['A', 8], ['B', 8], ['C', 8], ['D', 4], ['C', 16]],
-  [['A', 4], ['B', 16], ['C', 8], ['D', 8], ['C', 8], ['A', 4]],
+  [['A', 8], ['B', 16], ['C', 16], ['B', 8], ['D', 8], ['C', 16]],
+  [['A', 8], ['B', 16], ['C', 8], ['D', 8], ['C', 16], ['A', 4]],
+  [['A', 4], ['B', 16], ['D', 8], ['C', 16], ['B', 8], ['C', 8]],
 ];
 
 const WORDS_A = ['Metal', 'Signal', 'Digital', 'Chrome', 'Circuit', 'Data', 'Silver', 'Number', 'Pulse', 'Glass', 'Static', 'Robot'];
 const WORDS_B = ['Grid', 'Logic', 'Motor', 'Relay', 'Frequency', 'Network', 'System', 'Program', 'Station', 'Signal', 'Machine', 'Unit'];
 
-/** A sequence for the step sequencer: the chord's notes, octave jumps and fifths, dead even. */
-function seqSteps(rng, offsets) {
-  return Array.from({ length: MAX_SEQ_LENGTH }, (_, i) => ({
-    offset: i === 0 ? 0 : pick(rng, offsets), volume: i === 0 ? 100 : 80, on: true,
-  }));
+/** A figure as sequencer steps: the leaps as offsets, rests switched off, the first note accented. */
+function figureSteps(fig) {
+  const steps = Array.from({ length: MAX_SEQ_LENGTH }, (_, i) => {
+    const o = fig[i % fig.length];
+    return { offset: o ?? 0, volume: i === 0 ? 100 : 78, on: o !== null };
+  });
+  return { steps, length: fig.length };
+}
+
+/** Held chords as progression slots (each `beats` long), filling every slot as the app keeps them. */
+function held(chords, tonic) {
+  const slots = chords.map(([deg, type, beats]) => ({ root: (tonic + deg) % 12, type, beats }));
+  return { progression: Array.from({ length: MAX_PROGRESSION }, (_, i) => ({ ...slots[i % slots.length] })), progLength: slots.length, progBars: 0 };
 }
 
 /** A new track, in the shape nuMetalSong gives: {name, summary, top, sections, drumSlots}. */
 export function kraftwerkSong(rng = Math.random) {
   const tonic = pick(rng, KEYS);
   const bpm = pick(rng, TEMPOS);
-  const [verse, mode] = pick(rng, VERSE_PROGS);
-  const chorus = pick(rng, CHORUS_PROGS[mode]);
-  const bridge = pick(rng, BRIDGE_PROGS[mode]);
+  const [step, type2, type1] = pick(rng, PAIRS);
   const form = pick(rng, FORMS);
   let name = `${pick(rng, WORDS_A)} ${pick(rng, WORDS_B)}`;
   if (name.split(' ')[0] === name.split(' ')[1]) name = `${name.split(' ')[0]} Program`;
   const voices = KITS['808'].voices;
 
-  // The sounds: Synth 1 a plucky West-coast square for the sequence, Synth 2 the Prodigy as a
-  // squelchy bass (two saws, the filter low and a snappy contour), Synth 3 an analog string
-  // machine (detuned saws, slow PWM, slow attack, wide chorus), Synth 4 kept quiet, Synth 5 the
-  // MS-20 clean and glassy for the melody (triangle and narrow pulse, no drive, a little vibrato).
+  // The chords: the verse rides the first alone (or swaps every 4 bars), the chorus swaps every
+  // 2 bars, the bridge sits on the second. One-chord songs stay put throughout.
+  const one = step === 0;
+  const verse = one || rng() < 0.5 ? [[0, type1, 32]] : [[0, type1, 16], [step, type2, 16]];
+  const chorus = one ? [[0, type1, 32]] : [[0, type1, 8], [step, type2, 8]];
+  const bridge = one ? [[0, type1, 32]] : [[step, type2, 32]];
+  const chordName = (deg, type) => `${KEY_NAMES[(tonic + deg) % 12]}${TYPE_NAME[type]}`;
+  const harmony = one ? chordName(0, type1) : `${chordName(0, type1)} – ${chordName(step, type2)}`;
+
+  // The ostinatos: the Prodigy's bass figure, the MS-20's melody on the chorus.
+  const bassFig = figureSteps(pick(rng, BASS_FIGURES));
+  const leadFig = figureSteps(pick(rng, LEAD_FIGURES));
+  const bridgeFig = figureSteps(pick(rng, BASS_FIGURES.filter((f) => f.length !== bassFig.length)) || pick(rng, BASS_FIGURES));
+  const bassRate = pick(rng, ['1/16', '1/8']);
+
+  // The sounds: Synth 1 a plucky West-coast square for short chord stabs, Synth 2 the Prodigy as
+  // the squelchy bass ostinato (two saws, the filter low, a snappy contour), Synth 3 an analog
+  // string machine (a saw and a pulse with slow PWM, a slow attack, wide chorus), Synth 4 kept
+  // quiet, Synth 5 the MS-20 clean and glassy for the melody (triangle and narrow pulse, no drive).
   const synths = {
-    s1Engine: 'west', s1Level: 68, s1Wave: 'square', s1Shape: 40, s1Timbre: 20, s1Lpg: 'combo', s1Cutoff: 2400, s1Res: 10, s1Attack: 1, s1Release: 60, s1Detune: 0, s1ChorusMix: 0,
+    s1Engine: 'west', s1Level: 60, s1Wave: 'square', s1Shape: 40, s1Timbre: 20, s1Lpg: 'combo', s1Cutoff: 2400, s1Res: 10, s1Attack: 1, s1Release: 60, s1Detune: 0, s1ChorusMix: 0,
     s2Engine: 'prodigy', s2Level: 92, s2ProdWave1: 1, s2ProdWave2: 1, s2ProdInterval: 0, s2ProdFine: 6, s2ProdMix: 50, s2ProdSync: false,
     s2ProdCutoff: 380, s2ProdEmphasis: 55, s2ProdContour: 55, s2ProdAttack: 1, s2ProdFDecay: 180, s2ProdFSustain: 10,
     s2ProdDecay: 260, s2ProdSustain: 40, s2ProdRelease: 80, s2ProdGlide: 0, s2ChorusMix: 0,
-    s3Engine: 'analog', s3Level: 48, s3PolyOct: 0, s3AWave1: 'sawtooth', s3AWave2: 'square', s3ABlend: 40, s3ADetune: 10, s3AWidth: 45, s3APwm: 55, s3APwmRate: 0.6,
-    s3ACutoff: 2200, s3ARes: 0, s3AAttack: 450, s3ADecay: 1200, s3ASustain: 90, s3ARelease: 700, s3AEnv: 8, s3AFAttack: 300, s3AFDecay: 1200, s3AFSustain: 50, s3AFRelease: 700,
+    s3Engine: 'analog', s3Level: 44, s3PolyOct: 0, s3AWave1: 'sawtooth', s3AWave2: 'square', s3ABlend: 40, s3ADetune: 10, s3AWidth: 45, s3APwm: 55, s3APwmRate: 0.6,
+    s3ACutoff: 2200, s3ARes: 0, s3AAttack: 900, s3ADecay: 1200, s3ASustain: 90, s3ARelease: 1200, s3AEnv: 8, s3AFAttack: 300, s3AFDecay: 1200, s3AFSustain: 50, s3AFRelease: 700,
     s3ChorusMix: 75, s3ChorusRate: 0.4, s3ChorusDepth: 60,
     s4Engine: 'ob', s4Level: 30,
     s5Engine: 'ms20', s5Level: 60, s5MsWave1: 'triangle', s5MsWave2: 'pulse', s5MsMix: 35, s5MsFine: 0, s5MsInterval: 12, s5MsDrive: 0, s5MsFilter: 'late',
@@ -101,52 +127,48 @@ export function kraftwerkSong(rng = Math.random) {
     s5MsGlide: 15, s5MsVib: 8, s5MsVibRate: 5.5, s5MsVibDelay: 300, s5ChorusMix: 20,
   };
 
-  const pluck = seqSteps(rng, [0, 12, 7, 12, 0, 19, 24]);
+  // The intro: the bass ostinato and a sparse beat, nothing else. The chords sit an octave down
+  // (so the arp's figures are bass), the chord player an octave up again.
   const top = {
     ...synths,
     bpm, swing: 0, humanize: 0,
     drumOn: true, drumKit: '808', drumLevel: 80, drumSlot: 'A', drumKitStore: {}, drumMuted: {}, drumEvolve: 0, drumFillEvery: 0,
     ...(() => { const s = drumSlot(pick(rng, INTRO_BEATS), voices); return { drumPreset: s.preset, drumRows: s.rows, drumConds: {}, drumLens: {} }; })(),
-    progOn: true, progLength: 4, progBars: 4, progOctave: 3, progRhythm: 'straight', progRepeats: 'off', progFill: 'off', progModEvery: 0,
-    progVoicing: 'smooth', progRevoice: false, progSong: name, progStyle: 'Electro', progression: progression(verse, tonic),
-    chordOn: true, chordLevel: 45, chordOctave: 0, chordGate: 95, chordKeys: true, chordSub: 'off',
-    chordMode: 'pad', chordSynths: [3], chordRate: '1/4', chordSteps: 4, chordHits: 1, chordRotate: 0, chordReichProcess: 'off', chordSyncopate: false,
-    padAttack: 500, padRelease: 1200,
-    arpOn: true, arpLevel: 75, arpSynths: [1], mode: 'order', rate: '1/16', octaves: 1, gate: 35, length: pick(rng, [4, 6]), steps: pluck, reichProcess: 'off',
-    osc2On: true, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2BassInv: false, osc2Level: 95, osc2Transpose: -12, line2Synth: 2,
+    progOn: true, ...held(verse, tonic), progOctave: 2, progRhythm: 'straight', progRepeats: 'off', progFill: 'off', progModEvery: 0,
+    progVoicing: 'set', progRevoice: false, progSong: name, progStyle: 'Electro',
+    // (the chord player silent: a rhythm of no hits)
+    chordOn: true, chordLevel: 45, chordOctave: 1, chordGate: 40, chordKeys: true, chordSub: 'off',
+    chordMode: 'rhythm', chordSynths: [1], chordRate: '1/16', chordSteps: 16, chordHits: 0, chordRotate: 0, chordReichProcess: 'off', chordSyncopate: false,
+    padAttack: 900, padRelease: 1500,
+    arpOn: true, arpLevel: 80, arpSynths: [2], mode: 'order', rate: bassRate, octaves: 1, gate: 40, ...bassFig, reichProcess: 'off',
+    osc2On: false, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2BassInv: false, osc2Level: 95, osc2Transpose: -12, line2Synth: 4,
     monoOn: false, breakOn: false, scoreOn: false, imgOn: false, mmOn: false,
-    reverbSendArp: 15, delaySendArp: 35, reverbSendChords: 35, delaySendChords: 10, reverbSendDrums: 12, reverbSendBass: 0, delaySendBass: 0, delayTime: '1/8D',
+    reverbSendArp: 10, delaySendArp: 25, reverbSendChords: 35, delaySendChords: 15, reverbSendDrums: 12, reverbSendBass: 0, delaySendBass: 0, delayTime: '1/8D',
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
   };
 
   const sections = {
-    prog: {
-      B: { progression: progression(verse, tonic), progLength: 4, progBars: 4 },
-      C: { progression: progression(chorus, tonic), progLength: 4, progBars: 4 },
-      D: { progression: progression(bridge, tonic), progLength: 4, progBars: 4 },
-    },
-    // The strings swell on the verse and chorus; the bridge leaves the machine alone.
+    prog: { B: held(verse, tonic), C: held(chorus, tonic), D: held(bridge, tonic) },
+    // The verse: a few short West-coast stabs, an odd Euclidean figure against the bass. The
+    // chorus: the strings hold. The bridge: the strings alone under the new figure.
     chords: {
-      B: { chordOn: true, chordMode: 'pad', chordSynths: [3] },
-      C: { chordOn: true, chordMode: 'pad', chordSynths: [3] },
-      D: { chordOn: false, chordMode: 'pad', chordSynths: [3] },
+      B: { chordMode: 'rhythm', chordSynths: [1], chordRate: '1/16', chordSteps: 16, chordHits: pick(rng, [3, 5]), chordRotate: pick(rng, [1, 2, 3]) },
+      C: { chordMode: 'pad', chordSynths: [3] },
+      D: { chordMode: 'pad', chordSynths: [3] },
     },
-    // The sequence: the pluck in 16ths, the MS-20 taking a slower melody on the chorus.
+    // The ostinato: the bass figure on the Prodigy in the verse and bridge; on the chorus the MS-20
+    // takes a melody figure and the Prodigy drops to a pulsing root (Arp line 2).
     arp: {
-      B: { arpOn: true, arpSynths: [1], mode: 'order', rate: '1/16', octaves: 1, gate: 35 },
-      C: { arpOn: true, arpSynths: [5], mode: pick(rng, ['order', 'updown']), rate: '1/8', octaves: 2, gate: 80 },
-      D: { arpOn: true, arpSynths: [1], mode: 'order', rate: '1/16', octaves: 2, gate: 25 },
+      B: { arpOn: true, arpSynths: [2], mode: 'order', rate: bassRate, octaves: 1, gate: 40 },
+      C: { arpOn: true, arpSynths: [5], mode: 'order', rate: '1/8', octaves: 2, gate: 70 },
+      D: { arpOn: true, arpSynths: [2], mode: 'order', rate: '1/16', octaves: 1, gate: 30 },
     },
-    seq: {
-      B: { steps: pluck, length: top.length },
-      C: { steps: seqSteps(rng, [0, 7, 12, 5, 0, 12]), length: pick(rng, [4, 6]) },
-      D: { steps: seqSteps(rng, [0, 12, 24, 7]), length: 4 },
-    },
+    seq: { B: bassFig, C: leadFig, D: bridgeFig },
     osc2: {
-      B: { osc2On: true, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2Transpose: -12, line2Synth: 2 },
-      C: { osc2On: true, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/16', osc2Transpose: -12, line2Synth: 2 },
-      D: { osc2On: true, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2Transpose: -12, line2Synth: 2 },
+      B: { osc2On: false, osc2Mode: 'line', line2Synth: 4 },
+      C: { osc2On: true, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2Transpose: -12, line2Synth: 2 },
+      D: { osc2On: false, osc2Mode: 'line', line2Synth: 4 },
     },
   };
   const drumSlots = {
@@ -154,6 +176,6 @@ export function kraftwerkSong(rng = Math.random) {
     C: drumSlot(pick(rng, CHORUS_BEATS), voices),
     D: drumSlot(pick(rng, BRIDGE_BEATS), voices),
   };
-  const summary = `${KEY_NAMES[tonic]} ${mode}, ${bpm} BPM: ${form.map(([s, b]) => `${{ A: 'Intro', B: 'Verse', C: 'Chorus', D: 'Bridge' }[s]} ${b}`).join(' · ')}`;
+  const summary = `${harmony}, ${bpm} BPM: ${form.map(([s, b]) => `${{ A: 'Intro', B: 'Verse', C: 'Chorus', D: 'Bridge' }[s]} ${b}`).join(' · ')}`;
   return { name, summary, top, sections, drumSlots };
 }
