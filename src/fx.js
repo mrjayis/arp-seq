@@ -1,7 +1,7 @@
 // Shared send effects: a tempo-synced (optionally ping-pong) delay and a
 // convolution reverb with a generated stereo impulse response.
 
-import { PPQN, RATES } from './core.js?v=460';
+import { PPQN, RATES } from './core.js?v=464';
 
 export const DELAY_TIMES = ['1/16', '1/16D', '1/8T', '1/8', '1/8D', '1/4T', '1/4', '1/4D', '1/2', '1/2D'];
 const EXTRA_PULSES = { '1/4T': 16, '1/4D': 36, '1/2': 48, '1/2D': 72 };
@@ -87,15 +87,15 @@ export class Delay {
   }
 
   /** Each echo is `f` times the one before, in either mode. */
-  setFeedback(f) {
+  setFeedback(f, at = this.ctx.currentTime, glide = 0.03) {
     this.fb = Math.min(0.92, Math.max(0, f));
-    this.feedback.gain.setTargetAtTime(this.fb, this.ctx.currentTime, 0.03);
+    this.feedback.gain.setTargetAtTime(this.fb, at, glide);
     // In ping-pong the L → R hop is itself an echo, so it gets the feedback too.
-    if (this.pingPongOn) this.cross.gain.setTargetAtTime(this.fb, this.ctx.currentTime, 0.03);
+    if (this.pingPongOn) this.cross.gain.setTargetAtTime(this.fb, at, glide);
   }
 
-  setTone(hz) {
-    this.tone.frequency.setTargetAtTime(hz, this.ctx.currentTime, 0.03);
+  setTone(hz, at = this.ctx.currentTime, glide = 0.03) {
+    this.tone.frequency.setTargetAtTime(hz, at, glide);
   }
 
   setPingPong(on) {

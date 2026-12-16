@@ -4,8 +4,8 @@
 // a half-time breakdown for the bridge; minor keys, 94–110 BPM). Everything is generated fresh
 // from these ingredients: the key, the tempo, the progressions, the beats, the motif and the form.
 
-import { parsePattern, KITS } from './percussion.js?v=460';
-import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=460';
+import { parsePattern, KITS } from './percussion.js?v=464';
+import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=464';
 
 export const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 
@@ -81,6 +81,21 @@ export function motifSteps(rng) {
   return steps;
 }
 
+const SEND_NAMES = { s1: 'Syn1', s2: 'Syn2', s3: 'Syn3', s4: 'Syn4', s5: 'Syn5', drums: 'Drums', break: 'Break', bass: 'Bass', image: 'Image' };
+/**
+ * An effects section: every delay and reverb send ({s1: [delay, reverb], drums: […], …}, the rest
+ * dry), the delay, and the automation (a Move through the section, delay Throws every so many bars).
+ */
+export function fxSection(sends, { delayTime = '1/8D', delayFeedback = 35, delayTone = 4500, reverbTone = 7000, auto = 'off', depth = 60, throwEvery = 0, throwWho = 'lead' } = {}) {
+  const o = {};
+  for (const [k, name] of Object.entries(SEND_NAMES)) {
+    const [d, r] = sends[k] || [0, 0];
+    o[`delaySend${name}`] = d;
+    o[`reverbSend${name}`] = r;
+  }
+  return { ...o, delayTime, delayFeedback, delayTone, reverbTone, fxAuto: auto, fxDepth: depth, fxThrow: throwEvery, fxThrowWho: throwWho };
+}
+
 export const drumSlot = (preset, voices) => ({ preset: 'custom', rows: parsePattern(preset, voices), conds: {}, lens: {}, evolve: 0, fill: 0 });
 
 /**
@@ -126,13 +141,20 @@ export function nuMetalSong(rng = Math.random) {
     arpOn: true, arpLevel: 85, arpSynths: [1], mode: 'updown', rate: '1/8', octaves: 2, gate: 70, length: 4, steps: motifSteps(rng), reichProcess: 'off',
     osc2On: false, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2BassInv: false, osc2Level: 90, line2Synth: 2,
     monoOn: false, breakOn: false, scoreOn: false, imgOn: false, mmOn: false,
-    reverbSendArp: 35, delaySendArp: 22, reverbSendChords: 30, delaySendChords: 0, reverbSendDrums: 10, delayTime: '1/8D',
+    // The effects: the piano washed in the intro, thrown into the delay in the verse, the bridge swelling.
+    ...fxSection({ s1: [30, 45], s3: [0, 40], drums: [0, 12] }, { auto: 'wash', depth: 50 }),
+    delayPingPong: true, reverbSize: 2400, reverbCharacter: 'normal', fxArr: false,
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
   };
 
   // B verse, C chorus, D bridge: only what changes.
   const sections = {
+    effects: {
+      B: fxSection({ s1: [20, 30], s3: [0, 30], drums: [0, 10] }, { throwEvery: 4, throwWho: 'lead' }),
+      C: fxSection({ s3: [0, 35], s4: [0, 25], s5: [25, 30], drums: [0, 15] }, { throwEvery: 8, throwWho: 'lead' }),
+      D: fxSection({ s1: [35, 50], s4: [0, 30], drums: [10, 20] }, { auto: 'swell', depth: 80 }),
+    },
     prog: {
       B: { progression: progression(verse, tonic), progLength: 4, progBars: 4 },
       C: { progression: progression(chorus, tonic), progLength: 4, progBars: 4 },

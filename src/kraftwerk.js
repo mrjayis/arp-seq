@@ -5,9 +5,9 @@
 // 110–132 BPM, simple chords riding for bars. Generated fresh each time: key, tempo, chords,
 // sequences, beats and form.
 
-import { KITS } from './percussion.js?v=460';
-import { pick, KEY_NAMES, drumSlot } from './nustyle.js?v=460';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=460';
+import { KITS } from './percussion.js?v=464';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=464';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=464';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10];
 const TEMPOS = [108, 112, 116, 120, 124, 128];
@@ -113,6 +113,8 @@ export function kraftwerkSong(rng = Math.random) {
   // the squelchy bass ostinato (two saws, the filter low, a snappy contour), Synth 3 an analog
   // string machine (a saw and a pulse with slow PWM, a slow attack, wide chorus), Synth 4 kept
   // quiet, Synth 5 the MS-20 clean and glassy for the melody (triangle and narrow pulse, no drive).
+  const echo = pick(rng, ['1/8', '1/8D', '1/4T']);
+  const FX = (o = {}) => ({ delayTime: echo, delayFeedback: 38, delayTone: 5000, reverbTone: 6000, ...o });
   const synths = {
     s1Engine: 'west', s1Level: 60, s1Wave: 'square', s1Shape: 40, s1Timbre: 20, s1Lpg: 'combo', s1Cutoff: 2400, s1Res: 10, s1Attack: 1, s1Release: 60, s1Detune: 0, s1ChorusMix: 0,
     s2Engine: 'prodigy', s2Level: 92, s2ProdWave1: 1, s2ProdWave2: 1, s2ProdInterval: 0, s2ProdFine: 6, s2ProdMix: 50, s2ProdSync: false,
@@ -143,12 +145,20 @@ export function kraftwerkSong(rng = Math.random) {
     arpOn: true, arpLevel: 80, arpSynths: [2], mode: 'order', rate: bassRate, octaves: 1, gate: 40, ...bassFig, reichProcess: 'off',
     osc2On: false, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2BassInv: false, osc2Level: 95, osc2Transpose: -12, line2Synth: 4,
     monoOn: false, breakOn: false, scoreOn: false, imgOn: false, mmOn: false,
-    reverbSendArp: 10, delaySendArp: 25, reverbSendChords: 35, delaySendChords: 15, reverbSendDrums: 12, reverbSendBass: 0, delaySendBass: 0, delayTime: '1/8D',
+    // The effects: the claves echoing in the intro, the stabs thrown into the delay every 4 bars, the
+    // melody breathing in and out of the echo, the bridge washed out with the drums thrown every 2 bars.
+    ...fxSection({ drums: [20, 15] }, FX({ auto: 'breathe', depth: 50 })),
+    delayPingPong: true, reverbSize: 2000, reverbCharacter: 'bright', fxArr: false,
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
   };
 
   const sections = {
+    effects: {
+      B: fxSection({ s1: [35, 15], drums: [0, 10] }, FX({ throwEvery: 4, throwWho: 'chords' })),
+      C: fxSection({ s1: [20, 10], s3: [0, 35], s5: [30, 25], drums: [0, 12] }, FX({ auto: 'breathe', depth: 60, throwEvery: 8, throwWho: 'lead' })),
+      D: fxSection({ s3: [0, 45], drums: [25, 20] }, FX({ auto: 'wash', depth: 70, throwEvery: 2, throwWho: 'drums', delayFeedback: 45 })),
+    },
     prog: { B: held(verse, tonic), C: held(chorus, tonic), D: held(bridge, tonic) },
     // The verse: a few short West-coast stabs, an odd Euclidean figure against the bass. The
     // chorus: the strings hold. The bridge: the strings alone under the new figure.
