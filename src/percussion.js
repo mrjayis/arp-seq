@@ -291,17 +291,18 @@ export function assignSamples(files, filled = new Set(), voices = VOICES_USER) {
 /**
  * Sort loaded files for the sample library: each file's row (`rowOf`, by name; '' for none), and
  * which go on a row now (`assigned`): the first for each row, and files whose names match no row
- * filling empty rows in order (still '' in `rowOf`). Further matches for a row only join its choices. Given `target`,
+ * filling empty rows in order (still '' in `rowOf`). Further matches for a row only join its choices. `guess`
+ * (file -> row, worked out from the sound) stands in for a name that says nothing. Given `target`,
  * every file is that row's and the first goes on it.
  */
-export function planSamples(files, filled = new Set(), voices = VOICES_USER, target = null) {
+export function planSamples(files, filled = new Set(), voices = VOICES_USER, target = null, guess = new Map()) {
   const prefix = sharedPrefix(files.map((f) => f.name));
   const rowOf = new Map();
   const assigned = [];
   const taken = new Set();
   const nomatch = [];
   for (const file of files) {
-    const row = target || matchSlot(file.name, prefix);
+    const row = target || matchSlot(file.name, prefix) || guess.get(file) || null; // (by its name, else by its sound)
     if (!row) { nomatch.push(file); continue; }
     rowOf.set(file, row);
     if (!taken.has(row)) { taken.add(row); assigned.push([row, file]); }
@@ -1020,7 +1021,7 @@ export function cleanKit(k, rowIds = VOICES_USER.map((v) => v.id)) {
   const mix = { levels: nums(k.mix?.levels, 0, 150), tunes: nums(k.mix?.tunes, -12, 12) };
   const seen = new Set();
   const lib = (Array.isArray(k.lib) ? k.lib : []).filter((e) => e && typeof e.id === 'string' && !seen.has(e.id) && seen.add(e.id))
-    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '' }));
+    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '', ...(e.guessed === true && rowIds.includes(e.row) ? { guessed: true } : {}) }));
   for (const [r, id] of Object.entries(rows)) if (!seen.has(id)) { seen.add(id); lib.push({ id, name: 'sample', row: r }); }
   return { name: k.name.trim().slice(0, 40), rows, mix, lib };
 }

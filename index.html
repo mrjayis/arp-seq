@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=504" />
-  <link rel="stylesheet" href="mac.css?v=504" />
+  <link rel="stylesheet" href="styles.css?v=506" />
+  <link rel="stylesheet" href="mac.css?v=506" />
 </head>
 <body>
   <main class="device">
@@ -790,7 +790,7 @@
       <div class="row sample-tools" id="sample-tools" hidden>
         <button id="sample-load" title="Pick audio files, as many as you like: they're matched to rows by name (Kick, Snare, HHOPEN…). The first for each row goes on it; the rest wait in that row's menu below (◀ ▶ step through them).">Load samples…</button>
         <input id="sample-file" type="file" multiple hidden />
-        <button id="sample-clear">Clear samples</button>
+        <button id="sample-clear" title="Empty the rows and the pool to start a new kit (your saved kits keep theirs)">Clear samples</button>
         <span class="ukit-tools" title="Kits: the sounds on every row (with their levels and tunings) and all the sounds in the rows' menus, saved under a name. Pick one to put it back.">
           <label class="field">Kit <select id="ukit-pick" aria-label="Saved kits"></select></label>
           <input id="ukit-name" type="text" maxlength="40" placeholder="Kit name" aria-label="Name for the kit" />
@@ -804,6 +804,12 @@
         <details class="sample-map-wrap" open>
           <summary>Sample mixer: which file plays on each row, its level and its tuning</summary>
           <div id="sample-map" class="sample-map"></div>
+        </details>
+        <details class="sample-map-wrap">
+          <summary>Sound pool (<span id="sample-pool-count">0</span>): what each of this kit's sounds is</summary>
+          <p class="hint">Each kit has its own pool: the sounds in its rows' menus. A sound's type (by its name, or <em>guessed</em> by ear when the name doesn't say) decides which row it goes on and which menu lists it first. Change any that are wrong; ✕ takes one out of the pool.
+            <button id="sample-guess" title="Listen to every sound whose type isn't set (by its name or by you) and sort it: kick, snare, rim, clap, closed or open hat, tom hi or lo, cowbell, cymbal">Sort by ear</button></p>
+          <div id="sample-pool" class="sample-pool"></div>
         </details>
       </div>
       <div class="row drum-mix-tools" id="drum-mix-tools">
@@ -1278,7 +1284,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=504"></script>
+  <script type="module" src="src/app.js?v=506"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
