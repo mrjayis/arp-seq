@@ -59,6 +59,16 @@ Beside 2 Live Crew, in constructivist red and black. Each press writes a new, or
 - **The tempo:** 108–128 BPM, dead straight: no swing, no humanize.
 - **The room:** a long, bright reverb (a 4.5–6 s tail, a little pre-delay).
 
+### 🏠 90s House button
+In the Style songs strip, acid yellow on a pink-to-blue rave flyer, pumping in time. Each press makes a new track in the style of early-90s house (instrumental) and plays it from the top:
+- **The beat:** the 808 with the kick on every beat, the clap on 2 and 4, open hats on the off-beats and a shaker (or 16th hats), congas, cowbell or a crash on the hook; a little shuffle (Swing 10–20%). The intro is the kick with hats or shaker; the break drops the kick.
+- **The organ:** the 90s House organ (Synth 4: plenty of Bite and Click, straight in, out fast) stabbing the chords in syncopated 16ths, a few hits a bar in the verse and more on the hook (a new pattern each press).
+- **The piano:** a bright FM piano (Synth 3) stabbing with the organ on the hook and holding the chords through the break, and a piano riff in 8ths (Synth 1) on the hook.
+- **The bass:** the Prodigy (Synth 2), short and punchy, pumping 8ths on the roots (a dotted push on some hooks), held roots in the break.
+- **The harmony:** minor and Dorian vamps of 7ths, 9ths and 11ths (i9–iv9, i7–♭VIImaj7, i9–IV9…), a four-chord turn on the hook, at 120–126 BPM in a minor key.
+- **The effects:** the organ thrown into a dotted-8th delay every few bars, a breathing room on the hook and a wash through the break.
+- **The form:** Intro, Verse, Hook and Break (sections A–D, as a Song), looping. **Back** returns to your settings.
+
 ### 📚 Study button
 In the Style songs strip, in dusk blue. Each press makes a new ambient piece to work or read to, and plays it from the top, round and round:
 - **No beat** most of the time; now and then the softest shaker and a far-off kick in the middle sections only.
