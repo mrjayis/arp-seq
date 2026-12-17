@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=476" />
-  <link rel="stylesheet" href="mac.css?v=476" />
+  <link rel="stylesheet" href="styles.css?v=479" />
+  <link rel="stylesheet" href="mac.css?v=479" />
 </head>
 <body>
   <main class="device">
@@ -64,7 +64,8 @@
           <button id="sade" class="sade" title="A new song in the style of Sade every press: smooth soul and quiet storm. Minor 9th vamps and major 7ths on a Rhodes-style piano, a soft pad, a round bass, a laid-back Linn beat with a shaker, and a breathy sax-like lead improvising through the chorus. Original each time, in a minor key at 84–100 BPM; it plays straight away.">🌹 SADE 🌹</button>
           <button id="live-crew" class="live-crew" title="A new track in the style of 2 Live Crew every press: late-80s Miami bass. A fast 808 beat with rapid hi-hats, claps, cowbell and tom rolls, a booming sub bass that slides in the 3-3-2 bounce, brassy stabs and a zappy 16th-note synth on the hook. Original and instrumental each time, in a minor key at 125–135 BPM; it plays straight away.">🔊 2 LIVE CREW 🔊</button>
           <button id="kraftwerk" class="kraftwerk" title="A new track in the style of Kraftwerk every press: 70s–80s German electronic robot-pop. Dead-straight sequenced timing, a pulsing 8th-note bass, a plucky 16th-note sequence, a string-machine pad, a clean glassy melody on the chorus, and an electronic kit with claps, claves and metallic toms. Key, tempo, chords, sequences and form are new each time. Starts playing at once.">🤖 Kraftwerk</button>
-          <button id="lp-back" class="lp-back" hidden title="Back to everything as it was before you first pressed Linkin Park, Sade, 2 Live Crew or Kraftwerk (on the next bar if it's playing)">↩ Back</button>
+          <button id="study" class="study" title="A new ambient piece every press, to work or read to: slow, no beat (or now and then the softest shaker), long pads swelling in a big room, a sparse bell melody that thins and fills on its own, a soft sub now and then, the effects breathing. Key, mode, chords, melody and form are new each time. Starts playing at once.">📚 Study</button>
+          <button id="lp-back" class="lp-back" hidden title="Back to everything as it was before you first pressed a style button (on the next bar if it's playing)">↩ Back</button>
         </div>
       </details>
       <div class="dock-transport">
@@ -1220,6 +1221,7 @@
       <p class="status" id="audio-split-map" hidden></p>
       <div class="row">
         <label class="field">MIDI In <select id="midi-in"><option value="">None</option></select></label>
+        <label class="field" title="A second device played at the same time as MIDI In (say an MPC and a keyboard): its notes, pads, pitch bend, aftertouch and controls all come in too, each going where its MIDI channel says. Its clock and Start/Stop are ignored (MIDI In's drive the clock), so two clocks can't fight. Give the two devices different MIDI channels if they shouldn't play the same thing.">Also from <select id="midi-in-2"><option value="">None</option></select></label>
         <label class="field">MIDI Out <select id="midi-out"><option value="">None</option></select></label>
         <label class="field">Out Ch <select id="midi-out-ch"></select></label>
         <span id="midi-status" class="status"></span>
@@ -1265,7 +1267,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=476"></script>
+  <script type="module" src="src/app.js?v=479"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

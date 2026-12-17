@@ -1565,10 +1565,23 @@ button.kraftwerk:hover { filter: brightness(1.15); }
 button.kraftwerk:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #d40000; }
 @keyframes kw-step { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { button.kraftwerk { animation: none; } }
+/* The Study button: dusk, calm, a slow glow. */
+button.study, .dock button.study {
+  flex: 1; font: italic 600 26px/1 Georgia, 'Times New Roman', serif; letter-spacing: 0.06em; padding: 14px 24px; cursor: pointer;
+  color: #f4f0ff !important;
+  background: linear-gradient(120deg, #2b3a67 0%, #5b4b8a 45%, #3f7a8c 100%) !important;
+  background-size: 200% 100% !important; border: 2px solid #b9b2e8 !important; border-radius: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(150, 140, 230, 0.35);
+  animation: study-glow 6s ease-in-out infinite, lp-sweep 12s linear infinite;
+}
+button.study:hover { filter: brightness(1.12); }
+@keyframes study-glow { 0%, 100% { box-shadow: 0 0 8px rgba(150, 140, 230, 0.3); } 50% { box-shadow: 0 0 20px rgba(120, 200, 220, 0.55); } }
+@media (prefers-reduced-motion: reduce) { button.study { animation: none; } }
 /* The style buttons in a row: they share it, Linkin Park no wider than the others. */
 .lp-row { flex-wrap: wrap; }
 /* The style buttons share the row evenly, none squeezed below its label: out of room, they wrap onto a second line. */
-.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk {
+.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk, .lp-row > button.study {
   flex: 1 1 0; min-width: max-content; width: auto;
   font-size: clamp(15px, 1.6vw, 20px); letter-spacing: 0.05em; padding: 14px 12px; white-space: nowrap;
 }
