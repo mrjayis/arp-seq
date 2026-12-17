@@ -287,3 +287,22 @@ test('planSamples: the first kick on Kick, the other kicks kept as Kick\'s choic
   assert.deepEqual(t.assigned.map(([r, x]) => [r, x.name]), [['u_clap', 'a.wav']]);
   assert.equal(t.rowOf.get(t.assigned[0][1]), 'u_clap');
 });
+
+import { cleanKit, kitSounds, freeName } from '../src/percussion.js';
+test('saved kits: cleaned to their shape, their sounds, and free names', () => {
+  assert.equal(cleanKit(null), null);
+  assert.equal(cleanKit({ name: '  ' }), null);
+  const k = cleanKit({
+    name: ' 909 ',
+    rows: { u_kick: 'a', u_snare: 'b', bogus: 'z', u_clap: 5 },
+    mix: { levels: { u_kick: 200, bogus: 3 }, tunes: { u_snare: -20 } },
+    lib: [{ id: 'a', name: 'Kick 1', row: 'u_kick' }, { id: 'c', name: 'Kick 2', row: 'u_kick' }, { id: 'a' }, { id: 'd', row: 'nope' }, 7],
+  });
+  assert.equal(k.name, '909');
+  assert.deepEqual(k.rows, { u_kick: 'a', u_snare: 'b' });
+  assert.deepEqual(k.mix, { levels: { u_kick: 150 }, tunes: { u_snare: -12 } });
+  assert.deepEqual(k.lib.map((e) => [e.id, e.row]), [['a', 'u_kick'], ['c', 'u_kick'], ['d', ''], ['b', 'u_snare']]);
+  assert.deepEqual(kitSounds(k).sort(), ['a', 'b', 'c', 'd']);
+  assert.equal(freeName('909', ['808']), '909');
+  assert.equal(freeName('909', ['909', '909 2']), '909 3');
+});

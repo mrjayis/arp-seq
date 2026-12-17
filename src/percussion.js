@@ -1004,3 +1004,31 @@ export function addFill(rows, conds, voices) {
   }
   return added;
 }
+
+/**
+ * Saved kits for Your samples: a kit is { name, rows: {row: soundId}, mix: {levels, tunes},
+ * lib: [{id, name, row}] } (the sounds on each row, their levels and tunings, and every sound
+ * in the rows' menus). `cleanKit` keeps only what fits that shape (from storage or a file),
+ * or returns null.
+ */
+export function cleanKit(k, rowIds = VOICES_USER.map((v) => v.id)) {
+  if (!k || typeof k !== 'object' || typeof k.name !== 'string' || !k.name.trim()) return null;
+  const rows = {};
+  for (const r of rowIds) if (typeof k.rows?.[r] === 'string') rows[r] = k.rows[r];
+  const nums = (o, lo, hi) => Object.fromEntries(rowIds.filter((r) => Number.isFinite(o?.[r]))
+    .map((r) => [r, Math.min(hi, Math.max(lo, o[r]))]));
+  const mix = { levels: nums(k.mix?.levels, 0, 150), tunes: nums(k.mix?.tunes, -12, 12) };
+  const seen = new Set();
+  const lib = (Array.isArray(k.lib) ? k.lib : []).filter((e) => e && typeof e.id === 'string' && !seen.has(e.id) && seen.add(e.id))
+    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '' }));
+  for (const [r, id] of Object.entries(rows)) if (!seen.has(id)) { seen.add(id); lib.push({ id, name: 'sample', row: r }); }
+  return { name: k.name.trim().slice(0, 40), rows, mix, lib };
+}
+/** Every sound id a kit uses. */
+export const kitSounds = (k) => [...new Set([...Object.values(k?.rows || {}), ...(k?.lib || []).map((e) => e.id)])];
+/** `name`, or "name 2", "name 3"… so it differs from every name in `names`. */
+export function freeName(name, names) {
+  const taken = new Set(names);
+  if (!taken.has(name)) return name;
+  for (let n = 2; ; n++) if (!taken.has(`${name} ${n}`)) return `${name} ${n}`;
+}

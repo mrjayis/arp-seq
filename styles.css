@@ -519,6 +519,8 @@ input[type="range"]::-moz-range-thumb {
 }
 .drum-name[aria-pressed="true"] { background: var(--field); border-color: var(--line); color: var(--ink); }
 .sample-tools { margin-bottom: 10px; }
+.ukit-tools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#ukit-name { width: 9em; }
 .sample-map-wrap { flex-basis: 100%; }
 .sample-map-wrap summary { cursor: pointer; font-weight: 600; }
 .sample-map {
