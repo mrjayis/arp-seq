@@ -4,9 +4,9 @@
 // FM piano joining on the hook; a pumping bass on the roots; 120–126 BPM with a little shuffle.
 // Generated fresh each time: key, tempo, chords, stabs, beats and form.
 
-import { KITS } from './percussion.js?v=490';
-import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=490';
-import { MAX_SEQ_LENGTH } from './core.js?v=490';
+import { KITS } from './percussion.js?v=493';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=493';
+import { MAX_SEQ_LENGTH } from './core.js?v=493';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10]; // C, D, E, F, G, A, B♭ minor
 const TEMPOS = [120, 121, 122, 123, 124, 125, 126];
@@ -50,7 +50,8 @@ const BREAK_BEATS = [
   { cp808: '....X.......X...', hc808: '...x..x....x..x.', mc808: 'x.......x.x.....' },
 ];
 
-// The organ's stabs, as Euclidean hits over a bar of 16ths: a few (and where they fall) per section.
+// The organ's stabs, as Euclidean hits over a bar of 16ths: a few (and where they fall) per section,
+// each held a dotted 8th (Gate 300%) unless the next one comes sooner.
 const VERSE_STABS = [[3, 16, 2], [4, 16, 3], [5, 16, 1]];
 const HOOK_STABS = [[5, 16, 2], [6, 16, 1], [7, 16, 3]];
 
@@ -94,7 +95,7 @@ export function houseSong(rng = Math.random) {
     s2ProdDecay: 380, s2ProdSustain: 45, s2ProdRelease: 70, s2ProdGlide: 0, s2ChorusMix: 0,
     s3Engine: 'ep', s3Level: 50, s3PolyOct: 0, s3FmBright: 50, s3FmBell: 15, s3FmDecay: 2200, s3ChorusMix: 45,
     s4Engine: 'organ', s4Level: 80, s4PolyOct: 0, s4FmBright: 65, s4OrgBite: pick(rng, [60, 70, 80]), s4OrgClick: 55,
-    s4OrgAttack: 3, s4OrgDecay: 300, s4OrgSustain: 85, s4OrgRelease: 60, s4ChorusMix: 25,
+    s4OrgAttack: 3, s4OrgDecay: 600, s4OrgSustain: 85, s4OrgRelease: 120, s4ChorusMix: 25,
     s5Engine: 'ms20', s5Level: 40,
   };
 
@@ -106,7 +107,7 @@ export function houseSong(rng = Math.random) {
     progOn: true, progLength: 4, progBars: 4, progOctave: 3, progRhythm: 'straight', progRepeats: 'off', progFill: 'off', progModEvery: 0,
     progVoicing: 'smooth', progRevoice: false, progSong: name, progStyle: 'House', progression: progression(verse, tonic),
     // The intro: drums and bass, the organ only hinting (one stab a bar).
-    chordOn: true, chordLevel: 55, chordOctave: 0, chordGate: 30, chordKeys: true, chordSub: 'off',
+    chordOn: true, chordLevel: 55, chordOctave: 0, chordGate: 300, chordKeys: true, chordSub: 'off', // (Gate 300%: a dotted 8th each, cut short by a stab right after)
     chordMode: 'rhythm', chordSynths: [4], chordRate: '1/16', chordSteps: 16, chordHits: 1, chordRotate: 6, chordReichProcess: 'off', chordSyncopate: false,
     arpOn: false, arpLevel: 60, arpSynths: [1], mode: 'up', rate: '1/8', octaves: 1, gate: 60, length: 8, steps: pianoSteps(rng), reichProcess: 'off',
     osc2On: true, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/8', osc2BassInv: false, osc2Level: 100, osc2Transpose: -12, line2Synth: 2,
