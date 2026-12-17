@@ -1085,7 +1085,7 @@ button.armed { background: var(--brick, #c4502f); border-color: var(--brick, #c4
 .score-part .part-name { font-weight: 600; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .score-part .part-info { color: var(--ink-3); font-size: 12px; font-style: italic; }
 .score.off .score-parts { opacity: 0.6; }
-#score-panel.dragover { outline: 2px dashed var(--mod); outline-offset: -4px; }
+#score-panel.dragover, #scenes-panel.dragover { outline: 2px dashed var(--mod); outline-offset: -4px; }
 
 /* ---------- MIDI Learn ---------- */
 .learn-bar {
