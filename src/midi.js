@@ -6,6 +6,7 @@ export class Midi {
     this.onDevicesChanged = onDevicesChanged;
     this.access = null;
     this.input = null;
+    this.input2 = null; // a second device played at the same time (its notes and controls; not its clock)
     this.output = null;
     this.outChannel = 0; // 0-15
     this.sounding = new Map(); // channel*128+note -> pending note-on count
@@ -39,6 +40,18 @@ export class Midi {
     if (this.input) this.input.onmidimessage = null;
     this.input = this.inputs.find((i) => i.id === id) || null;
     if (this.input) this.input.onmidimessage = (e) => this.onMessage?.(e.data, e.timeStamp);
+  }
+
+  /** The second input: everything but its clock and transport (the first input keeps those, so two clocks can't fight). */
+  selectInput2(id) {
+    if (this.input2) this.input2.onmidimessage = null;
+    this.input2 = id && id !== this.input?.id ? this.inputs.find((i) => i.id === id) || null : null;
+    if (this.input2) {
+      this.input2.onmidimessage = (e) => {
+        if (e.data[0] >= 0xf8 && e.data[0] <= 0xfc) return; // clock, start, continue, stop: the first input's
+        this.onMessage?.(e.data, e.timeStamp);
+      };
+    }
   }
 
   selectOutput(id) {

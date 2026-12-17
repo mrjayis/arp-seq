@@ -4,13 +4,14 @@ import { nuMetalSong } from '../src/nustyle.js';
 import { sadeSong } from '../src/sade.js';
 import { miamiBassSong } from '../src/miamibass.js';
 import { kraftwerkSong } from '../src/kraftwerk.js';
+import { ambientSong } from '../src/ambient.js';
 
 const seeded = (seed = 7) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const SOURCES = ['Syn1', 'Syn2', 'Syn3', 'Syn4', 'Syn5', 'Drums', 'Break', 'Bass', 'Image'];
 const FX_KEYS = [...['delay', 'reverb'].flatMap((fx) => SOURCES.map((s) => `${fx}Send${s}`)), 'delayTime', 'delayFeedback', 'delayTone', 'reverbTone', 'fxAuto', 'fxDepth', 'fxThrow', 'fxThrowWho'];
 const MOVES = ['off', 'swell', 'wash', 'dry', 'breathe'];
 
-for (const [name, make] of Object.entries({ nuMetalSong, sadeSong, miamiBassSong, kraftwerkSong })) {
+for (const [name, make] of Object.entries({ nuMetalSong, sadeSong, miamiBassSong, kraftwerkSong, ambientSong })) {
   test(`${name}: every effects section sets the mixer's own sends and a valid automation`, () => {
     for (let seed = 1; seed < 30; seed++) {
       const song = make(seeded(seed));
@@ -38,5 +39,18 @@ test('kraftwerkSong: one to four chords, held for bars, and the bass synth dry',
       assert.ok(slots.every((s) => s.beats >= 8));
     }
     for (const fx of [song.top, ...Object.values(song.sections.effects)]) assert.equal(fx.delaySendSyn2, 0);
+  }
+});
+
+test('ambientSong: slow, no beat or the softest one, long held chords, a big room', () => {
+  for (let seed = 1; seed < 40; seed++) {
+    const song = ambientSong(seeded(seed));
+    assert.ok(song.top.bpm >= 60 && song.top.bpm <= 76);
+    assert.equal(song.top.swing, 0);
+    for (const prog of [song.top, ...Object.values(song.sections.prog)]) {
+      assert.ok(prog.progression.slice(0, prog.progLength).every((s) => s.beats >= 8));
+    }
+    assert.ok(song.top.drumLevel <= 30);
+    assert.ok(song.top.reverbSize >= 6000);
   }
 });
