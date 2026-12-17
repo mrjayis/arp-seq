@@ -1586,3 +1586,5 @@ button.study:hover { filter: brightness(1.12); }
   font-size: clamp(15px, 1.6vw, 20px); letter-spacing: 0.05em; padding: 14px 12px; white-space: nowrap;
 }
 .lp-row > button.lp-back { flex: 0 0 auto; }
+/* The scenes' Share button (after Export… on an iPad, when the sheet needs one more tap). */
+#scene-share { border-color: var(--mod); color: var(--mod); font-weight: 600; }
