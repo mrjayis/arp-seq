@@ -8,59 +8,60 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=504';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=504';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=504';
-import { Midi } from './midi.js?v=504';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=504';
+} from './core.js?v=506';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=506';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=506';
+import { Midi } from './midi.js?v=506';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=506';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, cleanKit, kitSounds, freeName, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=504';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=504';
-import { renderMarkdown } from './markdown.js?v=504';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=504';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=504';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=504';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=504';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=504';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=504';
-import { spreadPans } from './spread.js?v=504';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=504';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=504';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=504';
+} from './percussion.js?v=506';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=506';
+import { renderMarkdown } from './markdown.js?v=506';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=506';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=506';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=506';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=506';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=506';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=506';
+import { spreadPans } from './spread.js?v=506';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=506';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=506';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=506';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=504';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=504';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=504';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=504';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=504';
-import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=504';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=504';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=504';
-import { Invention, parseSubject } from './invention.js?v=504';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=504';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=504';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=504';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=504';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=506';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=506';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=506';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=506';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=506';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=506';
+import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=506';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=506';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=506';
+import { Invention, parseSubject } from './invention.js?v=506';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=506';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=506';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=506';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=506';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=504';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=504';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=504';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=504';
-import { nuMetalSong } from './nustyle.js?v=504';
-import { sadeSong } from './sade.js?v=504';
-import { miamiBassSong } from './miamibass.js?v=504';
-import { ambientSong } from './ambient.js?v=504';
-import { houseSong } from './house.js?v=504';
-import { kraftwerkSong } from './kraftwerk.js?v=504';
+} from './breaks.js?v=506';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=506';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=506';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=506';
+import { nuMetalSong } from './nustyle.js?v=506';
+import { sadeSong } from './sade.js?v=506';
+import { miamiBassSong } from './miamibass.js?v=506';
+import { ambientSong } from './ambient.js?v=506';
+import { houseSong } from './house.js?v=506';
+import { kraftwerkSong } from './kraftwerk.js?v=506';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=504';
+} from './mono.js?v=506';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -707,12 +708,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=504', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=506', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=504', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=506', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -4500,13 +4501,14 @@ function updateSampleStatus(message = '') {
 // first, then all the others.
 let sampleLib = []; // [{id, name, row}]: row is the row its name matched ('' none)
 const libEntries = new Map(); // id -> {name, data}, read this visit
-function libAdd(entry, row = '') {
+function libAdd(entry, row = '', guessed = false) {
   const id = keepSound(entry);
   if (!id) return null;
   libEntries.set(id, entry);
   const had = sampleLib.find((e) => e.id === id);
-  if (!had) sampleLib.push({ id, name: entry.name, row });
-  else if (!had.row && row) had.row = row;
+  if (!had) sampleLib.push({ id, name: entry.name, row, ...(guessed && row ? { guessed: true } : {}) });
+  else if ((!had.row || had.guessed) && row && !guessed) { had.row = row; delete had.guessed; }
+  else if (!had.row && row) { had.row = row; had.guessed = true; }
   return id;
 }
 const storeLib = () => saveData('sampleLib', sampleLib).catch(() => {});
@@ -4532,6 +4534,7 @@ async function putOnRow(row, id) {
     saveSample(row, entry).catch(() => {});
   }
   renderDrumGrid();
+  kitChanged();
   if (id) auditionRow(row); // (chosen from the menu or ◀ ▶: heard at once)
 }
 /** Play a Your samples row's sound now (decoding it first if it isn't yet). */
@@ -4553,29 +4556,38 @@ function rowChoices(row) {
 
 async function addSampleFiles(fileList, targetSlot = null) {
   ensureAudio();
-  const files = [...fileList].filter(looksLikeAudio);
-  if (!files.length) { updateSampleStatus('No audio files found in that drop.'); return; }
-  // The first match for each row goes on it (the rest of a row's matches wait in its menu); files
-  // with no match fill empty rows, as before. Dropped on a row: all of them are that row's.
-  const plan = planSamples(files, new Set(Object.keys(sampleStore)), kitVoices(), targetSlot);
-  const onRow = new Map(plan.assigned.map(([slot, f]) => [f, slot]));
+  const all = [...fileList].filter(looksLikeAudio);
+  if (!all.length) { updateSampleStatus('No audio files found in that drop.'); return; }
+  // Read them all first, so a name that says nothing can be sorted by its sound.
   const failed = [];
+  const decoded = new Map(); // file -> {data, buffer}
+  for (const file of all) {
+    const data = await file.arrayBuffer();
+    try {
+      decoded.set(file, { data, buffer: await decodeAudioFile(data, ctx) });
+    } catch (err) {
+      failed.push(/AIFF-C/.test(err?.message) ? `${file.name} (${err.message})` : file.name);
+    }
+  }
+  const files = all.filter((f) => decoded.has(f));
+  // Names first ("Kick 3", "HH open"); the rest by ear (a guess you can change in the Sound pool).
+  const named = planSamples(files, new Set(), kitVoices(), targetSlot).rowOf;
+  const unnamed = files.filter((f) => !named.get(f));
+  const feats = unnamed.map((f) => bufferFeatures(decoded.get(f).buffer));
+  const rowsGuessed = splitToms(unnamed.map((f, i) => ({ row: guessDrumRow(feats[i]), f0: feats[i]?.f0 || 0 })));
+  const guess = new Map(unnamed.map((f, i) => [f, rowsGuessed[i]]).filter(([, r]) => r));
+  // The first for each row goes on it (the rest wait in its menu); dropped on a row: all of them are that row's.
+  const plan = planSamples(files, new Set(Object.keys(sampleStore)), kitVoices(), targetSlot, guess);
+  const onRow = new Map(plan.assigned.map(([slot, f]) => [f, slot]));
   const more = {}; // row -> how many more to choose from
   let loaded = 0;
   let spare = 0;
   for (const file of files) {
-    const data = await file.arrayBuffer();
-    let buffer;
-    try {
-      buffer = await decodeAudioFile(data, ctx);
-    } catch (err) {
-      failed.push(/AIFF-C/.test(err?.message) ? `${file.name} (${err.message})` : file.name);
-      continue;
-    }
+    const { data, buffer } = decoded.get(file);
     const slot = onRow.get(file);
     const row = plan.rowOf.get(file) || '';
     const entry = { name: file.name, data };
-    libAdd(entry, row);
+    libAdd(entry, row, !targetSlot && guess.has(file));
     loaded++;
     if (slot) {
       drums?.setSample(slot, buffer);
@@ -4585,12 +4597,14 @@ async function addSampleFiles(fileList, targetSlot = null) {
     else spare++;
   }
   storeLib();
+  kitChanged();
   renderDrumGrid();
   const label = (r) => kitVoices().find((v) => v.id === r)?.label || r;
   const notes = [`Loaded ${loaded} sample${loaded === 1 ? '' : 's'}.`];
   const extra = Object.entries(more).map(([r, n]) => `${label(r)} ${n} more`);
   if (extra.length) notes.push(`To choose from in each row's menu below: ${extra.join(', ')}.`);
   if (spare) notes.push(`${spare} with no row of ${spare === 1 ? 'its' : 'their'} own: in every row's menu.`);
+  if (guess.size) notes.push(`${guess.size} sorted by ear (their names didn't say): see the Sound pool to check or change them.`);
   if (failed.length) notes.push(`Couldn't read ${failed.join(', ')}: not a sound this browser can decode.`);
   updateSampleStatus(notes.join(' '));
 }
@@ -4655,6 +4669,105 @@ function renderSampleMap() {
     cell.append(field, nav, count, ...mixSliders(id, label));
     wrap.append(cell);
   }
+  renderPool();
+}
+
+/**
+ * The Sound pool: every sound in this kit's pool, by type, each with 🔊, its type (by its name,
+ * by ear — "guessed" — or as you set it) and ✕ to take it out of the pool.
+ */
+const poolBuffers = new Map(); // id -> decoded AudioBuffer (for 🔊)
+function renderPool() {
+  const wrap = $('sample-pool');
+  if (!wrap) return;
+  $('sample-pool-count').textContent = String(sampleLib.length);
+  wrap.replaceChildren();
+  const voices = kitVoices();
+  const order = (r) => { const i = voices.findIndex((v) => v.id === r); return i < 0 ? 999 : i; };
+  const onRows = new Set(Object.values(sampleStore).map((e) => soundId(e)));
+  if (!sampleLib.length) {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = 'No sounds in this kit\'s pool yet: Load samples… or drop files here.';
+    wrap.append(p);
+    return;
+  }
+  for (const e of [...sampleLib].sort((a, b) => order(a.row) - order(b.row) || a.name.localeCompare(b.name, undefined, { numeric: true }))) {
+    const cell = document.createElement('div');
+    cell.className = 'pool-row';
+    const hear = document.createElement('button');
+    hear.className = 'sample-hear';
+    hear.textContent = '🔊';
+    hear.title = `Hear ${e.name}`;
+    hear.addEventListener('click', () => hearPoolSound(e.id));
+    const name = document.createElement('span');
+    name.className = 'pool-name';
+    name.textContent = e.name;
+    name.title = onRows.has(e.id) ? `${e.name} (on a row now)` : e.name;
+    if (onRows.has(e.id)) name.classList.add('on');
+    const type = document.createElement('select');
+    type.setAttribute('aria-label', `What ${e.name} is`);
+    type.add(new Option('Other / not sure', ''));
+    for (const v of voices) type.add(new Option(v.label, v.id));
+    type.value = e.row || '';
+    type.title = e.guessed ? 'Guessed from the sound: change it if it\'s wrong' : 'What this sound is: it decides which row\'s menu lists it first';
+    type.addEventListener('change', () => {
+      e.row = type.value;
+      delete e.guessed;
+      storeLib();
+      kitChanged();
+      renderSampleMap();
+    });
+    const note = document.createElement('span');
+    note.className = 'pool-guess';
+    note.textContent = e.guessed ? 'guessed' : '';
+    const drop = document.createElement('button');
+    drop.textContent = '✕';
+    drop.title = onRows.has(e.id) ? 'On a row now: choose another sound for that row first' : 'Take it out of this kit\'s pool';
+    drop.disabled = onRows.has(e.id);
+    drop.addEventListener('click', () => {
+      sampleLib = sampleLib.filter((x) => x.id !== e.id);
+      storeLib();
+      kitChanged();
+      renderSampleMap();
+    });
+    cell.append(hear, type, note, name, drop);
+    wrap.append(cell);
+  }
+}
+/** Hear a pool sound (as it is, through the drums). */
+async function hearPoolSound(id) {
+  ensureAudio();
+  if (!drums) return;
+  let buffer = poolBuffers.get(id);
+  if (!buffer) {
+    try { buffer = await decodeAudioFile((await libEntry(id)).data, ctx); } catch { updateSampleStatus('That sample isn\'t kept here any more.'); return; }
+    poolBuffers.set(id, buffer);
+  }
+  drums.setSample('u_pool', buffer);
+  drums.play('u_pool', ctx.currentTime + 0.01, 1, 0);
+}
+/** Sort by ear every sound in the pool whose type you haven't set (nor its name said). */
+async function guessPool() {
+  ensureAudio();
+  const todo = sampleLib.filter((e) => !e.row || e.guessed);
+  if (!todo.length) { updateSampleStatus('Every sound in the pool has a type already (set by its name or by you).'); return; }
+  updateSampleStatus('Listening…');
+  const feats = [];
+  for (const e of todo) {
+    try {
+      let buffer = poolBuffers.get(e.id);
+      if (!buffer) { buffer = await decodeAudioFile((await libEntry(e.id)).data, ctx); poolBuffers.set(e.id, buffer); }
+      feats.push(bufferFeatures(buffer));
+    } catch { feats.push(null); }
+  }
+  const rows = splitToms(todo.map((e, i) => ({ row: guessDrumRow(feats[i]), f0: feats[i]?.f0 || 0 })));
+  let n = 0;
+  todo.forEach((e, i) => { if (rows[i]) { e.row = rows[i]; e.guessed = true; n++; } });
+  storeLib();
+  kitChanged();
+  renderSampleMap();
+  updateSampleStatus(`Sorted ${n} of ${todo.length} by ear. Check them in the Sound pool (🔊) and change any that are wrong.`);
 }
 if (!settings.sampleLevels || typeof settings.sampleLevels !== 'object') settings.sampleLevels = {};
 if (!settings.drumMix || typeof settings.drumMix !== 'object') settings.drumMix = {};
@@ -4694,7 +4807,7 @@ function mixSliders(id, label) {
     range.setAttribute('aria-label', `${label} ${key}`);
     const show = () => { out.textContent = fmt(Number(range.value)); };
     show();
-    range.addEventListener('input', () => { setRowMix(id, key, Number(range.value)); show(); save(); });
+    range.addEventListener('input', () => { setRowMix(id, key, Number(range.value)); show(); save(); if (settings.drumKit === 'user') kitChanged(); });
     range.addEventListener('dblclick', () => { range.value = String(rest); range.dispatchEvent(new Event('input')); });
     field.append(`${text} `, out, range);
     return field;
@@ -4794,6 +4907,7 @@ confirmClick($('sample-clear'), async () => {
   sampleLib = [];
   libEntries.clear();
   storeLib();
+  setKitNow(''); // (a new, empty pool: your saved kits keep theirs)
   for (const slot of Object.keys(sampleStore)) {
     delete sampleStore[slot];
     drums?.setSample(slot, null);
@@ -4809,9 +4923,36 @@ confirmClick($('sample-clear'), async () => {
 // Percussion window) brings them back, here or in another browser.
 let sampleKits = []; // [{name, rows, mix, lib}]
 const storeKits = () => saveData('sampleKits', sampleKits).catch(() => {});
-function renderKitPick(selected = $('ukit-pick').value) {
+// The kit you're working on ('' a new one not saved yet): its pool is the one in the rows'
+// menus, and what you change (rows, pool, types, levels) is saved to it as you go.
+let kitNowName = '';
+function setKitNow(name) {
+  kitNowName = name;
+  saveData('ukitNow', name).catch(() => {});
+  renderKitPick(name);
+}
+let kitTimer = null;
+function kitChanged() {
+  if (!kitNowName) return;
+  clearTimeout(kitTimer);
+  kitTimer = setTimeout(() => {
+    const at = sampleKits.findIndex((k) => k.name === kitNowName);
+    if (at < 0) return;
+    sampleKits[at] = kitNow(kitNowName);
+    storeKits();
+  }, 400);
+}
+/** Before another kit comes in: a pool not saved as a kit yet is kept as one, so nothing's lost. */
+function keepUnsavedPool() {
+  if (kitNowName || (!sampleLib.length && !Object.keys(sampleStore).length)) return '';
+  const name = freeName('Unsaved kit', sampleKits.map((k) => k.name));
+  sampleKits.push(kitNow(name));
+  storeKits();
+  return name;
+}
+function renderKitPick(selected = kitNowName) {
   const pick = $('ukit-pick');
-  pick.replaceChildren(new Option(sampleKits.length ? '— saved kits —' : '— no saved kits yet —', ''));
+  pick.replaceChildren(new Option('— new kit (not saved yet) —', ''));
   for (const k of [...sampleKits].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))) pick.add(new Option(k.name, k.name));
   pick.value = sampleKits.some((k) => k.name === selected) ? selected : '';
   $('ukit-delete').disabled = !pick.value;
@@ -4828,7 +4969,7 @@ function kitNow(name) {
 }
 function saveKit() {
   const typed = $('ukit-name').value.trim();
-  const name = typed || $('ukit-pick').value || freeName('Kit 1', sampleKits.map((k) => k.name)).replace(/^Kit 1 (\d+)$/, 'Kit $1');
+  const name = typed || kitNowName || freeName('Kit 1', sampleKits.map((k) => k.name)).replace(/^Kit 1 (\d+)$/, 'Kit $1');
   if (!Object.keys(sampleStore).length && !sampleLib.length) { updateSampleStatus('Load some samples first, then save them as a kit.'); return; }
   const kit = kitNow(name);
   storeLib();
@@ -4836,15 +4977,19 @@ function saveKit() {
   if (at >= 0) sampleKits[at] = kit; else sampleKits.push(kit);
   storeKits();
   $('ukit-name').value = '';
-  renderKitPick(kit.name);
+  setKitNow(kit.name);
   updateSampleStatus(`${at >= 0 ? 'Updated' : 'Saved'} kit "${kit.name}": ${Object.keys(kit.rows).length} rows, ${kit.lib.length} sounds in the menus.`);
 }
 /** Put a saved kit on the rows (and its sounds in the menus). */
 async function useKit(kit) {
   ensureAudio();
   if (settings.drumKit !== 'user') { $('drum-kit').value = 'user'; switchKit('user'); }
-  for (const e of kit.lib) if (!sampleLib.some((x) => x.id === e.id)) sampleLib.push({ ...e });
+  clearTimeout(kitTimer);
+  const kept = kitNowName === kit.name ? '' : keepUnsavedPool();
+  // Its own pool, in place of the last kit's.
+  sampleLib = kit.lib.map((e) => ({ ...e }));
   storeLib();
+  setKitNow(kit.name);
   const ids = kitVoices().map((v) => v.id);
   for (const r of ids) {
     if (r in kit.mix.levels) settings.sampleLevels[r] = kit.mix.levels[r]; else delete settings.sampleLevels[r];
@@ -4868,12 +5013,23 @@ async function useKit(kit) {
     } catch { missing++; }
   }));
   renderDrumGrid();
-  updateSampleStatus(`Kit "${kit.name}" is on.${missing ? ` ${missing} of its sounds aren't kept here any more.` : ''}`);
+  updateSampleStatus(`Kit "${kit.name}" is on.${missing ? ` ${missing} of its sounds aren't kept here any more.` : ''}${kept ? ` The sounds you had loaded are kept as kit "${kept}".` : ''}`);
 }
 $('ukit-pick').addEventListener('change', () => {
   const kit = sampleKits.find((k) => k.name === $('ukit-pick').value);
-  renderKitPick();
   if (kit) useKit(kit);
+  else {
+    // "— new kit —": an empty pool and rows (what you had stays in its kit).
+    const kept = keepUnsavedPool();
+    clearTimeout(kitTimer);
+    sampleLib = [];
+    storeLib();
+    for (const slot of Object.keys(sampleStore)) { delete sampleStore[slot]; drums?.setSample(slot, null); }
+    clearSamples().catch(() => {});
+    setKitNow('');
+    renderDrumGrid();
+    updateSampleStatus(`A new kit: load its sounds, then Save kit.${kept ? ` The sounds you had loaded are kept as kit "${kept}".` : ''}`);
+  }
 });
 $('ukit-save').addEventListener('click', saveKit);
 $('ukit-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveKit(); });
@@ -4882,7 +5038,7 @@ confirmClick($('ukit-delete'), () => {
   if (!name) return;
   sampleKits = sampleKits.filter((k) => k.name !== name);
   storeKits();
-  renderKitPick('');
+  if (name === kitNowName) setKitNow(''); else renderKitPick();
   updateSampleStatus(`Deleted kit "${name}" (the sounds on the rows stay).`);
 });
 /** Sound ids -> {name, url} (data URLs), for a file. */
@@ -4960,7 +5116,7 @@ async function importKitFile(file, data = null) {
     }
     if (!added.length && !same) throw new Error('none');
     storeKits();
-    renderKitPick(added.length === 1 ? added[0].name : undefined);
+    renderKitPick();
     if (added.length === 1) await useKit(added[0]);
     updateSampleStatus(added.length === 1
       ? `Imported kit "${added[0].name}" and put it on.`
@@ -4969,10 +5125,12 @@ async function importKitFile(file, data = null) {
     updateSampleStatus(`Couldn't read ${file?.name || 'that'} as exported kits.`);
   }
 }
-loadData('sampleKits').then((stored) => {
+Promise.all([loadData('sampleKits'), loadData('ukitNow')]).then(([stored, now]) => {
   if (Array.isArray(stored)) for (const k of stored.map((x) => cleanKit(x)).filter(Boolean)) if (!sampleKits.some((x) => x.name === k.name)) sampleKits.push(k);
+  if (typeof now === 'string' && sampleKits.some((k) => k.name === now)) kitNowName = now;
   renderKitPick();
 }).catch(() => renderKitPick());
+$('sample-guess').addEventListener('click', guessPool);
 
 buildDrums();
 $('sample-tools').hidden = settings.drumKit !== 'user';
