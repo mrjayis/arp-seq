@@ -4,8 +4,8 @@
 // a half-time breakdown for the bridge; minor keys, 94–110 BPM). Everything is generated fresh
 // from these ingredients: the key, the tempo, the progressions, the beats, the motif and the form.
 
-import { parsePattern, KITS } from './percussion.js?v=483';
-import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=483';
+import { parsePattern, KITS } from './percussion.js?v=485';
+import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=485';
 
 export const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 
@@ -120,7 +120,7 @@ export function nuMetalSong(rng = Math.random) {
     s2Engine: 'prodigy', s2Level: 95, s2ProdWave1: 1, s2ProdWave2: 2, s2ProdInterval: 12, s2ProdFine: 4, s2ProdMix: 40, s2ProdSync: false,
     s2ProdCutoff: 520, s2ProdEmphasis: 30, s2ProdContour: 55, s2ProdAttack: 2, s2ProdFDecay: 220, s2ProdFSustain: 20,
     s2ProdDecay: 400, s2ProdSustain: 80, s2ProdRelease: 70, s2ProdGlide: 0, s2ChorusMix: 0,
-    s3Engine: 'analog', s3Level: 55, s3AWave1: 'sawtooth', s3AWave2: 'sawtooth', s3ABlend: 50, s3ADetune: 14, s3ACutoff: 1100, s3ARes: 0,
+    s3Engine: 'analog', s3Level: 55, s3PolyOct: 0, s3AWave1: 'sawtooth', s3AWave2: 'sawtooth', s3ABlend: 50, s3ADetune: 14, s3ACutoff: 1100, s3ARes: 0,
     s3AAttack: 350, s3ADecay: 1500, s3ASustain: 85, s3ARelease: 900, s3AEnv: 12, s3AFAttack: 300, s3AFDecay: 1200, s3AFSustain: 40, s3AFRelease: 900, s3ChorusMix: 60,
     s4Engine: 'ob', s4Level: 100, s4PolyOct: -1, s4ObAttack: 2, s4ObDecay: 350, s4ObSustain: 75, s4ObRelease: 60, s4ObDetune: 14, s4ObPan: 60,
     s4ObPoles: 4, s4ObCutoff: 1500, s4ObRes: 30, s4ObBrass: 70, s4ObTrack: 50, s4ObSwell: 4, s4ObFDecay: 220, s4ObFSustain: 45, s4ChorusMix: 0,
