@@ -4,8 +4,8 @@
 // a half-time breakdown for the bridge; minor keys, 94–110 BPM). Everything is generated fresh
 // from these ingredients: the key, the tempo, the progressions, the beats, the motif and the form.
 
-import { parsePattern, KITS } from './percussion.js?v=480';
-import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=480';
+import { parsePattern, KITS } from './percussion.js?v=481';
+import { MAX_PROGRESSION, MAX_SEQ_LENGTH } from './core.js?v=481';
 
 export const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 
