@@ -52,5 +52,12 @@ test('ambientSong: slow, no beat or the softest one, long held chords, a big roo
     }
     assert.ok(song.top.drumLevel <= 30);
     assert.ok(song.top.reverbSize >= 6000);
+    // The Image synth on the chord's notes with a picture to play; the mouse on Hold, on in the Bells.
+    assert.equal(song.top.imgOn, true);
+    assert.equal(song.top.imgScale, 'chord');
+    assert.ok(['clouds', 'stars', 'waves'].includes(song.picture.kind));
+    assert.equal(song.sections.mouse.B.mmOn, true);
+    assert.equal(song.top.mmHold, true);
+    assert.ok(song.mouse.x >= 0 && song.mouse.x <= 1 && song.mouse.y >= 0 && song.mouse.y <= 1);
   }
 });
