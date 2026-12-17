@@ -4,8 +4,8 @@
 // breathy sax-like lead improvising over the changes; 84–100 BPM, a little swing. Generated fresh
 // each time: the key, the tempo, the progressions, the beats and the form.
 
-import { KITS } from './percussion.js?v=506';
-import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=506';
+import { KITS } from './percussion.js?v=510';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=510';
 
 const KEYS = [1, 4, 5, 6, 9, 10]; // C♯, E, F, F♯, A, B♭ minor
 const TEMPOS = [84, 87, 90, 92, 94, 96, 98, 100];
