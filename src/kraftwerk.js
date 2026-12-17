@@ -5,9 +5,9 @@
 // 110–132 BPM, simple chords riding for bars. Generated fresh each time: key, tempo, chords,
 // sequences, beats and form.
 
-import { KITS } from './percussion.js?v=483';
-import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=483';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=483';
+import { KITS } from './percussion.js?v=485';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=485';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=485';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10];
 const TEMPOS = [108, 112, 116, 120, 124, 128];
@@ -157,7 +157,7 @@ export function kraftwerkSong(rng = Math.random) {
     s3Engine: 'analog', s3Level: 44, s3PolyOct: 0, s3AWave1: 'sawtooth', s3AWave2: 'square', s3ABlend: 40, s3ADetune: 10, s3AWidth: 45, s3APwm: 55, s3APwmRate: 0.6,
     s3ACutoff: 2200, s3ARes: 0, s3AAttack: 900, s3ADecay: 1200, s3ASustain: 90, s3ARelease: 1200, s3AEnv: 8, s3AFAttack: 300, s3AFDecay: 1200, s3AFSustain: 50, s3AFRelease: 700,
     s3ChorusMix: 75, s3ChorusRate: 0.4, s3ChorusDepth: 60,
-    s4Engine: 'ob', s4Level: 30,
+    s4Engine: 'ob', s4Level: 30, s4PolyOct: 0,
     s5Engine: 'ms20', s5Level: 60, s5MsWave1: 'triangle', s5MsWave2: 'pulse', s5MsMix: 35, s5MsFine: 0, s5MsInterval: 12, s5MsDrive: 0, s5MsFilter: 'late',
     s5MsLp: 3200, s5MsLpPeak: 8, s5MsHp: 120, s5MsHpPeak: 0, s5MsEnv: 20, s5MsAttack: 8, s5MsDecay: 500, s5MsSustain: 75, s5MsRelease: 180,
     s5MsGlide: 15, s5MsVib: 8, s5MsVibRate: 5.5, s5MsVibDelay: 300, s5ChorusMix: 20,

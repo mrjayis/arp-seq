@@ -4,8 +4,8 @@
 // stabs; a zappy 16th-note synth line on the hook; 125–135 BPM, minor and modal, one or two chords
 // riding for bars. Generated fresh each time: key, tempo, chords, beats and form.
 
-import { KITS } from './percussion.js?v=483';
-import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=483';
+import { KITS } from './percussion.js?v=485';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=485';
 
 const KEYS = [0, 2, 3, 5, 7, 10]; // C, D, E♭, F, G, B♭ minor: deep for the sub
 const TEMPOS = [125, 126, 128, 130, 132, 135];
@@ -72,7 +72,7 @@ export function miamiBassSong(rng = Math.random) {
     s2Engine: 'prodigy', s2Level: 100, s2ProdWave1: 0, s2ProdWave2: 2, s2ProdInterval: 12, s2ProdFine: 0, s2ProdMix: 25, s2ProdSync: false,
     s2ProdCutoff: 260, s2ProdEmphasis: 15, s2ProdContour: 30, s2ProdAttack: 1, s2ProdFDecay: 400, s2ProdFSustain: 30,
     s2ProdDecay: 1600, s2ProdSustain: 55, s2ProdRelease: 220, s2ProdGlide: 45, s2ChorusMix: 0,
-    s3Engine: 'analog', s3Level: 40,
+    s3Engine: 'analog', s3Level: 40, s3PolyOct: 0,
     s4Engine: 'ob', s4Level: 90, s4PolyOct: 0, s4ObAttack: 2, s4ObDecay: 160, s4ObSustain: 0, s4ObRelease: 90, s4ObDetune: 16, s4ObPan: 50,
     s4ObPoles: 2, s4ObCutoff: 2600, s4ObRes: 20, s4ObBrass: 75, s4ObTrack: 50, s4ObSwell: 3, s4ObFDecay: 150, s4ObFSustain: 20, s4ChorusMix: 0,
     s5Engine: 'ms20', s5Level: 50,
