@@ -8,59 +8,59 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=499';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=499';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=499';
-import { Midi } from './midi.js?v=499';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=499';
+} from './core.js?v=501';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=501';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=501';
+import { Midi } from './midi.js?v=501';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=501';
 import {
-  DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=499';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=499';
-import { renderMarkdown } from './markdown.js?v=499';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=499';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=499';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=499';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=499';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=499';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=499';
-import { spreadPans } from './spread.js?v=499';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=499';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=499';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=499';
+  DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, cleanKit, kitSounds, freeName, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
+} from './percussion.js?v=501';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=501';
+import { renderMarkdown } from './markdown.js?v=501';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=501';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=501';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=501';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=501';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=501';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=501';
+import { spreadPans } from './spread.js?v=501';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=501';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=501';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=501';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=499';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=499';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=499';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=499';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=499';
-import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=499';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=499';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=499';
-import { Invention, parseSubject } from './invention.js?v=499';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=499';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=499';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=499';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=499';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=501';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=501';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=501';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=501';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=501';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=501';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=501';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=501';
+import { Invention, parseSubject } from './invention.js?v=501';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=501';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=501';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=501';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=501';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=499';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=499';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=499';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=499';
-import { nuMetalSong } from './nustyle.js?v=499';
-import { sadeSong } from './sade.js?v=499';
-import { miamiBassSong } from './miamibass.js?v=499';
-import { ambientSong } from './ambient.js?v=499';
-import { houseSong } from './house.js?v=499';
-import { kraftwerkSong } from './kraftwerk.js?v=499';
+} from './breaks.js?v=501';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=501';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=501';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=501';
+import { nuMetalSong } from './nustyle.js?v=501';
+import { sadeSong } from './sade.js?v=501';
+import { miamiBassSong } from './miamibass.js?v=501';
+import { ambientSong } from './ambient.js?v=501';
+import { houseSong } from './house.js?v=501';
+import { kraftwerkSong } from './kraftwerk.js?v=501';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=499';
+} from './mono.js?v=501';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -707,12 +707,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=499', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=501', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=499', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=501', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -4732,8 +4732,13 @@ $('drum-panel').addEventListener('drop', (e) => {
   $('drum-panel').classList.remove('dragover');
   if (!dragsFiles(e)) return;
   e.preventDefault();
+  const all = [...e.dataTransfer.files];
+  const kitFiles = all.filter((f) => /\.json$/i.test(f.name) || /json/.test(f.type));
+  (async () => { for (const f of kitFiles) await importKitFile(f); })();
+  const sounds = all.filter((f) => !kitFiles.includes(f));
+  if (!sounds.length) return;
   if (settings.drumKit !== 'user') { $('drum-kit').value = 'user'; switchKit('user'); }
-  addSampleFiles(e.dataTransfer.files);
+  addSampleFiles(sounds);
 });
 // A file dropped anywhere nothing takes it: not opened in the tab in place of the app.
 window.addEventListener('dragover', (e) => { if (dragsFiles(e)) e.preventDefault(); });
@@ -4778,6 +4783,177 @@ confirmClick($('sample-clear'), async () => {
   renderDrumGrid();
   updateSampleStatus();
 });
+
+// ---- Saved kits for Your samples: the sounds on each row (with their levels and tunings) and
+// every sound in the rows' menus, under a name. Picking one puts it all back; Export saves one
+// kit (or all of them) to a file with its sounds, and Import… (or dropping that file on the
+// Percussion window) brings them back, here or in another browser.
+let sampleKits = []; // [{name, rows, mix, lib}]
+const storeKits = () => saveData('sampleKits', sampleKits).catch(() => {});
+function renderKitPick(selected = $('ukit-pick').value) {
+  const pick = $('ukit-pick');
+  pick.replaceChildren(new Option(sampleKits.length ? '— saved kits —' : '— no saved kits yet —', ''));
+  for (const k of [...sampleKits].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))) pick.add(new Option(k.name, k.name));
+  pick.value = sampleKits.some((k) => k.name === selected) ? selected : '';
+  $('ukit-delete').disabled = !pick.value;
+  $('ukit-export').disabled = !sampleKits.length;
+  $('ukit-export').textContent = pick.value || !sampleKits.length ? 'Export kit' : 'Export all kits';
+}
+/** The kit as it is now. */
+function kitNow(name) {
+  const rows = {};
+  for (const [slot, e] of Object.entries(sampleStore)) { const id = libAdd(e, slot); if (id) rows[slot] = id; }
+  const ids = kitVoices().map((v) => v.id);
+  const pickNums = (o) => Object.fromEntries(ids.filter((r) => Number.isFinite(o?.[r])).map((r) => [r, o[r]]));
+  return cleanKit({ name, rows, mix: { levels: pickNums(settings.sampleLevels), tunes: pickNums(settings.sampleTunes) }, lib: sampleLib }, ids);
+}
+function saveKit() {
+  const typed = $('ukit-name').value.trim();
+  const name = typed || $('ukit-pick').value || freeName('Kit 1', sampleKits.map((k) => k.name)).replace(/^Kit 1 (\d+)$/, 'Kit $1');
+  if (!Object.keys(sampleStore).length && !sampleLib.length) { updateSampleStatus('Load some samples first, then save them as a kit.'); return; }
+  const kit = kitNow(name);
+  storeLib();
+  const at = sampleKits.findIndex((k) => k.name === kit.name);
+  if (at >= 0) sampleKits[at] = kit; else sampleKits.push(kit);
+  storeKits();
+  $('ukit-name').value = '';
+  renderKitPick(kit.name);
+  updateSampleStatus(`${at >= 0 ? 'Updated' : 'Saved'} kit "${kit.name}": ${Object.keys(kit.rows).length} rows, ${kit.lib.length} sounds in the menus.`);
+}
+/** Put a saved kit on the rows (and its sounds in the menus). */
+async function useKit(kit) {
+  ensureAudio();
+  if (settings.drumKit !== 'user') { $('drum-kit').value = 'user'; switchKit('user'); }
+  for (const e of kit.lib) if (!sampleLib.some((x) => x.id === e.id)) sampleLib.push({ ...e });
+  storeLib();
+  const ids = kitVoices().map((v) => v.id);
+  for (const r of ids) {
+    if (r in kit.mix.levels) settings.sampleLevels[r] = kit.mix.levels[r]; else delete settings.sampleLevels[r];
+    if (r in kit.mix.tunes) settings.sampleTunes[r] = kit.mix.tunes[r]; else delete settings.sampleTunes[r];
+  }
+  save();
+  let missing = 0;
+  await Promise.all(ids.map(async (r) => {
+    const id = kit.rows[r];
+    if (!id) {
+      delete sampleStore[r];
+      drums?.setSample(r, null);
+      deleteSample(r).catch(() => {});
+      return;
+    }
+    try {
+      const entry = await libEntry(id);
+      if (drums) await decodeInto(r, entry.data);
+      sampleStore[r] = entry;
+      saveSample(r, entry).catch(() => {});
+    } catch { missing++; }
+  }));
+  renderDrumGrid();
+  updateSampleStatus(`Kit "${kit.name}" is on.${missing ? ` ${missing} of its sounds aren't kept here any more.` : ''}`);
+}
+$('ukit-pick').addEventListener('change', () => {
+  const kit = sampleKits.find((k) => k.name === $('ukit-pick').value);
+  renderKitPick();
+  if (kit) useKit(kit);
+});
+$('ukit-save').addEventListener('click', saveKit);
+$('ukit-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveKit(); });
+confirmClick($('ukit-delete'), () => {
+  const name = $('ukit-pick').value;
+  if (!name) return;
+  sampleKits = sampleKits.filter((k) => k.name !== name);
+  storeKits();
+  renderKitPick('');
+  updateSampleStatus(`Deleted kit "${name}" (the sounds on the rows stay).`);
+});
+/** Sound ids -> {name, url} (data URLs), for a file. */
+async function soundsForFile(ids) {
+  const out = {};
+  for (const id of ids) {
+    if (id === 'demo') continue;
+    const e = await loadData(`sound:${id}`).catch(() => undefined);
+    if (!(e?.data instanceof ArrayBuffer)) continue;
+    const url = await new Promise((resolve) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => resolve(null);
+      r.readAsDataURL(new Blob([e.data]));
+    });
+    if (typeof url === 'string') out[id] = { name: String(e.name || 'sound'), url };
+  }
+  return out;
+}
+/** Hand a file over: the share sheet on an iPad or phone, else a download. */
+function deliverFile(blob, fileName) {
+  const file = new File([blob], fileName, { type: blob.type });
+  if (navigator.maxTouchPoints > 1 && navigator.canShare?.({ files: [file] })) return shareSceneFile(file);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return true;
+}
+$('ukit-export').addEventListener('click', async () => {
+  const one = sampleKits.find((k) => k.name === $('ukit-pick').value);
+  const list = one ? [one] : sampleKits;
+  if (!list.length) return;
+  updateSampleStatus('Gathering the sounds…');
+  const sounds = await soundsForFile(new Set(list.flatMap(kitSounds)));
+  const blob = new Blob([JSON.stringify({ app: 'arp-seq', kind: 'kits', version: 1, kits: list, sounds }, null, 1)], { type: 'application/json' });
+  const day = new Date().toISOString().slice(0, 10);
+  deliverFile(blob, one ? `arp-seq-kit-${fileSafe(one.name)}.json` : `arp-seq-kits-${day}.json`);
+  updateSampleStatus(`Exported ${one ? `kit "${one.name}"` : `${list.length} kits`} with ${Object.keys(sounds).length} sounds.`);
+});
+$('ukit-import').addEventListener('click', () => $('ukit-file').click());
+$('ukit-file').addEventListener('change', async () => {
+  const files = [...$('ukit-file').files];
+  $('ukit-file').value = '';
+  for (const f of files) await importKitFile(f);
+});
+const isKitFile = (data) => data && typeof data === 'object' && data.kind === 'kits' && Array.isArray(data.kits);
+/** Add the kits in an exported file (with their sounds); a kit named like one here gets a number. */
+async function importKitFile(file, data = null) {
+  try {
+    data ??= JSON.parse(await file.text());
+    if (!isKitFile(data)) throw new Error('not kits');
+    const ids = new Map();
+    for (const [id, e] of Object.entries(data.sounds || {})) {
+      if (typeof e?.url !== 'string' || !e.url.startsWith('data:')) continue;
+      try {
+        const entry = { name: String(e.name || 'sound'), data: await (await fetch(e.url)).arrayBuffer() };
+        const real = keepSound(entry);
+        if (real) { ids.set(id, real); libEntries.set(real, entry); }
+      } catch { /* unreadable: left out */ }
+    }
+    const added = [];
+    let same = 0;
+    for (const raw of data.kits) {
+      const k = cleanKit(raw);
+      if (!k) continue;
+      k.rows = Object.fromEntries(Object.entries(k.rows).filter(([, id]) => ids.has(id)).map(([r, id]) => [r, ids.get(id)]));
+      k.lib = k.lib.filter((e) => ids.has(e.id)).map((e) => ({ ...e, id: ids.get(e.id) }));
+      const twin = sampleKits.find((x) => x.name === k.name);
+      if (twin && JSON.stringify(twin) === JSON.stringify(k)) { same++; continue; }
+      k.name = freeName(k.name, sampleKits.map((x) => x.name));
+      sampleKits.push(k);
+      added.push(k);
+    }
+    if (!added.length && !same) throw new Error('none');
+    storeKits();
+    renderKitPick(added.length === 1 ? added[0].name : undefined);
+    if (added.length === 1) await useKit(added[0]);
+    updateSampleStatus(added.length === 1
+      ? `Imported kit "${added[0].name}" and put it on.`
+      : added.length ? `Imported ${added.length} kits: pick one from the Kit menu.${same ? ` ${same} already here.` : ''}` : 'Those kits are here already.');
+  } catch {
+    updateSampleStatus(`Couldn't read ${file?.name || 'that'} as exported kits.`);
+  }
+}
+loadData('sampleKits').then((stored) => {
+  if (Array.isArray(stored)) for (const k of stored.map((x) => cleanKit(x)).filter(Boolean)) if (!sampleKits.some((x) => x.name === k.name)) sampleKits.push(k);
+  renderKitPick();
+}).catch(() => renderKitPick());
 
 buildDrums();
 $('sample-tools').hidden = settings.drumKit !== 'user';
@@ -12327,28 +12503,10 @@ async function exportScenes(list, fileName) {
     if (typeof url === 'string') pictures[id] = url;
   }
   // …and their sounds (each once, as data URLs).
-  const sounds = {};
-  for (const id of new Set(list.flatMap((sc) => [...soundsUsed(sc.settings?.sounds), ...sectionSounds(sc.settings)]))) {
-    if (id === 'demo') continue;
-    const e = await loadData(`sound:${id}`).catch(() => undefined);
-    if (!(e?.data instanceof ArrayBuffer)) continue;
-    const url = await new Promise((resolve) => {
-      const r = new FileReader();
-      r.onload = () => resolve(r.result);
-      r.onerror = () => resolve(null);
-      r.readAsDataURL(new Blob([e.data]));
-    });
-    if (typeof url === 'string') sounds[id] = { name: String(e.name || 'sound'), url };
-  }
+  const sounds = await soundsForFile(new Set(list.flatMap((sc) => [...soundsUsed(sc.settings?.sounds), ...sectionSounds(sc.settings)])));
   const blob = new Blob([JSON.stringify({ app: 'arp-seq', version: 1, scenes: list, pictures, sounds }, null, 1)], { type: 'application/json' });
   // On an iPad or phone: the share sheet (Save to Files, AirDrop, Messages…) instead of a download.
-  const file = new File([blob], fileName, { type: 'application/json' });
-  if (navigator.maxTouchPoints > 1 && navigator.canShare?.({ files: [file] })) return shareSceneFile(file);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = fileName;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return deliverFile(blob, fileName);
 }
 /**
  * Share an exported file. Safari opens the sheet only straight after a tap, and gathering the
@@ -12425,6 +12583,7 @@ async function importSceneFile(file) {
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
+    if (isKitFile(data)) { await importKitFile(file, data); sceneStatus('That was a drum kit: it\'s in the Percussion window\'s Kit menu now.'); return; }
     const incoming = (Array.isArray(data) ? data : data?.scenes || []).filter(
       (s) => s && typeof s.name === 'string' && s.settings && typeof s.settings === 'object',
     );
@@ -12503,11 +12662,11 @@ loadData('scenes', SCENES_KEY).then((list) => {
   if (copies) sceneStatus(`Removed ${copies} duplicate scene${copies > 1 ? 's' : ''} (exact copies of another, same name and all).`);
 });
 // Tidy up: pictures no scene (nor the undo) keeps any more, once both have loaded.
-Promise.all([loadData('scenes'), loadData('undo'), loadData('prelp'), loadData('sampleLib')]).then(async ([stored, undo, prelp, lib]) => {
+Promise.all([loadData('scenes'), loadData('undo'), loadData('prelp'), loadData('sampleLib'), loadData('sampleKits')]).then(async ([stored, undo, prelp, lib, kits]) => {
   const used = new Set([...picturesKept, ...[...(Array.isArray(stored) ? stored : []), ...scenes].map((sc) => sc?.settings?.picture), undo?.picture, sceneUndo?.picture, prelp?.picture, preLinkin?.picture].filter(Boolean));
   for (const key of await listData('picture:')) if (!used.has(key.slice('picture:'.length))) deleteData(key).catch(() => {});
   // …and sounds.
-  const heard = new Set([...soundsKept, ...sampleLib.map((e) => e.id), ...(Array.isArray(lib) ? lib.map((e) => e?.id) : []), ...sectionSounds(settings), ...[...(Array.isArray(stored) ? stored : []), ...scenes].flatMap((sc) => [...soundsUsed(sc?.settings?.sounds), ...sectionSounds(sc?.settings)]), ...soundsUsed(undo?.sounds), ...soundsUsed(sceneUndo?.sounds), ...soundsUsed(prelp?.sounds), ...soundsUsed(preLinkin?.sounds), ...sectionSounds(prelp)]);
+  const heard = new Set([...soundsKept, ...sampleLib.map((e) => e.id), ...sampleKits.flatMap(kitSounds), ...(Array.isArray(kits) ? kits.flatMap((k) => kitSounds(cleanKit(k) || {})) : []), ...(Array.isArray(lib) ? lib.map((e) => e?.id) : []), ...sectionSounds(settings), ...[...(Array.isArray(stored) ? stored : []), ...scenes].flatMap((sc) => [...soundsUsed(sc?.settings?.sounds), ...sectionSounds(sc?.settings)]), ...soundsUsed(undo?.sounds), ...soundsUsed(sceneUndo?.sounds), ...soundsUsed(prelp?.sounds), ...soundsUsed(preLinkin?.sounds), ...sectionSounds(prelp)]);
   for (const key of await listData('sound:')) {
     const id = key.slice('sound:'.length);
     if (!heard.has(id)) { soundsStored.delete(id); deleteData(key).catch(() => {}); }
