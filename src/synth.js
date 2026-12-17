@@ -1,5 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=495';
+import { planEnvelope } from './envplan.js?v=499';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 

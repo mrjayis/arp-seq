@@ -289,6 +289,32 @@ export function assignSamples(files, filled = new Set(), voices = VOICES_USER) {
 }
 
 /**
+ * Sort loaded files for the sample library: each file's row (`rowOf`, by name; '' for none), and
+ * which go on a row now (`assigned`): the first for each row, and files whose names match no row
+ * filling empty rows in order (still '' in `rowOf`). Further matches for a row only join its choices. Given `target`,
+ * every file is that row's and the first goes on it.
+ */
+export function planSamples(files, filled = new Set(), voices = VOICES_USER, target = null) {
+  const prefix = sharedPrefix(files.map((f) => f.name));
+  const rowOf = new Map();
+  const assigned = [];
+  const taken = new Set();
+  const nomatch = [];
+  for (const file of files) {
+    const row = target || matchSlot(file.name, prefix);
+    if (!row) { nomatch.push(file); continue; }
+    rowOf.set(file, row);
+    if (!taken.has(row)) { taken.add(row); assigned.push([row, file]); }
+  }
+  for (const file of nomatch) {
+    const free = voices.find(({ id }) => !taken.has(id) && !filled.has(id));
+    if (free) { taken.add(free.id); assigned.push([free.id, file]); }
+    rowOf.set(file, ''); // (on a row for now, but none of its own: "Other" in every menu)
+  }
+  return { assigned, rowOf };
+}
+
+/**
  * Move a preset onto another kit's rows. Several source rows may land on one
  * target row; they are merged step by step, keeping the stronger hit.
  */

@@ -1601,3 +1601,7 @@ button.house:hover { filter: brightness(1.12); }
 .lp-row > button.lp-back { flex: 0 0 auto; }
 /* The scenes' Share button (after Export… on an iPad, when the sheet needs one more tap). */
 #scene-share { border-color: var(--mod); color: var(--mod); font-weight: 600; }
+/* Your samples: ◀ ▶ through a row's samples, and which one of how many. */
+.sample-nav { display: inline-flex; gap: 2px; }
+.sample-nav button { padding: 2px 7px; min-width: 0; }
+.sample-count { font-size: 12px; opacity: 0.7; min-width: 2.5em; }
