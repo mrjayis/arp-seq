@@ -8,63 +8,65 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=493';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=493';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=493';
-import { Midi } from './midi.js?v=493';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=493';
+} from './core.js?v=495';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=495';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=495';
+import { Midi } from './midi.js?v=495';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=495';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=493';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=493';
-import { renderMarkdown } from './markdown.js?v=493';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=493';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=493';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=493';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=493';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=493';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=493';
-import { spreadPans } from './spread.js?v=493';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=493';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=493';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=493';
+} from './percussion.js?v=495';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=495';
+import { renderMarkdown } from './markdown.js?v=495';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=495';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=495';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=495';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=495';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=495';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=495';
+import { spreadPans } from './spread.js?v=495';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=495';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=495';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=495';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=493';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=493';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=493';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=493';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=493';
-import { AUDIO_ACCEPT, looksLikeAudio, hasAudioExtension, decodeAudioFile } from './audiofile.js?v=493';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=493';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=493';
-import { Invention, parseSubject } from './invention.js?v=493';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=493';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=493';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=493';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=493';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=495';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=495';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=495';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=495';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=495';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=495';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=495';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=495';
+import { Invention, parseSubject } from './invention.js?v=495';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=495';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=495';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=495';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=495';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=493';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=493';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=493';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=493';
-import { nuMetalSong } from './nustyle.js?v=493';
-import { sadeSong } from './sade.js?v=493';
-import { miamiBassSong } from './miamibass.js?v=493';
-import { ambientSong } from './ambient.js?v=493';
-import { houseSong } from './house.js?v=493';
-import { kraftwerkSong } from './kraftwerk.js?v=493';
+} from './breaks.js?v=495';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=495';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=495';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=495';
+import { nuMetalSong } from './nustyle.js?v=495';
+import { sadeSong } from './sade.js?v=495';
+import { miamiBassSong } from './miamibass.js?v=495';
+import { ambientSong } from './ambient.js?v=495';
+import { houseSong } from './house.js?v=495';
+import { kraftwerkSong } from './kraftwerk.js?v=495';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=493';
+} from './mono.js?v=495';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
-for (const id of ['sample-file', 'break-file', 'track-file', 'break-files-input']) document.getElementById(id).accept = AUDIO_ACCEPT;
+// The audio pickers offer every file: a sound saved without a suffix (a Mac AIFF, say) would be greyed
+// out by a filter, and files are read by what's in them, not their names.
+for (const id of ['sample-file', 'break-file', 'track-file', 'break-files-input']) document.getElementById(id).removeAttribute('accept');
 const STORAGE_KEY = 'arp-seq-settings-v1';
 
 // ---------------------------------------------------------------- state
@@ -705,12 +707,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=493', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=495', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=493', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=495', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -4504,8 +4506,8 @@ async function addSampleFiles(fileList, targetSlot = null) {
     const data = await file.arrayBuffer();
     try {
       await decodeInto(slot, data);
-    } catch {
-      failed.push(file.name);
+    } catch (err) {
+      failed.push(/AIFF-C/.test(err?.message) ? `${file.name} (${err.message})` : file.name);
       continue;
     }
     sampleStore[slot] = { name: file.name, data };
@@ -4514,7 +4516,7 @@ async function addSampleFiles(fileList, targetSlot = null) {
   renderDrumGrid();
   const done = plan.assigned.length - failed.length;
   const notes = [`Loaded ${done} sample${done === 1 ? '' : 's'}.`];
-  if (failed.length) notes.push(`Couldn't read ${failed.join(', ')}: this browser can't decode that format.`);
+  if (failed.length) notes.push(`Couldn't read ${failed.join(', ')}: not a sound this browser can decode.`);
   if (plan.leftover.length) notes.push(`No free row for ${plan.leftover.map((f) => f.name).join(', ')}.`);
   updateSampleStatus(notes.join(' '));
 }
@@ -4646,12 +4648,26 @@ $('sample-file').addEventListener('change', () => {
   addSampleFiles($('sample-file').files);
   $('sample-file').value = '';
 });
-$('drum-grid').addEventListener('dragover', (e) => { if (settings.drumKit === 'user') e.preventDefault(); });
-$('drum-grid').addEventListener('drop', (e) => {
-  if (settings.drumKit !== 'user') return;
+// Drop audio files (WAV, AIFF, MP3…) anywhere on the Percussion window: they go onto the Your
+// samples rows, matched by name, switching the kit to Your samples if another one is playing.
+const dragsFiles = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+$('drum-panel').addEventListener('dragover', (e) => {
+  if (!dragsFiles(e)) return;
   e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  $('drum-panel').classList.add('dragover');
+});
+$('drum-panel').addEventListener('dragleave', (e) => { if (!$('drum-panel').contains(e.relatedTarget)) $('drum-panel').classList.remove('dragover'); });
+$('drum-panel').addEventListener('drop', (e) => {
+  $('drum-panel').classList.remove('dragover');
+  if (!dragsFiles(e)) return;
+  e.preventDefault();
+  if (settings.drumKit !== 'user') { $('drum-kit').value = 'user'; switchKit('user'); }
   addSampleFiles(e.dataTransfer.files);
 });
+// A file dropped anywhere nothing takes it: not opened in the tab in place of the app.
+window.addEventListener('dragover', (e) => { if (dragsFiles(e)) e.preventDefault(); });
+window.addEventListener('drop', (e) => { if (dragsFiles(e)) e.preventDefault(); });
 /**
  * A button that asks before it acts, without a browser dialog: the first click turns
  * it into "Sure? …" for a few seconds, a second click does it. (confirm()/prompt()
@@ -7642,7 +7658,7 @@ async function listFolder(dir, prefix = '', depth = 0, out = []) {
   for await (const entry of dir.values()) {
     if (entry.name.startsWith('.')) continue;
     if (entry.kind === 'directory' && depth < 4) await listFolder(entry, `${prefix}${entry.name}/`, depth + 1, out);
-    else if (entry.kind === 'file' && hasAudioExtension(entry.name)) out.push({ path: prefix + entry.name, handle: entry });
+    else if (entry.kind === 'file' && mayBeAudioName(entry.name)) out.push({ path: prefix + entry.name, handle: entry });
   }
   return out;
 }

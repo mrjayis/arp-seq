@@ -14,9 +14,12 @@ export const AUDIO_ACCEPT = [
 /** Does a file name end in an audio (or video) extension? */
 export const hasAudioExtension = (name) => /\.(wav|wave|bwf|aif|aiff|aifc|caf|mp3|mp2|m4a|m4b|mp4|m4v|mov|aac|adts|alac|flac|ogg|oga|opus|webm|weba|mka|3gp|amr|wma|au|snd)$/i.test(name);
 
+/** A name that could be a sound: an audio extension, or none at all (a Mac file saved without one). */
+export const mayBeAudioName = (name) => !name.startsWith('.') && (hasAudioExtension(name) || !/\.[a-z0-9]{1,5}$/i.test(name));
+
 /** Does a file look like sound (by type or name)? Files with no type get the benefit of the doubt. */
 export const looksLikeAudio = (file) => !file.type || /^(audio|video)\//.test(file.type)
-  || /\.(wav|wave|bwf|aif|aiff|aifc|caf|mp3|mp2|m4a|m4b|mp4|m4v|mov|aac|adts|alac|flac|ogg|oga|opus|webm|weba|mka|3gp|amr|wma|au|snd)$/i.test(file.name);
+  || hasAudioExtension(file.name) || (file.type === 'application/octet-stream' && mayBeAudioName(file.name));
 
 const str4 = (v, o) => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
 
@@ -109,14 +112,18 @@ export function parseAiff(buf) {
     if (id === 'COMM') {
       comm = { channels: v.getUint16(o + 8), bits: v.getUint16(o + 14), sampleRate: extended(v, o + 16), comp: size >= 22 ? str4(v, o + 26) : 'NONE' };
     } else if (id === 'SSND') {
-      ssnd = { offset: o + 16 + v.getUint32(o + 8), size: Math.min(size - 8, v.byteLength - o - 16) };
+      const start = o + 16 + v.getUint32(o + 8);
+      // (a size of 0, or past the end, from a writer that never went back to fill it in: to the end)
+      ssnd = { offset: start, size: size < 8 || o + 8 + size > v.byteLength ? v.byteLength - start : Math.min(size - 8, v.byteLength - start) };
     }
     o += 8 + size + (size & 1);
   }
   if (!comm || !ssnd || !comm.channels || !comm.sampleRate) return null;
   const c = comm.comp.toLowerCase();
+  if (c === 'ima4') return { sampleRate: Math.round(comm.sampleRate), channels: readIma4(v, ssnd.offset, ssnd.size, comm.channels) };
   const [kind, little, bits] = {
     none: ['int', false, comm.bits], twos: ['int', false, comm.bits], sowt: ['int', true, comm.bits], raw: ['int', true, 8],
+    in24: ['int', false, 24], in32: ['int', false, 32], '42ni': ['int', true, 24], '23ni': ['int', true, 32],
     fl32: ['float', false, 32], fl64: ['float', false, 64], ulaw: ['ulaw', false, 8], alaw: ['alaw', false, 8],
   }[c.trim()] || [];
   if (!kind) return null;
@@ -124,6 +131,55 @@ export function parseAiff(buf) {
   if (![8, 16, 24, 32, 64].includes(rounded)) return null;
   // ("raw " is unsigned 8-bit, read like 8-bit WAV.)
   return { sampleRate: Math.round(comm.sampleRate), channels: readFrames(v, ssnd.offset, ssnd.size, comm.channels, rounded, kind, little) };
+}
+
+/** The compression an AIFF-C file says it uses (for a message when it can't be read), or ''. */
+export function aiffCompression(buf) {
+  const v = new DataView(buf);
+  if (v.byteLength < 12 || str4(v, 0) !== 'FORM' || str4(v, 8) !== 'AIFC') return '';
+  for (let o = 12; o + 8 <= v.byteLength;) {
+    const size = v.getUint32(o + 4);
+    if (str4(v, o) === 'COMM') return size >= 22 && o + 30 <= v.byteLength ? str4(v, o + 26).trim() : '';
+    o += 8 + size + (size & 1);
+  }
+  return '';
+}
+
+// Apple's IMA 4:1 ADPCM ("ima4", AIFF-C): packets of 34 bytes per channel, channels taking turns,
+// each a 2-byte header (the predictor's top 9 bits, the step index) and 64 4-bit samples, low nibble first.
+const IMA_INDEX = [-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8];
+const IMA_STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107,
+  118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166,
+  1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630,
+  9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767];
+function readIma4(v, offset, bytes, channels) {
+  const packets = Math.floor(bytes / (34 * channels));
+  const out = Array.from({ length: channels }, () => new Float32Array(packets * 64));
+  let o = offset;
+  for (let p = 0; p < packets; p++) {
+    for (let c = 0; c < channels; c++) {
+      const head = v.getUint16(o);
+      let pred = (head & 0xff80) << 16 >> 16; // (signed)
+      let index = Math.min(88, head & 0x7f);
+      const ch = out[c];
+      for (let i = 0; i < 32; i++) {
+        const byte = v.getUint8(o + 2 + i);
+        for (let half = 0; half < 2; half++) {
+          const n = half ? byte >> 4 : byte & 0x0f;
+          const step = IMA_STEP[index];
+          let diff = step >> 3;
+          if (n & 1) diff += step >> 2;
+          if (n & 2) diff += step >> 1;
+          if (n & 4) diff += step;
+          pred = Math.max(-32768, Math.min(32767, n & 8 ? pred - diff : pred + diff));
+          index = Math.max(0, Math.min(88, index + IMA_INDEX[n]));
+          ch[p * 64 + i * 2 + half] = pred / 32768;
+        }
+      }
+      o += 34;
+    }
+  }
+  return out;
 }
 
 /** A CAF (Core Audio Format) file of linear PCM, µ-law or A-law: {sampleRate, channels}, or null. */
@@ -170,5 +226,6 @@ export async function decodeAudioFile(data, ctx = null) {
     parsed.channels.slice(0, 32).forEach((ch, i) => buffer.copyToChannel(ch, i));
     return buffer;
   }
-  throw new Error('This browser can\'t decode that format');
+  const comp = aiffCompression(data);
+  throw new Error(comp ? `AIFF-C compressed as "${comp}", which can't be read here` : 'This browser can\'t decode that format');
 }
