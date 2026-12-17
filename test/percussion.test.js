@@ -77,7 +77,7 @@ test('hitsAt reads the given kit', () => {
   assert.deepEqual(hitsAt(rows, 4, { cp808: true }, voices).map((h) => h.id), ['bd808', 'ch808']);
 });
 
-import { matchSlot, assignSamples, VOICES_USER } from '../src/percussion.js';
+import { matchSlot, assignSamples, planSamples, VOICES_USER } from '../src/percussion.js';
 
 test('sample files are matched to rows by name', () => {
   const cases = {
@@ -268,4 +268,22 @@ test('mapping a jazz pattern: a sure hit on a shared row wins over a chance', ()
   assert.equal(out.r, 'x.x.');
   assert.deepEqual(out.conds, { r: { 2: '25%' } }); // cell 0: row a always plays it
   assert.equal(out.feel, 'triplet');
+});
+
+test('planSamples: the first kick on Kick, the other kicks kept as Kick\'s choices, no-name files on empty rows', () => {
+  const f = (name) => ({ name });
+  const files = ['Kick 1.wav', 'Kick 2.wav', 'Kick 3.wav', 'Snare 1.wav', 'Snare 2.wav', 'Weird Noise.wav'].map(f);
+  const { assigned, rowOf } = planSamples(files);
+  const on = Object.fromEntries(assigned.map(([row, file]) => [row, file.name]));
+  assert.equal(on.u_kick, 'Kick 1.wav');
+  assert.equal(on.u_snare, 'Snare 1.wav');
+  assert.ok(!Object.values(on).includes('Kick 2.wav') && !Object.values(on).includes('Snare 2.wav'), 'extra kicks and snares only join the menus');
+  assert.equal(rowOf.get(files[2]), 'u_kick');
+  assert.equal(rowOf.get(files[4]), 'u_snare');
+  assert.equal(on.u_rim, 'Weird Noise.wav'); // (an unrecognised name: the first empty row, as before…)
+  assert.equal(rowOf.get(files[5]), ''); // (…but no row's own)
+  // Dropped on a row: all of them are that row's, the first goes on it.
+  const t = planSamples([f('a.wav'), f('b.wav')], new Set(), VOICES_USER, 'u_clap');
+  assert.deepEqual(t.assigned.map(([r, x]) => [r, x.name]), [['u_clap', 'a.wav']]);
+  assert.equal(t.rowOf.get(t.assigned[0][1]), 'u_clap');
 });

@@ -8,59 +8,59 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=495';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=495';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=495';
-import { Midi } from './midi.js?v=495';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=495';
+} from './core.js?v=499';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=499';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=499';
+import { Midi } from './midi.js?v=499';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=499';
 import {
-  DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=495';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=495';
-import { renderMarkdown } from './markdown.js?v=495';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=495';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=495';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=495';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=495';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=495';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=495';
-import { spreadPans } from './spread.js?v=495';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=495';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=495';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=495';
+  DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
+} from './percussion.js?v=499';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=499';
+import { renderMarkdown } from './markdown.js?v=499';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=499';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=499';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=499';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=499';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=499';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=499';
+import { spreadPans } from './spread.js?v=499';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=499';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=499';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=499';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=495';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=495';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=495';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=495';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=495';
-import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=495';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=495';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=495';
-import { Invention, parseSubject } from './invention.js?v=495';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=495';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=495';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=495';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=495';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=499';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=499';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=499';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=499';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=499';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=499';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=499';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=499';
+import { Invention, parseSubject } from './invention.js?v=499';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=499';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=499';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=499';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=499';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=495';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=495';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=495';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=495';
-import { nuMetalSong } from './nustyle.js?v=495';
-import { sadeSong } from './sade.js?v=495';
-import { miamiBassSong } from './miamibass.js?v=495';
-import { ambientSong } from './ambient.js?v=495';
-import { houseSong } from './house.js?v=495';
-import { kraftwerkSong } from './kraftwerk.js?v=495';
+} from './breaks.js?v=499';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=499';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=499';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=499';
+import { nuMetalSong } from './nustyle.js?v=499';
+import { sadeSong } from './sade.js?v=499';
+import { miamiBassSong } from './miamibass.js?v=499';
+import { ambientSong } from './ambient.js?v=499';
+import { houseSong } from './house.js?v=499';
+import { kraftwerkSong } from './kraftwerk.js?v=499';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=495';
+} from './mono.js?v=499';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -707,12 +707,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=495', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=499', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=495', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=499', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -4494,54 +4494,146 @@ function updateSampleStatus(message = '') {
   $('sample-status').textContent = message || `${n} of ${kitVoices().length} rows loaded. Samples stay in this browser only.`;
 }
 
+// ---- The sample library: every sample loaded into Your samples, kept (each once, by its
+// fingerprint, with the scenes' sounds) so any row can play any of them. Loading several kicks
+// puts the first on Kick and keeps the rest in Kick's menu; each row's menu offers its own
+// first, then all the others.
+let sampleLib = []; // [{id, name, row}]: row is the row its name matched ('' none)
+const libEntries = new Map(); // id -> {name, data}, read this visit
+function libAdd(entry, row = '') {
+  const id = keepSound(entry);
+  if (!id) return null;
+  libEntries.set(id, entry);
+  const had = sampleLib.find((e) => e.id === id);
+  if (!had) sampleLib.push({ id, name: entry.name, row });
+  else if (!had.row && row) had.row = row;
+  return id;
+}
+const storeLib = () => saveData('sampleLib', sampleLib).catch(() => {});
+async function libEntry(id) {
+  if (libEntries.has(id)) return libEntries.get(id);
+  const e = await loadData(`sound:${id}`);
+  if (!(e?.data instanceof ArrayBuffer)) throw new Error('missing');
+  const entry = { name: String(e.name || 'sound'), data: e.data };
+  libEntries.set(id, entry);
+  return entry;
+}
+/** Put library sample `id` on row `row` ('' empties the row). */
+async function putOnRow(row, id) {
+  ensureAudio();
+  if (!id) {
+    delete sampleStore[row];
+    drums?.setSample(row, null);
+    deleteSample(row).catch(() => {});
+  } else {
+    let entry;
+    try { entry = await libEntry(id); if (drums) await decodeInto(row, entry.data); } catch { updateSampleStatus('That sample isn\'t kept here any more.'); return; }
+    sampleStore[row] = entry;
+    saveSample(row, entry).catch(() => {});
+  }
+  renderDrumGrid();
+}
+/** A row's choices: the samples matched to it, then everything else (by row, then name). */
+function rowChoices(row) {
+  const label = (r) => kitVoices().find((v) => v.id === r)?.label || 'Other';
+  const order = (r) => (r === row ? -1 : r ? kitVoices().findIndex((v) => v.id === r) : 999);
+  return [...sampleLib].sort((a, b) => order(a.row) - order(b.row) || a.name.localeCompare(b.name, undefined, { numeric: true }))
+    .map((e) => ({ ...e, group: e.row === row ? `${label(row)}s` : label(e.row) }));
+}
+
 async function addSampleFiles(fileList, targetSlot = null) {
   ensureAudio();
   const files = [...fileList].filter(looksLikeAudio);
   if (!files.length) { updateSampleStatus('No audio files found in that drop.'); return; }
-  const plan = targetSlot
-    ? { assigned: [[targetSlot, files[0]]], leftover: files.slice(1) }
-    : assignSamples(files, new Set(Object.keys(sampleStore)));
+  // The first match for each row goes on it (the rest of a row's matches wait in its menu); files
+  // with no match fill empty rows, as before. Dropped on a row: all of them are that row's.
+  const plan = planSamples(files, new Set(Object.keys(sampleStore)), kitVoices(), targetSlot);
+  const onRow = new Map(plan.assigned.map(([slot, f]) => [f, slot]));
   const failed = [];
-  for (const [slot, file] of plan.assigned) {
+  const more = {}; // row -> how many more to choose from
+  let loaded = 0;
+  let spare = 0;
+  for (const file of files) {
     const data = await file.arrayBuffer();
+    let buffer;
     try {
-      await decodeInto(slot, data);
+      buffer = await decodeAudioFile(data, ctx);
     } catch (err) {
       failed.push(/AIFF-C/.test(err?.message) ? `${file.name} (${err.message})` : file.name);
       continue;
     }
-    sampleStore[slot] = { name: file.name, data };
-    try { await saveSample(slot, { name: file.name, data }); } catch { /* storage unavailable: kept for this visit */ }
+    const slot = onRow.get(file);
+    const row = plan.rowOf.get(file) || '';
+    const entry = { name: file.name, data };
+    libAdd(entry, row);
+    loaded++;
+    if (slot) {
+      drums?.setSample(slot, buffer);
+      sampleStore[slot] = entry;
+      try { await saveSample(slot, entry); } catch { /* storage unavailable: kept for this visit */ }
+    } else if (row) more[row] = (more[row] || 0) + 1;
+    else spare++;
   }
+  storeLib();
   renderDrumGrid();
-  const done = plan.assigned.length - failed.length;
-  const notes = [`Loaded ${done} sample${done === 1 ? '' : 's'}.`];
+  const label = (r) => kitVoices().find((v) => v.id === r)?.label || r;
+  const notes = [`Loaded ${loaded} sample${loaded === 1 ? '' : 's'}.`];
+  const extra = Object.entries(more).map(([r, n]) => `${label(r)} ${n} more`);
+  if (extra.length) notes.push(`To choose from in each row's menu below: ${extra.join(', ')}.`);
+  if (spare) notes.push(`${spare} with no row of ${spare === 1 ? 'its' : 'their'} own: in every row's menu.`);
   if (failed.length) notes.push(`Couldn't read ${failed.join(', ')}: not a sound this browser can decode.`);
-  if (plan.leftover.length) notes.push(`No free row for ${plan.leftover.map((f) => f.name).join(', ')}.`);
   updateSampleStatus(notes.join(' '));
 }
 
 /**
- * Sample map: which file is on each row, with a menu to put any loaded file on
- * any row (swapping with whatever was there) or empty it.
+ * Sample map: which sample is on each row, with a menu of every loaded sample (the row's own
+ * first) and ◀ ▶ to step through the row's own, so kicks, snares and the rest swap in at once.
  */
 function renderSampleMap() {
   const wrap = $('sample-map');
   wrap.replaceChildren();
-  const loaded = Object.entries(sampleStore).sort((a, b) => a[1].name.localeCompare(b[1].name));
   for (const { id, label } of kitVoices()) {
     const field = document.createElement('label');
     field.className = 'field';
     field.textContent = label;
     const select = document.createElement('select');
     select.add(new Option('— empty —', ''));
-    for (const [slot, { name }] of loaded) select.add(new Option(name, slot));
-    select.value = sampleStore[id] ? id : '';
-    select.addEventListener('change', () => moveSample(select.value, id));
+    const choices = rowChoices(id);
+    let group = null;
+    for (const c of choices) {
+      if (!group || group.label !== c.group) { group = document.createElement('optgroup'); group.label = c.group; select.append(group); }
+      group.append(new Option(c.name, c.id));
+    }
+    const now = sampleStore[id] ? soundId(sampleStore[id]) : '';
+    select.value = now && choices.some((c) => c.id === now) ? now : '';
+    select.addEventListener('change', () => putOnRow(id, select.value));
     field.append(select);
+    // ◀ ▶: the previous / next of this row's own samples (all of them, if it has none of its own).
+    const own = choices.filter((c) => c.row === id);
+    const ring = own.length ? own : choices;
+    const step = (d) => {
+      if (!ring.length) return;
+      const at = ring.findIndex((c) => c.id === select.value);
+      const next = ring[((at < 0 ? (d > 0 ? -1 : 0) : at) + d + ring.length) % ring.length];
+      putOnRow(id, next.id);
+    };
+    const nav = document.createElement('span');
+    nav.className = 'sample-nav';
+    for (const [d, text, title] of [[-1, '◀', 'The previous'], [1, '▶', 'The next']]) {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.title = `${title} ${label.toLowerCase()} sample${own.length ? '' : ' (any loaded sample: none matched this row)'}`;
+      b.disabled = ring.length < (sampleStore[id] ? 2 : 1);
+      b.addEventListener('click', () => step(d));
+      nav.append(b);
+    }
+    const count = document.createElement('span');
+    count.className = 'sample-count';
+    const pos = own.findIndex((c) => c.id === select.value);
+    count.textContent = own.length > 1 ? `${pos < 0 ? '–' : pos + 1}/${own.length}` : '';
     const cell = document.createElement('div');
     cell.className = 'map-row';
-    cell.append(field, ...mixSliders(id, label));
+    cell.append(field, nav, count, ...mixSliders(id, label));
     wrap.append(cell);
   }
 }
@@ -4620,28 +4712,6 @@ $('drum-mix-reset').addEventListener('click', () => {
 });
 if (!settings.sampleTunes || typeof settings.sampleTunes !== 'object') settings.sampleTunes = {};
 
-/** Put the sample now on row `from` onto row `to` (swapping), or empty `to` if `from` is ''. */
-async function moveSample(from, to) {
-  if (from === to) return;
-  const a = from ? sampleStore[from] : null;
-  const b = sampleStore[to] || null;
-  const bufA = from ? drums?.samples?.[from] : null;
-  const bufB = drums?.samples?.[to];
-  if (a) sampleStore[to] = a; else delete sampleStore[to];
-  drums?.setSample(to, bufA || null);
-  if (from) {
-    if (b) sampleStore[from] = b; else delete sampleStore[from];
-    drums?.setSample(from, bufB || null);
-  }
-  // A buffer that wasn't decoded yet (audio not started) is decoded on demand.
-  if (drums && a && !bufA) decodeInto(to, a.data).catch(() => {});
-  try {
-    if (a) await saveSample(to, a); else await deleteSample(to);
-    if (from) { if (b) await saveSample(from, b); else await deleteSample(from); }
-  } catch { /* storage unavailable: kept for this visit */ }
-  renderDrumGrid();
-  updateSampleStatus(a ? `${a.name} → ${kitVoices().find((v) => v.id === to).label}` : '');
-}
 
 $('sample-load').addEventListener('click', () => $('sample-file').click());
 $('sample-file').addEventListener('change', () => {
@@ -4696,7 +4766,10 @@ function confirmClick(button, action, { ask = `Sure? ${button.textContent}`, nee
 }
 
 confirmClick($('sample-clear'), async () => {
-  if (!Object.keys(sampleStore).length) return;
+  if (!Object.keys(sampleStore).length && !sampleLib.length) return;
+  sampleLib = [];
+  libEntries.clear();
+  storeLib();
   for (const slot of Object.keys(sampleStore)) {
     delete sampleStore[slot];
     drums?.setSample(slot, null);
@@ -4747,6 +4820,12 @@ loadSamples().then(async (stored) => {
   save();
   Object.assign(sampleStore, stored);
   if (drums) decodeAllSamples();
+  // The library: as kept, with whatever is on the rows (samples loaded before there was one).
+  const lib = await loadData('sampleLib').catch(() => null);
+  if (Array.isArray(lib)) for (const e of lib) if (e && typeof e.id === 'string' && !sampleLib.some((x) => x.id === e.id)) sampleLib.push({ id: e.id, name: String(e.name || 'sample'), row: typeof e.row === 'string' ? e.row : '' });
+  const before = sampleLib.length;
+  for (const [slot, entry] of Object.entries(sampleStore)) libAdd(entry, slot);
+  if (sampleLib.length !== before || !Array.isArray(lib)) storeLib();
   renderDrumGrid();
   updateSampleStatus(note);
 });
@@ -9358,6 +9437,7 @@ function recallSounds(sounds) {
     else if (kind === 'kit') {
       sampleStore[key] = entry;
       drums?.setSample(key, s.buffer);
+      if (libAdd(entry, key)) storeLib();
       kitTouched = true;
       saveSample(key, entry).catch(() => {});
     } else {
@@ -12423,11 +12503,11 @@ loadData('scenes', SCENES_KEY).then((list) => {
   if (copies) sceneStatus(`Removed ${copies} duplicate scene${copies > 1 ? 's' : ''} (exact copies of another, same name and all).`);
 });
 // Tidy up: pictures no scene (nor the undo) keeps any more, once both have loaded.
-Promise.all([loadData('scenes'), loadData('undo'), loadData('prelp')]).then(async ([stored, undo, prelp]) => {
+Promise.all([loadData('scenes'), loadData('undo'), loadData('prelp'), loadData('sampleLib')]).then(async ([stored, undo, prelp, lib]) => {
   const used = new Set([...picturesKept, ...[...(Array.isArray(stored) ? stored : []), ...scenes].map((sc) => sc?.settings?.picture), undo?.picture, sceneUndo?.picture, prelp?.picture, preLinkin?.picture].filter(Boolean));
   for (const key of await listData('picture:')) if (!used.has(key.slice('picture:'.length))) deleteData(key).catch(() => {});
   // …and sounds.
-  const heard = new Set([...soundsKept, ...sectionSounds(settings), ...[...(Array.isArray(stored) ? stored : []), ...scenes].flatMap((sc) => [...soundsUsed(sc?.settings?.sounds), ...sectionSounds(sc?.settings)]), ...soundsUsed(undo?.sounds), ...soundsUsed(sceneUndo?.sounds), ...soundsUsed(prelp?.sounds), ...soundsUsed(preLinkin?.sounds), ...sectionSounds(prelp)]);
+  const heard = new Set([...soundsKept, ...sampleLib.map((e) => e.id), ...(Array.isArray(lib) ? lib.map((e) => e?.id) : []), ...sectionSounds(settings), ...[...(Array.isArray(stored) ? stored : []), ...scenes].flatMap((sc) => [...soundsUsed(sc?.settings?.sounds), ...sectionSounds(sc?.settings)]), ...soundsUsed(undo?.sounds), ...soundsUsed(sceneUndo?.sounds), ...soundsUsed(prelp?.sounds), ...soundsUsed(preLinkin?.sounds), ...sectionSounds(prelp)]);
   for (const key of await listData('sound:')) {
     const id = key.slice('sound:'.length);
     if (!heard.has(id)) { soundsStored.delete(id); deleteData(key).catch(() => {}); }
