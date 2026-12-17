@@ -4,8 +4,8 @@
 // stabs; a zappy 16th-note synth line on the hook; 125–135 BPM, minor and modal, one or two chords
 // riding for bars. Generated fresh each time: key, tempo, chords, beats and form.
 
-import { KITS } from './percussion.js?v=485';
-import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=485';
+import { KITS } from './percussion.js?v=486';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=486';
 
 const KEYS = [0, 2, 3, 5, 7, 10]; // C, D, E♭, F, G, B♭ minor: deep for the sub
 const TEMPOS = [125, 126, 128, 130, 132, 135];
