@@ -1578,10 +1578,23 @@ button.study, .dock button.study {
 button.study:hover { filter: brightness(1.12); }
 @keyframes study-glow { 0%, 100% { box-shadow: 0 0 8px rgba(150, 140, 230, 0.3); } 50% { box-shadow: 0 0 20px rgba(120, 200, 220, 0.55); } }
 @media (prefers-reduced-motion: reduce) { button.study { animation: none; } }
+/* The 90s House button: a smiley-era rave flyer, acid yellow on hot pink, pumping in time. */
+button.house, .dock button.house {
+  flex: 1; font: 900 26px/1 'Arial Black', Impact, 'Helvetica Neue', sans-serif; letter-spacing: 0.04em; padding: 14px 24px; cursor: pointer;
+  color: #ffee00 !important;
+  background: linear-gradient(135deg, #ff1e8c 0%, #8a2be2 50%, #00c2ff 100%) !important;
+  background-size: 200% 200% !important; border: 3px solid #ffee00 !important; border-radius: 999px;
+  text-shadow: 2px 2px 0 #1a0033;
+  box-shadow: 0 0 12px rgba(255, 30, 140, 0.6);
+  animation: house-pump 0.5s ease-in-out infinite, lp-sweep 8s linear infinite;
+}
+button.house:hover { filter: brightness(1.12); }
+@keyframes house-pump { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { button.house { animation: none; } }
 /* The style buttons in a row: they share it, Linkin Park no wider than the others. */
 .lp-row { flex-wrap: wrap; }
 /* The style buttons share the row evenly, none squeezed below its label: out of room, they wrap onto a second line. */
-.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk, .lp-row > button.study {
+.lp-row > button.linkin-park, .lp-row > button.sade, .lp-row > button.live-crew, .lp-row > button.kraftwerk, .lp-row > button.house, .lp-row > button.study {
   flex: 1 1 0; min-width: max-content; width: auto;
   font-size: clamp(15px, 1.6vw, 20px); letter-spacing: 0.05em; padding: 14px 12px; white-space: nowrap;
 }

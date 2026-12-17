@@ -4,6 +4,7 @@ import { nuMetalSong } from '../src/nustyle.js';
 import { sadeSong } from '../src/sade.js';
 import { miamiBassSong } from '../src/miamibass.js';
 import { kraftwerkSong } from '../src/kraftwerk.js';
+import { houseSong } from '../src/house.js';
 import { ambientSong } from '../src/ambient.js';
 
 const seeded = (seed = 7) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -11,7 +12,7 @@ const SOURCES = ['Syn1', 'Syn2', 'Syn3', 'Syn4', 'Syn5', 'Drums', 'Break', 'Bass
 const FX_KEYS = [...['delay', 'reverb'].flatMap((fx) => SOURCES.map((s) => `${fx}Send${s}`)), 'delayTime', 'delayFeedback', 'delayTone', 'reverbTone', 'fxAuto', 'fxDepth', 'fxThrow', 'fxThrowWho'];
 const MOVES = ['off', 'swell', 'wash', 'dry', 'breathe'];
 
-for (const [name, make] of Object.entries({ nuMetalSong, sadeSong, miamiBassSong, kraftwerkSong, ambientSong })) {
+for (const [name, make] of Object.entries({ nuMetalSong, sadeSong, miamiBassSong, kraftwerkSong, ambientSong, houseSong })) {
   test(`${name}: every effects section sets the mixer's own sends and a valid automation`, () => {
     for (let seed = 1; seed < 30; seed++) {
       const song = make(seeded(seed));
@@ -59,5 +60,21 @@ test('ambientSong: slow, no beat or the softest one, long held chords, a big roo
     assert.equal(song.sections.mouse.B.mmOn, true);
     assert.equal(song.top.mmHold, true);
     assert.ok(song.mouse.x >= 0 && song.mouse.x <= 1 && song.mouse.y >= 0 && song.mouse.y <= 1);
+  }
+});
+
+test('houseSong: four on the floor, the clap on 2 and 4, the organ stabbing, a pumping bass', () => {
+  for (let seed = 1; seed < 40; seed++) {
+    const song = houseSong(seeded(seed));
+    assert.ok(song.top.bpm >= 120 && song.top.bpm <= 126);
+    assert.equal(song.top.s4Engine, 'organ');
+    for (const slot of ['B', 'C']) {
+      const rows = song.drumSlots[slot].rows;
+      const lane = (id) => Object.entries(rows).find(([k]) => k === id)?.[1];
+      assert.ok(lane('bd808'), `kick in ${slot}`);
+      assert.ok(song.sections.chords[slot].chordSynths.includes(4));
+      assert.equal(song.sections.chords[slot].chordMode, 'rhythm');
+    }
+    assert.equal(song.sections.osc2.B.osc2BassRate, '1/8');
   }
 });
