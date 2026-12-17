@@ -3,11 +3,13 @@
 // big room, a sparse bell melody that thins and fills on its own (a gradual process gating its
 // notes), a soft sub that only now and then holds a root, and the effects breathing. Generated
 // fresh each time: key, mode, tempo, the chords (rich sevenths, ninths and suspensions, drifting
-// two bars or more at a time), the melody and the form.
+// two bars or more at a time), the melody and the form. The Image synth plays a soft picture
+// (clouds, stars or waves, drawn fresh) as a shimmer on the chord's notes, and the Harmony mouse,
+// on Hold, wanders the chord's notes slowly on the breathy voice.
 
-import { KITS } from './percussion.js?v=479';
-import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=479';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=479';
+import { KITS } from './percussion.js?v=480';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=480';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=480';
 
 const KEYS = [0, 2, 3, 4, 5, 7, 8, 9, 10];
 const TEMPOS = [60, 63, 66, 69, 72, 76];
@@ -107,8 +109,14 @@ export function ambientSong(rng = Math.random) {
     arpOn: true, arpLevel: 60, arpSynths: [1], mode: 'random', rate: '1/4', octaves: 2, gate: 95, length: pick(rng, [5, 6]), steps: bells,
     reichProcess: 'build', reichPattern: 'bell', reichEvery: 2,
     osc2On: false, osc2Mode: 'line', osc2BassStyle: 'roots', osc2BassRate: '1/1', osc2BassInv: false, osc2Level: 80, osc2Transpose: -12, line2Synth: 2,
-    monoOn: false, breakOn: false, scoreOn: false, imgOn: false, mmOn: false,
-    ...fxSection({ s1: [35, 60], s3: [10, 55], s4: [5, 55], s2: [0, 12] }, FX({ auto: 'breathe', depth: 60 })),
+    monoOn: false, breakOn: false, scoreOn: false,
+    // The Image synth: the picture as a slow shimmer (16 bars across), every row on a note of the chord playing.
+    imgOn: true, imgBars: 16, imgRows: 36, imgScale: 'chord', imgLow: pick(rng, [48, 55]), imgOctaves: 3, imgWave: 'soft', imgLevel: 24,
+    imgGamma: 220, imgSmooth: 300, imgInvert: false, imgNotesTo: 'off', imgOwnSound: true, imgMod1Dest: 'off', imgMod2Dest: 'off',
+    // The Harmony mouse, waiting for the Bells (on Hold there: it plays by itself).
+    mmOn: false, mmMode: 'chord', mmSpread: 7, mmMotion: pick(rng, ['free', 'contrary']), mmPattern: pick(rng, ['random', 'updown']),
+    mmRate: '1/2', mmLen: '1/2', mmTarget: 's5', mmLow: 40, mmHold: true, mmB: false, mmBTarget: 'same',
+    ...fxSection({ s1: [35, 60], s3: [10, 55], s4: [5, 55], s2: [0, 12], image: [20, 65] }, FX({ auto: 'breathe', depth: 60 })),
     delayPingPong: true, reverbSize: pick(rng, [6000, 7000, 8000]), reverbPre: 30, reverbCharacter: pick(rng, ['dark', 'normal']), fxArr: false,
     songOn: true, songAll: true, songChain: form.flatMap(([s, bars]) => Array(bars).fill(s)),
     sectionSlot: {}, sectionStore: {},
@@ -140,10 +148,19 @@ export function ambientSong(rng = Math.random) {
       D: { osc2On: false, osc2Mode: 'line', line2Synth: 2 },
     },
     effects: {
-      B: fxSection({ s1: [35, 55], s3: [10, 50], s4: [5, 50], s2: [0, 12], drums: [10, 40] }, FX({ auto: 'breathe', depth: 50 })),
-      C: fxSection({ s1: [30, 55], s3: [10, 50], s5: [40, 60], s2: [0, 12], drums: [10, 40] }, FX({ auto: 'swell', depth: 50, throwEvery: 8, throwWho: 'lead' })),
-      D: fxSection({ s1: [45, 70], s3: [15, 65], s4: [10, 65] }, FX({ auto: 'wash', depth: 70 })),
+      B: fxSection({ s1: [35, 55], s3: [10, 50], s4: [5, 50], s5: [35, 60], s2: [0, 12], drums: [10, 40] }, FX({ auto: 'breathe', depth: 50 })),
+      C: fxSection({ s1: [30, 55], s3: [10, 50], s5: [40, 60], s2: [0, 12], drums: [10, 40], image: [20, 60] }, FX({ auto: 'swell', depth: 50, throwEvery: 8, throwWho: 'lead' })),
+      D: fxSection({ s1: [45, 70], s3: [15, 65], s4: [10, 65], s5: [40, 70], image: [30, 75] }, FX({ auto: 'wash', depth: 70 })),
     },
+    // The picture: on in the opening, quiet under the bells, back higher (sine) with the voices, and in the wash.
+    image: {
+      B: { imgOn: false },
+      C: { imgOn: true, imgWave: 'sine', imgLow: 60, imgLevel: 20 },
+      D: { imgOn: true, imgWave: 'soft', imgLevel: 28 },
+    },
+    // The mouse: a slow line of the chord's notes on the breathy voice under the bells and in the wash
+    // (the arp has that voice in the second colour).
+    mouse: { B: { mmOn: true }, C: { mmOn: false }, D: { mmOn: true, mmRate: '1/1', mmLen: '1/1' } },
   };
   // The beat, when there is one: a shaker barely there and a far-off kick, only in the middle.
   const drumSlots = {
@@ -152,5 +169,8 @@ export function ambientSong(rng = Math.random) {
     D: drumSlot({}, voices),
   };
   const summary = `${KEY_NAMES[tonic]} ${MODE_NAMES[mode]}, ${bpm} BPM${beat ? ', a soft shaker' : ', no drums'}: ${form.map(([s, b]) => `${{ A: 'Opening', B: 'Bells', C: 'Voices', D: 'Wash' }[s]} ${b}`).join(' · ')}`;
-  return { name, summary, top, sections, drumSlots };
+  // The picture to draw, and where the mouse's point sits (0–1 across and up the pad).
+  const picture = { kind: pick(rng, ['clouds', 'stars', 'waves']), seed: Math.floor(rng() * 2 ** 31) };
+  const mouse = { x: 0.3 + rng() * 0.5, y: 0.1 + rng() * 0.35 }; // (the four voices between about B2 and A♯5)
+  return { name, summary, top, sections, drumSlots, picture, mouse };
 }

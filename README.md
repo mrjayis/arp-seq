@@ -66,6 +66,8 @@ In the Style songs strip, in dusk blue. Each press makes a new ambient piece to 
 - **The harmony:** rich chords of the mode (major and minor 9ths, maj7♯11, add9, 6/9, sus2, 9ths in 5ths), drifting 2 or 4 bars at a time, a new drift in every section.
 - **The pads:** an analog pad (detuned saws and a pulse with slow PWM, a 2.5 s attack and 4 s release) with an FM pad an octave up under it, holding the chords.
 - **The bells:** an FM bell (Synth 1: a high tine, a long ring, wide chorus) playing a sparse melody that gathers in the opening and then fills and thins on its own (a gradual process building its notes up and stripping them away). In the second colour the MS-20 (Synth 5), breathy and flute-like with glide and vibrato, doubles it, slower.
+- **The picture:** the Image synth plays a soft picture drawn fresh each press (clouds, stars or waves) across 16 bars, every row on a note of the chord playing, as a slow shimmer in the opening, a higher sine one with the voices, and in the wash (off under the bells). **Back** brings your own picture back.
+- **The mouse:** the Harmony mouse, on **Hold**, wanders the chord's notes on the MS-20 by itself (half notes under the bells, whole notes in the wash), from a point the button sets; drag it on the pad to move it.
 - **The bass:** a soft Prodigy sub holding the root in whole notes under the middle sections, none in the opening or the wash.
 - **The room:** a 6–8 s reverb, a slow dotted-quarter or half-note echo, the effects breathing, swelling through the second colour and washing out at the end.
 - **The form:** Opening, Bells, Voices, Wash (sections A–D, as a Song), looping.
