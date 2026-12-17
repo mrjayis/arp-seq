@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=493" />
-  <link rel="stylesheet" href="mac.css?v=493" />
+  <link rel="stylesheet" href="styles.css?v=495" />
+  <link rel="stylesheet" href="mac.css?v=495" />
 </head>
 <body>
   <main class="device">
@@ -789,7 +789,7 @@
       </div>
       <div class="row sample-tools" id="sample-tools" hidden>
         <button id="sample-load" title="Pick audio files: they're matched to rows by name (Kick, Snare, HHOPEN…)">Load samples…</button>
-        <input id="sample-file" type="file" multiple accept="audio/*" hidden />
+        <input id="sample-file" type="file" multiple hidden />
         <button id="sample-clear">Clear samples</button>
         <span class="status" id="sample-status"></span>
         <details class="sample-map-wrap" open>
@@ -852,7 +852,7 @@
         Your own break stays in this browser.</p>
       <div class="row break-tools">
         <button id="break-load">Load break…</button>
-        <input id="break-file" type="file" accept="audio/*" hidden />
+        <input id="break-file" type="file" hidden />
         <button id="break-folder" title="Choose the folder your breaks are in: they're listed here to pick from (in Chrome or Edge on a computer, the folder is remembered)">Folder…</button>
         <input id="break-folder-input" type="file" webkitdirectory multiple hidden />
         <input id="break-files-input" type="file" multiple hidden />
@@ -908,7 +908,7 @@
         <select id="track-slot" aria-label="Sample slot"></select>
         <button id="track-play" title="Hear it">▶</button>
         <button id="track-load" title="Load an audio file into this slot">Load…</button>
-        <input id="track-file" type="file" accept="audio/*" hidden />
+        <input id="track-file" type="file" hidden />
         <label class="field inline slider">Level <output id="track-level-val"></output><input id="track-level" type="range" min="0" max="150" /></label>
         <button id="track-trim" title="Trim this sample: the Breakbeat's trim controls, switched to it">Trim…</button>
         <button id="track-clear" title="Empty this slot">Clear</button>
@@ -1269,7 +1269,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=493"></script>
+  <script type="module" src="src/app.js?v=495"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseWav, parseAiff, parseCaf, looksLikeAudio, hasAudioExtension } from '../src/audiofile.js';
+import { parseWav, parseAiff, parseCaf, looksLikeAudio, hasAudioExtension, mayBeAudioName, aiffCompression } from '../src/audiofile.js';
 
 // Each fixture is the same 50 ms, 441 Hz sine (ffmpeg's, at 1/8 of full scale), 22.05 kHz,
 // written in a different format.
@@ -47,6 +47,21 @@ test('AIFF and AIFF-C: 16- and 24-bit big-endian, little-endian sowt, float', ()
   close(parseAiff(load('fl32.aifc')), 1e-6, 'fl32');
 });
 
+test('AIFF-C: 24-bit "in24" with an unfilled sound size, and Apple IMA 4:1 ("ima4")', () => {
+  close(parseAiff(load('in24-nosize.aifc')), 1e-6, 'in24');
+  const ima = parseAiff(load('ima4.aifc'));
+  assert.equal(aiffCompression(load('ima4.aifc')), 'ima4');
+  assert.equal(ima.sampleRate, 22050);
+  // Against ffmpeg's own decoding of the same file (ima4-decoded.wav).
+  const a = ima.channels[0];
+  const b = parseWav(load('ima4-decoded.wav')).channels[0];
+  assert.equal(a.length % 64, 0); // (whole 64-sample packets)
+  assert.ok(Math.abs(a.length - b.length) < 64, `ima4 length ${a.length} vs ${b.length}`);
+  let worst = 0;
+  for (let i = 0; i < Math.min(a.length, b.length); i++) worst = Math.max(worst, Math.abs(a[i] - b[i]));
+  assert.ok(worst < 0.005, `ima4: off by ${worst}`); // (decoders round the 4-bit steps a little differently)
+});
+
 test('CAF: 16-bit little-endian, 24-bit big-endian, float', () => {
   close(parseCaf(load('s16le.caf')), 1e-4, 'caf s16le');
   close(parseCaf(load('s24be.caf')), 1e-6, 'caf s24be');
@@ -65,6 +80,10 @@ test('which files count as sound', () => {
   assert.ok(looksLikeAudio({ type: 'video/quicktime', name: 'clip.mov' }));
   assert.ok(looksLikeAudio({ type: 'audio/x-caf', name: 'x' }));
   assert.ok(!looksLikeAudio({ type: 'application/pdf', name: 'a.pdf' }));
+  // Saved without a suffix (a Mac AIFF, say): worth trying.
+  assert.ok(looksLikeAudio({ type: '', name: 'Kick 01' }));
+  assert.ok(looksLikeAudio({ type: 'application/octet-stream', name: 'Snare' }));
+  assert.ok(mayBeAudioName('808 Kick') && mayBeAudioName('Kick.aif') && !mayBeAudioName('notes.txt') && !mayBeAudioName('.DS_Store'));
 });
 
 test('a folder listing goes by extension', () => {
