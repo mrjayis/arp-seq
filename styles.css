@@ -1614,3 +1614,6 @@ button.house:hover { filter: brightness(1.12); }
 .pool-name.on { font-weight: 600; }
 .pool-guess { font-size: 0.75em; opacity: 0.65; font-style: italic; min-width: 3.6em; }
 .pool-row button { padding: 2px 7px; min-width: 0; }
+.sample-rr { font-size: 0.8em; padding: 2px 4px; }
+.sample-rr.on { outline: 1px solid var(--mod); }
+.pool-rr { display: inline-flex; align-items: center; gap: 2px; font-size: 0.75em; min-width: 3.2em; }

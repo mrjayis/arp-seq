@@ -5,9 +5,9 @@
 // 110–132 BPM, simple chords riding for bars. Generated fresh each time: key, tempo, chords,
 // sequences, beats and form.
 
-import { KITS } from './percussion.js?v=510';
-import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=510';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=510';
+import { KITS } from './percussion.js?v=512';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=512';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=512';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10];
 const TEMPOS = [108, 112, 116, 120, 124, 128];

@@ -306,3 +306,25 @@ test('saved kits: cleaned to their shape, their sounds, and free names', () => {
   assert.equal(freeName('909', ['808']), '909');
   assert.equal(freeName('909', ['909', '909 2']), '909 3');
 });
+
+import { rrNext, RR_MODES } from '../src/percussion.js';
+test('round robin: in turn, or at random never the same twice running', () => {
+  assert.deepEqual(RR_MODES, ['cycle', 'random']);
+  let i = -1;
+  const seen = [];
+  for (let k = 0; k < 7; k++) { i = rrNext(i, 3); seen.push(i); }
+  assert.deepEqual(seen, [0, 1, 2, 0, 1, 2, 0]);
+  assert.equal(rrNext(4, 1), 0);
+  let last = -1;
+  const counts = [0, 0, 0, 0];
+  let seed = 7;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (let k = 0; k < 400; k++) {
+    const n = rrNext(last, 4, 'random', rand);
+    assert.ok(n >= 0 && n < 4);
+    assert.notEqual(n, last);
+    counts[n]++;
+    last = n;
+  }
+  assert.ok(counts.every((c) => c > 60), counts.join());
+});
