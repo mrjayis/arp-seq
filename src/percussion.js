@@ -19,12 +19,14 @@ export const VOICES = [
 // tumbao, bossa bass, etc.). Missing voices are silent.
 export const DRUM_PRESETS = {
   'Bossa Nova': {
+    groove: 'bossa',
     kick: 'X..xX..xX..xX..x',
     claves: 'x..x..x...x..x..',
     maracas: 'XxxxXxxxXxxxXxxx',
     congaLo: '......x.......x.',
   },
   Samba: {
+    groove: 'samba',
     kick: 'x..Xx..Xx..Xx..X',
     congaLo: '....X.......X...',
     bongoHi: 'x.xx.x.xx.xx.x.x',
@@ -90,6 +92,68 @@ const VOICES_808 = [
 ];
 
 const PRESETS_808 = {
+  // The feels (each sets its Groove when chosen).
+  'One Drop': {
+    groove: 'onedrop',
+    bd808: '........X.......',
+    rs808: '........X.......',
+    ch808: 'x.x.x.x.x.x.x.x.',
+    oh808: '..............x.',
+  },
+  Steppers: {
+    groove: 'steppers',
+    bd808: 'X...X...X...X...',
+    rs808: '........X.......',
+    ch808: 'x.xxx.xxx.xxx.xx',
+  },
+  Rockers: {
+    groove: 'steppers',
+    bd808: 'X.......X.....x.',
+    rs808: '....X.......X...',
+    ch808: 'x.x.x.x.x.x.x.x.',
+    oh808: '......x.......x.',
+  },
+  'Loose Hip Hop': {
+    groove: 'hiphop',
+    bd808: 'X......X.xX.....',
+    sd808: '....X.......X...',
+    ch808: 'x.x.x.x.x.x.x.xx',
+    oh808: '..........x.....',
+  },
+  'Drunk (Dilla-style)': {
+    groove: 'dilla',
+    bd808: 'X.....x..X.x....',
+    cp808: '....X.......X...',
+    ch808: 'xxxxxxxxxxxxxxxx',
+  },
+  'Samba (kit)': {
+    groove: 'samba',
+    bd808: 'X..xX..xX..xX..x',
+    rs808: '..x..x.x..x..x.x',
+    ch808: 'xxxxxxxxxxxxxxxx',
+    cb808: 'X.x..x.x..X.x.x.',
+  },
+  Afrobeat: {
+    groove: 'afrobeat',
+    bd808: 'X.....x...X..x..',
+    sd808: '....X..x..x.X...',
+    ch808: 'x.xxx.xxx.xxx.xx',
+    oh808: '..x.......x.....',
+    cb808: 'X..X..X...X.X...',
+  },
+  'Second Line': {
+    groove: 'secondline',
+    bd808: 'X..x..x.X..x..x.',
+    sd808: '..xX.x.x..xX.xxx',
+    cy808: 'X...............',
+  },
+  'Funk Pocket': {
+    groove: 'funk',
+    bd808: 'X..x..X...X..x..',
+    sd808: '....X..x.x..X..x',
+    ch808: 'xxxxxxxxxxxxxxxx',
+    oh808: '.......x........',
+  },
   Electro: {
     bd808: 'X.....X...X.....',
     cp808: '....X.......X...',
@@ -132,6 +196,68 @@ const VOICES_LINN = [
 ];
 
 const PRESETS_LINN = {
+  // The feels (each sets its Groove when chosen).
+  'One Drop': {
+    groove: 'onedrop',
+    bdLinn: '........X.......',
+    sdLinn: '........X.......',
+    chLinn: 'x.x.x.x.x.x.x.x.',
+    ohLinn: '..............x.',
+  },
+  Steppers: {
+    groove: 'steppers',
+    bdLinn: 'X...X...X...X...',
+    sdLinn: '........X.......',
+    chLinn: 'x.xxx.xxx.xxx.xx',
+  },
+  Rockers: {
+    groove: 'steppers',
+    bdLinn: 'X.......X.....x.',
+    sdLinn: '....X.......X...',
+    chLinn: 'x.x.x.x.x.x.x.x.',
+    ohLinn: '......x.......x.',
+  },
+  'Loose Hip Hop': {
+    groove: 'hiphop',
+    bdLinn: 'X......X.xX.....',
+    sdLinn: '....X.......X...',
+    chLinn: 'x.x.x.x.x.x.x.xx',
+    ohLinn: '..........x.....',
+  },
+  'Drunk (Dilla-style)': {
+    groove: 'dilla',
+    bdLinn: 'X.....x..X.x....',
+    cpLinn: '....X.......X...',
+    chLinn: 'xxxxxxxxxxxxxxxx',
+  },
+  'Samba (kit)': {
+    groove: 'samba',
+    bdLinn: 'X..xX..xX..xX..x',
+    sdLinn: '..x..x.x..x..x.x',
+    chLinn: 'xxxxxxxxxxxxxxxx',
+    cbLinn: 'X.x..x.x..X.x.x.',
+  },
+  Afrobeat: {
+    groove: 'afrobeat',
+    bdLinn: 'X.....x...X..x..',
+    sdLinn: '....X..x..x.X...',
+    chLinn: 'x.xxx.xxx.xxx.xx',
+    ohLinn: '..x.......x.....',
+    cbLinn: 'X..X..X...X.X...',
+  },
+  'Second Line': {
+    groove: 'secondline',
+    bdLinn: 'X..x..x.X..x..x.',
+    sdLinn: '..xX.x.x..xX.xxx',
+    tamb: 'x.x.x.x.x.x.x.x.',
+  },
+  'Funk Pocket': {
+    groove: 'funk',
+    bdLinn: 'X..x..X...X..x..',
+    sdLinn: '....X..x.x..X..x',
+    chLinn: 'xxxxxxxxxxxxxxxx',
+    ohLinn: '.......x........',
+  },
   'Synth Pop': {
     bdLinn: 'X...X...X...X...',
     sdLinn: '....X.......X...',
@@ -233,7 +359,7 @@ const LINN_TO_USER = {
   tamb: 'u_tamb', cabasa: 'u_cabasa', tomLinn: 'u_tomlo', cbLinn: 'u_cowbell',
 };
 const PRESETS_USER = Object.fromEntries(Object.entries(PRESETS_LINN).map(([name, rows]) => [
-  name, Object.fromEntries(Object.entries(rows).map(([id, row]) => [LINN_TO_USER[id], row])),
+  name, Object.fromEntries(Object.entries(rows).map(([id, row]) => [LINN_TO_USER[id] || id, row])), // (a groove stays as it is)
 ]));
 
 // Filename → row, by the first three letters of the name (after any brand
@@ -371,6 +497,7 @@ export function mapPreset(preset, idMap) {
   const out = {};
   const rank = { '.': 0, x: 1, X: 2 };
   for (const [id, row] of Object.entries(preset)) {
+    if (id === 'groove') { out.groove = row; continue; } // (the feel goes along)
     const to = idMap[id];
     if (!to) continue;
     const prev = out[to] || '.'.repeat(row.length);

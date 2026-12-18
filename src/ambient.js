@@ -7,9 +7,9 @@
 // (clouds, stars or waves, drawn fresh) as a shimmer on the chord's notes, and the Harmony mouse,
 // on Hold, wanders the chord's notes slowly on the breathy voice.
 
-import { KITS } from './percussion.js?v=518';
-import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=518';
-import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=518';
+import { KITS } from './percussion.js?v=520';
+import { pick, KEY_NAMES, drumSlot, fxSection } from './nustyle.js?v=520';
+import { MAX_SEQ_LENGTH, MAX_PROGRESSION } from './core.js?v=520';
 
 const KEYS = [0, 2, 3, 4, 5, 7, 8, 9, 10];
 const TEMPOS = [60, 63, 66, 69, 72, 76];
