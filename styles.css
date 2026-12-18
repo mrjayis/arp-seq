@@ -1623,3 +1623,4 @@ button.house:hover { filter: brightness(1.12); }
 .pool-empty { font-size: 13px; opacity: 0.75; margin: 4px 0; }
 .strip-lofi { font-size: 10px; max-width: 100%; margin: 2px 0; padding: 1px 2px; }
 select[data-lofi].on { outline: 1px solid var(--mod); }
+#groove.on { outline: 1px solid var(--mod); }

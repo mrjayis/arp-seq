@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DRUM_PRESETS, DRUM_STEPS, VOICES, parsePattern, hitsAt } from '../src/percussion.js';
+import { GROOVES } from '../src/groove.js';
 
 test('every preset parses to 16 steps for every voice with only known voices', () => {
   const ids = new Set(VOICES.map((v) => v.id));
   for (const [name, preset] of Object.entries(DRUM_PRESETS)) {
     for (const [id, row] of Object.entries(preset)) {
+      if (id === 'groove') { assert.ok(GROOVES[row], `${name}: groove ${row}`); continue; }
       assert.ok(ids.has(id), `${name}: unknown voice ${id}`);
       assert.equal(row.length, DRUM_STEPS, `${name}.${id} is ${row.length} steps`);
       assert.match(row, /^[Xx.]+$/, `${name}.${id}`);
@@ -51,6 +53,7 @@ test('every kit has unique voices with sounds and valid 16-step presets', () => 
     for (const [name, preset] of Object.entries(presets)) {
       for (const [id, row] of Object.entries(preset)) {
         if (id === 'conds' || id === 'lens' || id === 'feel') continue; // conditions, lengths and feel: checked below
+        if (id === 'groove') { assert.ok(GROOVES[row], `${key}/${name}: groove ${row}`); continue; }
         assert.ok(ids.has(id), `${key}/${name}: ${id} is not in this kit`);
         assert.equal(row.length, preset.lens || DRUM_STEPS, `${key}/${name}.${id}`);
         assert.match(row, /^[Xx.]+$/);
