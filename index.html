@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=512" />
-  <link rel="stylesheet" href="mac.css?v=512" />
+  <link rel="stylesheet" href="styles.css?v=516" />
+  <link rel="stylesheet" href="mac.css?v=516" />
 </head>
 <body>
   <main class="device">
@@ -808,8 +808,11 @@
         </details>
         <details class="sample-map-wrap">
           <summary>Sound pool (<span id="sample-pool-count">0</span>): what each of this kit's sounds is</summary>
-          <p class="hint">Each kit has its own pool: the sounds in its rows' menus. A sound's type (by its name, or <em>guessed</em> by ear when the name doesn't say) decides which row it goes on and which menu lists it first. Change any that are wrong; ✕ takes one out of the pool.
-            <button id="sample-guess" title="Listen to every sound whose type isn't set (by its name or by you) and sort it: kick, snare, rim, clap, closed or open hat, tom hi or lo, cowbell, cymbal">Sort by ear</button></p>
+          <p class="hint">Each kit has its own pool: the sounds in its rows' menus. A sound's type (by its name, or <em>guessed</em> by ear when the name doesn't say) decides which row it goes on and which menu lists it first. Change any that are wrong; ✕ takes one out of the pool.</p>
+          <div class="pool-tools">
+            <button id="sample-guess" title="Listen to every sound whose type isn't set (by its name or by you) and sort it: kick, snare, rim, clap, closed or open hat, tom hi or lo, cowbell, cymbal">Sort by ear</button>
+            <button id="sample-layer" title="For each type with two or more sounds (say three kicks): the quietest soft, the loudest hard, any between medium. Accents then play the hard ones, ordinary hits the medium, ghost notes the soft.">Layer by loudness</button>
+          </div>
           <div id="sample-pool" class="sample-pool"></div>
         </details>
       </div>
@@ -1285,7 +1288,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=512"></script>
+  <script type="module" src="src/app.js?v=516"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

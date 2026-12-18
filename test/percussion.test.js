@@ -328,3 +328,22 @@ test('round robin: in turn, or at random never the same twice running', () => {
   }
   assert.ok(counts.every((c) => c > 60), counts.join());
 });
+
+import { VEL_LAYERS, layerFor, rowLayers } from '../src/percussion.js';
+test('velocity layers: a hit picks its layer, or the nearest with sounds', () => {
+  assert.deepEqual(VEL_LAYERS.map((L) => L.id), ['soft', 'med', 'hard']);
+  // No velocities set: one layer of all the sounds.
+  assert.deepEqual(rowLayers([{ id: 'a', vel: '' }, { id: 'b', vel: '' }]), [{ lo: 0, hi: Infinity, ids: ['a', 'b'] }]);
+  const L = rowLayers([{ id: 'a', vel: '' }, { id: 's1', vel: 'soft' }, { id: 'h1', vel: 'hard' }, { id: 'h2', vel: 'hard' }]);
+  assert.deepEqual(L.map((l) => l.ids), [['s1'], ['a'], ['h1', 'h2']]);
+  assert.equal(layerFor(L, 0.2), 0);
+  assert.equal(layerFor(L, 0.65), 1); // an ordinary hit
+  assert.equal(layerFor(L, 1), 2); // an accent
+  assert.equal(layerFor(L, 1.3), 2);
+  // A layer with nothing in it: the nearest that has.
+  const M = rowLayers([{ id: 's1', vel: 'soft' }, { id: 'h1', vel: 'hard' }]);
+  assert.deepEqual(M.map((l) => l.ids), [['s1'], [], ['h1']]);
+  assert.equal(layerFor(M, 0.5), 0);
+  assert.equal(layerFor(M, 0.75), 2);
+  assert.equal(layerFor([], 0.5), -1);
+});
