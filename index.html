@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=516" />
-  <link rel="stylesheet" href="mac.css?v=516" />
+  <link rel="stylesheet" href="styles.css?v=518" />
+  <link rel="stylesheet" href="mac.css?v=518" />
 </head>
 <body>
   <main class="device">
@@ -769,6 +769,7 @@
         <label class="field inline slider">Level <output id="drum-level-val"></output>
           <input id="drum-level" type="range" min="0" max="100" value="70" />
         </label>
+        <label class="field inline" title="Lo-fi insert: the percussion through an old sampler's converter (before its fader and sends): 12-bit (4096 steps) or fewer, and a lower sample rate held without smoothing, so the highs fold back as grit. 26 kHz is the classic drum machine's, 40 kHz the classic MPC's. Also on its mixer strip.">Lo-fi <select data-lofi="perc" aria-label="Drums lo-fi"></select></label>
         <label class="field inline">MIDI Out Ch
           <select id="drum-midi-ch" title="Send the percussion as General MIDI drum notes (usually channel 10)"><option value="-1">Off</option></select>
         </label>
@@ -855,6 +856,7 @@
         <label class="field inline slider">Level <output id="break-level-val"></output>
           <input id="break-level" type="range" min="0" max="100" />
         </label>
+        <label class="field inline" title="Lo-fi insert: the Breakbeat through an old sampler's converter (before its fader and sends): 12-bit or fewer, and a lower sample rate held without smoothing. Also on its mixer strip.">Lo-fi <select data-lofi="break" aria-label="Break lo-fi"></select></label>
         <label class="field inline slider" title="Track 1 (the break's slices) on its own: Tracks 2–4 have their sample Levels, and Level above is the whole Breakbeat">Break vol <output id="break-track1-level-val"></output>
           <input id="break-track1-level" type="range" min="0" max="150" />
         </label>
@@ -1288,7 +1290,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=516"></script>
+  <script type="module" src="src/app.js?v=518"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

@@ -8,60 +8,61 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=516';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=516';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=516';
-import { Midi } from './midi.js?v=516';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=516';
+} from './core.js?v=518';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=518';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=518';
+import { Midi } from './midi.js?v=518';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=518';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, cleanKit, kitSounds, freeName, RR_MODES, VEL_LAYERS, rowLayers, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=516';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=516';
-import { renderMarkdown } from './markdown.js?v=516';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=516';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=516';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=516';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=516';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=516';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=516';
-import { spreadPans } from './spread.js?v=516';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=516';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=516';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=516';
+} from './percussion.js?v=518';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=518';
+import { renderMarkdown } from './markdown.js?v=518';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=518';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=518';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=518';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=518';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=518';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=518';
+import { spreadPans } from './spread.js?v=518';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=518';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=518';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=518';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=516';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=516';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=516';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=516';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=516';
-import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=516';
-import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=516';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=516';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=516';
-import { Invention, parseSubject } from './invention.js?v=516';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=516';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=516';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=516';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=516';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=518';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=518';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=518';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=518';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=518';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=518';
+import { LOFI_PRESETS, lofiPreset } from './lofi.js?v=518';
+import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=518';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=518';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=518';
+import { Invention, parseSubject } from './invention.js?v=518';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=518';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=518';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=518';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=518';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=516';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=516';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=516';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=516';
-import { nuMetalSong } from './nustyle.js?v=516';
-import { sadeSong } from './sade.js?v=516';
-import { miamiBassSong } from './miamibass.js?v=516';
-import { ambientSong } from './ambient.js?v=516';
-import { houseSong } from './house.js?v=516';
-import { kraftwerkSong } from './kraftwerk.js?v=516';
+} from './breaks.js?v=518';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=518';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=518';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=518';
+import { nuMetalSong } from './nustyle.js?v=518';
+import { sadeSong } from './sade.js?v=518';
+import { miamiBassSong } from './miamibass.js?v=518';
+import { ambientSong } from './ambient.js?v=518';
+import { houseSong } from './house.js?v=518';
+import { kraftwerkSong } from './kraftwerk.js?v=518';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=516';
+} from './mono.js?v=518';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -171,6 +172,7 @@ const settings = {
   room: 50, // 5D: the room, 0 open air … 25 booth … 50 studio … 75 hall … 100 cathedral
   roomArr: false, // …and Arr shaping it by section
   mixCloud: {}, // 5D: each strip from a point (0) to a diffuse cloud (100)
+  lofi: {}, // each module's lo-fi insert (a LOFI_PRESETS id; none: off)
   reverbMuted: false,
   harmMuted: false,
   arrBars: 4, // Arr: how often the arrangement changes
@@ -389,7 +391,7 @@ settings.polyOctUp = true;
 // What every setting starts as, for scenes saved before a setting existed.
 const DEFAULTS = structuredClone(settings);
 // Tables filled in as the windows are built: empty to begin with.
-Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {}, mixPos: {}, mixPaths: {}, mixFollow: {}, mixCloud: {} });
+Object.assign(DEFAULTS, { drumKitStore: {}, sampleLevels: {}, sampleTunes: {}, drumMix: {}, mixMute: {}, mixPan: {}, mixPos: {}, mixPaths: {}, mixFollow: {}, mixCloud: {}, lofi: {} });
 // Settings that belong to this device or this moment, not to a scene.
 const DEVICE_KEYS = [
   'theme', 'themeV2', 'themeV3', 'collapsed', 'showHelp', 'midiIn', 'midiIn2', 'midiInCh', 'midiOut', 'midiOutCh', 'volume', 'synthOn',
@@ -686,7 +688,8 @@ function ensureAudio() {
     const taps = {
       // ("drums" is the percussion; the breakbeat has sends of its own)
       post: { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, faders[`s${m}`]])), bass: faders.bass, drums: faders.perc, break: faders.break, image: gates.image },
-      pre: { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, buses[`s${m}`]])), bass: buses.bass, drums: buses.perc, break: buses.break, image: gates.imagePre },
+      // (after the lo-fi insert, so the sends hear it too)
+      pre: { ...Object.fromEntries(SYNTHS.map((m) => [`s${m}`, lofis[`s${m}`].out])), bass: lofis.bass.out, drums: lofis.perc.out, break: lofis.break.out, image: gates.imagePre },
     };
     applyFaders();
     delayFx = new Delay(ctx, synth.master);
@@ -708,16 +711,17 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=516', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=518', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=516', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=518', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
     applySolo(true);
+    applyLofis();
     drums = new DrumSynth(ctx, buses.perc);
     monoSynth = new MonoSynth(ctx, buses.bass);
     { // 4D: the Mono's notes move it too (its Follow)
@@ -2710,6 +2714,14 @@ $('play').addEventListener('click', () => setPlaying(!playing));
 $('bpm').value = settings.bpm;
 $('bpm').addEventListener('change', () => setBpm(Number($('bpm').value)));
 onRecall(() => { if (settings.sync === 'internal') setBpm(settings.bpm); });
+onRecall(() => {
+  if (!settings.lofi || typeof settings.lofi !== 'object') settings.lofi = {};
+  applyLofis();
+  renderLofiPicks();
+});
+// The Drums and Break windows' own lo-fi menus (the same as their mixer strips').
+for (const sel of document.querySelectorAll('select[data-lofi]')) sel.addEventListener('change', () => setLofi(sel.dataset.lofi, sel.value));
+queueMicrotask(renderLofiPicks);
 renderTempoMod();
 
 let taps = [];
@@ -13569,7 +13581,12 @@ function wireSpace(k, src, dest) {
   air.type = 'lowpass';
   air.frequency.value = 20000;
   air.Q.value = 0.5;
-  src.connect(pans[k]).connect(flat).connect(dest);
+  // The lo-fi insert: straight through (dry) while it's off; through its converter while on.
+  const lofiOut = ctx.createGain();
+  const lofiDry = ctx.createGain();
+  src.connect(lofiDry).connect(lofiOut);
+  lofis[k] = { src, dry: lofiDry, out: lofiOut, node: null };
+  lofiOut.connect(pans[k]).connect(flat).connect(dest);
   room.connect(panner).connect(air).connect(dest);
   // A cloud: the diffuse way (made when it's first wanted), and the room's share, after the fader.
   const cloudIn = ctx.createGain();
@@ -13578,6 +13595,47 @@ function wireSpace(k, src, dest) {
   wet.gain.value = 0;
   dest.connect(wet).connect(roomVerb.input);
   rooms[k] = { src, dest, flat, room, panner, air, cloudIn, wet, diffuser: null, linked: false, cloudLinked: false };
+}
+// ---- The lo-fi insert on each module (see lofi.js): the converter made only while it's on.
+const lofis = {}; // module key -> {src, dry, out, node}
+let lofiReady = null;
+function applyLofi(k) {
+  const io = lofis[k];
+  if (!io || !ctx) return;
+  if (!lofiPreset(settings.lofi?.[k])[2]) {
+    io.dry.gain.value = 1;
+    if (io.node) { try { io.src.disconnect(io.node); } catch { /* not connected */ } io.node.disconnect(); io.node = null; }
+    return;
+  }
+  lofiReady ??= ctx.audioWorklet ? ctx.audioWorklet.addModule(new URL('./lofi-worklet.js?v=518', import.meta.url)) : Promise.reject(new Error('no worklet'));
+  lofiReady.then(() => {
+    const [, , bits, rate] = lofiPreset(settings.lofi?.[k]); // (as it is by now)
+    if (!bits) return;
+    if (!io.node) {
+      io.node = new AudioWorkletNode(ctx, 'lofi', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
+      io.src.connect(io.node).connect(io.out);
+    }
+    io.node.port.postMessage({ bits, rate });
+    io.dry.gain.value = 0;
+  }).catch(() => { io.dry.gain.value = 1; }); // (no AudioWorklet: it stays clean)
+}
+const LOFI_KEYS = () => [...SYNTHS.map((m) => `s${m}`), 'bass', 'perc', 'break', 'image'];
+function applyLofis() { for (const k of LOFI_KEYS()) applyLofi(k); }
+/** Set a module's lo-fi, and show it wherever it's offered. */
+function setLofi(k, id) {
+  if (!settings.lofi || typeof settings.lofi !== 'object') settings.lofi = {};
+  if (id && id !== 'off') settings.lofi[k] = id; else delete settings.lofi[k];
+  applyLofi(k);
+  renderLofiPicks();
+  save();
+}
+function fillLofi(sel, k) {
+  if (!sel.options.length) for (const [id, label] of LOFI_PRESETS) sel.add(new Option(label, id));
+  sel.value = settings.lofi?.[k] || 'off';
+  sel.classList.toggle('on', sel.value !== 'off');
+}
+function renderLofiPicks() {
+  for (const sel of document.querySelectorAll('select[data-lofi]')) fillLofi(sel, sel.dataset.lofi);
 }
 // ---- 5D: the room (its reverb, morphing between rooms) and each sound's Cloud.
 let roomVerb = null; // {input, a, b, ga, gb, on: 'a' | 'b', r}
@@ -13948,11 +14006,17 @@ function buildMixer() {
         <div class="meter"><div class="meter-fill"><div class="meter-grad"></div></div><div class="meter-peak"></div></div>
         <input class="fader" type="range" min="0" max="100" step="1" aria-label="${s.name} fader" />
       </div>
+      ${PAN_KEYS.includes(s.key) ? `<select class="strip-lofi" data-lofi="${s.key}" aria-label="${s.name} lo-fi" title="Lo-fi insert: ${s.name} through an old sampler's converter, before its pan, fader and sends: 12-bit (4096 steps) or fewer, and a lower sample rate held without smoothing, so the highs fold back as grit (26 kHz: the classic drum machine; 40 kHz: the classic MPC)."></select>` : ''}
       ${s.on ? `<button class="strip-on" aria-pressed="false" aria-label="Turn ${s.name} on or off">Off</button>` : ''}
       <div class="strip-btns">
         <button class="mute" aria-pressed="false" aria-label="Mute ${s.name}">M</button>
         ${s.solo ? `<button class="solo" aria-pressed="false" aria-label="Solo ${s.name}">S</button>` : ''}
       </div>`;
+    const lofiSel = strip.querySelector('.strip-lofi');
+    if (lofiSel) {
+      fillLofi(lofiSel, s.key);
+      lofiSel.addEventListener('change', () => setLofi(s.key, lofiSel.value));
+    }
     const cloud = strip.querySelector('.strip-cloud');
     if (cloud) {
       cloud.value = String(settings.mixCloud?.[s.key] || 0);
