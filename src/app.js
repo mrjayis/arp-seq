@@ -8,60 +8,60 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=512';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=512';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=512';
-import { Midi } from './midi.js?v=512';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=512';
+} from './core.js?v=516';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=516';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=516';
+import { Midi } from './midi.js?v=516';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=516';
 import {
-  DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, cleanKit, kitSounds, freeName, RR_MODES, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=512';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=512';
-import { renderMarkdown } from './markdown.js?v=512';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=512';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=512';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=512';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=512';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=512';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=512';
-import { spreadPans } from './spread.js?v=512';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=512';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=512';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=512';
+  DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, cleanKit, kitSounds, freeName, RR_MODES, VEL_LAYERS, rowLayers, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
+} from './percussion.js?v=516';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=516';
+import { renderMarkdown } from './markdown.js?v=516';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=516';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=516';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=516';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=516';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=516';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=516';
+import { spreadPans } from './spread.js?v=516';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=516';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=516';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=516';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=512';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=512';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=512';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=512';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=512';
-import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=512';
-import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=512';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=512';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=512';
-import { Invention, parseSubject } from './invention.js?v=512';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=512';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=512';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=512';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=512';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=516';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=516';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=516';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=516';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=516';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=516';
+import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=516';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=516';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=516';
+import { Invention, parseSubject } from './invention.js?v=516';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=516';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=516';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=516';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=516';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=512';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=512';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=512';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=512';
-import { nuMetalSong } from './nustyle.js?v=512';
-import { sadeSong } from './sade.js?v=512';
-import { miamiBassSong } from './miamibass.js?v=512';
-import { ambientSong } from './ambient.js?v=512';
-import { houseSong } from './house.js?v=512';
-import { kraftwerkSong } from './kraftwerk.js?v=512';
+} from './breaks.js?v=516';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=516';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=516';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=516';
+import { nuMetalSong } from './nustyle.js?v=516';
+import { sadeSong } from './sade.js?v=516';
+import { miamiBassSong } from './miamibass.js?v=516';
+import { ambientSong } from './ambient.js?v=516';
+import { houseSong } from './house.js?v=516';
+import { kraftwerkSong } from './kraftwerk.js?v=516';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=512';
+} from './mono.js?v=516';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -708,12 +708,12 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=512', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=516', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=512', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=516', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
@@ -2080,7 +2080,10 @@ function playDrums(step) {
     const rowLevel = level / 100;
     // Humanize: each hit its own small push or drag and level.
     const t = settings.humanize > 0 ? human({ ...step, time: at }).time : at;
-    if (drums && audible('drums') && rowLevel > 0 && !arrDrumOut(id)) drums.play(id, t, humanLevel(gain, 1.5) * rowLevel, rowTune);
+    if (drums && audible('drums') && rowLevel > 0 && !arrDrumOut(id)) {
+      const v = humanLevel(gain, 1.5); // (how hard: picks a sample row's velocity layer)
+      drums.play(id, t, v * rowLevel, rowTune, v);
+    }
     if (settings.drumMidiCh >= 0) {
       const { gm } = voices.find((v) => v.id === id);
       midi.noteOn(gm, Math.min(127, Math.round(gain * 127)), toPerfMs(t), settings.drumMidiCh);
@@ -2415,7 +2418,7 @@ const MIDI_IN_MODULES = [
       const voice = kitVoices().find((v) => v.gm === note);
       if (!voice || !drums) { ensureAudio(); if (!voice) return; }
       const { level, tune } = rowMix(voice.id);
-      if (drums && level > 0) drums.play(voice.id, liveNow(), (vel / 127) * 1.2 * (level / 100), tune);
+      if (drums && level > 0) drums.play(voice.id, liveNow(), (vel / 127) * 1.2 * (level / 100), tune, vel / 127);
     },
     off() {},
   }],
@@ -4547,7 +4550,7 @@ async function auditionRow(row, { exact = false } = {}) {
   const { level, tune } = rowMix(row);
   // exact: the sound just put on the row, not the next of its round robin.
   if (exact) drums.setSample('u_pool', drums.samples[row]);
-  drums.play(exact ? 'u_pool' : row, ctx.currentTime + 0.01, level / 100, tune);
+  drums.play(exact ? 'u_pool' : row, ctx.currentTime + 0.01, level / 100, tune, 1); // (as an accent)
 }
 // ---- Round robin: a row set to it plays, hit by hit, each of the sounds of its type in the
 // kit's pool (the one on the row first), in turn or at random, so repeated hits aren't all alike.
@@ -4559,6 +4562,23 @@ function rrSounds(row) {
   if (!on) return [];
   return [on, ...sampleLib.filter((e) => e.row === row && !e.norr && e.id !== on).map((e) => e.id)];
 }
+/** The row's sounds ({id, vel}: its own first, then its type's in the pool). */
+function rowSounds(row) {
+  const on = sampleStore[row] ? soundId(sampleStore[row]) : null;
+  if (!on) return [];
+  const lib = (id) => sampleLib.find((e) => e.id === id);
+  return [{ id: on, vel: lib(on)?.vel || '' }, ...sampleLib.filter((e) => e.row === row && e.id !== on).map((e) => ({ id: e.id, vel: e.vel || '', norr: e.norr }))];
+}
+/** How a row plays its sounds: velocity layers and/or round robin ({mode, layers}), or null (just the one on it). */
+function rowPlan(row) {
+  const mode = RR_MODES.includes(settings.sampleRR[row]) ? settings.sampleRR[row] : '';
+  const all = rowSounds(row);
+  const layered = all.some((x) => x.vel);
+  if (!mode && !layered) return null;
+  const sounds = mode ? all.filter((x, i) => i === 0 || !x.norr) : all;
+  if (!layered && sounds.length < 2) return null;
+  return { mode, layers: rowLayers(sounds) };
+}
 const rrMade = {}; // row -> what its round robin was made from (so it's made again only on a change)
 let rrTimer = null;
 function applyRoundRobins() {
@@ -4566,21 +4586,21 @@ function applyRoundRobins() {
   rrTimer = setTimeout(async () => {
     if (!drums) return;
     for (const { id: row } of VOICES_USER_ROWS()) {
-      const mode = settings.drumKit === 'user' ? settings.sampleRR[row] : null;
-      const ids = RR_MODES.includes(mode) ? rrSounds(row) : [];
-      const sig = ids.length > 1 ? `${mode}:${ids.join(',')}` : '';
+      const plan = settings.drumKit === 'user' ? rowPlan(row) : null;
+      const sig = plan ? `${plan.mode}:${plan.layers.map((l) => l.ids.join(',')).join('|')}` : '';
       if (rrMade[row] === sig) continue;
       rrMade[row] = sig;
-      if (!sig) { drums.setRoundRobin(row, null); continue; }
-      const buffers = [];
-      for (const id of ids) {
+      if (!sig) { drums.setLayers(row, null); continue; }
+      const bufs = new Map();
+      for (const id of new Set(plan.layers.flatMap((l) => l.ids))) {
         try {
           let b = poolBuffers.get(id);
           if (!b) { b = await decodeAudioFile((await libEntry(id)).data, ctx); poolBuffers.set(id, b); }
-          buffers.push(b);
+          bufs.set(id, b);
         } catch { /* not kept any more: left out */ }
       }
-      if (rrMade[row] === sig) drums.setRoundRobin(row, buffers, mode);
+      const layers = plan.layers.map((l) => ({ lo: l.lo, hi: l.hi, buffers: l.ids.filter((id) => bufs.has(id)).map((id) => bufs.get(id)) }));
+      if (rrMade[row] === sig) drums.setLayers(row, layers, plan.mode);
     }
   }, 50);
 }
@@ -4721,9 +4741,19 @@ function renderSampleMap() {
       kitChanged();
       renderSampleMap();
     });
+    // Its velocity layers, if any of its sounds are set to one: how many sounds each.
+    const layersNote = document.createElement('span');
+    layersNote.className = 'sample-layers';
+    const sounds = rowSounds(id);
+    if (sounds.some((x) => x.vel)) {
+      const per = VEL_LAYERS.map((L) => sounds.filter((x) => x.vel === L.id).length);
+      const any = sounds.filter((x) => !x.vel).length;
+      layersNote.textContent = `Vel ${VEL_LAYERS.map((L, i) => `${L.label[0]}${per[i]}`).join('·')}${any ? ` +${any} any` : ''}`;
+      layersNote.title = `Velocity layers: ${VEL_LAYERS.map((L, i) => `${L.label.toLowerCase()} ${per[i]}`).join(', ')}${any ? `, and ${any} for any velocity (used where a layer has none)` : ''}. Accents play hard, ordinary hits medium, ghost notes soft; from MIDI, by velocity. Set them in the Sound pool.`;
+    }
     const cell = document.createElement('div');
     cell.className = 'map-row';
-    cell.append(field, nav, count, rr, ...mixSliders(id, label));
+    cell.append(field, nav, count, rr, layersNote, ...mixSliders(id, label));
     wrap.append(cell);
   }
   renderPool();
@@ -4745,7 +4775,7 @@ function renderPool() {
   const onRows = new Set(Object.values(sampleStore).map((e) => soundId(e)));
   if (!sampleLib.length) {
     const p = document.createElement('p');
-    p.className = 'hint';
+    p.className = 'pool-empty';
     p.textContent = 'No sounds in this kit\'s pool yet: Load samples… or drop files here.';
     wrap.append(p);
     return;
@@ -4805,9 +4835,63 @@ function renderPool() {
       inRR.title = `In the ${voices.find((v) => v.id === e.row)?.label || ''} row's round robin`;
       inRR.append(box, 'RR');
     }
-    cell.append(hear, type, note, name, inRR, drop);
+    // Its velocity layer (for its row): any, soft, medium or hard.
+    const vel = document.createElement('select');
+    vel.className = 'pool-vel';
+    vel.setAttribute('aria-label', `${e.name} velocity layer`);
+    vel.title = 'Velocity layer: which hits play it. Soft: ghost notes (MIDI 1–57); Medium: ordinary hits (58–101); Hard: accents (102–127). Any: every velocity whose layer has no sounds of its own.';
+    vel.add(new Option('Vel: any', ''));
+    for (const L of VEL_LAYERS) vel.add(new Option(L.label, L.id));
+    vel.value = e.vel || '';
+    vel.disabled = !e.row;
+    vel.addEventListener('change', () => {
+      if (vel.value) e.vel = vel.value; else delete e.vel;
+      storeLib();
+      kitChanged();
+      renderSampleMap();
+    });
+    cell.append(hear, type, note, name, vel, inRR, drop);
     wrap.append(cell);
   }
+}
+/** How loud a sound hits: the RMS of its loudest 50 ms. */
+function hitLoudness(buffer) {
+  const x = buffer.getChannelData(0);
+  const w = Math.max(1, Math.round(buffer.sampleRate * 0.05));
+  let best = 0;
+  let sum = 0;
+  for (let i = 0; i < Math.min(x.length, buffer.sampleRate * 2); i++) {
+    sum += x[i] * x[i];
+    if (i >= w) sum -= x[i - w] * x[i - w];
+    best = Math.max(best, sum);
+  }
+  return Math.sqrt(best / w);
+}
+/** Each row type with two or more sounds: its sounds into velocity layers, quietest soft to loudest hard. */
+async function layerByLoudness() {
+  ensureAudio();
+  const types = [...new Set(sampleLib.map((e) => e.row).filter(Boolean))].filter((r) => sampleLib.filter((e) => e.row === r).length > 1);
+  if (!types.length) { updateSampleStatus('Velocity layers need two or more sounds of a type (say three kicks) in the pool.'); return; }
+  updateSampleStatus('Listening…');
+  let n = 0;
+  for (const r of types) {
+    const own = [];
+    for (const e of sampleLib.filter((x) => x.row === r)) {
+      try {
+        let b = poolBuffers.get(e.id);
+        if (!b) { b = await decodeAudioFile((await libEntry(e.id)).data, ctx); poolBuffers.set(e.id, b); }
+        own.push({ e, loud: hitLoudness(b) });
+      } catch { /* unreadable: left as it is */ }
+    }
+    own.sort((a, b) => a.loud - b.loud);
+    const k = own.length;
+    own.forEach(({ e }, i) => { e.vel = k === 2 ? (i ? 'hard' : 'soft') : VEL_LAYERS[Math.min(2, Math.floor(i * 3 / k))].id; n++; });
+  }
+  storeLib();
+  kitChanged();
+  renderSampleMap();
+  const label = (r) => kitVoices().find((v) => v.id === r)?.label || r;
+  updateSampleStatus(`Put ${n} sounds into velocity layers by how loud they hit (${types.map(label).join(', ')}). Change any in the Sound pool; Vel: any takes one out.`);
 }
 /** Hear a pool sound (as it is, through the drums). */
 async function hearPoolSound(id) {
@@ -5244,6 +5328,7 @@ Promise.all([loadData('sampleKits'), loadData('ukitNow')]).then(([stored, now]) 
   renderKitPick();
 }).catch(() => renderKitPick());
 $('sample-guess').addEventListener('click', guessPool);
+$('sample-layer').addEventListener('click', layerByLoudness);
 $('sample-guess-all').addEventListener('click', guessAllKits);
 
 buildDrums();
@@ -5289,7 +5374,7 @@ loadSamples().then(async (stored) => {
   if (drums) decodeAllSamples();
   // The library: as kept, with whatever is on the rows (samples loaded before there was one).
   const lib = await loadData('sampleLib').catch(() => null);
-  if (Array.isArray(lib)) for (const e of lib) if (e && typeof e.id === 'string' && !sampleLib.some((x) => x.id === e.id)) sampleLib.push({ id: e.id, name: String(e.name || 'sample'), row: typeof e.row === 'string' ? e.row : '' });
+  if (Array.isArray(lib)) for (const e of cleanKit({ name: 'pool', lib })?.lib || []) if (!sampleLib.some((x) => x.id === e.id)) sampleLib.push(e); // (with their types, layers and round-robin ticks)
   const before = sampleLib.length;
   for (const [slot, entry] of Object.entries(sampleStore)) libAdd(entry, slot, true);
   if (sampleLib.length !== before || !Array.isArray(lib)) storeLib();

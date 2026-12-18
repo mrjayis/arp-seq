@@ -164,6 +164,42 @@ const PRESETS_LINN = {
 // ---- "Your samples": a kit the user fills with their own recordings (kept in
 // their browser). Rows cover a LinnDrum-style set of sounds.
 
+/**
+ * Velocity layers on a sample row: soft, medium and hard, each with its own sounds. A hit's
+ * velocity (0–1: from MIDI, vel/127; from the pattern, an accent 1, an ordinary hit 0.65, a ghost
+ * less) picks the layer it falls in, or the nearest one that has sounds.
+ */
+export const VEL_LAYERS = [
+  { id: 'soft', label: 'Soft', lo: 0, hi: 0.45 },
+  { id: 'med', label: 'Medium', lo: 0.45, hi: 0.8 },
+  { id: 'hard', label: 'Hard', lo: 0.8, hi: Infinity },
+];
+/** The index of the layer (of `layers`, [{lo, hi, buffers|ids}] low to high) for velocity `v`: its own, else the nearest with any sounds. */
+export function layerFor(layers, v) {
+  let best = -1;
+  let dist = Infinity;
+  layers.forEach((l, i) => {
+    const n = (l.buffers || l.ids || []).length;
+    if (!n) return;
+    const d = v < l.lo ? l.lo - v : v >= l.hi ? v - l.hi + 1e-9 : 0;
+    if (d < dist) { dist = d; best = i; }
+  });
+  return best;
+}
+/**
+ * A sample row's layers: `sounds` [{id, vel}] (the row's own first; vel '' for any velocity).
+ * With no velocities set: one layer of them all. Otherwise each layer has the sounds set to it,
+ * or, if none, those set to any velocity (or none: the nearest layer's play).
+ */
+export function rowLayers(sounds) {
+  if (!sounds.some((s) => s.vel)) return [{ lo: 0, hi: Infinity, ids: sounds.map((s) => s.id) }];
+  const any = sounds.filter((s) => !s.vel).map((s) => s.id);
+  return VEL_LAYERS.map((L) => {
+    const own = sounds.filter((s) => s.vel === L.id).map((s) => s.id);
+    return { lo: L.lo, hi: L.hi, ids: own.length ? own : any };
+  });
+}
+
 /** Round robin on a sample row: off, each hit the next sound in turn, or another one at random. */
 export const RR_MODES = ['cycle', 'random'];
 /** The next sound's index after `last` (-1 at the start) of `n`: in turn, or at random but never the same twice running. */
@@ -548,7 +584,8 @@ export class DrumSynth {
     this.out.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
   }
 
-  play(id, time, gain = 1, tune = 0) {
+  /** `vel` (0–1): how hard the hit is, for a sample row's velocity layers (its gain by default). */
+  play(id, time, gain = 1, tune = 0, vel = gain) {
     const t = Math.max(time, this.ctx.currentTime);
     // Each hit through its own gate, so Stop can silence hits already booked ahead (see halt).
     const shared = this.out;
@@ -556,7 +593,7 @@ export class DrumSynth {
     gate.connect(shared);
     this.out = gate;
     try {
-      if (id.startsWith('u_')) this.playSample(id, t, gain, tune);
+      if (id.startsWith('u_')) this.playSample(id, t, gain, tune, vel);
       else {
         const fn = this[id];
         if (typeof fn !== 'function') return;
@@ -587,8 +624,14 @@ export class DrumSynth {
   /** Round robin for a sample row: each hit plays the next of `buffers` ('cycle') or another at
    *  random ('random'); null/empty turns it off (the row's own sample plays every time). */
   setRoundRobin(id, buffers, mode = 'cycle') {
+    this.setLayers(id, buffers?.length > 1 && RR_MODES.includes(mode) ? [{ lo: 0, hi: Infinity, buffers }] : null, mode);
+  }
+
+  /** Velocity layers for a sample row ([{lo, hi, buffers}], low to high; null: off), each with
+   *  round robin (`mode` 'cycle' or 'random'; '' plays each layer's first sound). */
+  setLayers(id, layers, mode = '') {
     this.rr ??= {};
-    if (buffers?.length > 1 && RR_MODES.includes(mode)) this.rr[id] = { buffers, mode, last: -1 };
+    if (layers?.some((l) => l.buffers.length)) this.rr[id] = { layers: layers.map((l) => ({ ...l, last: -1 })), mode };
     else delete this.rr[id];
   }
 
@@ -600,10 +643,16 @@ export class DrumSynth {
 
   /** `tune` in semitones: like the hardware's tuning knobs it changes playback
    *  speed, so tuning down also lengthens and darkens the sound. */
-  playSample(id, t, gain, tune = 0) {
+  playSample(id, t, gain, tune = 0, vel = gain) {
     const rr = this.rr?.[id];
-    if (rr) rr.last = rrNext(rr.last, rr.buffers.length, rr.mode);
-    const buffer = rr ? rr.buffers[rr.last] : this.samples?.[id];
+    let buffer = this.samples?.[id];
+    if (rr) {
+      const layer = rr.layers[layerFor(rr.layers, vel)];
+      if (layer) {
+        layer.last = RR_MODES.includes(rr.mode) ? rrNext(layer.last, layer.buffers.length, rr.mode) : 0;
+        buffer = layer.buffers[layer.last];
+      }
+    }
     if (!buffer) return;
     const src = this.ctx.createBufferSource();
     src.buffer = buffer;
@@ -1043,7 +1092,7 @@ export function cleanKit(k, rowIds = VOICES_USER.map((v) => v.id)) {
   const mix = { levels: nums(k.mix?.levels, 0, 150), tunes: nums(k.mix?.tunes, -12, 12) };
   const seen = new Set();
   const lib = (Array.isArray(k.lib) ? k.lib : []).filter((e) => e && typeof e.id === 'string' && !seen.has(e.id) && seen.add(e.id))
-    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '', ...(e.guessed === true && rowIds.includes(e.row) ? { guessed: true } : {}), ...(e.norr === true ? { norr: true } : {}) }));
+    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '', ...(e.guessed === true && rowIds.includes(e.row) ? { guessed: true } : {}), ...(e.norr === true ? { norr: true } : {}), ...(VEL_LAYERS.some((L) => L.id === e.vel) ? { vel: e.vel } : {}) }));
   for (const [r, id] of Object.entries(rows)) if (!seen.has(id)) { seen.add(id); lib.push({ id, name: 'sample', row: r }); }
   const rr = Object.fromEntries(rowIds.filter((r) => RR_MODES.includes(k.rr?.[r])).map((r) => [r, k.rr[r]]));
   return { name: k.name.trim().slice(0, 40), rows, mix, lib, ...(Object.keys(rr).length ? { rr } : {}) };

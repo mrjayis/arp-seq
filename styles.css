@@ -1617,3 +1617,7 @@ button.house:hover { filter: brightness(1.12); }
 .sample-rr { font-size: 0.8em; padding: 2px 4px; }
 .sample-rr.on { outline: 1px solid var(--mod); }
 .pool-rr { display: inline-flex; align-items: center; gap: 2px; font-size: 0.75em; min-width: 3.2em; }
+.sample-layers { font-size: 0.75em; opacity: 0.8; white-space: nowrap; }
+.pool-vel { font-size: 0.85em; max-width: 6.5em; }
+.pool-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.pool-empty { font-size: 13px; opacity: 0.75; margin: 4px 0; }
