@@ -164,6 +164,18 @@ const PRESETS_LINN = {
 // ---- "Your samples": a kit the user fills with their own recordings (kept in
 // their browser). Rows cover a LinnDrum-style set of sounds.
 
+/** Round robin on a sample row: off, each hit the next sound in turn, or another one at random. */
+export const RR_MODES = ['cycle', 'random'];
+/** The next sound's index after `last` (-1 at the start) of `n`: in turn, or at random but never the same twice running. */
+export function rrNext(last, n, mode = 'cycle', rand = Math.random) {
+  if (n <= 1) return 0;
+  if (mode === 'random') {
+    const k = Math.floor(rand() * (last < 0 ? n : n - 1));
+    return last < 0 || k < last ? k : k + 1;
+  }
+  return (last + 1) % n;
+}
+
 export const VOICES_USER = [
   { id: 'u_kick', label: 'Kick', gm: 36 },
   { id: 'u_snare', label: 'Snare', gm: 38 },
@@ -572,6 +584,14 @@ export class DrumSynth {
   }
 
   /** Load (or clear, with null) the AudioBuffer for a "Your samples" row. */
+  /** Round robin for a sample row: each hit plays the next of `buffers` ('cycle') or another at
+   *  random ('random'); null/empty turns it off (the row's own sample plays every time). */
+  setRoundRobin(id, buffers, mode = 'cycle') {
+    this.rr ??= {};
+    if (buffers?.length > 1 && RR_MODES.includes(mode)) this.rr[id] = { buffers, mode, last: -1 };
+    else delete this.rr[id];
+  }
+
   setSample(id, buffer) {
     this.samples ??= {};
     if (buffer) this.samples[id] = buffer;
@@ -581,7 +601,9 @@ export class DrumSynth {
   /** `tune` in semitones: like the hardware's tuning knobs it changes playback
    *  speed, so tuning down also lengthens and darkens the sound. */
   playSample(id, t, gain, tune = 0) {
-    const buffer = this.samples?.[id];
+    const rr = this.rr?.[id];
+    if (rr) rr.last = rrNext(rr.last, rr.buffers.length, rr.mode);
+    const buffer = rr ? rr.buffers[rr.last] : this.samples?.[id];
     if (!buffer) return;
     const src = this.ctx.createBufferSource();
     src.buffer = buffer;
@@ -1021,9 +1043,10 @@ export function cleanKit(k, rowIds = VOICES_USER.map((v) => v.id)) {
   const mix = { levels: nums(k.mix?.levels, 0, 150), tunes: nums(k.mix?.tunes, -12, 12) };
   const seen = new Set();
   const lib = (Array.isArray(k.lib) ? k.lib : []).filter((e) => e && typeof e.id === 'string' && !seen.has(e.id) && seen.add(e.id))
-    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '', ...(e.guessed === true && rowIds.includes(e.row) ? { guessed: true } : {}) }));
+    .map((e) => ({ id: e.id, name: String(e.name || 'sample'), row: rowIds.includes(e.row) ? e.row : '', ...(e.guessed === true && rowIds.includes(e.row) ? { guessed: true } : {}), ...(e.norr === true ? { norr: true } : {}) }));
   for (const [r, id] of Object.entries(rows)) if (!seen.has(id)) { seen.add(id); lib.push({ id, name: 'sample', row: r }); }
-  return { name: k.name.trim().slice(0, 40), rows, mix, lib };
+  const rr = Object.fromEntries(rowIds.filter((r) => RR_MODES.includes(k.rr?.[r])).map((r) => [r, k.rr[r]]));
+  return { name: k.name.trim().slice(0, 40), rows, mix, lib, ...(Object.keys(rr).length ? { rr } : {}) };
 }
 /** Every sound id a kit uses. */
 export const kitSounds = (k) => [...new Set([...Object.values(k?.rows || {}), ...(k?.lib || []).map((e) => e.id)])];
