@@ -4,8 +4,10 @@
  * the beat to its own place (in 16ths from the beat: 0 to 4), so everything playing with the
  * clock leans the same way; the drums also take its accents (per 16th, and per beat of the bar),
  * a push or drag for kick, snare and hats (in 16ths: + is late), and some looseness (a random
- * nudge, up to that many 16ths).
+ * nudge, up to that many 16ths). Each takes an `amount` (0: straight; 1: the feel as written;
+ * up to 1.5: more of it).
  */
+export const GROOVE_MAX = 1.5;
 export const GROOVES = {
   straight: { label: 'Straight' },
   samba: {
@@ -102,22 +104,22 @@ const g = (id) => GROOVES[id] || GROOVES.straight;
  * its place, and anything between two 16ths in proportion (so the beat stretches and squeezes
  * smoothly, and nothing changes order).
  */
-export function grooveShift(id, pos16) {
+export function grooveShift(id, pos16, amount = 1) {
   const p = g(id).pos;
   if (!p) return 0;
   const inBeat = ((pos16 % 4) + 4) % 4;
   const k = Math.floor(inBeat);
   const f = inBeat - k;
   const at = (i) => (i < 4 ? p[i] : 4);
-  return at(k) + (at(k + 1) - at(k)) * f - inBeat;
+  return (at(k) + (at(k + 1) - at(k)) * f - inBeat) * amount;
 }
 
 /** A drum hit's level from the feel, at 16th `step` of the bar (1: as it is). */
-export function grooveVel(id, step) {
+export function grooveVel(id, step, amount = 1) {
   const f = g(id);
   if (!f.vel) return 1;
   const s = ((Math.round(step) % 16) + 16) % 16;
-  return f.vel[s % 4] * (f.beatVel?.[Math.floor(s / 4)] ?? 1);
+  return 1 + (f.vel[s % 4] * (f.beatVel?.[Math.floor(s / 4)] ?? 1) - 1) * amount;
 }
 
 /** What kind of drum a General MIDI note is, for the feel's push and drag. */
@@ -129,10 +131,10 @@ export function drumRole(gm) {
 }
 
 /** A drum hit's push or drag (16ths, + late) under a feel: its kind's place, plus its looseness. */
-export function grooveNudge(id, gm, rand = Math.random) {
+export function grooveNudge(id, gm, rand = Math.random, amount = 1) {
   const f = g(id);
   const role = drumRole(gm);
   const base = (role && f.roles?.[role]) || 0;
   const loose = f.loose ? (rand() * 2 - 1) * f.loose : 0;
-  return base + loose;
+  return (base + loose) * amount;
 }
