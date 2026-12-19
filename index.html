@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=520" />
-  <link rel="stylesheet" href="mac.css?v=520" />
+  <link rel="stylesheet" href="styles.css?v=522" />
+  <link rel="stylesheet" href="mac.css?v=522" />
 </head>
 <body>
   <main class="device">
@@ -79,6 +79,9 @@
         </label>
         <button id="tap" title="Tap tempo">Tap</button>
         <label class="field inline" title="Groove feel: the whole band plays with it. Each 16th of the beat moves to its place (samba's pushed fourth 16th, one drop's triplet lilt, hip hop's lazy swing), and the drums take its accents and sit where the style puts them: a dragging snare, an early kick, hats behind, some looseness. The drum patterns of the same names set it for you. (Swing still adds its shuffle on top.)">Groove <select id="groove" aria-label="Groove feel"></select></label>
+        <label class="field inline slider" title="How much of the groove: 0% plays it straight, 100% the feel as it's written, up to 150% for more (the 16ths moved further, the accents stronger, the snare dragging more). Double-click: 100%.">Amount <output id="groove-amount-val"></output>
+          <input id="groove-amount" type="range" min="0" max="150" step="1" />
+        </label>
         <select id="tempo-mod" title="Metric modulation of the whole piece: the tempo changes by this ratio on the next bar line, so a subdivision becomes the new beat (3:2: the quarter-note triplet becomes the beat, 1.5× as fast; 2:3: the dotted quarter becomes the beat). While stopped it changes at once." aria-label="Metric modulation of the tempo"></select>
         <button id="tempo-back" title="Back to the tempo before the last metric modulation (on the next bar line)" disabled>Back</button>
         <button id="mixer-btn" class="arr" aria-pressed="false" title="Open or close the mixer: a fader, meter, mute and solo for every section, the effect returns and the master">Mixer</button>
@@ -1291,7 +1294,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=520"></script>
+  <script type="module" src="src/app.js?v=522"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

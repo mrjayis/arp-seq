@@ -4,9 +4,9 @@
 // FM piano joining on the hook; a pumping bass on the roots; 120–126 BPM with a little shuffle.
 // Generated fresh each time: key, tempo, chords, stabs, beats and form.
 
-import { KITS } from './percussion.js?v=520';
-import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=520';
-import { MAX_SEQ_LENGTH } from './core.js?v=520';
+import { KITS } from './percussion.js?v=522';
+import { pick, KEY_NAMES, progression, drumSlot, fxSection } from './nustyle.js?v=522';
+import { MAX_SEQ_LENGTH } from './core.js?v=522';
 
 const KEYS = [0, 2, 4, 5, 7, 9, 10]; // C, D, E, F, G, A, B♭ minor
 const TEMPOS = [120, 121, 122, 123, 124, 125, 126];
