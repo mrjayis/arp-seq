@@ -350,3 +350,24 @@ test('velocity layers: a hit picks its layer, or the nearest with sounds', () =>
   assert.equal(layerFor(M, 0.75), 2);
   assert.equal(layerFor([], 0.5), -1);
 });
+
+import { groupKits } from '../src/percussion.js';
+test('kits from a folder of drum machines: a kit per machine, folder names helping', () => {
+  const k = groupKits([
+    'TR-808/BD/01.wav', 'TR-808/BD/02.wav', 'TR-808/SD/Snare A.wav', 'TR-808/Kick 3.wav',
+    'TR-909/Samples/Kicks/x1.aif', 'TR-909/Samples/HH Open.aif',
+    'loose.wav',
+  ], 'drum machines');
+  assert.deepEqual(k.map((g) => [g.name, g.files.length]), [['drum machines', 1], ['TR-808', 4], ['TR-909', 2]]);
+  const as = Object.fromEntries(k.flatMap((g) => g.files.map((f) => [f.path, f.as])));
+  assert.equal(as['TR-808/BD/01.wav'], 'BD 01.wav'); // (the folder says kick)
+  assert.equal(as['TR-808/SD/Snare A.wav'], 'Snare A.wav'); // (its own name says)
+  assert.equal(as['TR-909/Samples/Kicks/x1.aif'], 'Kicks x1.aif');
+  // Picked one level too high: the one folder's folders are the kits.
+  const up = groupKits(['drum machines/808/BD.wav', 'drum machines/909/SD.wav'], 'Shared');
+  assert.deepEqual(up.map((g) => g.name), ['808', '909']);
+  // A single machine's folder: one kit named after it.
+  assert.deepEqual(groupKits(['BD.wav', 'SD.wav'], 'LinnDrum').map((g) => g.name), ['LinnDrum']);
+  assert.deepEqual(groupKits([], 'x'), []);
+  assert.deepEqual(groupKits(['A/BD 10.wav', 'A/BD 2.wav', 'A/BD 1.wav']).map((g) => g.files.map((f) => f.as)), [['BD 1.wav', 'BD 2.wav', 'BD 10.wav']]); // (in name order: the first goes on the row)
+});

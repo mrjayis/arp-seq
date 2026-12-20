@@ -1232,3 +1232,39 @@ export function freeName(name, names) {
   if (!taken.has(name)) return name;
   for (let n = 2; ; n++) if (!taken.has(`${name} ${n}`)) return `${name} ${n}`;
 }
+
+/**
+ * Kits from a folder of drum machines: `paths` are the audio files' paths inside the folder
+ * picked (named `rootName`), "TR-808/BD/Kick 01.wav" and so on. Each folder at the top makes a
+ * kit, named after it, with every sound in it and its folders; sounds right in the folder make
+ * one named after the folder. (Picked one level too high, with just one folder inside: its
+ * folders make the kits.) A sound whose name doesn't say which row it's for, in a folder whose
+ * name does ("Kicks/01.wav"), gets the folder's name in front (`as`: "Kicks 01.wav").
+ * Returns [{name, files: [{path, as}]}], in name order.
+ */
+export function groupKits(paths, rootName = 'Kit') {
+  const split = paths.map((p) => p.split('/').filter(Boolean));
+  let depth = 0;
+  // One folder holding everything (and folders below it): go down a level.
+  while (true) {
+    const tops = new Set(split.map((s) => (s.length - depth > 1 ? s[depth] : '')));
+    if (tops.size !== 1 || tops.has('')) break;
+    rootName = [...tops][0];
+    depth++;
+  }
+  const kits = new Map();
+  split.forEach((segs, i) => {
+    const name = segs.length - depth > 1 ? segs[depth] : rootName;
+    const file = segs[segs.length - 1];
+    let as = file;
+    if (!matchSlot(file)) {
+      const folder = segs.slice(depth + 1, -1).reverse().find((f) => matchSlot(f));
+      if (folder) as = `${folder} ${file}`;
+    }
+    if (!kits.has(name)) kits.set(name, []);
+    kits.get(name).push({ path: paths[i], as });
+  });
+  const byPath = (a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: 'base' });
+  return [...kits].map(([name, files]) => ({ name, files: files.sort(byPath) }))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+}
