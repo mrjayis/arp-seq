@@ -1242,7 +1242,18 @@ export function freeName(name, names) {
  * name does ("Kicks/01.wav"), gets the folder's name in front (`as`: "Kicks 01.wav").
  * Returns [{name, files: [{path, as}]}], in name order.
  */
+/**
+ * The same sound saved twice, as a WAV and an AIFF (Kick.wav and Kick.aif in one folder): just the
+ * WAV. Returns the paths (or names) to keep, in their order.
+ */
+export function preferWav(paths) {
+  const key = (p) => p.toLowerCase().replace(/\.(wav|wave|aif|aiff|aifc)$/, '');
+  const wavs = new Set(paths.filter((p) => /\.wave?$/i.test(p)).map(key));
+  return paths.filter((p) => !/\.(aif|aiff|aifc)$/i.test(p) || !wavs.has(key(p)));
+}
+
 export function groupKits(paths, rootName = 'Kit') {
+  paths = preferWav(paths); // (a sound in both: its WAV)
   const split = paths.map((p) => p.split('/').filter(Boolean));
   let depth = 0;
   // One folder holding everything (and folders below it): go down a level.
