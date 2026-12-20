@@ -371,3 +371,10 @@ test('kits from a folder of drum machines: a kit per machine, folder names helpi
   assert.deepEqual(groupKits([], 'x'), []);
   assert.deepEqual(groupKits(['A/BD 10.wav', 'A/BD 2.wav', 'A/BD 1.wav']).map((g) => g.files.map((f) => f.as)), [['BD 1.wav', 'BD 2.wav', 'BD 10.wav']]); // (in name order: the first goes on the row)
 });
+
+import { preferWav } from '../src/percussion.js';
+test('a sound in both WAV and AIFF: just the WAV', () => {
+  assert.deepEqual(preferWav(['A/Kick.aif', 'A/Kick.wav', 'A/Snare.aiff', 'B/Kick.AIFF', 'A/HH.WAV', 'A/hh.aifc', 'A/Clap.aif']),
+    ['A/Kick.wav', 'A/Snare.aiff', 'B/Kick.AIFF', 'A/HH.WAV', 'A/Clap.aif']);
+  assert.deepEqual(groupKits(['808/BD.aif', '808/BD.wav']).map((g) => g.files.map((f) => f.path)), [['808/BD.wav']]);
+});
