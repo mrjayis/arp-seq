@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=522" />
-  <link rel="stylesheet" href="mac.css?v=522" />
+  <link rel="stylesheet" href="styles.css?v=526" />
+  <link rel="stylesheet" href="mac.css?v=526" />
 </head>
 <body>
   <main class="device">
@@ -803,6 +803,8 @@
           <button id="ukit-delete" title="Delete the picked kit (the sounds on the rows stay)">Delete kit</button>
           <button id="ukit-export" title="Save the picked kit, or all of them if none is picked, to a file with its sounds">Export kit</button>
           <button id="sample-guess-all" title="Listen to the sounds in every saved kit's pool and sort each whose type isn't set (by its name or by you): kick, snare, rim, clap, closed or open hat, tom hi or lo, cowbell, cymbal">Sort all kits by ear</button>
+          <button id="ukit-folder" title="Pick a folder of drum machines (or drop it on the Percussion window): each machine's folder becomes a kit of its own, named after it, with its sounds on the rows (by their names, their folders' names, or by ear) and the rest in its pool">Kits from folder…</button>
+          <input id="ukit-folder-input" type="file" webkitdirectory multiple hidden />
           <button id="ukit-import" title="Add kits from an exported file (or drop it on the Percussion window)">Import kit…</button>
           <input id="ukit-file" type="file" accept=".json,application/json" multiple hidden />
         </span>
@@ -1294,7 +1296,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=522"></script>
+  <script type="module" src="src/app.js?v=526"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
