@@ -1,16 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fold, foldCurve, foldDrive, MAX_FOLD, gateOpening, comboLevel } from '../src/synth.js';
+import { fold, foldCurve, foldDrive, vactrolFall, ringGains, FOLD_CLEAN, FOLD_MAX, gateOpening, comboLevel } from '../src/synth.js';
 
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
 
-test('wavefolder is clean inside ±1 and reflects beyond it', () => {
-  for (const u of [-1, -0.5, 0, 0.3, 1]) assert.ok(near(fold(u), u), `fold(${u})`);
-  assert.ok(near(fold(1.5), 0.5));
-  assert.ok(near(fold(2), 0));
-  assert.ok(near(fold(3), -1));
-  assert.ok(near(fold(-1.5), -0.5));
-  for (let u = -8; u <= 8; u += 0.37) assert.ok(Math.abs(fold(u)) <= 1 + 1e-9);
+test('wavefolder: clean to 0.6 V, then the 259\'s uneven folds, unbroken and the same both ways', () => {
+  for (const v of [0, 0.15, 0.3, 0.6]) assert.ok(near(fold(v), v / 0.6), `fold(${v})`);
+  assert.ok(fold(1.2) < 0.02 && fold(1.8) < -0.95); // folded back down past zero
+  assert.ok(fold(2.994) > 1 && fold(4.08) < -0.8 && fold(5.46) > 1.1); // each fold its own height
+  for (let v = -6; v < 6; v += 0.01) {
+    assert.ok(Math.abs(fold(v + 0.01) - fold(v)) < 0.05, `a jump at ${v}`);
+    assert.ok(near(fold(v), -fold(-v)));
+    assert.ok(Math.abs(fold(v)) < 1.2);
+  }
+});
+
+test('vactrol: harder hits ring longer, a gate still open longer; the filter falls first, then a slow tail', () => {
+  const soft = vactrolFall(1, 0.3);
+  const hard = vactrolFall(1, 1);
+  assert.ok(hard.ring > soft.ring * 1.2);
+  assert.ok(vactrolFall(1, 0.8, 1).ring > vactrolFall(1, 0.8, 0).ring);
+  assert.ok(near(vactrolFall(1, 0.8).ring, 1));
+  assert.ok(hard.fTau < hard.aTau && hard.aTau < hard.aTail && hard.fTau < hard.fTail);
+  assert.deepEqual(ringGains(1), { base: 0, swing: 1 });
+  assert.deepEqual(ringGains(0), { base: 1, swing: 0 });
 });
 
 test('Timbre 0 leaves a sine untouched; more Timbre folds it into more harmonics', () => {
@@ -30,7 +43,7 @@ test('Timbre 0 leaves a sine untouched; more Timbre folds it into more harmonics
     assert.ok(Math.abs(shape(x * foldDrive(0)) - x) < 0.01);
   }
   assert.ok(near(foldDrive(1), 1));
-  assert.ok(near(foldDrive(0), 1 / MAX_FOLD));
+  assert.ok(near(foldDrive(0), FOLD_CLEAN / FOLD_MAX));
   assert.ok(crossings(0) < crossings(0.5) && crossings(0.5) < crossings(1),
     `${crossings(0)} ${crossings(0.5)} ${crossings(1)}`);
 });

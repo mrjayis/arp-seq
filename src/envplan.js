@@ -11,28 +11,33 @@
  * - the attack toward `peak`, ending at `attackEnd` ('linear' or 'exp' ramp, or 'target': an
  *   exponential approach with `attackTau`);
  * - the decay toward `sustain` (time constant `decayTau`);
+ * - `tail` {at, tau}: from then on the decay slows to `tau` (a vactrol: a quick fall, a long tail);
  * - from `off` (null: held, not yet let go) the release toward `floor` (`releaseTau`).
  * A note let go before its attack ends just heads for the peak until then.
  */
 export function planEnvelope(param, from, {
   t0, start = null, attackEnd, peak, attackShape = 'target', attackTau = 0.01,
-  sustain, decayTau = 0.1, off = null, floor = 0, releaseTau = 0.05,
+  sustain, decayTau = 0.1, tail = null, off = null, floor = 0, releaseTau = 0.05,
 }) {
   const at = Math.max(from, t0);
   if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(at);
   else param.cancelScheduledValues(at);
   if (start !== null && at <= t0) param.setValueAtTime(start, t0);
   const letGo = off !== null;
+  const decay = (t) => {
+    if (!tail || t < tail.at) param.setTargetAtTime(sustain, t, Math.max(0.001, decayTau));
+    if (tail) param.setTargetAtTime(sustain, Math.max(t, tail.at), Math.max(0.001, tail.tau));
+  };
   if (!letGo || at < off) {
     if (at < attackEnd && (!letGo || off > attackEnd)) {
       if (attackShape === 'linear') param.linearRampToValueAtTime(peak, attackEnd);
       else if (attackShape === 'exp' && peak > 0) param.exponentialRampToValueAtTime(peak, attackEnd);
       else param.setTargetAtTime(peak, at, Math.max(0.001, attackTau));
-      param.setTargetAtTime(sustain, attackEnd, Math.max(0.001, decayTau));
+      decay(attackEnd);
     } else if (at < attackEnd) {
       param.setTargetAtTime(peak, at, Math.max(0.001, attackTau)); // let go mid-attack: rising until then
     } else {
-      param.setTargetAtTime(sustain, at, Math.max(0.001, decayTau));
+      decay(at);
     }
   }
   if (letGo) param.setTargetAtTime(floor, Math.max(at, off), Math.max(0.001, releaseTau));

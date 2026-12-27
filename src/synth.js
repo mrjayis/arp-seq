@@ -1,33 +1,39 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=536';
+import { planEnvelope } from './envplan.js?v=538';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 // ---- West-coast voice helpers (pure, unit-tested)
 
-/** Triangle wavefolder: identity for |u| <= 1, reflects back beyond ±1 (so ±3 → ∓1, ±2 → 0). */
-export function fold(u) {
-  let v = (u + 1) / 4;
-  v -= Math.floor(v);
-  return 1 - 4 * Math.abs(v - 0.5);
-}
-
-/** Maximum fold drive at Timbre 100%: the sine is pushed to ±MAX_FOLD before folding. */
-export const MAX_FOLD = 6;
-
 /**
- * WaveShaper curve for the folder. The shaper's input range [-1, 1] stands for a
- * signal of ±MAX_FOLD, so a drive gain of 1/MAX_FOLD leaves a sine untouched.
+ * The Buchla 259's folder, by its circuit (after Esqueda, Pöntynen, Välimäki & Parker, "Virtual
+ * Analog Buchla 259 Wavefolder", DAFx-17): the signal and five op-amp stages, each silent until
+ * the input passes its own threshold (V) and then running the other way, summed at their own
+ * weights. The folds come at uneven levels and don't all reach as high, which is its voice.
+ * [threshold, gain, weight]; each stage's offset is threshold × gain, so it starts from zero.
  */
-export function foldCurve(size = 4096) {
+export const FOLD_CELLS = [[0.6, 0.8333, -12], [1.8, 0.5743, 17.647], [2.994, 0.3768, -27.777], [4.08, 0.2673, 36.363], [5.46, 0.2829, -21.428]];
+/** The folder: straight up to ±0.6 V (→ ±1), folding beyond. */
+export function fold(v) {
+  const a = Math.abs(v);
+  let y = 5 * a;
+  for (const [t, g, w] of FOLD_CELLS) if (a > t) y += w * g * (a - t);
+  return Math.sign(v) * y / 3;
+}
+export const FOLD_CLEAN = 0.6; // V: the loudest a sine stays a sine
+export const FOLD_MAX = 6; // V: Timbre all the way up
+export const FOLD_TONE = 2200; // Hz: a gentle (6 dB/octave) roll-off after the folder, as the circuit rounds itself off
+
+/** WaveShaper curve for the folder: its input ±1 stands for ±FOLD_MAX volts. */
+export function foldCurve(size = 8193) {
   const curve = new Float32Array(size);
-  for (let i = 0; i < size; i++) curve[i] = fold(((i / (size - 1)) * 2 - 1) * MAX_FOLD);
+  for (let i = 0; i < size; i++) curve[i] = fold(((i / (size - 1)) * 2 - 1) * FOLD_MAX);
   return curve;
 }
 
-/** Timbre 0..1 → gain in front of the folder (0 = clean sine, 1 = folded ±MAX_FOLD). */
+/** Timbre 0..1 → gain in front of the folder (0 = clean sine, 1 = folded all the way). */
 export function foldDrive(timbre) {
-  return (1 + Math.min(1, Math.max(0, timbre)) * (MAX_FOLD - 1)) / MAX_FOLD;
+  return (FOLD_CLEAN + Math.min(1, Math.max(0, timbre)) * (FOLD_MAX - FOLD_CLEAN)) / FOLD_MAX;
 }
 
 /**
@@ -53,6 +59,17 @@ export const STRIKE_MAX = 2.5;
 export function strikeDecay(opening) {
   const o = Math.min(1, Math.max(0, opening));
   return STRIKE_MIN * Math.pow(STRIKE_MAX / STRIKE_MIN, o);
+}
+
+/**
+ * A vactrol's fall: how long a struck gate rings by how hard it's hit (`vel` 0..1) and how open
+ * it still was from the note before (`left` 0..1), and its two speeds: a quick fall for the first
+ * fifth, then a long tail. The filter's (`f…`) is quicker at first than the loudness's (`a…`): a
+ * bright snap, then a dark, round body.
+ */
+export function vactrolFall(ring, vel = 0.8, left = 0) {
+  const r = ring * (0.7 + 0.375 * vel) * (1 + 0.3 * Math.min(1, Math.max(0, left)));
+  return { ring: r, bend: r * 0.2, aTau: r / 6, aTail: r / 3.3, fTau: r / 7.5, fTail: r / 2.2 };
 }
 
 /** Equal-power crossfade: blend 0 = all of the first, 1 = all of the second. */
@@ -90,6 +107,7 @@ export const LPG_MODES = { combo: 'Combo', lp: 'LP', vca: 'VCA' };
 
 // ---- Oscillator 2 → oscillator 1 modulation
 export const MOD_TYPES = { off: 'Off', am: 'AM', fm: 'FM' };
+export const WEST_MODS = { ...MOD_TYPES, ring: 'Ring' };
 export const MAX_FM_INDEX = 8;
 
 /** FM: peak frequency deviation (Hz) for a depth 0..1 and modulator frequency. */
@@ -102,6 +120,9 @@ export function amGains(depth) {
   const d = Math.min(1, Math.max(0, depth));
   return { base: 1 - d / 2, swing: d / 2 };
 }
+
+/** Ring (balanced) modulation: from the sound alone to only its product with the modulator. */
+export const ringGains = (depth) => { const d = Math.min(1, Math.max(0, depth)); return { base: 1 - d, swing: d }; };
 
 /**
  * The last stage's transfer curve: straight up to `knee`, then bending smoothly towards
@@ -493,6 +514,12 @@ export class Synth {
     return this._foldShape;
   }
 
+  /** The folder's output roll-off: one pole, as the circuit's. */
+  foldTone() {
+    const a = 1 - Math.exp((-2 * Math.PI * FOLD_TONE) / this.ctx.sampleRate);
+    return this.ctx.createIIRFilter([a], [1, a - 1]);
+  }
+
   get spikeWave() {
     if (!this._spike) {
       // Equal-amplitude cosine harmonics → a narrow pulse ("spike").
@@ -510,7 +537,9 @@ export class Synth {
    * share one vactrol-like control (Combo).
    * opts: {wave, detune, level, cutoff, shape 0..1, timbre 0..1, lpg 'combo'|'lp'|'vca',
    *        resonance, out, mono, mod}
-   * `mod` = {type 'am'|'fm', depth 0..1, note, detune, wave}: a modulator at oscillator
+   * `timbreEnv` 0..1: the strike pushes the folder further open, falling back with the gate.
+   * `drift`: a few cents of an analog oscillator's wander from note to note.
+   * `mod` = {type 'am'|'fm'|'ring', depth 0..1, note, detune, wave}: a modulator at oscillator
    * 2's pitch that amplitude- or frequency-modulates this voice.
    * Combo / VCA: the note is a strike that decays at once; the cutoff sets how far the
    * gate opens and therefore how loud, bright (Combo) and long it is. Gate time is ignored.
@@ -521,6 +550,7 @@ export class Synth {
   playWest(note, velocity, time, duration, {
     wave = this.wave, detune = 0, level = 1, cutoff = this.cutoff,
     shape = 0.5, timbre = 0, lpg = 'combo', resonance = 1, out = this.master, mono = null, mod = null,
+    timbreEnv = 0, drift = 0,
     attack: attackTime = 0.004, release = 0.015, // seconds: fade-in, and extra tail
   } = {}) {
     const ctx = this.ctx;
@@ -528,23 +558,30 @@ export class Synth {
     const tOff = t0 + Math.max(0.01, duration);
     const freq = mtof(note);
     const vel = velocity / 127;
+    // One oscillator core that never stops running: each strike opens the gate on it wherever in
+    // its cycle it is (it starts, unheard, up to a cycle early), and a hair off its last tuning.
+    const early = Math.max(ctx.currentTime, t0 - Math.random() / Math.max(20, freq));
+    const wander = (Math.random() * 2 - 1) * drift;
+    const before = mono ? this.monoLines.get(mono) : null;
+    const left = before?.levelAt?.(t0) ?? 0; // how open the gate still is from the note before
 
     // Sine core → wavefolder.
     const sine = ctx.createOscillator();
-    sine.frequency.setValueAtTime(freq, t0);
-    sine.detune.setValueAtTime(detune, t0);
+    sine.frequency.setValueAtTime(freq, early);
+    sine.detune.setValueAtTime(detune + wander, early);
     const drive = ctx.createGain();
     drive.gain.value = foldDrive(timbre);
     const folder = ctx.createWaveShaper();
     folder.curve = this.foldShape;
     folder.oversample = '4x';
+    const tone = this.foldTone();
 
     // Second waveform.
     const other = ctx.createOscillator();
     if (wave === 'spike') other.setPeriodicWave(this.spikeWave);
     else other.type = wave;
-    other.frequency.setValueAtTime(freq, t0);
-    other.detune.setValueAtTime(detune, t0);
+    other.frequency.setValueAtTime(freq, early);
+    other.detune.setValueAtTime(detune + wander, early);
 
     // Equal-power crossfade: Shape 0 = folded sine only, 1 = the other wave only.
     const x = Math.min(1, Math.max(0, shape));
@@ -558,6 +595,7 @@ export class Synth {
     filter.type = 'lowpass';
     filter.Q.value = resonance;
     const amp = ctx.createGain();
+    amp.gain.value = 0;
 
     const floor = 40; // fully closed filter
     // The gate's shape from the controls: worked out again (and re-planned from now) when they move.
@@ -566,15 +604,16 @@ export class Synth {
       const opening = gateOpening(cutoff);
       const struck = lpg !== 'lp';
       // Release lengthens the tail: added to the strike's ring, or the fade after an LP note's gate.
-      const ring = strikeDecay(opening) + Math.max(0, release);
+      const fall = vactrolFall(strikeDecay(opening) + Math.max(0, release), vel, left);
+      const ring = fall.ring;
       const rise = Math.max(0.002, attackTime);
       const attackEnd = struck ? t0 + rise : Math.min(t0 + rise, tOff - 0.001); // an LP note finishes its fade-in in its gate
       return {
-        struck, attackEnd, tau: ring / 5, // exponential fall, ~-43 dB after `ring` seconds
+        struck, attackEnd, fall, // ~-33 dB after `ring` seconds
         open: lpg === 'vca' ? 18000 : floor * Math.pow(cutoff / floor, 0.55 + 0.45 * vel),
         peak: Math.pow(vel, 1.5) * 0.35 * level * (struck ? comboLevel(opening) : 1),
         relTau: Math.max(0.012, release / 4),
-        end: struck ? attackEnd + ring * 1.3 : tOff + Math.max(0.1, release * 1.6),
+        end: struck ? attackEnd + ring * 1.9 : tOff + Math.max(0.1, release * 1.6),
       };
     };
     let cutAt = null; // cut off by the next note on its mono line
@@ -586,8 +625,9 @@ export class Synth {
       if (g.struck) {
         // Strike: open fast, then filter (Combo) and loudness fall together at once.
         const shut = lpg === 'vca' ? g.open : floor;
-        planEnvelope(filter.frequency, from, { t0, start: shut, attackEnd: g.attackEnd, peak: g.open, attackShape: 'linear', sustain: shut, decayTau: g.tau });
-        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: g.attackEnd, peak: g.peak, attackShape: 'linear', sustain: 0, decayTau: g.tau });
+        const bend = g.attackEnd + g.fall.bend;
+        planEnvelope(filter.frequency, from, { t0, start: shut + (g.open - shut) * left, attackEnd: g.attackEnd, peak: g.open, attackShape: 'linear', sustain: shut, decayTau: g.fall.fTau, tail: { at: bend, tau: g.fall.fTail } });
+        planEnvelope(amp.gain, from, { t0, start: 0, attackEnd: g.attackEnd, peak: g.peak, attackShape: 'linear', sustain: 0, decayTau: g.fall.aTau, tail: { at: bend, tau: g.fall.aTail } });
       } else {
         // LP: hold for exactly the gate time, then close over the release.
         planEnvelope(filter.frequency, from, {
@@ -598,6 +638,13 @@ export class Synth {
           t0, start: 0, attackEnd: g.attackEnd, peak: g.peak, attackShape: 'linear', sustain: g.peak, decayTau: 0.01, off: tOff, floor: 0, releaseTau: g.relTau,
         });
       }
+      // The folder, pushed open by the strike and falling back with it.
+      if (timbreEnv > 0) {
+        planEnvelope(drive.gain, from, {
+          t0, start: foldDrive(timbre), attackEnd: g.attackEnd, peak: foldDrive(timbre + timbreEnv * (0.4 + 0.6 * vel)), attackShape: 'linear',
+          sustain: foldDrive(timbre), decayTau: g.struck ? g.fall.aTau * 1.3 : 0.18,
+        });
+      }
       if (cutAt === null) for (const osc of allOscs) { try { osc.stop(g.end); } catch { /* stopped */ } }
       if (line) line.end = g.end;
     };
@@ -605,7 +652,7 @@ export class Synth {
 
     // AM stage between the oscillator mix and the gate (unity gain when unused).
     const amNode = ctx.createGain();
-    sine.connect(drive).connect(folder).connect(sineGain).connect(amNode);
+    sine.connect(drive).connect(folder).connect(tone).connect(sineGain).connect(amNode);
     other.connect(otherGain).connect(amNode);
     amNode.connect(filter);
 
@@ -613,22 +660,22 @@ export class Synth {
     let modOsc = null;
     let modGain = null;
     let modFreq = 0;
-    const modType = mod && mod.depth > 0 && (mod.type === 'am' || mod.type === 'fm') ? mod.type : null;
+    const modType = mod && mod.depth > 0 && ['am', 'fm', 'ring'].includes(mod.type) ? mod.type : null;
     if (modType) {
       modFreq = mtof(mod.note);
       modOsc = ctx.createOscillator();
       if (mod.wave === 'spike') modOsc.setPeriodicWave(this.spikeWave);
       else modOsc.type = mod.wave || 'sine';
-      modOsc.frequency.setValueAtTime(modFreq, t0);
-      modOsc.detune.setValueAtTime(mod.detune || 0, t0);
+      modOsc.frequency.setValueAtTime(modFreq, early);
+      modOsc.detune.setValueAtTime(mod.detune || 0, early);
       modGain = ctx.createGain();
       modOsc.connect(modGain);
       if (modType === 'fm') {
-        modGain.gain.setValueAtTime(fmDeviation(mod.depth, modFreq), t0);
+        modGain.gain.value = fmDeviation(mod.depth, modFreq);
         modGain.connect(sine.frequency);
         modGain.connect(other.frequency);
       } else {
-        const { base, swing } = amGains(mod.depth);
+        const { base, swing } = (modType === 'ring' ? ringGains : amGains)(mod.depth);
         amNode.gain.value = base;
         modGain.gain.value = swing;
         modGain.connect(amNode.gain);
@@ -651,6 +698,12 @@ export class Synth {
         modType,
         modFreq,
         modDepth: modType ? mod.depth : 0,
+        /** How open the gate still is at `t` (0..1), for the next strike. */
+        levelAt: (t) => {
+          if (!g?.struck || t <= g.attackEnd) return g?.struck ? 1 : 0;
+          const d = t - g.attackEnd;
+          return Math.exp(-Math.min(d, g.fall.bend) / g.fall.aTau - Math.max(0, d - g.fall.bend) / g.fall.aTail);
+        },
         cut: (at) => {
           cutAt = at;
           const fade = 0.003;
@@ -664,7 +717,7 @@ export class Synth {
       });
     }
     for (const osc of allOscs) {
-      osc.start(t0);
+      osc.start(early);
       const voice = { osc, amp };
       this.voices.add(voice);
       osc.onended = () => {
@@ -691,8 +744,22 @@ export class Synth {
           sineGain.gain.setTargetAtTime(Math.cos((shape * Math.PI) / 2), now, 0.015);
           otherGain.gain.setTargetAtTime(Math.sin((shape * Math.PI) / 2) * (wave === 'spike' ? 2.4 : 1), now, 0.015);
         }
-        if (o.timbre !== undefined) drive.gain.setTargetAtTime(foldDrive(o.timbre), now, 0.015);
-        if (o.detune !== undefined) for (const osc of [sine, other]) osc.detune.setTargetAtTime(o.detune, now, 0.015);
+        if (o.timbre !== undefined) timbre = o.timbre;
+        if (o.timbreEnv !== undefined) timbreEnv = o.timbreEnv;
+        if (timbreEnv <= 0) drive.gain.setTargetAtTime(foldDrive(timbre), now, 0.015);
+        // Its modulation oscillator, while the kind of modulation stays the same.
+        if (o.mod && modOsc && o.mod.type === modType) {
+          modFreq = mtof(o.mod.note);
+          modOsc.frequency.setTargetAtTime(modFreq, now, 0.015);
+          if (o.mod.wave && o.mod.wave !== 'spike') modOsc.type = o.mod.wave;
+          if (modType === 'fm') modGain.gain.setTargetAtTime(fmDeviation(o.mod.depth, modFreq), now, 0.015);
+          else {
+            const { base, swing } = (modType === 'ring' ? ringGains : amGains)(o.mod.depth);
+            amNode.gain.setTargetAtTime(base, now, 0.015);
+            modGain.gain.setTargetAtTime(swing, now, 0.015);
+          }
+        }
+        if (o.detune !== undefined) for (const osc of [sine, other]) osc.detune.setTargetAtTime(o.detune + wander, now, 0.015);
         if (o.resonance !== undefined) filter.Q.setTargetAtTime(o.resonance, now, 0.015);
         if (o.cutoff !== undefined) cutoff = o.cutoff;
         if (o.lpg !== undefined) lpg = o.lpg;

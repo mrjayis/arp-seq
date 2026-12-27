@@ -1,5 +1,5 @@
 /** The Mic catcher's listening, off the main thread: working out a long sound's pitch would hold up the music. */
-import { hearCatch } from './catcher.js?v=536';
+import { hearCatch } from './catcher.js?v=538';
 
 self.onmessage = (e) => {
   const { x, sr, where } = e.data;

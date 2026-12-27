@@ -5,9 +5,10 @@
 // built from it) and turns older settings (arp voice 1 and 2, the chord synth's sound) into them.
 // Pure (unit-tested); the sound and the panels are in app.js.
 
-import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=536';
-import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=536';
-import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=536';
+import { WEST_MODS } from './synth.js?v=538';
+import { PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=538';
+import { obDefaults, cutoffFromWarmth } from './obsynth.js?v=538';
+import { MS20_WAVES, MS20_FILTERS, ms20Defaults } from './ms20.js?v=538';
 
 export const SYNTHS = [1, 2, 3, 4, 5];
 export const ENGINES = {
@@ -62,7 +63,8 @@ export const SYN_ROWS = [
     id: 'west', group: 'west', label: '', controls: [
       { k: 'Wave', label: 'Wave', kind: 'select', options: WAVES },
       { k: 'Shape', label: 'Shape', kind: 'range', min: 0, max: 100, fmt: 'shape', title: 'Sine (left) to the selected wave (right)' },
-      { k: 'Timbre', label: 'Timbre', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Wavefolding of the sine core' },
+      { k: 'Timbre', label: 'Timbre', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Wavefolding of the sine core, by the Buchla\'s five folding stages' },
+      { k: 'TimbreEnv', label: 'Timbre env', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'Each strike pushes the Timbre up by this much and lets it fall back with the gate (harder notes further), as an Easel\'s envelope patched to its timbre' },
       { k: 'Lpg', label: 'Gate', kind: 'select', options: LPG, title: 'Combo: filter + loudness, struck · LP: filter only, notes last their gate · VCA: loudness only, struck' },
       { k: 'Cutoff', label: 'Cutoff', kind: 'log', fmt: 'hz' },
       { k: 'Res', label: 'Resonance', kind: 'range', min: -10, max: 12, step: 0.1, fmt: 'res', title: 'The filter\'s peak at the cutoff, in dB: about −3 dB is flat (no resonance), lower is softer still' },
@@ -73,6 +75,20 @@ export const SYN_ROWS = [
       { k: 'Attack', label: 'Attack', kind: 'log', min: 2, max: 2000, fmt: 'ms', title: 'How quickly each note fades in' },
       { k: 'Release', label: 'Release', kind: 'log', min: 10, max: 4000, fmt: 'ms', title: 'Extra tail on each note' },
       { k: 'Detune', label: 'Detune', kind: 'range', min: -50, max: 50, fmt: 'ct' },
+    ],
+  },
+  {
+    id: 'west-mod', group: 'west', label: 'Mod osc', title: 'The Easel\'s second oscillator, modulating the first: bells, clangs and growls. (With Arp line 2\'s Mod on, line 2 is the modulator for the arp instead.)', controls: [
+      { k: 'ModType', label: 'Type', kind: 'select', options: Object.entries(WEST_MODS), title: 'AM: its loudness wobbles · FM: its pitch, for growls and clangs · Ring: balanced modulation, only the sums and differences, hollow and bell-like' },
+      { k: 'ModWave', label: 'Wave', kind: 'select', options: [['triangle', 'Triangle'], ['square', 'Square'], ['sawtooth', 'Saw'], ['sine', 'Sine']] },
+      { k: 'ModFollow', label: 'Follows keys', kind: 'check', title: 'On: its pitch moves with each note, so the tone stays the same. Off: it stays put, so every note rings differently (as an Easel off its keyboard tracking).' },
+      { k: 'ModTune', label: 'Tune', kind: 'range', min: -48, max: 48, step: 0.1, fmt: 'semis', title: 'Its pitch, in semitones from the note (or, not following the keys, from C3; far down it\'s a slow wobble)' },
+      { k: 'ModDepth', label: 'Depth', kind: 'range', min: 0, max: 100, fmt: 'pct' },
+    ],
+  },
+  {
+    id: 'west-out', group: 'west', label: 'Output', controls: [
+      { k: 'Spring', label: 'Spring reverb', kind: 'range', min: 0, max: 100, fmt: 'pct', title: 'The Easel\'s own spring reverb: dark, wobbly and splashy, apart from the Reverb send' },
     ],
   },
   {
@@ -272,6 +288,25 @@ const WEST_FROM = {
     Res: 'osc2Resonance', Attack: (o) => o.osc2Attack ?? o.arpAttack, Release: (o) => o.osc2Release ?? o.arpRelease, Detune: 'osc2Detune',
   },
 };
+/** The West-coast's later controls, as a synth starts (nothing changed until they're turned). */
+export const EASEL_DEFAULTS = { TimbreEnv: 0, ModType: 'off', ModWave: 'triangle', ModFollow: true, ModTune: 7, ModDepth: 30, Spring: 0 };
+/** Places to start from on the West-coast engine, in the manner of a Buchla Music Easel. */
+export const EASEL_PATCHES = {
+  bongo: { label: 'Bongos', Wave: 'triangle', Shape: 0, Timbre: 8, TimbreEnv: 22, Lpg: 'combo', Cutoff: 1500, Res: -1, Attack: 2, Release: 40, ModType: 'off', Spring: 28 },
+  pluck: { label: 'Timbre pluck', Wave: 'triangle', Shape: 12, Timbre: 14, TimbreEnv: 48, Lpg: 'combo', Cutoff: 3200, Res: -2, Attack: 2, Release: 60, ModType: 'off', Spring: 22 },
+  bells: { label: 'Ring bells', Wave: 'triangle', Shape: 0, Timbre: 4, TimbreEnv: 12, Lpg: 'combo', Cutoff: 5200, Res: -3, Attack: 2, Release: 400, ModType: 'ring', ModWave: 'sine', ModFollow: true, ModTune: 17.4, ModDepth: 70, Spring: 38 },
+  wood: { label: 'Wooden FM', Wave: 'triangle', Shape: 0, Timbre: 6, TimbreEnv: 15, Lpg: 'combo', Cutoff: 1700, Res: -2, Attack: 2, Release: 20, ModType: 'fm', ModWave: 'triangle', ModFollow: true, ModTune: 8.7, ModDepth: 34, Spring: 22 },
+  clang: { label: 'Clangs (free mod)', Wave: 'spike', Shape: 18, Timbre: 18, TimbreEnv: 30, Lpg: 'combo', Cutoff: 2800, Res: -2, Attack: 2, Release: 120, ModType: 'ring', ModWave: 'triangle', ModFollow: false, ModTune: 9.5, ModDepth: 75, Spring: 42 },
+  spike: { label: 'Spike bass', Wave: 'spike', Shape: 55, Timbre: 30, TimbreEnv: 25, Lpg: 'combo', Cutoff: 1500, Res: 1, Attack: 2, Release: 30, ModType: 'off', Spring: 8 },
+  sung: { label: 'Folded lead', Wave: 'square', Shape: 15, Timbre: 42, TimbreEnv: 18, Lpg: 'lp', Cutoff: 3400, Res: 0, Attack: 25, Release: 220, ModType: 'fm', ModWave: 'triangle', ModFollow: false, ModTune: -38, ModDepth: 11, Spring: 32 },
+};
+/** Patch `id` as synth settings (without the synth's number), whatever it doesn't say as it starts. */
+export function easelPatch(id) {
+  const p = Object.hasOwn(EASEL_PATCHES, id) ? EASEL_PATCHES[id] : null;
+  if (!p) return null;
+  const { label, ...rest } = p;
+  return { ...EASEL_DEFAULTS, Detune: 0, ...rest };
+}
 const ANALOG_FROM = { AWave1: 'chordWave', AWave2: 'chordWave2', ABlend: 'chordBlend', ADetune: 'chordDetune2', AWidth: 'chordPulseWidth', APwm: 'chordPwmDepth', APwmRate: 'chordPwmRate', ACutoff: 'chordCutoff', ARes: 'chordResonance' };
 export const ANALOG_ENV = { AAttack: 4, ADecay: 240, ASustain: 70, ARelease: 120, AEnv: 34, AFAttack: 1, AFDecay: 150, AFSustain: 0, AFRelease: 120 };
 const OB_FROM = (m) => {
@@ -309,6 +344,7 @@ export function synthFromOld(o, m) {
   const out = { [synKey(m, 'Engine')]: ENGINE_FROM[m](o), [synKey(m, 'Level')]: 100 };
   const west = WEST_FROM[m === 2 ? 2 : 1];
   for (const [k, from] of Object.entries(west)) out[synKey(m, k)] = get(from);
+  for (const [k, v] of Object.entries(EASEL_DEFAULTS)) out[synKey(m, k)] = v;
   for (const [k, from] of Object.entries(ANALOG_FROM)) out[synKey(m, k)] = get(from);
   // The Analog poly's envelopes, as it always sounded: a quick pluck that settles (a fresh synth's too).
   Object.assign(out, Object.fromEntries(Object.entries(ANALOG_ENV).map(([k, v]) => [synKey(m, k), v])));
@@ -399,6 +435,7 @@ export function migrateSynths(o) {
 export function formatSyn(fmt, v) {
   switch (fmt) {
     case 'pct': return `${v}%`;
+    case 'semis': return `${v > 0 ? '+' : ''}${v} st`;
     case 'ct': return `${v > 0 ? '+' : ''}${v} ct`;
     case 'hz': return v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)} kHz` : `${Math.round(v)} Hz`;
     case 'hz2': return `${Number(v).toFixed(2)} Hz`;
