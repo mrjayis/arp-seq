@@ -120,12 +120,12 @@ Sing a bass line or a melody into the microphone and the synths play it (the **S
 ### Mic catcher
 Press **Listen** and make sounds into the microphone while the track plays: tap a table, click, beatbox, sing or whistle a note, shake keys. Each sound is cut out, heard for what it is, and played back in the track from the next bar:
 - **Hits** are matched to the drum they're most like. With **Placement: Where it fits**, a low thud goes on the beats, a crack on 2 and 4 (with soft ghost notes), a tick between the beats. **Where I played it** keeps each on the 16th you played it on.
-- **Tones** (a sung, whistled or plucked note) are moved to the nearest note of the chord playing, and follow the chords, answering themselves up the chord now and then. **Pitch** can keep them in the key instead, or as they are.
+- **Tones** (a sung, whistled or plucked note) are moved to the nearest note of the chord playing, and follow the chords, answering themselves up the chord now and then. A melody sung without a break comes apart into its notes. **Pitch** can keep them in the key instead, or as they are.
 - **Textures** (a long breath, a rattle) come back as a backwards swell that ends on the bar line, every other bar.
 
 Everything follows the swing and the groove feel. Up to eight catches play at once; each fades out after **Keep** bars, or stays with 📌. **Freeze** stops catching but keeps playing. 🔊 plays one, **→ Kit** puts it on its row of Your samples. Catches aren't saved with the page: use → Kit for the ones you want to keep.
 
-**Headphones** on is best: it listens the whole time. Without headphones, untick it: the browser's echo cancelling is used, and the catcher learns (for a second or two) how much of the track comes back into the mic and only catches what's louder. Turn the main Volume down to catch softer sounds. If catches land late (Bluetooth), press **Calibrate** in the Recorder's Sing a line row.
+**Headphones** on is best: it listens the whole time. Without headphones, untick it: the browser's echo cancelling is used, and the catcher learns (for a second or two) how much of the track comes back into the mic and only catches what's louder. Turn the main Volume down to catch softer sounds. If Headphones is ticked but the mic can hear the track, it says so. If catches land late (Bluetooth), press **Calibrate** in the Recorder's Sing a line row.
 
 ### Clear all
 **Clear all** (top bar) puts everything back to how the app starts: every sound, sequence, pattern, progression, drum kit, effect, mixer setting and solo setting. It's kept: your scenes, loaded drum samples and breaks, the iReal Pro list, and what belongs to the device (theme, folded windows, MIDI, audio output, Volume). It asks "Sure?" first; while playing it comes in on the next bar, like a scene; and **Undo recall** in the Scenes window brings back everything as it was.

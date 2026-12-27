@@ -5,8 +5,8 @@
  * a pitched tone or a long texture, and for a hit which drum it's most like), and where it
  * plays in the bar.
  */
-import { drumFeatures, guessDrumRow } from './drumsort.js?v=531';
-import { pitchTrack } from './sing.js?v=531';
+import { drumFeatures, guessDrumRow } from './drumsort.js?v=534';
+import { pitchTrack, notesFromTrack } from './sing.js?v=534';
 
 /**
  * The audio thread's side: the microphone on input 0, the app's own output on input 1. Every
@@ -77,6 +77,35 @@ export class Catcher {
     this.level = 0; // the latest mic level (for a meter)
     this.carry = new Float32Array(0); // mic samples short of a whole hop
     this.carryStart = 0;
+    this.warm = Math.round(0.3 * sr / HOP); // hops spent only learning the room's noise, at the start
+    this.over = 0; // hops in a row above the threshold (a sound that comes in gently)
+    this.overAt = 0;
+    this.armed = true; // it has been quiet since the last sound (so a drone isn't caught over and over)
+    this.envs = []; // [mic, output] levels every 8 hops, the last 4 s: whether they move together
+    this.envN = 0;
+  }
+
+  /**
+   * Whether the mic is hearing the track (speakers on, though Headphones is ticked): its level
+   * follows the output's, a moment later, over the last few seconds.
+   */
+  leaking() {
+    const n = this.envs.length;
+    if (n < 150) return false;
+    const L = 20; // lags to try (~21 ms each)
+    const o = this.envs.slice(0, n - L).map((e) => e[1]);
+    const mo = o.reduce((a, b) => a + b, 0) / o.length;
+    const so = Math.sqrt(o.reduce((a, b) => a + (b - mo) ** 2, 0));
+    if (so / Math.sqrt(o.length) < 1e-3) return false; // (nothing much playing, or nothing moving)
+    for (let lag = 0; lag < L; lag++) {
+      const m = o.map((_, i) => this.envs[i + lag][0]);
+      const mm = m.reduce((a, b) => a + b, 0) / m.length;
+      const sm = Math.sqrt(m.reduce((a, b) => a + (b - mm) ** 2, 0));
+      if (sm / Math.sqrt(m.length) < 3e-4) continue; // (nothing moving there)
+      const dot = m.reduce((a, b, i) => a + (b - mm) * (o[i] - mo), 0);
+      if (dot / (sm * so) > 0.75) return true;
+    }
+    return false;
   }
 
   /** The level (RMS) a new sound has to beat just now. */
@@ -136,6 +165,10 @@ export class Catcher {
     this.outHist.push(Math.sqrt(this.oh.reduce((a, b) => a + b, 0) / this.oh.length));
     if (this.outHist.length > Math.round(0.4 * this.sr / HOP)) this.outHist.shift();
     this.level = lvl;
+    if (++this.envN % W === 0) {
+      this.envs.push([lvl, this.outHist[this.outHist.length - 1]]);
+      if (this.envs.length > Math.round(4 * this.sr / HOP / W)) this.envs.shift();
+    }
     // How much of the output comes back: the mic's level against the output's (its loudest just
     // before: the sound takes a while to come back), high in the last few seconds' spread (a new
     // sound now and then hardly moves it).
@@ -151,8 +184,15 @@ export class Catcher {
         }
       }
     }
+    if (this.warm > 0) {
+      this.warm--;
+      this.floor = this.warmed ? this.floor * 0.95 + lvl * 0.05 : Math.max(1e-5, lvl);
+      this.warmed = true;
+      return null;
+    }
     const thr = this.threshold();
     let done = null;
+    if (lvl > thr) { if (!this.over++) this.overAt = at; } else { this.over = 0; if (!this.ev) this.armed = true; }
     if (this.ev) {
       const ev = this.ev;
       ev.peak = Math.max(ev.peak, lvl);
@@ -169,6 +209,11 @@ export class Catcher {
       if (this.cool > 0) this.cool--;
       else if (this.learning()) { /* (the track is playing, and how much of it comes back isn't known yet) */ }
       else if (rms > thr && rms > 2 * Math.max(prevLvl, 1e-6)) this.begin(rms, at, x, i);
+      else if (this.armed && this.over >= 12) {
+        // It came in gently (a sung note, a breath): from where it rose above the rest.
+        this.ev = { start: this.overAt, peak: lvl, quiet: 0 };
+        this.armed = false;
+      }
       // Between sounds: the room's noise (learned down fast, up slowly).
       if (!this.ev) {
         this.floor = lvl < this.floor ? this.floor * 0.8 + lvl * 0.2 : this.floor + (lvl - this.floor) * 0.003;
@@ -185,6 +230,7 @@ export class Catcher {
     let k = i;
     while (k < i + HOP - 1 && Math.abs(x[k]) < pk * 0.25) k++;
     this.ev = { start: at + (k - i), peak: rms, quiet: 0 };
+    this.armed = false;
   }
 
   finish(ev, end) {
@@ -216,6 +262,7 @@ export function roleOf(row) {
   return 'perc';
 }
 
+const pitchOf = (x, sr) => (x.length / sr >= 0.08 ? pitchTrack(x, sr, { hopSec: 0.015, minHz: 60, maxHz: 1500 }) : []);
 const toHz = (m) => 440 * 2 ** ((m - 69) / 12);
 
 /**
@@ -224,7 +271,7 @@ const toHz = (m) => 440 * 2 ** ((m - 69) / 12);
  * or whistled note, a plucked string); a texture is long and unpitched (a breath, a rattle, a
  * crowd); everything else is a hit.
  */
-export function analyzeCatch(x, sr) {
+export function analyzeCatch(x, sr, track = pitchOf(x, sr)) {
   const dur = x.length / sr;
   let peak = 0;
   for (let i = 0; i < x.length; i++) peak = Math.max(peak, Math.abs(x[i]));
@@ -233,8 +280,7 @@ export function analyzeCatch(x, sr) {
   // The pitch, where it holds: the median of the voiced frames, if most of the sound is voiced.
   let midi = null;
   let voiced = 0;
-  if (dur >= 0.08) {
-    const track = pitchTrack(x, sr, { minHz: 60, maxHz: 1500 });
+  if (track.length) {
     const loud = track.filter((t) => t.rms > 0);
     const v = loud.map((t) => t.midi).filter((m) => m != null).sort((a, b) => a - b);
     voiced = loud.length ? v.length / loud.length : 0;
@@ -253,9 +299,35 @@ export function analyzeCatch(x, sr) {
   const top = Math.max(0, ...lv);
   const sustain = lv.filter((v) => v > top * 0.1).length * w / sr;
   let kind = 'hit';
-  if (midi != null && dur >= 0.18 && (voiced >= 0.5 || ring > 0.15)) kind = 'tone';
+  // (a short, deep thud has a pitch too, but it's a drum: below ~A2, a tone has to be held)
+  const thud = midi != null && midi < 45 && sustain < 0.35;
+  if (midi != null && !thud && dur >= 0.18 && (voiced >= 0.5 || ring > 0.15)) kind = 'tone';
   else if (dur >= 0.6 && sustain >= 0.45) kind = 'texture';
   return { kind, row, role: roleOf(row), midi: midi == null ? null : Math.round(midi * 100) / 100, hz: midi == null ? 0 : toHz(midi), dur, sustain, peak };
+}
+
+/**
+ * What was caught in `x`: [{at (s into it), x, …analyzeCatch}]. Mostly one sound; a melody sung
+ * without a break (two or more held notes making up most of it) comes apart into its notes.
+ */
+export function hearCatch(x, sr) {
+  const track = pitchOf(x, sr);
+  const notes = notesFromTrack(track, { minDur: 0.12 });
+  const held = notes.reduce((a, n) => a + n.end - n.start, 0);
+  if (notes.length < 2 || held < 0.7 * x.length / sr) return [{ at: 0, x, ...analyzeCatch(x, sr, track) }];
+  return notes.map((n, k) => {
+    const from = k ? Math.max(0, Math.round((n.start - PRE_ROLL) * sr)) : 0;
+    const to = k < notes.length - 1 ? Math.round(notes[k + 1].start * sr) : x.length;
+    const y = x.slice(from, to);
+    const fade = (len, at) => { const m = Math.min(y.length, Math.round(len * sr)); for (let i = 0; i < m; i++) y[at(i)] *= i / m; };
+    if (k) fade(PRE_ROLL, (i) => i);
+    if (to < x.length) fade(0.015, (i) => y.length - 1 - i);
+    let peak = 0;
+    for (const v of y) peak = Math.max(peak, Math.abs(v));
+    const row = guessDrumRow(drumFeatures(y, sr)) || 'u_snare';
+    const dur = y.length / sr;
+    return { at: from / sr, x: y, kind: 'tone', row, role: roleOf(row), midi: Math.round(n.midi * 100) / 100, hz: toHz(n.midi), dur, sustain: dur, peak };
+  });
 }
 
 // ---------------------------------------------------------------- Pitch
