@@ -1636,3 +1636,9 @@ select[data-lofi].on { outline: 1px solid var(--mod); }
 .mic-catch.texture .mic-catch-name { font-style: italic; }
 .mic-catch button { padding: 1px 6px; }
 .mic-catch button[aria-pressed="true"] { background: var(--accent, #d64533); color: #fff; }
+
+/* ---------- dice, auto parts ---------- */
+.dice-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#dice.pending { background: var(--brick); border-color: var(--brick); color: #fff; }
+.arr-parts-now { flex-basis: 100%; }
+.arr-parts-now:empty, .dice-group .status:empty { display: none; }

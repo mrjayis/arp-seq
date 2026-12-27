@@ -848,7 +848,9 @@ export function sweeten(pcs, rootPc, tuning, fixed = new Map()) {
  * go to a key whose home chord (I major, or i minor) is in the progression, the first
  * such chord winning. `slots` = progression slots {root, type}. null for none.
  */
-export function autoTonic(slots) {
+export const autoTonic = (slots) => autoKey(slots)?.tonic ?? null;
+/** …and whether it's minor: {tonic, minor}, or null for none. */
+export function autoKey(slots) {
   const chords = slots.filter((s) => s && s.type !== 'rest' && CHORDS[s.type]);
   if (!chords.length) return null;
   // The triad and seventh only: 9ths and 13ths would pull the key away.
@@ -863,10 +865,10 @@ export function autoTonic(slots) {
       const home = chords.findIndex((s) => s.root === tonic && isMinor(s.type) === minor);
       // Fit first; then having the home chord (earlier is better); then the first chord's root.
       const score = fit * 100 + (home >= 0 ? 50 - home : 0) + (chords[0].root === tonic ? 1 : 0);
-      if (!best || score > best.score) best = { score, tonic };
+      if (!best || score > best.score) best = { score, tonic, minor };
     }
   }
-  return best.tonic;
+  return { tonic: best.tonic, minor: best.minor };
 }
 
 // ---- Arr: an automatic arranger that mutes sections at random.

@@ -9,7 +9,7 @@
  *
  * MASTER_SOUNDS are its characters; 'natural' leaves the tone alone (as the app was before).
  */
-import { softClipCurve } from './synth.js?v=538';
+import { softClipCurve } from './synth.js?v=541';
 
 /**
  * low, mud, presence, air: EQ (dB at 110 Hz shelf, 320 Hz, 3.2 kHz, 9 kHz shelf). side: the
