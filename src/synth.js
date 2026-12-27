@@ -1,5 +1,5 @@
 // Small polyphonic Web Audio synth used as the built-in sound source.
-import { planEnvelope } from './envplan.js?v=534';
+import { planEnvelope } from './envplan.js?v=536';
 
 const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -146,33 +146,21 @@ export class Synth {
     this.release = 0.12;
     this.master = ctx.createGain();
     this.master.gain.value = 0.5;
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -12;
-    // The limiter: a fast, hard compressor holding peaks just under full scale (Volume 100
-    // with everything playing would otherwise clip), then a soft clipper that catches
-    // whatever gets past it, so the output never goes over.
-    const limiter = ctx.createDynamicsCompressor();
-    limiter.threshold.value = -3;
-    limiter.knee.value = 0;
-    limiter.ratio.value = 20;
-    limiter.attack.value = 0.001;
-    limiter.release.value = 0.12;
-    const scale = ctx.createGain();
-    scale.gain.value = 1 / 4; // the clip curve covers ±4
-    const clip = ctx.createWaveShaper();
-    clip.curve = softClipCurve(4096, { range: 4 });
-    clip.oversample = '4x';
-    this.master.connect(comp).connect(limiter).connect(scale).connect(clip).connect(ctx.destination);
-    this.out = comp; // shared bus for other sound sources (percussion)
-    this.limiter = limiter;
-    this.final = clip; // what reaches the speakers (the Recorder takes it from here)
+    // The synths' level into the master (master.js): the Volume comes last, after it.
+    this.chain = null;
     this.voices = new Set();
     this.monoLines = new Map(); // mono line name -> its most recent voice
   }
 
-  setVolume(v) {
-    this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
+  /** Through the master stage (master.js). `final`: what reaches the speakers (the Recorder takes it from here). */
+  toMaster(chain) {
+    this.chain = chain;
+    this.master.connect(chain.synths);
+    this.out = chain.drums; // for the drums, at their own level
+    this.final = chain.final;
   }
+
+  setVolume(v) { this.chain?.setVolume(v); }
 
   /**
    * Play a note starting at `time` (ctx seconds) lasting `duration` seconds.

@@ -1,7 +1,7 @@
 // Shared send effects: a tempo-synced (optionally ping-pong) delay and a
 // convolution reverb with a generated stereo impulse response.
 
-import { PPQN, RATES } from './core.js?v=534';
+import { PPQN, RATES } from './core.js?v=536';
 
 export const DELAY_TIMES = ['1/16', '1/16D', '1/8T', '1/8', '1/8D', '1/4T', '1/4', '1/4D', '1/2', '1/2D'];
 const EXTRA_PULSES = { '1/4T': 16, '1/4D': 36, '1/2': 48, '1/2D': 72 };
@@ -66,7 +66,10 @@ export class Delay {
     const merger = ctx.createChannelMerger(2);
     this.out = ctx.createGain();
 
-    this.input.connect(this.tone);
+    this.lowCut = ctx.createBiquadFilter(); // what's too low to echo without muddying
+    this.lowCut.type = 'highpass';
+    this.lowCut.frequency.value = 10;
+    this.input.connect(this.lowCut).connect(this.tone);
     this.tone.connect(this.left);
     this.tone.connect(this.toRight).connect(this.right);
     this.left.connect(this.cross).connect(this.right);
@@ -94,6 +97,8 @@ export class Delay {
     if (this.pingPongOn) this.cross.gain.setTargetAtTime(this.fb, at, glide);
   }
 
+  setLowCut(hz) { this.lowCut.frequency.setTargetAtTime(hz, this.ctx.currentTime, 0.03); }
+
   setTone(hz, at = this.ctx.currentTime, glide = 0.03) {
     this.tone.frequency.setTargetAtTime(hz, at, glide);
   }
@@ -118,7 +123,10 @@ export class Reverb {
     this.tone2.type = 'lowpass';
     this.tone2.frequency.value = 20000;
     this.out = ctx.createGain();
-    this.input.connect(this.pre).connect(this.convolver).connect(this.tone).connect(this.tone2).connect(this.out).connect(destination);
+    this.lowCut = ctx.createBiquadFilter(); // (a low end in the reverb only muddies)
+    this.lowCut.type = 'highpass';
+    this.lowCut.frequency.value = 10;
+    this.input.connect(this.lowCut).connect(this.pre).connect(this.convolver).connect(this.tone).connect(this.tone2).connect(this.out).connect(destination);
     this.size = 0;
     this.damping = 0;
     this.base = 0;
@@ -140,6 +148,8 @@ export class Reverb {
     fillImpulse([ir.getChannelData(0), ir.getChannelData(1)], rate, seconds, damping, Math.random, base);
     this.convolver.buffer = ir;
   }
+
+  setLowCut(hz) { this.lowCut.frequency.setTargetAtTime(hz, this.ctx.currentTime, 0.03); }
 
   setPreDelay(seconds) {
     this.pre.delayTime.setTargetAtTime(seconds, this.ctx.currentTime, 0.02);
