@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Catcher, analyzeCatch, roleOf, chordPcs, nearestIn, stepIn, barPlays, placeCatch, ageGain, homeStep, coin } from '../src/catcher.js';
+import { Catcher, analyzeCatch, hearCatch, roleOf, chordPcs, nearestIn, stepIn, barPlays, placeCatch, ageGain, homeStep, coin } from '../src/catcher.js';
 
 const SR = 48000;
 let seed = 1;
@@ -119,6 +119,8 @@ test('analyzeCatch: a kick, a hat, a sung note, a texture', () => {
   const k = analyzeCatch(kick(), SR);
   assert.equal(k.kind, 'hit');
   assert.equal(k.role, 'low');
+  assert.equal(analyzeCatch(tone(65, 0.24).map((v, i) => v * Math.exp(-i / SR * 12)), SR).kind, 'hit'); // a short deep thud
+  assert.equal(analyzeCatch(tone(98, 0.7), SR).kind, 'tone'); // a low sung note
   const h = analyzeCatch(hat(), SR);
   assert.equal(h.kind, 'hit');
   assert.equal(h.role, 'hat');
@@ -198,4 +200,49 @@ test('placeCatch: up to max, then the oldest of its kind (or the oldest) goes; k
   assert.equal(homeStep('back'), 4);
   assert.ok(coin(1, 2, 3) >= 0 && coin(1, 2, 3) < 1);
   assert.equal(coin(1, 2, 3), coin(1, 2, 3));
+});
+
+test('catcher: gentle starts in a noisy room are caught, and the room itself is not', () => {
+  for (const noise of [0.0005, 0.005, 0.02]) for (const attack of [0.02, 0.1, 0.25]) {
+    seed = 21;
+    const s = tone(220, 1);
+    for (let i = 0; i < attack * SR; i++) s[i] *= i / (attack * SR);
+    const got = run(new Catcher({ sr: SR }), stream(3, [[1, s]], noise));
+    assert.equal(got.length, 1, `noise ${noise}, attack ${attack}: ${got.map((g) => g.t.toFixed(2))}`);
+    assert.ok(got[0].t > 0.99 && got[0].t < 1.15);
+  }
+  // A drone that never stops is caught once, not again and again.
+  seed = 22;
+  assert.equal(run(new Catcher({ sr: SR }), stream(9, [[1, tone(110, 8)]])).length, 1);
+});
+
+test('hearCatch: a melody sung without a break comes apart into its notes; one sound stays whole', () => {
+  const hz = [220, 262, 330];
+  const x = new Float32Array(Math.round(1.2 * SR));
+  let ph = 0;
+  for (let i = 0; i < x.length; i++) {
+    const t = i / SR;
+    ph += 2 * Math.PI * hz[Math.min(2, Math.floor(t / 0.4))] / SR;
+    x[i] = 0.3 * Math.min(1, t / 0.02, (1.2 - t) / 0.05) * (Math.sin(ph) + 0.4 * Math.sin(2 * ph));
+  }
+  const got = hearCatch(x, SR);
+  assert.deepEqual(got.map((g) => Math.round(g.midi)), [57, 60, 64]);
+  for (const [k, g] of got.entries()) { assert.equal(g.kind, 'tone'); assert.ok(Math.abs(g.at - k * 0.4) < 0.05, String(g.at)); }
+  seed = 5;
+  for (const s of [kick(), hat(), tone(), texture()]) assert.equal(hearCatch(s, SR).length, 1);
+});
+
+test('catcher: knows when the mic hears the track though Headphones is on', () => {
+  seed = 31;
+  const out = stream(6, Array.from({ length: 12 }, (_, k) => [k * 0.5, kick()]), 0);
+  const lag = Math.round(0.08 * SR);
+  const mic = new Float32Array(out.length);
+  for (let i = 0; i < mic.length; i++) mic[i] = (i >= lag ? out[i - lag] * 0.2 : 0) + 0.0005 * rand();
+  const a = new Catcher({ sr: SR });
+  run(a, mic, out);
+  assert.ok(a.leaking());
+  // Real headphones: someone making sounds of their own.
+  const b = new Catcher({ sr: SR });
+  run(b, stream(6, [[0.7, tone()], [2.3, hat()], [2.9, kick()], [4.4, tone(330)], [5.2, hat()]]), out);
+  assert.ok(!b.leaking());
 });
