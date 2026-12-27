@@ -5,8 +5,8 @@
  * a pitched tone or a long texture, and for a hit which drum it's most like), and where it
  * plays in the bar.
  */
-import { drumFeatures, guessDrumRow } from './drumsort.js?v=538';
-import { pitchTrack, notesFromTrack } from './sing.js?v=538';
+import { drumFeatures, guessDrumRow } from './drumsort.js?v=541';
+import { pitchTrack, notesFromTrack } from './sing.js?v=541';
 
 /**
  * The audio thread's side: the microphone on input 0, the app's own output on input 1. Every

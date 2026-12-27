@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=538" />
-  <link rel="stylesheet" href="mac.css?v=538" />
+  <link rel="stylesheet" href="styles.css?v=541" />
+  <link rel="stylesheet" href="mac.css?v=541" />
 </head>
 <body>
   <main class="device">
@@ -85,6 +85,12 @@
         <select id="tempo-mod" title="Metric modulation of the whole piece: the tempo changes by this ratio on the next bar line, so a subdivision becomes the new beat (3:2: the quarter-note triplet becomes the beat, 1.5× as fast; 2:3: the dotted quarter becomes the beat). While stopped it changes at once." aria-label="Metric modulation of the tempo"></select>
         <button id="tempo-back" title="Back to the tempo before the last metric modulation (on the next bar line)" disabled>Back</button>
         <button id="mixer-btn" class="arr" aria-pressed="false" title="Open or close the mixer: a fader, meter, mute and solo for every section, the effect returns and the master">Mixer</button>
+        <span class="dice-group">
+          <button id="dice" class="arr" title="Dice: roll the setup you have. New arp steps, chord rhythm, chords (in the same key), beat, bass notes, synth sounds and effects, each within musical limits. What's switched on, the synths' engines, your samples, the levels, tempo and key stay. While playing it lands on the next bar line.">🎲 Dice</button>
+          <select id="dice-amount" class="arr-bars" aria-label="How far the dice go" title="How far a throw goes. A little: the same piece, nudged (same chords and rhythms). Some: new chords, patterns and sounds, not far off. A lot: anything within reason."></select>
+          <button id="dice-undo" class="arr" title="Undo dice: back to before the last throw (press again for the one before)" disabled>Undo dice</button>
+          <span id="dice-status" class="status" aria-live="polite"></span>
+        </span>
         <button id="clear-all" class="arr" title="Put every sound, sequence, pattern, progression and effect back to how the app starts (scenes, loaded samples and breaks, the iReal list, theme, MIDI and audio settings are kept). Undo recall (in Scenes) brings it all back.">Clear all</button>
         <details class="arr-zone" id="arr-zone">
           <summary class="arr-summary" title="The arrangement: Arr (automatic arranging, its song form and synths) and the Section for every module (click to show or hide)"><span class="arr-summary-label">🎚 Arrangement</span> <span id="arr-zone-now" class="arr-zone-now"></span></summary>
@@ -92,11 +98,14 @@
           <button id="arr" class="arr" aria-pressed="false" title="Arr: arrange automatically, in phrases like a track: an Intro, then Verses, Grooves, Builds that add a part at a time into Drops (everything in), and Breakdowns (the beat and bass out). It changes on the bar line every few bars (the menu beside it), a part or two at a time, with the big moves on the phrase line. The button shows the section. Press again to move on to the next section.">Arr</button>
           <button id="arr-cancel" class="arr" disabled title="Cancel Arr: everything plays again, now">Cancel</button>
           <select id="arr-bars" class="arr-bars" aria-label="How often Arr changes the arrangement"></select>
+          <select id="arr-auto" class="arr-bars" aria-label="Where sections B, C and D come from" title="Auto B C D: sections B, C and D are composed from your section A, so Arr plays a whole song from one loop. B moves away from home and thins out, C is the chorus (bigger beat, an octave wider), D the half-time bridge that turns back to A. All in A's key, with its kinds of chord, its sounds and its rhythms, varied. Change A and they're composed again the next time it leaves A. New each round: different parts every time. My own B C D: what you've put in those sections (kept safe while Auto is on)."></select>
+          <button id="arr-auto-new" class="arr" title="Compose new B, C and D parts from A (while Arr is in another part: when A comes round)" hidden>New parts</button>
           <select id="arr-a-bars" class="arr-bars" aria-label="Arr's song form: how long section A plays before B" title="Song form: Arr plays section A (every module's Section A: your main chords and sounds) for this many bars, ending on a Drop, then switches every module to Section B for the B bars: a Breakdown (the beat and bass out, B's chords exposed), then a Build, back into A on a Drop. Round and round (with C and D, after B: A, B, C, D, A…). A only: no B, as before."></select>
           <select id="arr-b-bars" class="arr-bars" aria-label="How long section B plays" title="How long the B part plays (half Breakdown, half Build) before Arr goes back to A"></select>
           <select id="arr-c-bars" class="arr-bars" aria-label="How long section C plays" title="A third part after B: every module's Section C (a chorus, say), arranged as A is (Verses, Grooves, Builds, ending on a Drop). No C: straight on to D, or back to A."></select>
           <select id="arr-d-bars" class="arr-bars" aria-label="How long section D plays" title="A fourth part, last: every module's Section D (a bridge or second breakdown), as B is (a Breakdown, then a Build), then back to A. No D: back to A after C."></select>
           <button id="arr-synths" class="arr" aria-pressed="true" title="Arr changes synths too: a Drop layers a second synth on the arp and on the chords, a Breakdown moves the chords to the softest pad and the arp to a gentle voice, a Groove sometimes gives the arp another lead. It only borrows synths nothing else plays on (not the bass line's, the mouse's, the picture's, a score part's, or one played live on a MIDI in channel). Cancel puts yours back.">Synths</button>
+          <span id="arr-parts-now" class="status arr-parts-now" aria-live="polite"></span>
           <div class="field inline section-all" title="Switch every module to section A, B, C or D at once (Arpeggiator, Sequencer, both arp voices, Progression, Chord rhythm, Mono, Percussion and Breakbeat). While playing it changes on the next bar line.">Section <div class="seg slots" id="section-all" role="group" aria-label="Section for every module"></div></div>
           </div>
         </details>
@@ -781,6 +790,10 @@
       <p class="hint">Synthesized Latin, 808-style and Linn-style kits, or <b>Your samples</b>: load your own recordings (they stay in this browser). In time with the clock and swing. Tap a
         cell to cycle off → hit → accent; tap a name to mute it. Conditions make hits play only on some bars; a row's
         length (right) lets it loop sooner and drift against the others.</p>
+      <div class="row drum-balance-row">
+        <button id="drum-balance" title="Auto-balance: listens to each sound in this kit and sets its level so the kit sits like a mixed one: kick and snare in front, toms and percussion behind them, hats and shakers well back. Works on the built-in kits and your samples (the levels are in the kit's mixer below; Undo puts them back).">⚖ Auto-balance</button>
+        <span id="drum-balance-status" class="status" aria-live="polite"></span>
+      </div>
       <div class="row drum-vary">
         <label class="field inline">Tap sets <select id="drum-tap" title="Hits: tap cycles off → hit → accent. Conditions: tap gives a hit the chosen condition."></select></label>
         <label class="field inline">Condition <select id="drum-cond"></select></label>
@@ -1326,7 +1339,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=538"></script>
+  <script type="module" src="src/app.js?v=541"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
