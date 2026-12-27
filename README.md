@@ -213,11 +213,14 @@ Five synths, each in its own window, each able to play any engine. They don't pl
 - **Sections A–D:** each synth has its own (its engine, level, every engine's settings and its chorus), and the top bar's Section and Song mode switch them with everything else.
 - **Live controls:** every control changes the notes already sounding, not just the next ones: held pads and MIDI notes, notes still ringing out, a one-voice synth's note. Filters, resonance, oscillators (waves, blend, detune, interval, mix), drive and vibrato follow at once; the envelopes are re-planned from that moment, so a note still in its attack finishes it at the new speed, one decaying or sustaining heads for the new Sustain, and one let go (or still to be) fades over the new Release. (Only a note's start can't be changed once it's struck: the E.Piano's Tine and the Upright bass's pluck.)
 
-**West-coast:** a complex oscillator feeding a low-pass gate:
-- **Timbre** folds the sine core (a triangle wavefolder). At 0 it's a pure sine; turning it up adds bright, glassy harmonics.
+**West-coast:** in the manner of a Buchla Music Easel: a complex oscillator, a second one to modulate it, a vactrol low-pass gate and a spring reverb:
+- **Patch** sets the controls below to a starting sound: Bongos, Timbre pluck, Ring bells, Wooden FM, Clangs (free mod), Spike bass, Folded lead.
+- **Timbre** folds the sine core as the Buchla 259's circuit does: five folding stages at uneven levels, softened a little after. At 0 it's a pure sine. **Timbre env** pushes it up with each strike and lets it fall back with the gate, harder notes further.
+- **Mod osc**: the second oscillator. **Type**: AM, FM or Ring (balanced). **Tune** is in semitones from the note; with **Follows keys** off it stays put (from C3), so every note rings differently, or wobbles slowly far down.
+- **Spring reverb**: the Easel's own, dark and splashy, apart from the Reverb send.
 - **Shape** crossfades between the folded sine and a second **Wave**: Saw, Square, Triangle, Spike (a narrow pulse) or Sine.
 - **Gate**, with three modes:
-  - **Combo** strikes a vactrol-style low-pass gate. **Cutoff** sets brightness, loudness *and* how long the note rings (from ~40 ms closed to ~2.5 s fully open), so there's no separate decay control. The note's Gate time doesn't affect it.
+  - **Combo** strikes a vactrol-style low-pass gate: a bright snap, then a long, dark tail. Harder notes ring longer, and quick notes find the gate still partly open. **Cutoff** sets brightness, loudness *and* how long the note rings (from ~40 ms closed to ~2.5 s fully open), so there's no separate decay control. The note's Gate time doesn't affect it.
   - **VCA** works the same way without the filter.
   - **LP** is filter only: the note holds for exactly its Gate time.
 - **Resonance** for the gate's filter (in dB of peak at the cutoff, −10 to +12: about −3 dB is flat, with no resonance at all, and lower rounds the cutoff off more softly), **Detune** (±50 cents), and an **Envelope**: **Attack** is how quickly each note fades in; **Release** adds tail, on top of the ring in Combo/VCA, or as the fade after the gate in LP.
