@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=528" />
-  <link rel="stylesheet" href="mac.css?v=528" />
+  <link rel="stylesheet" href="styles.css?v=531" />
+  <link rel="stylesheet" href="mac.css?v=531" />
 </head>
 <body>
   <main class="device">
@@ -1073,6 +1073,35 @@
       </div>
     </section>
 
+    <section class="panel mic" id="mic-panel" aria-label="Mic catcher">
+      <h2>Mic catcher</h2>
+      <p class="hint">Make sounds into the microphone while the track plays (tap, click, knock, beatbox, sing or whistle a note,
+        shake something), and it catches them and plays them back in the track. Each is heard for what it is: a hit (and which
+        drum it's most like: a low thud plays like a kick, a crack like a snare, a tick like a hat), a tone (its pitch, moved to the
+        chord's notes as the chords change) or a texture (a long sound, played backwards as a swell into the bar). Where it fits
+        puts each where its kind belongs; Where I played it keeps it on the 16th you played it on. With headphones it can listen
+        all the time. Through speakers, it learns how much of the track comes back into the mic and only catches what's louder
+        than that, so turn the Volume down (or the speakers) and play a little louder. The timing is corrected by Sing a line's
+        Timing (Calibrate, in the Recorder).</p>
+      <div class="row">
+        <button id="mic-on" aria-pressed="false" title="Start listening to the microphone (the browser asks to allow it the first time)">Listen</button>
+        <label class="check" title="On: headphones (or an earpiece): the mic hears only you, so it listens as it is. Off: speakers: the browser's echo cancelling is on, and it learns how much of the track reaches the mic and only catches sounds louder than that."><input id="mic-headphones" type="checkbox" /> Headphones</label>
+        <button id="mic-freeze" aria-pressed="false" title="Stop catching new sounds: what's caught keeps playing">Freeze</button>
+        <button id="mic-clear" title="Let go of everything caught (but what's kept with 📌)">Clear</button>
+        <div class="rec-meter mic-meter" title="The microphone's level; the mark is how loud a sound has to be to be caught just now" aria-hidden="true"><div id="mic-meter-fill"></div><div id="mic-meter-mark"></div></div>
+        <span id="mic-status" class="status" aria-live="polite"></span>
+      </div>
+      <div class="row">
+        <label class="field slider" title="How soft a sound it catches: higher catches quieter sounds (and more of the room)">Sensitivity <output id="mic-sense-val"></output><input id="mic-sense" type="range" min="0" max="100" step="1" /></label>
+        <label class="field" title="What it keeps of what it hears">Catch <select id="mic-catch"></select></label>
+        <label class="field" title="Where it fits: a kick-like hit on the beats, a snare-like one on 2 and 4, a hat-like one between, a tone answered up the chord, a texture as a swell into every other bar. Where I played it: on the 16th you played it on (looping each bar).">Placement <select id="mic-place"></select></label>
+        <label class="field" title="Tones (and clearly pitched hits): moved to the nearest note of the chord playing (following the chords), of the key, or left as they are">Pitch <select id="mic-pitch"></select></label>
+        <label class="field" title="How long each catch plays before it fades away (a new catch also takes the place of an old one once there are eight)">Keep <select id="mic-keep"></select></label>
+        <label class="field slider">Level <output id="mic-level-val"></output><input id="mic-level" type="range" min="0" max="100" step="1" /></label>
+      </div>
+      <div id="mic-catches" class="mic-catches"></div>
+    </section>
+
     <section class="panel song" id="song-panel" aria-label="Song">
       <div class="seq-head">
         <h2>Song</h2>
@@ -1296,7 +1325,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=528"></script>
+  <script type="module" src="src/app.js?v=531"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>
