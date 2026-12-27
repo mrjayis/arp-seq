@@ -1624,3 +1624,15 @@ button.house:hover { filter: brightness(1.12); }
 .strip-lofi { font-size: 10px; max-width: 100%; margin: 2px 0; padding: 1px 2px; }
 select[data-lofi].on { outline: 1px solid var(--mod); }
 #groove.on { outline: 1px solid var(--mod); }
+
+/* Mic catcher */
+.mic-meter { position: relative; }
+#mic-meter-fill { height: 100%; width: 0; background: linear-gradient(to right, #2fae5b 0 70%, #e0b030 70% 90%, #d64533 90%); background-size: 120px 100%; }
+#mic-meter-mark { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--ink, #222); }
+#mic-on[aria-pressed="true"], #mic-freeze[aria-pressed="true"] { background: var(--accent, #d64533); color: #fff; }
+.mic-catches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mic-catch { display: flex; align-items: center; gap: 4px; border: 1.5px solid var(--line); border-radius: 4px; padding: 2px 4px; }
+.mic-catch-name { min-width: 9em; }
+.mic-catch.texture .mic-catch-name { font-style: italic; }
+.mic-catch button { padding: 1px 6px; }
+.mic-catch button[aria-pressed="true"] { background: var(--accent, #d64533); color: #fff; }
