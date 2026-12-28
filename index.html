@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pixelify+Sans:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=541" />
-  <link rel="stylesheet" href="mac.css?v=541" />
+  <link rel="stylesheet" href="styles.css?v=544" />
+  <link rel="stylesheet" href="mac.css?v=544" />
 </head>
 <body>
   <main class="device">
@@ -794,6 +794,7 @@
         <button id="drum-balance" title="Auto-balance: listens to each sound in this kit and sets its level so the kit sits like a mixed one: kick and snare in front, toms and percussion behind them, hats and shakers well back. Works on the built-in kits and your samples (the levels are in the kit's mixer below; Undo puts them back).">⚖ Auto-balance</button>
         <span id="drum-balance-status" class="status" aria-live="polite"></span>
       </div>
+      <div data-buscomp></div>
       <div class="row drum-vary">
         <label class="field inline">Tap sets <select id="drum-tap" title="Hits: tap cycles off → hit → accent. Conditions: tap gives a hit the chosen condition."></select></label>
         <label class="field inline">Condition <select id="drum-cond"></select></label>
@@ -885,6 +886,7 @@
         <label class="field inline" title="Evolve's rolls: 32nds (fast retriggers inside the step), 16ths or 8ths (a stutter: the slice again every 16th or 8th note, 2–4 times)">Rolls <select id="break-evolve-rolls"></select></label>
         <label class="check" title="Let Evolve play the odd step backwards"><input id="break-evolve-reverse" type="checkbox" checked /> Reverse</label>
       </div>
+      <div data-buscomp></div>
       <p class="hint">A drum break cut into slices and re-sequenced, tracker style. Select a row, then click a
         slice in the waveform to put it there. An empty row lets the last slice keep playing.
         <b>C</b> is the chance the row plays; <b>R</b> splits the step into a roll (R regular, Rv/RV volume down/up,
@@ -1339,7 +1341,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="src/app.js?v=541"></script>
+  <script type="module" src="src/app.js?v=544"></script>
   <dialog id="readme" class="readme" aria-label="Read me">
     <div class="readme-head">
       <strong>Read me</strong>

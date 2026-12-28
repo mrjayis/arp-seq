@@ -1,5 +1,5 @@
 // The lo-fi insert as an AudioWorklet: bits and sample rate (see lofi.js), set by message.
-import { LofiCore } from './lofi.js?v=541';
+import { LofiCore } from './lofi.js?v=544';
 
 class Lofi extends AudioWorkletProcessor {
   constructor() {

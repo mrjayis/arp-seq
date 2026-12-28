@@ -8,68 +8,69 @@ import {
   MOD_EVERY, MOD_INTERVALS, progressionRound, modulationShift, TUNINGS, justCents, chordRootPc, isDimChord, sweeten, autoTonic,
   INVERSIONS, PROG_VOICINGS, progressionVoicings, invertChord,
   defaultProgression, sliderToFreq, freqToSlider, formatHz,
-} from './core.js?v=541';
-import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=541';
-import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=541';
-import { Midi } from './midi.js?v=541';
-import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=541';
+} from './core.js?v=544';
+import { InternalClock, ExternalClock, pulseToStep, metricStep, METRIC_RATIOS } from './clock.js?v=544';
+import { Synth, Chorus, LPG_MODES, MOD_TYPES, MAX_FM_INDEX, blendGains, pulseOffsets } from './synth.js?v=544';
+import { Midi } from './midi.js?v=544';
+import { Delay, Reverb, REVERB_CHARACTERS, delaySeconds, DELAY_TIMES } from './fx.js?v=544';
 import {
   DrumSynth, DRUM_STEPS, KITS, KIT_ORDER, parsePattern, presetConds, presetLens, TRIPLET_FEEL, assignSamples, planSamples, cleanKit, kitSounds, freeName, groupKits, preferWav, RR_MODES, VEL_LAYERS, rowLayers, CONDITIONS, FILL_EVERY, isFillBar, drumHits, addFill,
-} from './percussion.js?v=541';
-import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=541';
-import { renderMarkdown } from './markdown.js?v=541';
-import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=541';
-import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=541';
-import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=541';
-import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=541';
-import { Ms20Voice, ms20Defaults } from './ms20.js?v=541';
-import { obVoice, obDefaults, obPan } from './obsynth.js?v=541';
-import { spreadPans } from './spread.js?v=541';
-import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=541';
-import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=541';
-import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=541';
+} from './percussion.js?v=544';
+import { parseMidi, scoreLength, monoLengths, firstAtOrAfter, tempoBpm } from './score.js?v=544';
+import { renderMarkdown } from './markdown.js?v=544';
+import { dealHand, handStrength, handSteps, describeHand, cardName, tierOf } from './plo.js?v=544';
+import { REICH_PROCESSES, REICH_PATTERNS, REICH_EVERY, patternFor, reichStart, reichNext, reichLevel } from './reich.js?v=544';
+import { PROG_FILL_STYLES, PROG_FILL_EVERY, PROG_FILL_LENGTHS, fillRound, negativeChord, TONNETZ_WALKS, TONNETZ_COLOURS, tonnetzProgression, TONNETZ_STEPS, TONNETZ_STEP_SHORT, tonnetzSteps, tonnetzDistance as tonnetzMoves, triadOf, distance as tonnetzDistance, PLR, nameChord, NEGATIVE_AXES, negativeProgression, PARSIMONY_GRAPHS, parsimonyMove } from './fill.js?v=544';
+import { Arranger, ARR_SECTION_NAMES, drumLayer, orchestrate } from './arranger.js?v=544';
+import { Ms20Voice, ms20Defaults } from './ms20.js?v=544';
+import { obVoice, obDefaults, obPan } from './obsynth.js?v=544';
+import { spreadPans } from './spread.js?v=544';
+import { PLANE_LETTERS, PLANE_HOME, planeWeights, blendPlane, rollPlanePicks, driftPlane, seedValue, morphProgression } from './worlds.js?v=544';
+import { roomAt, roomName, roomImpulse, roomSend, airCutoff, cloudMix, makeDiffuser, ARR_ROOM } from './room.js?v=544';
+import { toXYZ, clampPos, spread3d, imageBands, imageTurn, IMAGE_MOTIONS, pathAt, recordPoint, movePath, FOLLOWS, followPos, chordSwing } from './space3d.js?v=544';
 /** Each synth's OB voices, taken in turn (1…8, round again), each at its own pan (Voice pan). */
 const obSlots = {};
 const obNextPan = (m) => { const slot = obSlots[m] = ((obSlots[m] ?? -1) + 1) % 8; return obPan(slot, (settings[`s${m}ObPan`] ?? 70) / 100); };
-import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, EASEL_PATCHES, easelPatch, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=541';
-import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=541';
-import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=541';
-import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=541';
-import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=541';
-import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=541';
-import { GROOVES, GROOVE_ORDER, GROOVE_MAX, grooveShift, grooveVel, grooveNudge, drumRole } from './groove.js?v=541';
-import { LOFI_PRESETS, lofiPreset } from './lofi.js?v=541';
-import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=541';
-import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=541';
-import { autoParts, PARTS } from './autoparts.js?v=541';
-import { throwDice, DICE_AMOUNTS } from './dice.js?v=541';
-import { hitDb, balanceKit } from './drumbalance.js?v=541';
-import { springImpulse } from './spring.js?v=541';
-import { Master, MASTER_SOUNDS } from './master.js?v=541';
-import { MIC_WORKLET, Catcher, hearCatch, chordPcs, nearestIn, stepIn, barPlays, placeCatch, homeStep, PRE_ROLL } from './catcher.js?v=541';
-import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=541';
-import { Invention, parseSubject } from './invention.js?v=541';
-import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=541';
-import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=541';
-import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=541';
-import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=541';
+import { SYNTHS, ENGINES, ENGINE_GROUP, POLY_ENGINES, SYN_ROWS, EASEL_PATCHES, easelPatch, CONTROL_ROLE, ROW_ROLE, synKey, synthKeys, migrateSynths, chordSynthsFrom, arpSynthsFrom, obAttacksFrom, engineTrim, liveVelocity, formatSyn, prodigyOf, targetFromOld, remapMidiMap } from './synthmods.js?v=544';
+import { ProdigyVoice, PRODIGY_WAVES, prodigyDefaults } from './prodigy.js?v=544';
+import { pitchTrack, notesFromTrack, quantizeLine, keyScale, encodeMidi, clapLatency } from './sing.js?v=544';
+import { make3d, setXYZ, ImageSynth, IMAGE_SCALES, IMAGE_PATTERNS, rowNotes, imageToMatrix, drawPattern, drawSpectrogram, imageNotes, imageLanes, IMAGE_MOD_SOURCES } from './imagesynth.js?v=544';
+import { MOUSE_MODES, MOUSE_SPREADS, MOUSE_PATTERNS, modePcs, harmonyNotes, mouseVoices, patternStep } from './mousepad.js?v=544';
+import { looksLikeAudio, mayBeAudioName, decodeAudioFile } from './audiofile.js?v=544';
+import { GROOVES, GROOVE_ORDER, GROOVE_MAX, grooveShift, grooveVel, grooveNudge, drumRole } from './groove.js?v=544';
+import { BUS_ATTACKS, BUS_RATIOS, BUS_RELEASES, releaseMs } from './buscomp.js?v=544';
+import { LOFI_PRESETS, lofiPreset } from './lofi.js?v=544';
+import { bufferFeatures, guessDrumRow, splitToms } from './drumsort.js?v=544';
+import { PROG_RHYTHMS, PROG_BARS, PROG_REPEATS, rhythmize, fitBars, beatsLabel, chordRepeats } from './progrhythm.js?v=544';
+import { autoParts, PARTS } from './autoparts.js?v=544';
+import { throwDice, DICE_AMOUNTS } from './dice.js?v=544';
+import { hitDb, balanceKit } from './drumbalance.js?v=544';
+import { springImpulse } from './spring.js?v=544';
+import { Master, MASTER_SOUNDS } from './master.js?v=544';
+import { MIC_WORKLET, Catcher, hearCatch, chordPcs, nearestIn, stepIn, barPlays, placeCatch, homeStep, PRE_ROLL } from './catcher.js?v=544';
+import { RECORDER_WORKLET, framesBetween, soundSpan, encodeWav, peakOf, fadeOut, fadeOutGain } from './recorder.js?v=544';
+import { Invention, parseSubject } from './invention.js?v=544';
+import { ColtraneSolo, rhythmCell, cellNotes } from './coltrane.js?v=544';
+import { BASS_STYLES, BASS_RATES, styleForSong, bassLine } from './bass.js?v=544';
+import { readSongs, songSlots, EXAMPLE_SONGS } from './ireal.js?v=544';
+import { saveImage, loadImage, saveBreakFolder, loadBreakFolder, saveTrackSample, deleteTrackSample, loadTrackSamples, saveSample, deleteSample, clearSamples, loadSamples, saveBreak, loadBreak, saveScore, deleteScore, loadScores, clearScores, loadData, saveData, listData, deleteData } from './samples.js?v=544';
 import {
   BreakPlayer, SLICE_COUNTS, BREAK_STEPS, BREAK_BARS, BREAK_FX, ROLL_TYPES, MAX_ROLL, fitRate, rowTriggers, rowThisTime,
   inOrder, chop, randomize, resizePattern, peaks, equalPoints, sliceOffset, sliceAt, detectTransients,
   trimSamples, fadeEdges, migrateRow, B2_TRACK, TRACK_SAMPLES, EXTRA_TRACKS, emptyCell, trackColumn, keepTracks, reverseBuffer, isFilled, rollSpan, usableSlices, nearestStep, mpcOrder, removeSliceMarker, removeSliceOff,
-} from './breaks.js?v=541';
-import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=541';
-import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=541';
-import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=541';
-import { nuMetalSong } from './nustyle.js?v=541';
-import { sadeSong } from './sade.js?v=541';
-import { miamiBassSong } from './miamibass.js?v=541';
-import { ambientSong } from './ambient.js?v=541';
-import { houseSong } from './house.js?v=541';
-import { kraftwerkSong } from './kraftwerk.js?v=541';
+} from './breaks.js?v=544';
+import { ROLL_ROLES, ROLE, DEFAULT_ROLL_NOTES, THROWS, LiveRoll, rollStep, rollTypeOf, rollFxOf } from './liveroll.js?v=544';
+import { PAD_BANKS, CONTROLS, DEFAULT_BANK_NOTES, padOfNote, noteOfPad, padAction, rebaseNotes } from './padbanks.js?v=544';
+import { barRng, evolveDrums, evolveBreakRow, drumOverlay, breakRowChange } from './evolve.js?v=544';
+import { nuMetalSong } from './nustyle.js?v=544';
+import { sadeSong } from './sade.js?v=544';
+import { miamiBassSong } from './miamibass.js?v=544';
+import { ambientSong } from './ambient.js?v=544';
+import { houseSong } from './house.js?v=544';
+import { kraftwerkSong } from './kraftwerk.js?v=544';
 import {
   MonoSynth, stepAction, writeStep, backStep, stepLabel, noteStep, restStep, holdStep, MAX_MONO_STEPS, SUB_MODES, PORTA_MODES,
-} from './mono.js?v=541';
+} from './mono.js?v=544';
 
 const $ = (id) => document.getElementById(id);
 // Every audio file picker offers any kind of audio (and video, for its sound).
@@ -180,6 +181,11 @@ const settings = {
   room: 50, // 5D: the room, 0 open air … 25 booth … 50 studio … 75 hall … 100 cathedral
   roomArr: false, // …and Arr shaping it by section
   mixCloud: {}, // 5D: each strip from a point (0) to a diffuse cloud (100)
+  busCompOn: true, // the drum bus compressor (buscomp.js): percussion + break together
+  busCompAttack: 30, // ms
+  busCompRelease: '100', // ms, or a note value
+  busCompRatio: 4,
+  busCompGr: 2.5, // dB of gain reduction on the loud hits
   lofi: {}, // each module's lo-fi insert (a LOFI_PRESETS id; none: off)
   reverbMuted: false,
   harmMuted: false,
@@ -730,17 +736,18 @@ function ensureAudio() {
       throwIn[fx] = ctx.createGain();
       throwIn[fx].connect(input);
     }
-    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=541', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./harmonizer-worklet.js?v=544', import.meta.url)).then(() => {
       harmNode = new AudioWorkletNode(ctx, 'harmonizer', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
       harmIn.connect(harmNode).connect(harmOut);
       applyHarm();
     }).catch(() => { /* no AudioWorklet: the harmonizer stays silent */ });
-    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=541', import.meta.url)).then(() => {
+    ctx.audioWorklet?.addModule(new URL('./prodigy-worklet.js?v=544', import.meta.url)).then(() => {
       for (const m of SYNTHS) prodigies[m] = new ProdigyVoice(ctx, synOut(m));
     }).catch(() => { /* no AudioWorklet: the Prodigy plays as the west-coast voice */ });
     applyFx();
     applySolo(true);
     applyLofis();
+    applyBusComp();
     drums = new DrumSynth(ctx, buses.perc);
     monoSynth = new MonoSynth(ctx, buses.bass);
     { // 4D: the Mono's notes move it too (its Follow)
@@ -2891,6 +2898,7 @@ function applyOutputRouting() {
     outRouter = null;
     dest.channelCount = 2;
     dest.channelInterpretation = 'speakers';
+    renderBusComp();
   }
   map.hidden = settings.outputMode !== 'split';
   if (settings.outputMode !== 'split') return;
@@ -2927,6 +2935,7 @@ function applyOutputRouting() {
     used.set(pair, [...(used.get(pair) || []), name]);
   });
   outRouter = { merger, gains };
+  renderBusComp();
   map.textContent = 'Channels: ' + [...used].map(([p, names]) => `${2 * p + 1}–${2 * p + 2} ${names.join(' + ')}`).join(' · ')
     + (n < OUT_PAIRS.length * 2 ? `. This output has ${max} channels, so the last pair takes the rest: for every one on its own, use one with ${OUT_PAIRS.length * 2} or more (e.g. BlackHole 64ch).` : '.');
 }
@@ -7754,7 +7763,7 @@ let micWorkerDead = false;
 function micHear(msg) {
   if (!micWorker && !micWorkerDead) {
     try {
-      micWorker = new Worker(new URL('./catcher-worker.js?v=541', import.meta.url), { type: 'module' });
+      micWorker = new Worker(new URL('./catcher-worker.js?v=544', import.meta.url), { type: 'module' });
       micWorker.onmessage = (e) => micHeard(e.data);
       micWorker.onerror = () => { micWorkerDead = true; micWorker = null; };
     } catch { micWorkerDead = true; }
@@ -11355,6 +11364,7 @@ function currentBpm() {
 function updateDelayTime() {
   lastDelayBpm = currentBpm();
   delayFx?.setTime(delaySeconds(settings.delayTime, lastDelayBpm));
+  if (settings.busCompRelease.includes('/')) applyBusComp(); // (a release in note values)
 }
 let reverbTimer;
 let reverbBuilt = '';
@@ -12759,7 +12769,7 @@ for (const m of Object.keys(SECTION_KEYS)) {
   if (m === 'effects') continue; // (the Effects' own Undo covers it)
   undoScope(m, SECTION_NAMES[m], UNDO_KEYS[m] || (() => SECTION_KEYS[m]), () => settings.sectionSlot[m], afterEl($(`section-${m}`).closest('.section-field')));
 }
-undoScope('drum', 'percussion', keysLike(/^drum/, ['drumSlot', 'drumSlots', 'drumMidiCh', 'drumTapMode', 'drumCondPick'], ['drumKitStore', 'drumMix', 'sampleLevels', 'sampleTunes', 'sampleRR']),
+undoScope('drum', 'percussion', keysLike(/^drum/, ['drumSlot', 'drumSlots', 'drumMidiCh', 'drumTapMode', 'drumCondPick'], ['drumKitStore', 'drumMix', 'sampleLevels', 'sampleTunes', 'sampleRR', 'busCompOn', 'busCompAttack', 'busCompRelease', 'busCompRatio', 'busCompGr']),
   () => settings.drumSlot, afterEl($('drum-slots').closest('.field')));
 undoScope('break', 'breakbeat', keysLike(/^break/, ['breakSlot', 'breakSlots', 'breakSlotSlicing', 'breakSlotEvolve', 'breakStepsOpen', 'breakTrimOpen', 'breakLibLast', 'breakLibSettings'], ['break2', 'trackLevels']),
   () => settings.breakSlot, afterEl($('break-slots').closest('.field')));
@@ -14385,7 +14395,7 @@ function applyLofi(k) {
     if (io.node) { try { io.src.disconnect(io.node); } catch { /* not connected */ } io.node.disconnect(); io.node = null; }
     return;
   }
-  lofiReady ??= ctx.audioWorklet ? ctx.audioWorklet.addModule(new URL('./lofi-worklet.js?v=541', import.meta.url)) : Promise.reject(new Error('no worklet'));
+  lofiReady ??= ctx.audioWorklet ? ctx.audioWorklet.addModule(new URL('./lofi-worklet.js?v=544', import.meta.url)) : Promise.reject(new Error('no worklet'));
   lofiReady.then(() => {
     const [, , bits, rate] = lofiPreset(settings.lofi?.[k]); // (as it is by now)
     if (!bits) return;
@@ -14397,6 +14407,83 @@ function applyLofi(k) {
     io.dry.gain.value = 0;
   }).catch(() => { io.dry.gain.value = 1; }); // (no AudioWorklet: it stays clean)
 }
+// ---- The drum bus compressor (buscomp.js): on buses.drums, so the percussion and the break go
+// through it together, after their faders. The same controls show in both windows.
+let busComp = null; // its AudioWorkletNode, made when it's first on
+let busCompLoading = null;
+let busCompOffTimer = 0;
+const busCompRows = [];
+function applyBusComp() {
+  if (!ctx || !buses.drums) return;
+  if (!busComp) {
+    if (!settings.busCompOn) return;
+    busCompLoading ??= (ctx.audioWorklet ? ctx.audioWorklet.addModule(new URL('./buscomp-worklet.js?v=544', import.meta.url)) : Promise.reject(new Error('no worklet'))).then(() => {
+      busComp = new AudioWorkletNode(ctx, 'buscomp', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
+      busComp.port.onmessage = (e) => showBusComp(e.data);
+      applyBusComp();
+      buses.drums.disconnect(synth.out);
+      buses.drums.connect(busComp).connect(synth.out);
+    }).catch((err) => { console.warn('bus compressor:', err); }); // (no AudioWorklet: the drums stay as they are)
+    return;
+  }
+  busComp.port.postMessage({
+    on: !!settings.busCompOn, attack: settings.busCompAttack, release: releaseMs(settings.busCompRelease, currentBpm()), ratio: settings.busCompRatio, gr: settings.busCompGr,
+  });
+}
+/** The meter: the most it turned the drums down in the last moment (dB). */
+function showBusComp(gr) {
+  clearTimeout(busCompOffTimer);
+  for (const r of busCompRows) {
+    r.fill.style.width = `${Math.min(100, (gr / 8) * 100)}%`;
+    r.now.textContent = gr > 0.05 ? `−${gr.toFixed(1)} dB` : '0 dB';
+  }
+  if (gr > 0) busCompOffTimer = setTimeout(() => showBusComp(0), 400);
+}
+function renderBusComp() {
+  for (const r of busCompRows) {
+    r.on.textContent = settings.busCompOn ? 'On' : 'Off';
+    r.on.setAttribute('aria-pressed', String(!!settings.busCompOn));
+    r.row.classList.toggle('off', !settings.busCompOn);
+    for (const [key, sel] of Object.entries(r.sels)) sel.value = String(settings[key]);
+    r.gr.value = String(settings.busCompGr);
+    r.grVal.textContent = `${settings.busCompGr} dB`;
+    r.note.textContent = outRouter ? 'Not in use while the outputs are separate (the drums and break don\'t share a bus).' : '';
+  }
+}
+/** Settings from anywhere (an old scene, a file) made ones it has. */
+function checkBusComp() {
+  settings.busCompOn = settings.busCompOn !== false;
+  if (!BUS_ATTACKS.includes(settings.busCompAttack)) settings.busCompAttack = 30;
+  if (!BUS_RATIOS.includes(settings.busCompRatio)) settings.busCompRatio = 4;
+  if (!BUS_RELEASES.some(([id]) => id === settings.busCompRelease)) settings.busCompRelease = '100';
+  settings.busCompGr = Math.max(0.5, Math.min(8, Number(settings.busCompGr) || 2.5));
+}
+for (const host of document.querySelectorAll('[data-buscomp]')) {
+  host.className = 'row buscomp';
+  host.innerHTML = `
+    <span class="row-label" title="The percussion and the breakbeat go through one compressor together, after their Levels, so they hit as one kit. These controls are the same ones in both windows.">Bus comp</span>
+    <button class="buscomp-on" aria-label="Drum bus compressor on or off" title="Switch it off and on to compare: the loudness is matched, so what you hear is the compression, not the level"></button>
+    <label class="field inline" title="How long a hit gets before the compressor takes hold. Slower lets more of the crack through; faster tames it.">Attack <select data-k="busCompAttack">${BUS_ATTACKS.map((v) => `<option value="${v}">${v} ms</option>`).join('')}</select></label>
+    <label class="field inline" title="How long it takes to let go after a hit. The note values follow the tempo, so it breathes with the groove.">Release <select data-k="busCompRelease">${BUS_RELEASES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+    <label class="field inline" title="How hard it holds. Lower is more open, higher more controlled.">Ratio <select data-k="busCompRatio">${BUS_RATIOS.map((v) => `<option value="${v}">${v}:1</option>`).join('')}</select></label>
+    <label class="field inline slider" title="Gain reduction: how far the loud hits are turned down. The threshold is found for you, whatever the kit's level (it takes a few bars to settle).">Reduction <output></output><input type="range" min="0.5" max="8" step="0.5" /></label>
+    <span class="buscomp-read" title="How far it's turning the drums down now"><span class="buscomp-meter"><i></i></span><span class="buscomp-now">0 dB</span></span>
+    <span class="status buscomp-note"></span>`;
+  const q = (x) => host.querySelector(x);
+  const r = { row: host, on: q('.buscomp-on'), gr: q('input'), grVal: q('output'), fill: q('.buscomp-meter i'), now: q('.buscomp-now'), note: q('.buscomp-note'), sels: {} };
+  const changed = () => { applyBusComp(); renderBusComp(); save(); };
+  r.on.addEventListener('click', () => { settings.busCompOn = !settings.busCompOn; changed(); });
+  for (const sel of host.querySelectorAll('select')) {
+    const key = sel.dataset.k;
+    r.sels[key] = sel;
+    sel.addEventListener('change', () => { settings[key] = key === 'busCompRelease' ? sel.value : Number(sel.value); changed(); });
+  }
+  r.gr.addEventListener('input', () => { settings.busCompGr = Number(r.gr.value); changed(); });
+  busCompRows.push(r);
+}
+checkBusComp();
+renderBusComp();
+onRecall(() => { if (recallSkips(/^busComp/)) return; checkBusComp(); applyBusComp(); renderBusComp(); });
 const LOFI_KEYS = () => [...SYNTHS.map((m) => `s${m}`), 'bass', 'perc', 'break', 'image'];
 function applyLofis() { for (const k of LOFI_KEYS()) applyLofi(k); }
 /** Set a module's lo-fi, and show it wherever it's offered. */
