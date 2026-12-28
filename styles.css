@@ -1642,3 +1642,11 @@ select[data-lofi].on { outline: 1px solid var(--mod); }
 #dice.pending { background: var(--brick); border-color: var(--brick); color: #fff; }
 .arr-parts-now { flex-basis: 100%; }
 .arr-parts-now:empty, .dice-group .status:empty { display: none; }
+
+/* ---------- drum bus compressor ---------- */
+.buscomp.off > .field, .buscomp.off > .buscomp-read { opacity: 0.45; }
+.buscomp-read { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.buscomp-meter { display: inline-block; width: 60px; height: 8px; border: 1px solid var(--ink-3); border-radius: 2px; overflow: hidden; }
+.buscomp-meter i { display: block; height: 100%; width: 0; background: var(--brick); transition: width 60ms linear; }
+.buscomp-now { min-width: 4.5em; font-variant-numeric: tabular-nums; }
+.buscomp-note:empty { display: none; }

@@ -5,11 +5,11 @@
 // often they change, its arp steps, chord rhythm, beat, bass line and sounds, each varied for
 // the part. Pure (unit-tested): `rng` is the only source of chance.
 
-import { CHORDS, DIM_TYPES, MAX_PROGRESSION, MAX_OCTAVES, MODES, PPQN, RATES, autoKey, slotNotes, voiceDistance } from './core.js?v=541';
-import { triadOf, flavour, PLR, turnaroundFill } from './fill.js?v=541';
-import { DRUM_STEPS, addFill } from './percussion.js?v=541';
-import { drumLayer } from './arranger.js?v=541';
-import { chop, isFilled } from './breaks.js?v=541';
+import { CHORDS, DIM_TYPES, MAX_PROGRESSION, MAX_OCTAVES, MODES, PPQN, RATES, autoKey, slotNotes, voiceDistance } from './core.js?v=544';
+import { triadOf, flavour, PLR, turnaroundFill } from './fill.js?v=544';
+import { DRUM_STEPS, addFill } from './percussion.js?v=544';
+import { drumLayer } from './arranger.js?v=544';
+import { chop, isFilled } from './breaks.js?v=544';
 
 export const PARTS = ['B', 'C', 'D'];
 const pc = (n) => ((n % 12) + 12) % 12;

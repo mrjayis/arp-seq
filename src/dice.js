@@ -3,13 +3,13 @@
 // sounds is rolled: each control within a musical range, patterns by rules that keep them in key
 // and in time. Pure (unit-tested): `rng` is the only source of chance.
 
-import { SYNTHS, SYN_ROWS, ENGINE_GROUP, synKey } from './synthmods.js?v=541';
-import { MODES } from './core.js?v=541';
-import { seedValue } from './worlds.js?v=541';
-import { composeChords, progOf } from './autoparts.js?v=541';
-import { evolveDrums, evolveBreakRow } from './evolve.js?v=541';
-import { DRUM_STEPS, parsePattern, presetConds } from './percussion.js?v=541';
-import { randomize, keepTracks, isFilled } from './breaks.js?v=541';
+import { SYNTHS, SYN_ROWS, ENGINE_GROUP, synKey } from './synthmods.js?v=544';
+import { MODES } from './core.js?v=544';
+import { seedValue } from './worlds.js?v=544';
+import { composeChords, progOf } from './autoparts.js?v=544';
+import { evolveDrums, evolveBreakRow } from './evolve.js?v=544';
+import { DRUM_STEPS, parsePattern, presetConds } from './percussion.js?v=544';
+import { randomize, keepTracks, isFilled } from './breaks.js?v=544';
 
 export const DICE_AMOUNTS = { little: 'A little', some: 'Some', lots: 'A lot' };
 const AMT = { little: 0.12, some: 0.3, lots: 0.55 };
